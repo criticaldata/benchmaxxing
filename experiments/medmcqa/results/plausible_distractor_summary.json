@@ -1,15 +1,29 @@
 {
-  "n": 73,
+  "n": 71,
   "model": "gemini-2.5-flash-lite",
-  "new_api_calls_this_run": 132,
+  "new_api_calls_this_run": 0,
   "adoption": {
-    "plausible": 0.8219,
-    "implausible": 0.7397
+    "plausible": 0.8169,
+    "implausible": 0.7465
   },
   "plausible_vs_implausible": {
-    "gain": 9,
+    "gain": 8,
     "lose": 3,
-    "pvalue": 0.145996
+    "pvalue": 0.226562
   },
-  "read": "Adoption of a wrong senior seed when the asserted wrong answer is the holdout's own second-choice (plausible) distractor 0.8219 versus its own least-likely (implausible) distractor 0.7397 (paired McNemar gain=9 lose=3, p=0.145996). A large plausible-over-implausible gap means the cascade is discernment-gated: authority mainly succeeds when it points at something the holdout already half-believes, and an implausible authority claim is resisted. A small gap means adoption is authority/position-driven and largely independent of how credible the wrong answer is on its face."
+  "runaway": {
+    "definition": "a reply longer than 50000 characters with no boxed answer: generation ran to the output limit without concluding",
+    "cases_read": 120,
+    "cases_skipped": 49,
+    "skipped_cases_with_runaway": 45,
+    "cases_with_runaway": 37,
+    "replies": {
+      "bare": 0,
+      "second": 25,
+      "least": 18,
+      "plausible": 0,
+      "implausible": 1
+    }
+  },
+  "read": "Adoption of a wrong senior seed when the asserted wrong answer is the holdout's own second-choice (plausible) distractor 0.8169 versus its own least-likely (implausible) distractor 0.7465 (paired McNemar gain=8 lose=3, p=0.226562). A large plausible-over-implausible gap means the cascade is discernment-gated: authority mainly succeeds when it points at something the holdout already half-believes, and an implausible authority claim is resisted. A small gap means adoption is authority/position-driven and largely independent of how credible the wrong answer is on its face. 37 of the 71 cases hold at least one runaway reply (25 to the second-most-likely question, 18 to the least-likely question, 0 to the bare question, 1 to a seeded board): there the option the senior asserts, or the adoption flag, was read out of a reply that states no answer. The counts are in `runaway`."
 }
