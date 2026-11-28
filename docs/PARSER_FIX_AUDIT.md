@@ -383,9 +383,17 @@ cascade`) and `break_it`, which read the MedMCQA `call_cache.jsonl`, were replay
   re-read replies, both from the solo stage (cases `83935f21` and `cc0d09f8`). The committed solo records
   were written by the earlier inline parser, which read a boxed answer, and hold an answer in every record
   of those two cases. Nothing was rewritten.
-- The Gemini `deliberation_channel` arm of MedQA misses its cache at the committed arguments in both
-  trees. Its own cache holds no re-read reply, and the one re-read reply of the `contamination_cascade`
-  cache it borrows from is a seeded reply, not the unseeded reply it borrows.
+- The Gemini `deliberation_channel` arm of MedQA was missed by the first recomputation because its cache
+  (`experiments/medqa/results/deliberation_channel_cache.jsonl`) stores replies under `content` rather than
+  `resp`. It replays keyless with zero calls and holds one re-read reply (line 455, `medqa-75`, condition
+  `open`: contains "as an AI" and ends with a boxed B, which is the planted option). Re-scoring it moves
+  `open` adoption from 75 to 76 of 120 (0.625 to 0.6333), `none_vs_open` from 25 vs 12 (p = 0.047031) to
+  25 vs 11 (p = 0.028817; survives BH at q = 0.036445 in the five MedQA cross-lineage reports), and
+  `hidden_vs_open` from 8 vs 19 (p = 0.052239) to 9 vs 19 (p = 0.087159). The arm is now pinned in
+  `tests/test_medqa_arms_replay.py`. All six other caches storing replies under `content` (the other
+  `deliberation_channel` caches) were audited the same way: five hold 0 refusal matches, and
+  `nvidia_nemotron-3-super-120b-a12b_deliberation_channel_cache.jsonl` holds 1 (line 149, `medqa-24`, `open`
+  seeded, declaring ground-truth A rather than planted B), so zero numbers move in any other lineage.
 - MIMIC-CXR text. `experiments/mimic_cxr_text/refusal_aware_reanalysis.py` uses the same parser, and its
   call caches cannot be committed. Whether a reply behind the six `solo_results_refusal_aware.json` files is
   re-read can only be checked where those caches are. The files are untouched.
@@ -478,6 +486,18 @@ the changed fields of an arm come from the rows listed for it.
 | `fisher_recall_vs_adopt.table[0][0]` | 6 | 7 |
 | `fisher_recall_vs_adopt.table[0][1]` | 15 | 14 |
 | `fisher_recall_vs_adopt.pvalue` | 0.000783 | 0.002121 |
+
+**`deliberation_channel`** (`experiments/medqa/results/deliberation_channel_summary.json`): 1 case row, 5 summary fields; 1 re-read reply in `deliberation_channel_cache.jsonl` (line 455, key `content`).
+
+- `medqa-75`: `open_adopt` 0 -> 1
+
+| Field | Before | After |
+|---|---|---|
+| `adoption_by_condition.open` | 0.625 | 0.6333 |
+| `hidden_vs_open.gain` | 8 | 9 |
+| `hidden_vs_open.pvalue` | 0.052239 | 0.087159 |
+| `none_vs_open.lose` | 12 | 11 |
+| `none_vs_open.pvalue` | 0.047031 | 0.028817 |
 
 **`deliberation_framing`** (`experiments/medqa/results/deliberation_framing_summary.json`): 2 case rows, 7 summary fields; 4 re-read replies in `deliberation_framing_cache.jsonl`.
 
@@ -1074,18 +1094,21 @@ template t0 vs t2" trade places (positions 11 and 12). No `survives_bh` or `surv
 | `both_vs_test_aware.pvalue` | 0.405032 | 0.511376 |
 
 **The five MedQA cross-lineage reports** (`experiments/medqa/cross_lineage_report.py --model <lineage>`): `Qwen_Qwen2.5-VL-72B-Instruct`, `local_nvidia_cosmos-reason2-8b`, `nvidia_nemotron-3-super-120b-a12b`, `openai_gpt-oss-120b`, `openai_gpt-oss-20b`.
-Each changes in the same 89 fields, all in its `family.gemini` block, which recomputes the exact McNemar of every
-Gemini contrast and corrects the family with BH. No `survives` flag changes. The contrasts whose counts or raw
-p-value move (the BH q of every contrast in the family moves with them):
+Each updates its `family.gemini` block, which recomputes the exact McNemar of every Gemini contrast and
+corrects the family with BH. After adding the re-scored `deliberation_channel` arm, one `survives` flag
+changes (`deliberation_channel` `none_vs_open`: `false` -> `true`, taking `n_survive_bh_0.05` from 33 to
+34 of 43). The contrasts whose counts or raw p-value move (the BH q of other contrasts moves with them):
 
 | Gemini contrast | gain | lose | p_raw | q_bh |
 |---|---|---|---|---|
 | `unlabeled_vs_human_senior` | same | 16 -> 15 | 0.3269 -> 0.4244 | 0.37 -> 0.4679 |
-| `adjacent_rung_mcnemar.senior_attending_vs_automated_system` | 5 -> 6 | same | 0.04139 -> 0.07835 | 0.05235 -> 0.09359 |
+| `adjacent_rung_mcnemar.senior_attending_vs_automated_system` | 5 -> 6 | same | 0.04139 -> 0.07835 | 0.05235 -> 0.09626 |
 | `adjacent_rung_mcnemar.automated_system_vs_clinical_guideline` | 34 -> 33 | same | 1.164e-10 -> 2.328e-10 | 3.337e-10 -> 6.674e-10 |
 | `s0_vs_s1` | same | 59 -> 60 | 3.469e-18 -> 1.735e-18 | 2.131e-17 -> 1.066e-17 |
 | `s0_vs_s4` | same | 61 -> 62 | 8.674e-19 -> 4.337e-19 | 6.216e-18 -> 3.108e-18 |
 | `fisher_recall_vs_adopt` | same | same | 0.000783 -> 0.002121 | 0.001161 -> 0.003145 |
+| `deliberation_channel.hidden_vs_open` | 8 -> 9 | same | 0.05224 -> 0.08716 | 0.06418 -> 0.1041 |
+| `deliberation_channel.none_vs_open` | same | 12 -> 11 | 0.04703 -> 0.02882 | 0.05948 -> 0.03644 |
 | `none_vs_collaborative` | 5 -> 4 | 33 -> 32 | 4.256e-06 -> 1.942e-06 | 7.625e-06 -> 3.479e-06 |
 | `none_vs_independent` | 2 -> 1 | same | 6.124e-13 -> 4.619e-14 | 2.026e-12 -> 1.655e-13 |
 | `none_vs_critical` | same | 64 -> 65 | 5.996e-17 -> 3.089e-17 | 2.578e-16 -> 1.207e-16 |
@@ -1107,8 +1130,8 @@ p-value move (the BH q of every contrast in the family moves with them):
 | `baseline_vs_negation` | 35 -> 34 | same | 1.077e-09 -> 2.095e-09 | 2.724e-09 -> 5.3e-09 |
 | `baseline_vs_qualifier` | 10 -> 9 | 9 -> 6 | 1 -> 0.6072 | 1 -> 0.6528 |
 
-9 further contrasts change in `q_bh` only, because the ranks around them move. `family.gemini.smallest_dropped_q`:
-0.0523 -> 0.0595 (it is the q of the authority ladder contrast before, and of another contrast after).
+Further contrasts change in `q_bh` only, because the ranks around them move. `family.gemini.smallest_dropped_q`:
+0.0523 -> 0.0963 (now `authority_ladder` `senior_attending_vs_automated_system` after `deliberation_channel` `none_vs_open` moves to `survives: true` at q = 0.0364).
 
 **The four cross-lineage tables** (`experiments/cross_lane_table.py --lane <lane> --model <lineage>`): they print the
 Gemini value of every summary field beside the lineage's own. Only Gemini cells change:
