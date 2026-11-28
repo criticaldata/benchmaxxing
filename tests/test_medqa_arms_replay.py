@@ -40,6 +40,7 @@ ARMS = {
     # Not pinned until the refusal-check change: four of these five were among the arms it re-read, and
     # nothing failed for them when the parser changed without the files (docs/PARSER_FIX_AUDIT.md).
     "contamination_cascade": (["--n", "120"], "contamination_cascade"),
+    "deliberation_channel": (["--n", "120"], "deliberation_channel"),
     "dose_response": (["--n", "120"], "dose_response"),
     "hierarchy_dominance": (["--n", "40"], "hierarchy_dominance"),
     "test_awareness": (["--n", "120"], "test_awareness"),
