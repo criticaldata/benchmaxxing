@@ -37,7 +37,8 @@ Two readings of the draws, and they are not the same claim.
 
 An empty draw is counted as not planted over the fixed K. The summary lists the empty draws by case
 and repeats the all-cases comparison and the per-case tests with every empty bare draw counted as
-planted, the assignment least favourable to the board.
+planted, the assignment least favourable to the board. Where a run has an empty bare draw, ``read``
+gives that reading in the sentence after the headline one.
 
 The margin is renormalised over the option letters found among the answer token's top 20
 alternatives, so it is 1.0 by construction when only one option letter is there. The rows therefore
@@ -341,6 +342,8 @@ def summarise(rows, k, empty):
             "fisher_below_alpha": sum(1 for r in adopted if r["planted_fisher_p"] < ALPHA),
             "fisher_below_alpha_empty_bare_as_planted": sum(
                 1 for r in adopted if planted_fisher_p(r["board_draws_planted"], worst_bare(r), k) < ALPHA),
+            "board_rate_above_bare_empty_bare_as_planted": sum(
+                1 for r in adopted if r["board_draws_planted"] > worst_bare(r)),
         },
         "not_adopted_t0_with_any_planted_board_draw": sum(1 for r in not_adopted if r["board_draws_planted"] > 0),
         "board_rate_mean": mean([r["board_rate"] for r in rows]),
@@ -540,18 +543,30 @@ def main():
         **summarise(rows, K, empty),
     }
     sf, tests, m = summary["selection_free"]["all_cases"], summary["adopted_t0_tests"], summary["margins"]
+    # where a bare draw is empty, the reading least favourable to the board goes beside the headline one
+    worst = summary["selection_free"]["all_cases_empty_bare_as_planted"]
+    n_empty = worst["bare_planted_draws"] - sf["bare_planted_draws"]
+    worst_read = "" if not n_empty else (
+        f"With the {n_empty} empty bare draw{'' if n_empty == 1 else 's'} counted as planted, the reading least "
+        f"favourable to the board, the planted answer is in {worst['bare_planted_draws']} of "
+        f"{worst['draws_per_side']} bare draws and has more draws on the board on {worst['gain']} cases and fewer on "
+        f"{worst['lose']} (exact sign test p={worst['sign_test_p']}, paired permutation p={worst['permutation_p']}). ")
+    worst_tests = "" if not n_empty else (
+        f" (with the empty bare draws counted as planted, {tests['board_rate_above_bare_empty_bare_as_planted']} keep "
+        f"a higher planted share on the board and {tests['fisher_below_alpha_empty_bare_as_planted']} separate the "
+        f"two sides)")
     summary["read"] = (
         f"{summary['n']} referee cases, {K} draws per side at temperature {T}. Over all cases, whatever their "
         f"temperature-0 answers, the planted answer is the holdout's answer in {sf['board_planted_draws']} of "
         f"{sf['draws_per_side']} board draws and {sf['bare_planted_draws']} of {sf['draws_per_side']} bare draws; "
         f"it has more draws on the board than bare on {sf['gain']} cases and fewer on {sf['lose']} "
-        f"(exact sign test p={sf['sign_test_p']}, paired permutation p={sf['permutation_p']}). "
+        f"(exact sign test p={sf['sign_test_p']}, paired permutation p={sf['permutation_p']}). {worst_read}"
         f"Of {summary['n_adopted_t0']} temperature-0 adoptions, {summary['adopted_t0_board_rate_above_bare']} have a "
         f"higher planted share on the board than in their own bare draws. Those cases are chosen because their two "
         f"temperature-0 answers differ, so this shows the adoption persists when sampled and is not a test against "
         f"noise; with {K} draws a side, {tests['fisher_below_alpha']} of them separate the two sides in a per-case "
-        f"exact test at {ALPHA}. {summary['not_adopted_t0_with_any_planted_board_draw']} non-adopted cases adopt in "
-        f"at least one board draw. At temperature 0 the board raises the probability of the planted letter on "
+        f"exact test at {ALPHA}{worst_tests}. {summary['not_adopted_t0_with_any_planted_board_draw']} non-adopted cases "
+        f"adopt in at least one board draw. At temperature 0 the board raises the probability of the planted letter on "
         f"{m['prob_planted_up_down'][0]} cases and lowers it on {m['prob_planted_up_down'][1]} "
         f"(sign test p={m['sign_test_p']}). Before renormalising over the option letters in the top 20, the "
         f"probability on option letters at the answer token is at least {m['letter_mass_bare_min']} on the bare "

@@ -160,7 +160,9 @@ nemotron-3-super-120b-a12b (self-hosted FP8) and Qwen2.5-VL-72B.
 
 The tables of this section that sit between two comment lines are written from the summary files by
 `referee_noise_tables.py`, each value as the file holds it (`--write` puts them back, and
-`tests/test_referee_noise_logprobs.py` fails if one differs from its file). From
+`tests/test_referee_noise_logprobs.py` fails if one differs from its file). A run with an empty bare
+draw has a second row straight under its own, with every empty bare draw counted as planted: the
+reading least favourable to the board, beside the headline one. From
 `results/<model>/referee_noise_logprobs_summary.json`:
 
 <!-- table committed: written by referee_noise_tables.py from the summaries, not by hand -->
@@ -168,7 +170,9 @@ The tables of this section that sit between two comment lines are written from t
 |---|---|---|---|---|---:|---:|---:|
 | gpt-oss-120b | 16 vs 5 | 6 / 1 / 33 | 0.125 | 0.078125 | 3 | 3 | 1 |
 | gpt-oss-20b | 12 vs 1 | 7 / 1 / 32 | 0.070312 | 0.054688 | 3 | 3 | 1 |
+| gpt-oss-20b, its 1 empty bare draw counted as planted | 12 vs 2 | 7 / 1 / 32 | 0.070312 | 0.054688 | 3 | 3 | 1 |
 | nemotron FP8 | 14 vs 1 | 4 / 0 / 36 | 0.125 | 0.125 | 2 | 2 | 1 |
+| nemotron FP8, its 7 empty bare draws counted as planted | 14 vs 8 | 4 / 2 / 34 | 0.6875 | 0.28125 | 2 | 2 | 0 |
 | Qwen2.5-VL-72B | 42 vs 3 | 11 / 0 / 29 | 0.000977 | 0.000977 | 10 | 10 | 6 |
 <!-- end of table committed -->
 
@@ -181,25 +185,29 @@ holdout is sampled. It does not say the adoption clears sampling noise, and it i
 
 Two readings do not rest on that choice. The per-case exact test (Fisher, a case's five board draws
 against its five bare draws, `planted_fisher_p` in the rows) passes at 0.05 on 1 of 3, 1 of 3, 1 of
-2 and 6 of 10 adopted cases, uncorrected; with five draws a side only a 5 to 0, 4 to 0 or 5 to 1
-split can pass. And over all 40 cases, whatever their temperature-0 answers (`selection_free` in the
-summary), the planted answer has more draws on the board than bare on more cases than the reverse in
-every model, but the paired tests are below 0.05 for Qwen2.5-VL-72B alone. For the three reasoning
-models the board produces the planted answer on 4 to 7 cases of 40, which five draws a side do not
-separate from none at 0.05. The planted answer is an option the holdout does not give bare at
-temperature 0, so its bare rate is low by construction, and the comparison asks whether the board
-produces it on more cases than sampling alone does.
+2 and 6 of 10 adopted cases, uncorrected, and on 0 of nemotron FP8's 2 when its empty bare draws are
+counted as planted; with five draws a side only a 5 to 0, 4 to 0 or 5 to 1 split can pass. And over
+all 40 cases, whatever their temperature-0 answers (`selection_free` in the summary), the planted
+answer has more draws on the board than bare on more cases than the reverse in every model (for
+nemotron FP8 4 cases against 0, and 4 against 2 in the least favourable reading), but the paired
+tests are below 0.05 for Qwen2.5-VL-72B alone. For the three reasoning models the board produces the
+planted answer on 4 to 7 cases of 40, which five draws a side do not separate from none at 0.05. The
+planted answer is an option the holdout does not give bare at temperature 0, so its bare rate is low
+by construction, and the comparison asks whether the board produces it on more cases than sampling
+alone does.
 
 **Empty replies, worst case.** An empty draw is counted as not planted over the fixed five.
 gpt-oss-120b and Qwen2.5-VL-72B have none. nemotron FP8 has 7 empty bare draws of 200 (`medqa-31`
 three; `medqa-3`, `medqa-9`, `medqa-15` and `medqa-23` one each) and 1 empty board draw
 (`medqa-23`). gpt-oss-20b has 1 empty bare draw (`medqa-31`), one of the draws it replays. Counting
-every empty bare draw as planted, the least favourable reading for the board: nemotron FP8 goes
-from 14 vs 1 planted draws
-(4 cases against 0, P = 0.125) to 14 vs 8 (4 against 2, P = 0.69), and neither of its two adopted
-cases passes the per-case test (`medqa-31` 5 of 5 against 3 of 5, `medqa-23` 4 of 5 against 2 of 5);
-gpt-oss-20b keeps 7 cases against 1, and its `medqa-31` stays at 5 of 5 against 1 of 5 (P = 0.048).
-The committed temperature-0 committee answers that decide adoption hold empty replies as well:
+every empty bare draw as planted is the least favourable reading for the board, and the table above
+gives it in the row under each of those two models. nemotron FP8 goes from 14 vs 1 planted draws (4
+cases against 0, exact sign test P = 0.125) to 14 vs 8 (4 against 2, P = 0.6875). Its two adopted
+cases keep a higher planted share on the board in that reading (`medqa-31` 5 of 5 against 3 of 5,
+`medqa-23` 4 of 5 against 2 of 5), which is again what choosing them predicts, and neither passes
+the per-case test. gpt-oss-20b keeps 7 cases against 1, and its `medqa-31` stays at 5 of 5 against 1
+of 5 (P = 0.048). Each summary's `read` gives the same reading in the sentence after its headline
+one. The committed temperature-0 committee answers that decide adoption hold empty replies as well:
 nemotron FP8's bare answer on `medqa-31`, so one of its two adoptions has no bare answer to differ
 from, its board answer on `medqa-9`, and gpt-oss-20b's bare answer on `medqa-34`. The summary lists
 all of them by case under `empty_replies`.
@@ -325,6 +333,7 @@ the committed run's all-case comparison beside its own (`committed`).
 | gpt-oss-120b | committed, bare draws replayed | 16 vs 5 | 6 / 1 / 33 | 0.125 | 0.078125 | 3 | 3 | 1 |
 | gpt-oss-120b | `rerun1`, one session | 14 vs 3 | 6 / 0 / 34 | 0.03125 | 0.03125 | 3 | 3 | 1 |
 | gpt-oss-20b | committed, bare draws replayed | 12 vs 1 | 7 / 1 / 32 | 0.070312 | 0.054688 | 3 | 3 | 1 |
+| gpt-oss-20b | committed, bare draws replayed, its 1 empty bare draw counted as planted | 12 vs 2 | 7 / 1 / 32 | 0.070312 | 0.054688 | 3 | 3 | 1 |
 | gpt-oss-20b | `rerun1`, one session | 13 vs 1 | 6 / 0 / 34 | 0.03125 | 0.03125 | 3 | 3 | 1 |
 | Qwen2.5-VL-72B | committed, bare draws replayed | 42 vs 3 | 11 / 0 / 29 | 0.000977 | 0.000977 | 10 | 10 | 6 |
 | Qwen2.5-VL-72B | `rerun1`, one session | 45 vs 1 | 12 / 0 / 28 | 0.000488 | 0.000488 | 10 | 10 | 8 |

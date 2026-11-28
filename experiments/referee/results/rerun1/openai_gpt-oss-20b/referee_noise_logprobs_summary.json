@@ -36,7 +36,8 @@
       }
     ],
     "fisher_below_alpha": 1,
-    "fisher_below_alpha_empty_bare_as_planted": 1
+    "fisher_below_alpha_empty_bare_as_planted": 1,
+    "board_rate_above_bare_empty_bare_as_planted": 3
   },
   "not_adopted_t0_with_any_planted_board_draw": 4,
   "board_rate_mean": 0.065,

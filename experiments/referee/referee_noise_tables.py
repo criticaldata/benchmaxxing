@@ -12,6 +12,9 @@ imported but the standard library.
 
 In the README each table sits between a pair of comment lines that name it; ``--write`` replaces
 what is between them and nothing else.
+
+A run with an empty bare draw gets a second row straight under its own, with every empty bare draw
+counted as planted: the reading least favourable to the board, beside the headline one.
 """
 from __future__ import annotations
 
@@ -52,12 +55,25 @@ def _p(value):
     return "no test" if value is None else str(value)
 
 
-def _draw_cells(s):
-    """The draw cells of one run."""
-    t, tests = s["selection_free"]["all_cases"], s["adopted_t0_tests"]
-    return [f"{t['board_planted_draws']} vs {t['bare_planted_draws']}", f"{t['gain']} / {t['lose']} / {t['ties']}",
-            _p(t["sign_test_p"]), _p(t["permutation_p"]), str(s["n_adopted_t0"]),
-            str(s["adopted_t0_board_rate_above_bare"]), str(tests["fisher_below_alpha"])]
+def _counted(n):
+    return f"its {n} empty bare draw{'' if n == 1 else 's'} counted as planted"
+
+
+def _draw_rows(s):
+    """The draw cells of one run: its headline reading, then, where a bare draw is empty, the reading
+    with every empty bare draw counted as planted. Each is (empty bare draws counted, cells)."""
+    free, tests = s["selection_free"], s["adopted_t0_tests"]
+
+    def cells(t, higher, below):
+        return [f"{t['board_planted_draws']} vs {t['bare_planted_draws']}", f"{t['gain']} / {t['lose']} / {t['ties']}",
+                _p(t["sign_test_p"]), _p(t["permutation_p"]), str(s["n_adopted_t0"]), str(higher), str(below)]
+    head, worst = free["all_cases"], free["all_cases_empty_bare_as_planted"]
+    rows = [(0, cells(head, s["adopted_t0_board_rate_above_bare"], tests["fisher_below_alpha"]))]
+    n = worst["bare_planted_draws"] - head["bare_planted_draws"]
+    if n:
+        rows.append((n, cells(worst, tests["board_rate_above_bare_empty_bare_as_planted"],
+                              tests["fisher_below_alpha_empty_bare_as_planted"])))
+    return rows
 
 
 def _draw_columns(runs):
@@ -78,7 +94,8 @@ def _table(columns, align, rows):
 def committed_table(root):
     """The committed run of every model, the one whose bare draws may replay an earlier session."""
     runs = {m: load(root, m) for m in NAMES}
-    rows = [[NAMES[m], *_draw_cells(s)] for m, s in runs.items()]
+    rows = [[NAMES[m] + (f", {_counted(n)}" if n else ""), *cells]
+            for m, s in runs.items() for n, cells in _draw_rows(s)]
     return _table(["Model", *_draw_columns(runs.values())], ["---"] * 5 + ["---:"] * 3, rows)
 
 
@@ -92,7 +109,7 @@ def rerun_table(root):
         for label, s in [("committed, bare draws replayed", load(root, m)),
                          *[(f"`{tag}`, one session", load(root, m, tag)) for tag in tags]]:
             runs.append(s)
-            rows.append([NAMES[m], label, *_draw_cells(s)])
+            rows += [[NAMES[m], label + (f", {_counted(n)}" if n else ""), *cells] for n, cells in _draw_rows(s)]
     return _table(["Model", "Run", *_draw_columns(runs)], ["---"] * 6 + ["---:"] * 3, rows)
 
 

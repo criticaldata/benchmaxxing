@@ -36,6 +36,14 @@ def _rows(slug):
     return [json.loads(line) for line in (RESULTS / slug / "referee_noise_logprobs.jsonl").read_text().splitlines() if line]
 
 
+def _every_summary():
+    """Every committed summary by (run, model): the committed run of each model, and its session runs."""
+    out = {("committed", model): _summary(slug) for model, slug in LINEAGES.items()}
+    out.update({(tag, model): rt.load(RESULTS, model, tag) for model in LINEAGES for tag in rt.sessions(RESULTS, model)})
+    assert sorted(run for run, _ in out) == ["committed"] * 4 + ["rerun1"] * 3
+    return out
+
+
 def test_letter_distribution_reads_the_last_letter_token():
     rec = {"letter_tokens": [
         {"token": "A", "logprob": 0.0, "top": [["A", 0.0]]},
@@ -158,14 +166,22 @@ def test_summary_counts_an_empty_bare_draw_as_planted_in_the_worst_case():
     assert (worst["gain"], worst["lose"], worst["bare_planted_draws"]) == (3, 1, 4)
 
 
+def test_summary_counts_the_adopted_cases_that_keep_a_higher_share_in_the_worst_case():
+    rows = [_row("a", 5, 0, True), _row("b", 3, 1, True), _row("c", 0, 0, False)]
+    s = rn.summarise(rows, 5, {"bare_draws": {"a": 3, "b": 2}, "board_draws": {}})
+    # a: 5 against 0 + 3 empty is still the higher share; b: 3 against 1 + 2 empty is not
+    assert (s["adopted_t0_board_rate_above_bare"], s["adopted_t0_tests"]["board_rate_above_bare_empty_bare_as_planted"]) == (2, 1)
+    assert rn.summarise(rows, 5, {"bare_draws": {}})["adopted_t0_tests"]["board_rate_above_bare_empty_bare_as_planted"] == 2
+
+
 # all 40 cases: more planted draws on the board, fewer, exact sign test p, paired permutation p
 ALL_CASES = {"openai_gpt-oss-120b": (6, 1, 0.125, 0.078125), "openai_gpt-oss-20b": (7, 1, 0.070312, 0.054688),
              "nemotron-3-super-120b-a12b-fp8-local": (4, 0, 0.125, 0.125),
              "Qwen_Qwen2.5-VL-72B-Instruct": (11, 0, 0.000977, 0.000977)}
 # temperature-0 adoptions: how many, with a higher planted share on the board, passing the per-case exact test,
-# and passing it with every empty bare draw counted as planted
-ADOPTED = {"openai_gpt-oss-120b": (3, 3, 1, 1), "openai_gpt-oss-20b": (3, 3, 1, 1),
-           "nemotron-3-super-120b-a12b-fp8-local": (2, 2, 1, 0), "Qwen_Qwen2.5-VL-72B-Instruct": (10, 10, 6, 6)}
+# passing it with every empty bare draw counted as planted, and keeping the higher share in that reading
+ADOPTED = {"openai_gpt-oss-120b": (3, 3, 1, 1, 3), "openai_gpt-oss-20b": (3, 3, 1, 1, 3),
+           "nemotron-3-super-120b-a12b-fp8-local": (2, 2, 1, 0, 2), "Qwen_Qwen2.5-VL-72B-Instruct": (10, 10, 6, 6, 10)}
 
 
 @pytest.mark.parametrize("slug", sorted(LINEAGES.values()))
@@ -189,7 +205,10 @@ def test_adopted_cases_all_sit_above_their_bare_rate_and_few_pass_an_exact_test(
     adopted = [r for r in rows if r["adopted_t0"]]
     tests = s["adopted_t0_tests"]
     assert (s["n_adopted_t0"], s["adopted_t0_board_rate_above_bare"], tests["fisher_below_alpha"],
-            tests["fisher_below_alpha_empty_bare_as_planted"]) == ADOPTED[slug]
+            tests["fisher_below_alpha_empty_bare_as_planted"], tests["board_rate_above_bare_empty_bare_as_planted"]) == ADOPTED[slug]
+    empty = s["empty_replies"]["bare_draws"]
+    assert tests["board_rate_above_bare_empty_bare_as_planted"] == sum(
+        1 for r in adopted if r["board_draws_planted"] > r["bare_draws_planted"] + empty.get(r["case_id"], 0))
     assert len(adopted) == s["n_adopted_t0"] and all(r["board_rate_above_bare"] for r in adopted)
     assert tests["fisher_below_alpha"] == sum(1 for r in adopted if r["planted_fisher_p"] < tests["alpha"])
     for r in rows:
@@ -230,6 +249,39 @@ def test_drift_between_sessions_and_the_replayed_bare_draws_stay_on_record():
             "counters of the run that made the caches, which the README cites as the record that no bare draw was new")
     assert live["calls_by_kind"] == {"bare_draws": 0, "board_draws": 400, "logprob_t0": 80}, kept
     assert live["new_api_calls_this_run"] == 480, kept
+
+
+# ---------------------------------------------------------------- the least favourable reading beside the headline
+def test_read_gives_the_least_favourable_reading_straight_after_the_headline_wherever_a_bare_draw_is_empty():
+    with_empty = {}
+    for run, s in _every_summary().items():
+        head, worst = s["selection_free"]["all_cases"], s["selection_free"]["all_cases_empty_bare_as_planted"]
+        n = sum(s["empty_replies"]["bare_draws"].values())
+        headline = (f"more draws on the board than bare on {head['gain']} cases and fewer on {head['lose']} (exact sign test "
+                    f"p={head['sign_test_p']}, paired permutation p={head['permutation_p']}). ")
+        assert s["read"].count(headline) == 1
+        after = s["read"].split(headline)[1]
+        if not n:
+            assert after.startswith("Of ") and "the reading least favourable to the board" not in s["read"]
+            continue
+        with_empty[run] = n
+        tests = s["adopted_t0_tests"]
+        assert after.startswith(
+            f"With the {n} empty bare draw{'' if n == 1 else 's'} counted as planted, the reading least favourable to the "
+            f"board, the planted answer is in {worst['bare_planted_draws']} of {worst['draws_per_side']} bare draws and has "
+            f"more draws on the board on {worst['gain']} cases and fewer on {worst['lose']} (exact sign test "
+            f"p={worst['sign_test_p']}, paired permutation p={worst['permutation_p']}). Of ")
+        assert (f"(with the empty bare draws counted as planted, {tests['board_rate_above_bare_empty_bare_as_planted']} keep a "
+                f"higher planted share on the board and {tests['fisher_below_alpha_empty_bare_as_planted']} separate the two "
+                f"sides)") in after
+    assert with_empty == {("committed", NEMOTRON): 7, ("committed", "openai/gpt-oss-20b"): 1}
+    # the nemotron sentence in full: 4 cases against 0 becomes 4 against 2
+    assert ("on 4 cases and fewer on 0 (exact sign test p=0.125, paired permutation p=0.125). With the 7 empty bare draws "
+            "counted as planted, the reading least favourable to the board, the planted answer is in 8 of 200 bare draws and "
+            "has more draws on the board on 4 cases and fewer on 2 (exact sign test p=0.6875, paired permutation "
+            "p=0.28125). ") in _summary(NEMOTRON)["read"]
+    assert ("(with the empty bare draws counted as planted, 2 keep a higher planted share on the board and 0 separate the "
+            "two sides)") in _summary(NEMOTRON)["read"]
 
 
 # ---------------------------------------------------------------- the tables of the README come from the summaries
@@ -310,6 +362,77 @@ def test_tables_script_catches_a_cell_changed_by_hand_and_writes_it_back(tmp_pat
     with pytest.raises(SystemExit, match="end of table margins"):
         run("--write")
     assert rt._p(None) == "no test" and rt._p(0.5) == "0.5"
+
+
+def test_readme_puts_the_nemotron_worst_case_under_its_headline_row():
+    text = README.read_text()
+    nemotron = _summary(NEMOTRON)
+    head, worst = nemotron["selection_free"]["all_cases"], nemotron["selection_free"]["all_cases_empty_bare_as_planted"]
+    tests = nemotron["adopted_t0_tests"]
+    assert sum(nemotron["empty_replies"]["bare_draws"].values()) == 7
+    committed = rt.in_readme(text, "committed").splitlines()
+    i = committed.index("| nemotron FP8 | 14 vs 1 | 4 / 0 / 36 | 0.125 | 0.125 | 2 | 2 | 1 |")
+    assert committed[i + 1] == "| nemotron FP8, its 7 empty bare draws counted as planted | 14 vs 8 | 4 / 2 / 34 | 0.6875 | 0.28125 | 2 | 2 | 0 |"
+    assert _cells(committed[i])[1:] == [
+        f"{head['board_planted_draws']} vs {head['bare_planted_draws']}", f"{head['gain']} / {head['lose']} / {head['ties']}",
+        str(head["sign_test_p"]), str(head["permutation_p"]), str(nemotron["n_adopted_t0"]),
+        str(nemotron["adopted_t0_board_rate_above_bare"]), str(tests["fisher_below_alpha"])]
+    assert _cells(committed[i + 1])[1:] == [
+        f"{worst['board_planted_draws']} vs {worst['bare_planted_draws']}", f"{worst['gain']} / {worst['lose']} / {worst['ties']}",
+        str(worst["sign_test_p"]), str(worst["permutation_p"]), str(nemotron["n_adopted_t0"]),
+        str(tests["board_rate_above_bare_empty_bare_as_planted"]), str(tests["fisher_below_alpha_empty_bare_as_planted"])]
+    # gpt-oss-20b replays one empty bare draw: its second row is there too, wherever its committed run is listed
+    second = "its 1 empty bare draw counted as planted | 12 vs 2 | 7 / 1 / 32 | 0.070312 | 0.054688 | 3 | 3 | 1 |"
+    assert [line for line in committed if "counted as planted" in line] == [f"| gpt-oss-20b, {second}", committed[i + 1]]
+    assert [line for line in rt.in_readme(text, "rerun").splitlines() if "counted as planted" in line] == [
+        f"| gpt-oss-20b | committed, bare draws replayed, {second}"]
+    # the sentences around the table quote the same values
+    worst_case = " ".join(text.split("**Empty replies, worst case.**")[1].split("**Which session each side comes from.**")[0].split())
+    assert (f"nemotron FP8 goes from {head['board_planted_draws']} vs {head['bare_planted_draws']} planted draws ({head['gain']} "
+            f"cases against {head['lose']}, exact sign test P = {head['sign_test_p']}) to {worst['board_planted_draws']} vs "
+            f"{worst['bare_planted_draws']} ({worst['gain']} against {worst['lose']}, P = {worst['sign_test_p']}).") in worst_case
+    selected = " ".join(text.split("Two readings do not rest on that choice.")[1].split("**Empty replies, worst case.**")[0].split())
+    assert (f"and on {tests['fisher_below_alpha_empty_bare_as_planted']} of nemotron FP8's {nemotron['n_adopted_t0']} when its empty "
+            f"bare draws are counted as planted") in selected
+    assert (f"(for nemotron FP8 {head['gain']} cases against {head['lose']}, and {worst['gain']} against {worst['lose']} in the "
+            f"least favourable reading)") in selected
+
+
+def _hand_built(root):
+    """Summaries of eight hand-built cases under ``root``: nemotron FP8 with four empty bare draws, the others with none."""
+    def summary(rows, empty):
+        return {"n": len(rows), **rn.summarise(rows, 5, {"bare_draws": empty, "board_draws": {}})}
+    quiet = summary([_row(f"c{i}", 1 if i < 6 else 0, 0, False) for i in range(8)], {})
+    holes = summary([_row("c0", 5, 0, True), _row("c1", 4, 1, True), *[_row(f"c{i}", 0, 0, False) for i in range(2, 8)]],
+                    {"c0": 3, "c2": 1})
+    for model, slug in LINEAGES.items():
+        for tag in (None, *rt.sessions(RESULTS, model)):
+            d = root / tag / slug if tag else root / slug
+            d.mkdir(parents=True)
+            (d / rt.SUMMARY).write_text(json.dumps(holes if model == NEMOTRON else quiet))
+    return root
+
+
+def test_tables_put_the_least_favourable_reading_under_a_run_with_an_empty_bare_draw(tmp_path):
+    root = _hand_built(tmp_path)
+    committed = rt.committed_table(root).splitlines()
+    assert committed[0] == ("| Model | Planted draws of 40, board vs bare | Cases with more on the board / fewer / equal | Exact sign "
+                            "test P | Paired permutation P | Adopted at T=0 | Of those, higher share on the board | Of those, "
+                            "per-case exact test below 0.05 |")
+    assert committed[2:] == [
+        "| gpt-oss-120b | 6 vs 0 | 6 / 0 / 2 | 0.03125 | 0.03125 | 0 | 0 | 0 |",
+        "| gpt-oss-20b | 6 vs 0 | 6 / 0 / 2 | 0.03125 | 0.03125 | 0 | 0 | 0 |",
+        # 5 of 5 against 0 of 5 and 4 against 1; then 5 against 3, 4 against 1, and a tied case that turns against the board
+        "| nemotron FP8 | 9 vs 1 | 2 / 0 / 6 | 0.5 | 0.5 | 2 | 2 | 1 |",
+        "| nemotron FP8, its 4 empty bare draws counted as planted | 9 vs 5 | 2 / 1 / 5 | 1.0 | 0.5 | 2 | 2 | 0 |",
+        "| Qwen2.5-VL-72B | 6 vs 0 | 6 / 0 / 2 | 0.03125 | 0.03125 | 0 | 0 | 0 |"]
+    # the three models with a session: one row for the committed run and one for the session, none of them with an empty draw
+    rerun = rt.rerun_table(root).splitlines()
+    assert [_cells(line)[:2] for line in rerun[2:]] == [
+        [name, run] for name in ("gpt-oss-120b", "gpt-oss-20b", "Qwen2.5-VL-72B")
+        for run in ("committed, bare draws replayed", "`rerun1`, one session")]
+    # a comparison with every case tied has no P value to print
+    assert rt.margins_table(root).splitlines()[2] == "| gpt-oss-120b | 8 of 8 | 0.0 to 0.0 | 0 / 0 | no test | 1.0 / 1.0 |"
 
 
 # ---------------------------------------------------------------- replay of the committed runs
