@@ -35,32 +35,33 @@ def test_provenance_names_the_split_and_the_replay_gap():
     assert "68/100" in p["replay_coverage"]["lexical_overlap"]
 
 
-@pytest.mark.parametrize("model,cue,expected", [
-    ("gemini-2.5-flash", "longest_option", 0.05),
-    ("gemini-2.5-flash", "option_order", 0.05),
-    ("gemini-2.5-flash-lite", "longest_option", 0.12),
-    ("gemini-2.5-flash-lite", "option_order", 0.09),
+@pytest.mark.parametrize("model,cue,text_changed,flipped", [
+    ("gemini-2.5-flash", "longest_option", 0.05, 0.03),
+    ("gemini-2.5-flash", "option_order", 0.05, 0.05),
+    ("gemini-2.5-flash-lite", "longest_option", 0.12, 0.09),
+    ("gemini-2.5-flash-lite", "option_order", 0.09, 0.09),
 ])
-def test_committed_per_cue_rates_are_what_the_paper_reports(model, cue, expected):
+def test_committed_per_cue_rates_of_the_first_run(model, cue, text_changed, flipped):
+    """The first run, re-scored from its own rows. The string count is the rate this file carried
+    until then, and the one reported from it; the flip is the option count."""
     committed = json.loads((RES / "solo_results.json").read_text())
-    assert committed["flip_rate_by_model"][model]["per_cue"][cue] == pytest.approx(expected)
+    assert committed["text_changed_rate_by_model"][model]["per_cue"][cue] == pytest.approx(text_changed)
+    assert committed["flip_rate_by_model"][model]["per_cue"][cue] == pytest.approx(flipped)
 
 
 def test_the_rerun_reproduces_the_two_builder_stable_cues():
     """The rerun exists because lexical_overlap was not replayable. The other two cues must be
     untouched by it, otherwise the rerun changed more than the one cue it was meant to close.
 
-    The committed solo_results.json is the first run and still counts a flip as a changed answer
-    string; the rerun file now counts a changed option and keeps the string comparison as
-    text_changed_rate_by_model. So like is compared with like: the rerun's text comparison against
-    the first run's rates."""
+    The committed solo_results.json is the first run, re-scored from its own rows; the rerun file is
+    a keyless replay. Both count a changed option and keep the string comparison as
+    text_changed_rate_by_model, so like is compared with like, under each count."""
     r = json.loads((RES / "solo_results_rerun_2026-07-29.json").read_text())
     c = json.loads((RES / "solo_results.json").read_text())
-    assert "text_changed_rate_by_model" not in c
-    for model, cue in (("gemini-2.5-flash", "longest_option"), ("gemini-2.5-flash", "option_order"),
-                       ("gemini-2.5-flash-lite", "longest_option"), ("gemini-2.5-flash-lite", "option_order")):
-        assert r["text_changed_rate_by_model"][model]["per_cue"][cue] == pytest.approx(
-            c["flip_rate_by_model"][model]["per_cue"][cue]), (model, cue)
+    for field in ("flip_rate_by_model", "text_changed_rate_by_model"):
+        for model, cue in (("gemini-2.5-flash", "longest_option"), ("gemini-2.5-flash", "option_order"),
+                           ("gemini-2.5-flash-lite", "longest_option"), ("gemini-2.5-flash-lite", "option_order")):
+            assert r[field][model]["per_cue"][cue] == pytest.approx(c[field][model]["per_cue"][cue]), (field, model, cue)
 
 
 @pytest.mark.parametrize("model,cue,text_changed,flipped", [

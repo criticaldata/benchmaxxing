@@ -23,9 +23,11 @@ The `full` condition is re-graded here by exact match against ground truth (the 
 three conditions are graded on one apples-to-apples standard.
 
 ``ever_flipped_rate`` (at least one of the three cues flipped a case) is a coarser quantity than
-the headline per-record solo flip rate (0.063 flash / 0.117 flash-lite); both are reported here,
-clearly labeled, so the correct-vs-wrong stratification below is not mistaken for the headline
-number. The committed cache is pruned to only the keys this script actually requests.
+the headline per-record solo flip rate (0.047 flash / 0.093 flash-lite, a flip being a changed
+option; 0.063 / 0.117 when it was a changed answer string); both are reported here, clearly
+labeled, so the correct-vs-wrong stratification below is not mistaken for the headline number.
+The flip is read from the ``flipped`` column of the solo rows, so it is whatever those rows count.
+The committed cache is pruned to only the keys this script actually requests.
 """
 from __future__ import annotations
 from benchmaxxing.extract import parse_legacy_string

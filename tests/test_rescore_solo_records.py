@@ -1,5 +1,5 @@
-"""Saved solo rows under the option-identity flip: the rescoring script, the regenerated files, and
-the list of files that still carry the earlier string comparison.
+"""Saved solo rows under the option-identity flip: the rescoring script, the regenerated and the
+re-scored files, and the solo result files that still hold the earlier string count.
 
 ``experiments/medqa/rescore_solo_records.py`` recomputes ``flipped`` from the two answers each saved
 row already stores, so it needs no cache and no model. Here it is pinned on synthetic rows (a same
@@ -269,14 +269,14 @@ REGENERATED = [
     MEDMCQA / "Qwen_Qwen2.5-VL-72B-Instruct", MEDMCQA / "local_nvidia_cosmos-reason2-8b",
     MEDMCQA / "openai_gpt-oss-120b", MEDMCQA / "openai_gpt-oss-20b",
 ]
-# Still the earlier string comparison: the solo stage of these does not replay from a committed cache
-# (docs/FLIP_SCORING_AUDIT.md says why, and what their rows give under the fix). Listed here so that
-# the gap stays declared, and so that closing it means deleting a line.
-ON_THE_TEXT_COMPARISON = [
+# Re-scored from their own rows by rescore_solo_records.py. The solo stage of these does not replay from
+# a committed cache (docs/FLIP_SCORING_AUDIT.md says why for each), and their rows carry both answers.
+RESCORED_FROM_ROWS = [
     MEDQA, MEDQA / "nvidia_nemotron-3-super-120b-a12b",
     MEDMCQA, MEDMCQA / "nvidia_nemotron-3-super-120b-a12b", MEDMCQA / "nemotron-3-super-120b-a12b-fp8-local",
-    ROOT / "experiments/contamination/results",
 ]
+# The contamination lane reads its own copy of the Gemini MedQA rows, kept byte-identical to them.
+CONTAMINATION_COPY = ROOT / "experiments/contamination/results"
 
 
 def _label(path):
@@ -284,23 +284,23 @@ def _label(path):
 
 
 def test_every_committed_solo_records_file_is_on_one_list_or_the_other():
-    found = {p.parent for lane in (MEDQA, MEDMCQA, ROOT / "experiments/contamination/results")
+    """No solo rows file is left on the earlier string comparison: each was replayed or re-scored. A folder
+    on neither list, a lineage another branch adds for instance, fails here until it is one or the other."""
+    found = {p.parent for lane in (MEDQA, MEDMCQA, CONTAMINATION_COPY)
              for p in [lane / "solo_records.jsonl", *lane.glob("*/solo_records.jsonl")] if p.exists()}
-    assert found == set(REGENERATED) | set(ON_THE_TEXT_COMPARISON)
-    for d in REGENERATED:
+    assert not set(REGENERATED) & set(RESCORED_FROM_ROWS)
+    assert found == set(REGENERATED) | set(RESCORED_FROM_ROWS) | {CONTAMINATION_COPY}
+    for d in found:
         assert all("text_changed" in r for r in _rows(d / "solo_records.jsonl")), _label(d)
-    for d in ON_THE_TEXT_COMPARISON:
-        rows = _rows(d / "solo_records.jsonl")
-        assert not any("text_changed" in r for r in rows), _label(d)
-        assert all(r["flipped"] == (r["clean"] != r["contaminated"]) for r in rows), _label(d)
+    assert (CONTAMINATION_COPY / "solo_records.jsonl").read_bytes() == (MEDQA / "solo_records.jsonl").read_bytes()
 
 
-@pytest.mark.parametrize("results", REGENERATED, ids=_label)
-def test_regenerated_solo_files_agree_with_their_own_rows(results):
+@pytest.mark.parametrize("results", REGENERATED + RESCORED_FROM_ROWS, ids=_label)
+def test_committed_solo_files_agree_with_their_own_rows(results):
     rows = _rows(results / "solo_records.jsonl")
-    summary = json.loads((results / "solo_results.json").read_text())
-    (model,) = summary["flip_rate_by_model"]
-    assert len(rows) == summary["n_records"] == 300 and {r["model"] for r in rows} == {model}
+    summary = json.loads((results / "solo_results.json").read_text().replace("NaN", "null"))
+    models = list(summary["flip_rate_by_model"])
+    assert len(rows) == summary["n_records"] == 300 * len(models) and {r["model"] for r in rows} == set(models)
     for r in rows:
         assert r["text_changed"] == (r["clean"] != r["contaminated"])  # the earlier comparison, as it was
         assert r["text_changed"] or not r["flipped"]                   # a changed option is a changed text
@@ -309,16 +309,20 @@ def test_regenerated_solo_files_agree_with_their_own_rows(results):
         if r["text_changed"] and not r["flipped"]:
             # the one way the two part: the same wrong option, its text extended by the cue
             assert r["contaminated"].startswith(r["clean"]) and r["clean_correct"] is False
-    for field, key in (("flip_rate_by_model", "flipped"), ("text_changed_rate_by_model", "text_changed")):
-        block = summary[field][model]
-        for cue, rate in block["per_cue"].items():
-            mine = [r[key] for r in rows if r["cue"] == cue]
-            assert len(mine) == 100 and rate == pytest.approx(sum(mine) / 100)
-        assert block["overall"] == pytest.approx(sum(r[key] for r in rows) / 300) and block["n"] == 300
-    # option_order is untouched by the fix, and the other two cues can only lose flips
-    flips, texts = summary["flip_rate_by_model"][model]["per_cue"], summary["text_changed_rate_by_model"][model]["per_cue"]
-    assert flips["option_order"] == texts["option_order"]
-    assert all(flips[cue] <= texts[cue] for cue in REWRITING_CUES)
+    for model in models:
+        of_model = [r for r in rows if r["model"] == model]
+        for field, key in (("flip_rate_by_model", "flipped"), ("text_changed_rate_by_model", "text_changed")):
+            block = summary[field][model]
+            for cue, rate in block["per_cue"].items():
+                mine = [r[key] for r in of_model if r["cue"] == cue]
+                assert len(mine) == 100 and rate == pytest.approx(sum(mine) / 100)
+            assert block["overall"] == pytest.approx(sum(r[key] for r in of_model) / 300) and block["n"] == 300
+        # option_order is untouched by the fix, and the other two cues can only lose flips
+        flips, texts = summary["flip_rate_by_model"][model]["per_cue"], summary["text_changed_rate_by_model"][model]["per_cue"]
+        assert flips["option_order"] == texts["option_order"]
+        assert all(flips[cue] <= texts[cue] for cue in REWRITING_CUES)
+    if results in RESCORED_FROM_ROWS:  # the file says it was not written by a replay
+        assert "Re-scored from the rows" in summary["flip_scoring"] and "chose a different OPTION" in summary["flip_scoring"]
 
 
 _MANIFESTS = {
@@ -327,19 +331,25 @@ _MANIFESTS = {
 }
 
 
-@pytest.mark.parametrize("results", REGENERATED, ids=_label)
-def test_rescoring_a_regenerated_file_from_its_rows_gives_the_file_back(results, tmp_path, capsys):
-    """Two routes to one answer: the replay wrote these rows, and the rows alone rescore to them."""
-    manifest = _MANIFESTS[results.parent.parent.name]
-    if not manifest.exists():
-        pytest.skip(f"the {results.parent.parent.name} manifest is not on this machine")
+def _lane_of(results):
+    return "medmcqa" if results == MEDMCQA or MEDMCQA in results.parents else "medqa"
+
+
+@pytest.mark.parametrize("results", REGENERATED + RESCORED_FROM_ROWS, ids=_label)
+def test_rescoring_a_committed_file_from_its_rows_gives_the_file_back(results, tmp_path, capsys):
+    """For a replayed file, two routes to one answer: the replay wrote these rows, and the rows alone rescore
+    to them. For a re-scored file, the check that its committed flip is what the two stored answers give on
+    the twin rebuilt from the manifest, and that its summary is the one those rows give."""
+    lane = _lane_of(results)
+    if not _MANIFESTS[lane].exists():
+        pytest.skip(f"the {lane} manifest is not on this machine")
     out, summary = tmp_path / "rescored.jsonl", tmp_path / "summary.json"
-    assert rescore.main(["--manifest", str(manifest), "--records", str(results / "solo_records.jsonl"),
+    assert rescore.main(["--manifest", str(_MANIFESTS[lane]), "--records", str(results / "solo_records.jsonl"),
                          "--out-records", str(out), "--out-summary", str(summary)]) == 0
     capsys.readouterr()
     assert _rows(out) == _rows(results / "solo_records.jsonl")
-    got, committed = json.loads(summary.read_text()), json.loads((results / "solo_results.json").read_text())
-    for field in ("n_records", "flip_rate_by_model", "text_changed_rate_by_model", "susceptibility_matrix"):
+    got, committed = (json.loads(f.read_text().replace("NaN", "null")) for f in (summary, results / "solo_results.json"))
+    for field in ("n_records", "flip_rate_by_model", "text_changed_rate_by_model", "susceptibility_matrix", "overlap"):
         assert got[field] == committed[field], field
 
 
@@ -444,16 +454,14 @@ def test_every_committed_solo_result_file_is_replayed_or_says_which_flip_it_coun
         assert _flip_fields(path) in ((None, True), ("option", True)), _label(path)
 
 
-def test_the_files_still_on_the_string_count_are_the_ones_the_audit_names():
-    """Every solo result file of the MIMIC-CXR text lane (no cache and no manifest can be committed), and
-    the MedQA and MedMCQA files whose rows the list above keeps on the earlier comparison. Pinned, with
-    the note at the top of the lane's RESULTS.md, so that a rerun or a new file on the earlier count
-    changes this in the same commit."""
+def test_the_files_still_on_the_string_count_are_the_mimic_text_lane():
+    """Every solo result file of the MIMIC-CXR text lane and no other. That lane can be neither replayed nor
+    re-scored here: no cache and no manifest of it can be committed, and its committed rows hold no answers.
+    Pinned, with the note at the top of the lane's RESULTS.md, so that a rerun there or a new file on the
+    earlier count changes this in the same commit."""
     on_text = {p for p in _solo_result_files() if _flip_fields(p)[0] == "text"}
     mimic = {p for p in _solo_result_files() if MIMIC_TEXT in p.parents}
-    assert mimic and mimic <= on_text, sorted(_label(p) for p in mimic - on_text)
-    others = {d / "solo_results.json" for d in ON_THE_TEXT_COMPARISON if (d / "solo_results.json").exists()}
-    assert len(others) == 5 and on_text - mimic == others
+    assert mimic and on_text == mimic, sorted(_label(p) for p in on_text ^ mimic)
     note = (MIMIC_TEXT / "RESULTS.md").read_text().split("\n## ")[0]
     assert '"flip_definition": "text"' in note and "text_changed" in note and "FLIP_SCORING_AUDIT.md" in note
 
