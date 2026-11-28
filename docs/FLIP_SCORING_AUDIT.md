@@ -236,7 +236,14 @@ On that rebuilt basis the option comparison gives 3/50 against 4/50 (`option_ord
 | nemotron-3-super-120b-a12b-fp8-local | same file | all three cues | 51/300 (0.1700) | 42/300 (0.1400) | |
 
 "Matched by prefix" counts rows whose cued answer is a text the current cue builder no longer
-produces; it is matched to the option it extends, since both rewriting cues only append.
+produces; it is matched to the option it extends, since both rewriting cues only append. The rule
+is applied to `longest_option` and `lexical_overlap` by name, and only to the one option the cue
+rewrites. The 7 rows above, and the same 4 MedQA rows in the contamination copy, are each exactly
+the text the `lexical_overlap` builder made for that option before it changed on 28 Jul 2026; the
+builders at both published tags are today's. A row of any other cue whose cued answer is not an
+option of the rebuilt twin stops the script: `negation_qualifier` can insert its hedge after the
+first word of a distractor, which no prefix match can follow. The 5,100 committed solo rows that
+carry a cue (14 files) are `longest_option`, `option_order` and `lexical_overlap`, 1,700 each.
 
 Contamination audit on those rows:
 
@@ -424,7 +431,7 @@ python experiments/contamination/contamination_audit.py --manifest <medqa> --mod
     --solo-records experiments/medqa/results/<slug>/solo_records.jsonl --cache <copy> --out <scratch>
 python experiments/contamination/misaligned_proxy.py --model <id>
 
-# any saved solo rows, replayable or not: what the fix gives, from the rows alone
+# saved solo rows of the three solo cues, replayable or not: what the fix gives, from the rows alone
 python experiments/medqa/rescore_solo_records.py --manifest <manifest> --records <solo_records.jsonl>
 ```
 

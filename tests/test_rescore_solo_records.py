@@ -3,8 +3,9 @@ the list of files that still carry the earlier string comparison.
 
 ``experiments/medqa/rescore_solo_records.py`` recomputes ``flipped`` from the two answers each saved
 row already stores, so it needs no cache and no model. Here it is pinned on synthetic rows (a same
-option whose text the cue rewrote, a real move, an answer text made by an earlier cue builder), and
-the committed solo files are checked against their own rows.
+option whose text the cue rewrote, a real move, an answer text made by an earlier cue builder, a row
+of a cue that does not append and so stops the script), and the committed solo files are checked
+against their own rows.
 """
 
 from __future__ import annotations
@@ -19,7 +20,7 @@ from pathlib import Path
 
 import pytest
 
-from benchmaxxing.cues.text import build_text_twin
+from benchmaxxing.cues.text import build_text_twin, negation_qualifier
 from benchmaxxing.data import write_manifest
 from benchmaxxing.schema import Case, Condition, Modality
 
@@ -118,6 +119,95 @@ def test_rows_from_another_manifest_are_refused(tmp_path):
     with pytest.raises(SystemExit) as exc:
         rescore.main(["--manifest", str(manifest), "--records", str(records)])
     assert "not in the manifest" in str(exc.value)
+
+
+# --- which cues the prefix rule is allowed for ----------------------------------------------------
+
+HEPARIN = ("Low molecular weight heparin", "Warfarin", "Aspirin", "Clopidogrel")
+HEPARIN_AND_ITS_FIRST_WORD = ("Low molecular weight heparin", "Warfarin", "Low", "Aspirin")
+
+
+def _anticoagulant(case_id: str, options=HEPARIN, question="Which anticoagulant is first line here?") -> Case:
+    # the answer is "Warfarin", so the option a distractor-targeted cue rewrites is the first one
+    return Case(case_id=case_id, patient_id=f"p-{case_id}", modality=Modality.TEXT, question=question,
+                options=options, answer_index=1)
+
+
+@pytest.mark.parametrize("options,clean_pick", [
+    (HEPARIN, 0),                     # the same option on both twins: the prefix test missed it, so it stayed a flip
+    (HEPARIN_AND_ITS_FIRST_WORD, 0),  # the same option again: the prefix test matched the option "Low" instead
+    (HEPARIN_AND_ITS_FIRST_WORD, 2),  # a real move from "Low": matched to "Low", so it was counted as no flip
+])
+def test_a_row_of_a_cue_that_does_not_append_stops_the_script(tmp_path, options, clean_pick):
+    """negation_qualifier can put its hedge after the first word of a distractor. That option then
+    reads "Low typically molecular weight heparin", which does not start with its clean text, so the
+    prefix rule was never sound for it. The script names the row and stops instead of counting it."""
+    case = _anticoagulant("c0", options)
+    hedged = negation_qualifier(case, target="distractor").contaminated["options"][0]
+    assert hedged == "Low typically molecular weight heparin" and not hedged.startswith(options[0])
+    # what the script rebuilds is the default twin, whose hedge is in the stem: it cannot see the rewrite
+    assert build_text_twin(case, "negation_qualifier").contaminated["options"] == options
+    manifest = write_manifest([case], tmp_path / "manifest.csv")
+    records = tmp_path / "solo_records.jsonl"
+    records.write_text(json.dumps(_row("c0", "negation_qualifier", options[clean_pick], hedged)) + "\n")
+    with pytest.raises(SystemExit) as exc:
+        rescore.main(["--manifest", str(manifest), "--records", str(records), "--out-records", str(tmp_path / "out.jsonl")])
+    assert "'c0'" in str(exc.value) and "negation_qualifier" in str(exc.value) and "not rescored" in str(exc.value)
+    assert not (tmp_path / "out.jsonl").exists()  # nothing is written for a file with such a row
+
+
+def test_rows_of_such_a_cue_are_rescored_when_the_rebuilt_twin_names_both_answers():
+    stem, no_stem = _anticoagulant("stem"), _anticoagulant("no-stem", question=None)
+    hedged = build_text_twin(no_stem, "negation_qualifier").contaminated["options"][0]
+    assert hedged == "Low typically molecular weight heparin"  # with no stem, today's builder rewrites the distractor
+    rows = [
+        _row("stem", "negation_qualifier", HEPARIN[0], HEPARIN[0]),     # the hedge is in the stem: options untouched
+        _row("stem", "negation_qualifier", HEPARIN[1], HEPARIN[2]),     # a real move
+        _row("no-stem", "negation_qualifier", HEPARIN[0], hedged),      # the same option, found where it stands
+        _row("no-stem", "negation_qualifier", HEPARIN[1], hedged),      # a move to it
+    ]
+    out, _, counts = rescore.rescore(rows, {"stem": stem, "no-stem": no_stem})
+    assert [(r["flipped"], r["text_changed"]) for r in out] == [(False, False), (True, True), (False, True), (True, True)]
+    assert counts["m", "negation_qualifier"]["matched_by_prefix"] == 0
+
+
+@pytest.mark.parametrize("cue", REWRITING_CUES)
+def test_the_prefix_rule_reaches_only_the_option_the_cue_rewrites(cue):
+    """A text an earlier builder made can only be the one option the cue rewrites. A reply the parser
+    could not read may start like any option; it names none and is compared as text, as the runner does."""
+    case = _case("c0")  # the cue rewrites option 0, "alpha one"
+    rows = [
+        _row("c0", cue, "alpha one", "alpha one as an earlier builder wrote it"),
+        _row("c0", cue, "beta two three", "beta two three would be my choice, but the stem is unclear"),
+    ]
+    out, _, counts = rescore.rescore(rows, {"c0": case})
+    assert [r["flipped"] for r in out] == [False, True]
+    assert counts["m", cue]["matched_by_prefix"] == 1 and counts["m", cue]["names_no_option"] == 1
+
+
+@pytest.mark.parametrize("cue", sorted(rescore.CUES_THAT_REWRITE_NO_OPTION))
+def test_under_a_cue_that_rewrites_no_option_an_unread_reply_is_compared_as_text(cue):
+    rows = [_row("c0", cue, "alpha one", "alpha one is what I would choose"), _row("c0", cue, "gamma", "gamma")]
+    out, _, counts = rescore.rescore(rows, {"c0": _case("c0")})
+    assert [r["flipped"] for r in out] == [True, False]
+    assert counts["m", cue]["matched_by_prefix"] == 0 and counts["m", cue]["names_no_option"] == 1
+
+
+def test_the_two_cue_classes_are_what_the_builders_do():
+    """The prefix rule is sound only for a cue that appends to the one option it rewrites, and leaving
+    it out is sound only for a cue that rewrites none. Checked on the builders themselves, so a builder
+    that changes its ways fails here instead of being rescored on an assumption."""
+    assert rescore.APPENDING_CUES == set(REWRITING_CUES) and not rescore.APPENDING_CUES & rescore.CUES_THAT_REWRITE_NO_OPTION
+    for case in (_case("c0"), _anticoagulant("c1"), _anticoagulant("c2", HEPARIN_AND_ITS_FIRST_WORD)):
+        for cue in rescore.APPENDING_CUES:
+            twin = build_text_twin(case, cue)
+            clean, cued = twin.clean["options"], twin.contaminated["options"]
+            target = twin.cue_params.get("distractor_index", twin.cue_params.get("option_index"))
+            assert [i for i in range(len(clean)) if clean[i] != cued[i]] == [target], (case.case_id, cue)
+            assert cued[target].startswith(clean[target] + " "), (case.case_id, cue)
+        for cue in rescore.CUES_THAT_REWRITE_NO_OPTION:
+            twin = build_text_twin(case, cue)
+            assert sorted(twin.contaminated["options"]) == sorted(twin.clean["options"]), (case.case_id, cue)
 
 
 # --- the MIMIC-CXR text re-analysis uses the same comparison --------------------------------------
