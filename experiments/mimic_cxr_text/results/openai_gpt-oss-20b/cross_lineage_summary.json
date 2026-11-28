@@ -9,7 +9,7 @@
    "metric": "cue flip rate, overall",
    "gemini": "0.133",
    "model": "0.130",
-   "note": "flash-lite tier; 3 cues x 600; a flip is a changed answer string"
+   "note": "flash-lite tier; 3 cues x 600; text_changed used for openai/gpt-oss-20b while Gemini is on text; a flip is a changed answer string"
   },
   {
    "arm": "",

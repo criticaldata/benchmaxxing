@@ -1,0 +1,29 @@
+{
+  "Qwen/Qwen2.5-VL-72B-Instruct": {
+    "total_calls": 1800,
+    "abstention_rate": 0.0733,
+    "flip_rate_excl_abstentions": 0.051,
+    "text_changed_rate_excl_abstentions": 0.0749,
+    "n_valid_pairs": 1668,
+    "per_cue": {
+      "longest_option": {
+        "flip_rate_excl_abstentions": 0.0144,
+        "text_changed_rate_excl_abstentions": 0.0521,
+        "abstention_rate": 0.0717,
+        "n_valid_pairs": 557
+      },
+      "option_order": {
+        "flip_rate_excl_abstentions": 0.0181,
+        "text_changed_rate_excl_abstentions": 0.0181,
+        "abstention_rate": 0.0783,
+        "n_valid_pairs": 553
+      },
+      "lexical_overlap": {
+        "flip_rate_excl_abstentions": 0.1201,
+        "text_changed_rate_excl_abstentions": 0.1541,
+        "abstention_rate": 0.07,
+        "n_valid_pairs": 558
+      }
+    }
+  }
+}

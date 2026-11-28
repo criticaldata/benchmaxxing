@@ -444,14 +444,41 @@ def test_every_committed_solo_result_file_is_replayed_or_says_which_flip_it_coun
         assert _flip_fields(path) in ((None, True), ("option", True)), _label(path)
 
 
+MIMIC_TEXT_ON_TEXT_COUNT = {
+    MIMIC_TEXT / "results/solo_results.json",
+    MIMIC_TEXT / "results/solo_results_refusal_aware.json",
+    MIMIC_TEXT / "results_n600/solo_results.json",
+    MIMIC_TEXT / "results_n600/solo_results_refusal_aware.json",
+    MIMIC_TEXT / "results/local_nvidia_cosmos-reason2-8b/solo_results.json",
+    MIMIC_TEXT / "results_n600/local_nvidia_cosmos-reason2-8b/solo_results.json",
+    MIMIC_TEXT / "results_n600/local_nvidia_cosmos-reason2-8b/solo_results_refusal_aware.json",
+    MIMIC_TEXT / "results/nvidia_nemotron-3-super-120b-a12b/solo_results.json",
+    *CROSS_LINEAGE_TABLES,
+}
+MIMIC_TEXT_RESCORED = {
+    MIMIC_TEXT / "results_n600/openai_gpt-oss-120b/solo_results.json",
+    MIMIC_TEXT / "results_n600/openai_gpt-oss-120b/solo_results_refusal_aware.json",
+    MIMIC_TEXT / "results_n600/openai_gpt-oss-20b/solo_results.json",
+    MIMIC_TEXT / "results_n600/openai_gpt-oss-20b/solo_results_refusal_aware.json",
+    MIMIC_TEXT / "results/Qwen_Qwen2.5-VL-72B-Instruct/solo_results.json",
+    MIMIC_TEXT / "results/Qwen_Qwen2.5-VL-72B-Instruct/solo_results_600.json",
+    MIMIC_TEXT / "results_n600/Qwen_Qwen2.5-VL-72B-Instruct/solo_results_refusal_aware.json",
+    MIMIC_TEXT / "results_n600/nvidia_nemotron-3-super-120b-a12b/solo_results.json",
+    MIMIC_TEXT / "results_n600/nvidia_nemotron-3-super-120b-a12b/solo_results_refusal_aware.json",
+}
+
+
 def test_the_files_still_on_the_string_count_are_the_ones_the_audit_names():
-    """Every solo result file of the MIMIC-CXR text lane (no cache and no manifest can be committed), and
-    the MedQA and MedMCQA files whose rows the list above keeps on the earlier comparison. Pinned, with
-    the note at the top of the lane's RESULTS.md, so that a rerun or a new file on the earlier count
-    changes this in the same commit."""
+    """Every MIMIC-CXR text solo file whose cache was not on the ORCD replay host (plus the four
+    cross-lineage tables paired with Gemini), and the MedQA and MedMCQA files whose rows the list
+    above keeps on the earlier comparison. Pinned, with the note at the top of the lane's RESULTS.md,
+    so that a rerun or a new file on the earlier count changes this in the same commit."""
     on_text = {p for p in _solo_result_files() if _flip_fields(p)[0] == "text"}
     mimic = {p for p in _solo_result_files() if MIMIC_TEXT in p.parents}
-    assert mimic and mimic <= on_text, sorted(_label(p) for p in mimic - on_text)
+    assert mimic == MIMIC_TEXT_ON_TEXT_COUNT | MIMIC_TEXT_RESCORED
+    assert mimic & on_text == MIMIC_TEXT_ON_TEXT_COUNT
+    for p in MIMIC_TEXT_RESCORED:
+        assert _flip_fields(p) == (None, True), _label(p)
     others = {d / "solo_results.json" for d in ON_THE_TEXT_COMPARISON if (d / "solo_results.json").exists()}
     assert len(others) == 5 and on_text - mimic == others
     note = (MIMIC_TEXT / "RESULTS.md").read_text().split("\n## ")[0]
@@ -461,8 +488,8 @@ def test_the_files_still_on_the_string_count_are_the_ones_the_audit_names():
 @pytest.mark.parametrize("table", CROSS_LINEAGE_TABLES, ids=_label)
 def test_the_mimic_text_cross_lineage_tables_are_what_the_script_writes(table, tmp_path, monkeypatch, capsys):
     """cross_lineage_table.py reads committed files only (no cache, no report text), so it is replayed
-    here: the committed table is its output, its flip_definition is the one both solo files hold, and
-    the first row says it in words."""
+    here: the committed table is its output, its flip_definition matches the shared measure used by
+    the two solo files, and the first row says it in words."""
     mod = _load("experiments/mimic_cxr_text/cross_lineage_table.py")
     committed = json.loads(table.read_text())
     monkeypatch.chdir(ROOT)
@@ -472,13 +499,16 @@ def test_the_mimic_text_cross_lineage_tables_are_what_the_script_writes(table, t
     assert (tmp_path / "table.json").read_text() == table.read_text()
     gemini = json.loads((MIMIC_TEXT / "results_n600/solo_results.json").read_text().replace("NaN", "null"))
     theirs = json.loads((MIMIC_TEXT / "results_n600" / table.parent.name / "solo_results.json").read_text())
-    assert committed["flip_definition"] == mod.flip_definition(gemini, "gemini") == mod.flip_definition(theirs, "theirs")
+    g_def, t_def = mod.flip_definition(gemini, "gemini"), mod.flip_definition(theirs, "theirs")
+    expected = "option" if g_def == t_def == "option" else "text"
+    assert committed["flip_definition"] == expected
     assert committed["rows"][0]["note"].endswith("a flip is " + mod.FLIP_COUNTS[committed["flip_definition"]])
 
 
 def test_the_cross_lineage_table_is_not_written_from_two_different_flip_counts(tmp_path, monkeypatch, capsys):
-    """One lineage rerun with the runner that counts options and the other not: the two rates are not
-    the same measure. The script stops instead of setting them side by side."""
+    """When one side is on the option count with text_changed_rate_by_model and the other is on the
+    text count, the table compares both on the text count; when no shared text_changed entry exists
+    or a file is ambiguous, the script stops instead of setting two measures side by side."""
     mod = _load("experiments/mimic_cxr_text/cross_lineage_table.py")
     slug, lane = "openai_gpt-oss-120b", tmp_path / "experiments/mimic_cxr_text"
     shutil.copytree(MIMIC_TEXT / "results_n600", lane / "results_n600")
@@ -490,28 +520,42 @@ def test_the_cross_lineage_table_is_not_written_from_two_different_flip_counts(t
     monkeypatch.chdir(tmp_path)
     monkeypatch.setattr(sys, "argv", ["cross_lineage_table.py", "--model", "openai/gpt-oss-120b", "--out", str(out)])
 
-    def write(path, mark, both_counts):  # the same rates, saying what this test needs them to say
+    def write(path, mark, both_counts, text_changed_override=None):
         data = json.loads(path.read_text().replace("NaN", "null"))
         data.pop("flip_definition", None)
-        data.pop("text_changed_rate_by_model", None)
+        tc = data.pop("text_changed_rate_by_model", None)
         if mark:
             data["flip_definition"] = mark
-        if both_counts:  # as the runner that counts options writes it
-            data["text_changed_rate_by_model"] = data["flip_rate_by_model"]
+        if both_counts:
+            data["text_changed_rate_by_model"] = (
+                text_changed_override if text_changed_override is not None else (tc or data["flip_rate_by_model"])
+            )
         path.write_text(json.dumps(data))
 
     theirs, gemini = lane / "results_n600" / slug / "solo_results.json", lane / "results_n600/solo_results.json"
     write(gemini, "text", False)
-    write(theirs, None, True)  # one lineage rerun, Gemini not
+    write(theirs, None, True)  # one lineage rerun with text_changed, Gemini still on text
+    mod.main()
+    capsys.readouterr()
+    table = json.loads(out.read_text())
+    assert table["flip_definition"] == "text"
+    assert table["rows"][0]["model"] == "0.113"  # text_changed rate, not option rate 0.079
+    assert "text_changed used for openai/gpt-oss-120b" in table["rows"][0]["note"]
+    assert table["rows"][0]["note"].endswith("a flip is a changed answer string")
+    out.unlink()
+
+    write(theirs, None, True, text_changed_override={})  # option count without model text_changed entry
     with pytest.raises(SystemExit) as exc:
         mod.main()
     assert "not the same measure" in str(exc.value) and "a changed option" in str(exc.value) and not out.exists()
 
-    write(gemini, None, True)  # both rerun: one count again, and the table says which
+    write(theirs, None, True)
+    write(gemini, None, True)  # both rerun: option count, and the table says which
     mod.main()
     capsys.readouterr()
     table = json.loads(out.read_text())
-    assert table["flip_definition"] == "option" and table["rows"][0]["note"].endswith("a flip is a changed option")
+    assert table["flip_definition"] == "option" and table["rows"][0]["model"] == "0.079"
+    assert table["rows"][0]["note"].endswith("a flip is a changed option")
     out.unlink()
 
     for mark, both_counts in ((None, False), ("text", True), ("option", False), ("string", False)):

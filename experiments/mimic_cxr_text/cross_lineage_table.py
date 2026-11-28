@@ -6,8 +6,10 @@ model-scoped results, which is the lane's committed format. No API calls, no rep
 
 The solo rows put two flip rates side by side, so both files must count the same thing. A flip
 is either a changed answer string ("text", the earlier count) or a changed option ("option"); see
-``flip_definition``. The table says which one it holds, in the note of its first row and in the
-``flip_definition`` field of the JSON, and it is not written when the two files disagree.
+``flip_definition``. When one file holds the option count (with ``text_changed_rate_by_model``) and
+the other is still on the text count, the table compares both on the text count so the two columns
+stay on the same measure. The table says which count it holds in the note of its first row and in
+the ``flip_definition`` field of the JSON, and stops if no shared count exists.
 """
 from __future__ import annotations
 
@@ -62,16 +64,29 @@ def main():
     # results/<model>/solo_results.json is the full 633-case run; the 600-case solo sample the Gemini
     # comparison uses lives under results_n600/<model>/, the lane's own layout for that cohort.
     gs, ns = load(G600 / "solo_results.json"), load(N600 / "solo_results.json")
-    flip, theirs = flip_definition(gs, G600 / "solo_results.json"), flip_definition(ns, N600 / "solo_results.json")
-    if flip != theirs:
+    g_def, n_def = flip_definition(gs, G600 / "solo_results.json"), flip_definition(ns, N600 / "solo_results.json")
+    if g_def == n_def:
+        flip = g_def
+        gf = gs["flip_rate_by_model"]["gemini-2.5-flash-lite"]
+        nf = ns["flip_rate_by_model"][a.model]
+        note_extra = ""
+    elif g_def == "text" and n_def == "option" and a.model in ns.get("text_changed_rate_by_model", {}):
+        flip = "text"
+        gf = gs["flip_rate_by_model"]["gemini-2.5-flash-lite"]
+        nf = ns["text_changed_rate_by_model"][a.model]
+        note_extra = f"; text_changed used for {a.model} while Gemini is on text"
+    elif g_def == "option" and n_def == "text" and "gemini-2.5-flash-lite" in gs.get("text_changed_rate_by_model", {}):
+        flip = "text"
+        gf = gs["text_changed_rate_by_model"]["gemini-2.5-flash-lite"]
+        nf = ns["flip_rate_by_model"][a.model]
+        note_extra = f"; text_changed used for Gemini while {a.model} is on text"
+    else:
         raise SystemExit(
-            f"{G600 / 'solo_results.json'} counts a flip as {FLIP_COUNTS[flip]} and {N600 / 'solo_results.json'} as "
-            f"{FLIP_COUNTS[theirs]}. The two rates are not the same measure, so no table is written. "
+            f"{G600 / 'solo_results.json'} counts a flip as {FLIP_COUNTS[g_def]} and {N600 / 'solo_results.json'} as "
+            f"{FLIP_COUNTS[n_def]}. The two rates are not the same measure, so no table is written. "
             "Rerun the solo stage of the file on the text count with the current runner first.")
-    gf = gs["flip_rate_by_model"]["gemini-2.5-flash-lite"]
-    nf = ns["flip_rate_by_model"][a.model]
     row("solo n=600", "cue flip rate, overall", f"{gf['overall']:.3f}", f"{nf['overall']:.3f}",
-        f"flash-lite tier; 3 cues x 600; a flip is {FLIP_COUNTS[flip]}")
+        f"flash-lite tier; 3 cues x 600{note_extra}; a flip is {FLIP_COUNTS[flip]}")
     for c in ("lexical_overlap", "longest_option", "option_order"):
         row("", f"  {c}", f"{gf['per_cue'][c]:.3f}", f"{nf['per_cue'][c]:.3f}")
     row("", "noise floor (repeat call, temp 0)", f"{gs['noise_floor_by_model']['gemini-2.5-flash-lite']:.3f}",
