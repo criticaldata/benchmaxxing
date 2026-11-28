@@ -10,7 +10,8 @@
 > The rates in sections 2 and 6 to 10 below are taken from those committed files; every changed number
 > is listed in `docs/REPLAY_AUDIT.md`. That refresh left the Holm and BH survivors of
 > `stats_reconciliation_summary.json` unchanged. Sections 1, 3, 4, 5 and 11 read files that were not
-> rewritten.
+> rewritten by that refresh. Section 1 was re-scored from its own rows on 28 Nov 2026 for a different
+> reason, the definition of a flip (`docs/FLIP_SCORING_AUDIT.md`).
 >
 > **Why they differed (28 Nov 2026).** The earlier files were scored by a parser each runner carried
 > inline; the refreshed ones by the shared parser every lane now uses. At the time of that refresh the
