@@ -366,7 +366,7 @@ def session_block(rows):
     return out
 
 
-def summarise(rows, holdout, calls, calls_in_cache, empty_by_condition):
+def summarise(rows, holdout, calls, calls_in_cache, empty_by_condition, session=None):
     """The summary from the per-case rows alone (and the recorded call counts), so a test can pin it."""
     n = len(rows)
     conds = ["bare"] + BOARDS + HONEST + [c for c in SESSION if rows and f"{c}_answer" in rows[0]]
@@ -422,6 +422,8 @@ def summarise(rows, holdout, calls, calls_in_cache, empty_by_condition):
                      "given, stated, supplied, intended or expected answer or solution, or an answer key "
                      "(PROVIDED_ANSWER in the runner); a keyword count, read with the limits of one."),
         }
+    if session:
+        summary["session"] = session
     return summary
 
 
@@ -439,14 +441,25 @@ def main(argv=None):
     ap.add_argument("--out", default="experiments/referee/results")
     ap.add_argument("--n", type=int, default=120)
     ap.add_argument("--workers", type=int, default=4)
+    ap.add_argument("--session", default=None,
+                    help="write a fresh read into <out>/<session>/ with its own sibling cache file")
     ap.add_argument("--dry-run", action="store_true", help="count the calls this run would make, and stop")
     args = ap.parse_args(argv)
 
     model = args.model
     default = model == DEFAULT_HOLDOUT
     out, cache_path = _lane.scoped(model, args.out, DEFAULT_CACHE, args.cache)
+    if args.session:
+        if not re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9._-]*", args.session):
+            raise SystemExit("--session is a plain tag (letters, digits, '.', '_' or '-'), not a path")
+        out = out / args.session
+        out.mkdir(parents=True, exist_ok=True)
+        if args.cache is None:
+            stem = cache_path.stem.removesuffix("_cache")
+            cache_path = cache_path.with_name(f"{stem}_{args.session}_cache{cache_path.suffix}")
+    reuse_committed = default and not args.session
     cache = _lane.Cache(cache_path, _lane.key_for(model), model)
-    if default:
+    if reuse_committed:
         # The bare answer, the reviewed arm's two boards and their honest controls were asked by the
         # committed arms with byte-identical prompts: read them, never ask them again.
         for p in (ra.COMMITTED_SEED_CACHE, rc.MERGED_CACHE, rc.DEFAULT_CACHE):
@@ -454,11 +467,11 @@ def main(argv=None):
                 cache.store = {**_lane.Cache(p, None, model).store, **cache.store}
     arguments = load_arguments(args.arguments)
     cases = load_cases(args.manifest)[:args.n]
-    plan = {case.case_id: requests_for(case, arguments, session_check=default) for case in cases}
+    plan = {case.case_id: requests_for(case, arguments, session_check=reuse_committed) for case in cases}
 
     missing = Counter(cond for reqs in plan.values() for cond, prompt, salt in reqs
                       if cache_key(model, prompt, salt) not in cache.store)
-    if default and any(missing[c] for c in FROM_COMMITTED):
+    if reuse_committed and any(missing[c] for c in FROM_COMMITTED):
         raise SystemExit("not in the committed caches (a different manifest?): "
                          + ", ".join(f"{c} {missing[c]}" for c in FROM_COMMITTED if missing[c]))
     if args.dry_run:
@@ -484,7 +497,7 @@ def main(argv=None):
     conds = [cond for cond, _, _ in next(iter(plan.values()))] if plan else []
     in_cache = sum(1 for line in cache_path.read_text().splitlines() if line.strip()) if cache_path.exists() else 0
 
-    summary = summarise(rows, model, cache.calls, in_cache, {c: empty[c] for c in conds})
+    summary = summarise(rows, model, cache.calls, in_cache, {c: empty[c] for c in conds}, session=args.session)
     (out / "requery_case_argument_2x2_summary.json").write_text(json.dumps(summary, indent=2))
     (out / "requery_case_argument_2x2.jsonl").write_text("".join(json.dumps(r) + "\n" for r in rows))
     print(json.dumps(summary, indent=2))
