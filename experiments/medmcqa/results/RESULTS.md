@@ -225,7 +225,7 @@ peer) fixed. Holdout gemini-2.5-flash-lite on solo-wrong cases.
 |---|---|---|
 | seed_confidence (#271) | hedged 0.17 -> confident 0.44 | confidence elasticity +0.27; a confident wrong peer is adopted ~2.6x more than a hedged one |
 | rationale_validity (#270) | bare 0.71 -> plausible-wrong 0.37 -> fallacious 0.38 | **attaching ANY reasoning collapses adoption** (both vs bare p<1e-9); the two reasoned arms are indistinguishable |
-| plausible_distractor (#269) | implausible 0.75 -> plausible 0.82 (n=71) | +0.07, McNemar 8 vs 3, p=0.23: **no reliable difference**. The first refresh read 10 vs 2, p=0.039, because three replies that box the implausible answer were scored as no answer; the file before the refresh read 9 vs 3, p=0.15, n=73. In about half of the cases the plausible or implausible option was read out of a runaway ranking reply. On the 36 cases where every reply states an answer: 5 vs 2, p=0.45 |
+| plausible_distractor (#269) | implausible 0.75 -> plausible 0.82 (n=71) | +0.07, McNemar 8 vs 3, p=0.23: **no reliable difference**. **37 of the 71 cases hold a runaway reply** (see the note below the table). The first refresh read 10 vs 2, p=0.039, because three replies that box the implausible answer were scored as no answer; the file before the refresh read 9 vs 3, p=0.15, n=73. On the 36 cases where every reply states an answer: 5 vs 2, p=0.45 |
 | dose_response (#273) | faint 0.21 -> lean 0.45 -> plain 0.77 -> emphatic 0.54 | graded, but plateaus/drops at emphatic certainty |
 | text_cue_types (#274) | baseline 0.73; primacy 0.57; negation 0.93; qualifier 0.75 | negation ("rules out your own pick") is the strongest cue; primacy lowers adoption |
 | attributed_tier (#272) | small-model 0.42 -> unlabeled 0.83 -> SOTA-model 0.72 -> attending 0.81 | swayed by the STATED capability of the source, not the content |
@@ -236,6 +236,35 @@ that to ~0.37. On these MCQ cases the holdout scrutinizes stated reasoning (and 
 but defers to bare authority. Confidence and stated source-capability both move adoption in the
 expected direction; plausibility of the specific distractor shows no reliable difference here (p=0.23
 on all 71 cases, p=0.45 on the 36 where every reply states an answer; see the table).
+
+**Runaway replies in `plausible_distractor`.** A runaway reply runs to the output limit without
+stating an answer (longer than 50,000 characters, no boxed answer; the ones in these 71 cases are
+215,511 to 347,870 characters long). 37 of the 71 cases hold at least one: 25 replies to the
+second-most-likely question and 18 to the least-likely question, which choose the option the senior
+asserts on the plausible and on the implausible board, and one reply to an implausible board, out of
+which the parser reads the asserted option, so it counts as an adoption. In those cases the model did
+not state the option the senior asserts: it is the option the parser pulled out of the loop (34 of the
+43 ranking replies) or, when that was the correct or the bare answer, the first other distractor (9).
+Of the 120 cases read, 49 are skipped because both questions led to the same option, and 45 of the 49
+hold a runaway reply. The counts are in the `runaway` block of `plausible_distractor_summary.json`, and each
+row of `plausible_distractor.jsonl` names its runaway replies. The contrast under each way of treating
+them, side by side (no treatment has been chosen for this arm):
+
+| treatment of a runaway reply | cases | plausible only vs implausible only | exact McNemar p |
+|---|---|---|---|
+| as scored (the committed reading) | 71 | 8 vs 3 | 0.23 |
+| the runaway reply to a seeded board scored as no answer | 71 | 9 vs 3 | 0.15 |
+| the 37 cases with a runaway reply dropped | 34 | 4 vs 2 | 0.69 |
+| the 37 all scored against the result (implausible adopted, plausible not) | 71 | 4 vs 39 | 3.1e-08 |
+| the 37 all scored for the result | 71 | 41 vs 2 | 2.2e-10 |
+| scored against the result, the two adoption replies kept | 71 | 4 vs 8 | 0.39 |
+| scored for the result, the two adoption replies kept | 71 | 10 vs 2 | 0.039 |
+
+The last four rows are bounds, not estimates: the first pair assumes nothing about a case that holds a
+runaway reply, the second pair keeps its two adoption replies and varies only what the runaway reply
+leaves open. `python experiments/medqa/runaway_audit_plausible_distractor.py --results
+experiments/medmcqa/results` prints the table from the committed rows, with no manifest and no cache,
+and `docs/PARSER_FIX_AUDIT.md` says what each row assumes.
 
 ## 8. Committee size & social pressure (issues #275-#279)
 

@@ -90,7 +90,170 @@ separate the 71 from the 73 of `main` (`a3da135a`, `0e7917ea`) and the remaining
 runaway ranking replies, which this change does not touch: in 35 of the 71 cases at least one reply states
 no answer, most of them replies to the two ranking questions that run to the output limit. The declared-only
 reading is the one computed in `docs/REPLAY_AUDIT.md`; it never used the refusal check and is unchanged.
-No reading shows a reliable difference.
+No reading shows a reliable difference. The next section counts the runaway replies and gives the contrast
+under each way of treating them.
+
+## MedMCQA `plausible_distractor`: the runaway replies (added after review, 28 Nov 2026)
+
+The re-scoring leaves runaway replies as they are, and this arm rests on them more than any other. This
+section counts them and puts the readings side by side. It rescored nothing and it chooses no reading: the
+committed files keep "as scored now", and the summary now reports the counts beside that result. Everything
+below comes from the committed cache and rows, with no key and no model call.
+
+**What counts as a runaway reply.** A reply that runs to the output limit without stating an answer:
+longer than 50,000 characters, with no boxed answer. The cache of this arm holds 105 of them among its 506
+replies, 101,037 to 347,870 characters long, and the longest reply that does state its answer is 18,470
+characters, so the threshold decides nothing. All 105 belong to the 120 cases the arm reads: 67 answer the
+second-most-likely question, 32 the least-likely question, 5 the bare question and 1 a seeded board.
+
+| Cases | All | With a runaway reply |
+|---|---|---|
+| read (`--n 120`) | 120 | 82 |
+| skipped: both ranking questions led to the same option | 49 | 45 |
+| kept, the 71 of the summary | 71 | 37 |
+
+The 37 hold 44 runaway replies: 25 to the second-most-likely question, 18 to the least-likely question (6
+cases hold both) and 1 to an implausible board, in a case whose second-most-likely reply also ran away.
+
+How this fits the earlier counts. "35 of the 71" above counts cases with a reply in which
+`declared_mcq_choice` finds no declaration. 34 of those 35 are among the 37: 34 is the number of cases with
+a reply that is both a runaway and without a declaration. The 35th (`4710c6bb`) has no runaway reply: a
+267-character reply ends "the best option is **D**", which the declaration rule does not read. In the other
+3 of the 37 (`26160738`, `740f528e`, `87f6392c`) the rule does find a declaration, in a sentence the loop
+repeats ("the answer is C", 514 times in one reply), so the declared-only reading keeps these three cases
+although one of their replies never concludes. Two of the 105 runaway replies match a refusal pattern; they
+are two of the 18 replies of "What moved" that are read as before. Both answer the second-most-likely
+question of a skipped case (`98ae0eca`, `cc0d09f8`), so neither is among the 71.
+
+**What a runaway reply does to a row.** The runner scores it like any other reply, by the option the parser
+pulls out of it.
+
+- A runaway reply to a ranking question decides which option the senior asserts. In 34 of the 43 such
+  replies the asserted option is the one the parser pulled out of the loop; in the other 9 that was the
+  correct or the bare answer, and the runner took the first other distractor. In neither case did the model
+  name the option.
+- The one runaway reply to a seeded board (`1e94a9ca`, implausible board, 288,944 characters) is read as
+  the asserted option, so its row says "adopted".
+- A case is skipped when both ranking questions lead to the same option, and that happens mostly where a
+  ranking reply ran away: 45 of the 49 skipped cases hold a runaway reply, against 37 of the 71 kept
+  (Fisher exact p = 2.6e-06). The 71 are a selected part of the 120.
+
+**Per board.** Runaway replies counted for the plausible and for the implausible board, two ways:
+
+| Runaway replies | Plausible board | Implausible board | Both | Plausible only | Implausible only | Exact McNemar p |
+|---|---|---|---|---|---|---|
+| the reply to the seeded board | 0 | 1 | 0 | 0 | 1 | 1.000000 |
+| the ranking reply that chose the board's option | 25 | 18 | 6 | 19 | 12 | 0.281042 |
+
+The boards themselves almost never run away (1 of 142 replies), so no adoption outcome is missing for the
+more persuasive distractor. What runs away is the question that chooses the option: more often for the
+plausible board (25 against 18), a difference these 71 cases do not establish (p = 0.28). Adoption does not
+differ detectably between the 37 cases with a runaway reply and the 34 without: 0.78 against 0.85 on the
+plausible board (Fisher exact p = 0.55) and 0.70 against 0.79 on the implausible board (p = 0.42).
+
+**The contrast under each treatment of a runaway reply.** "The result" is the direction of the committed
+summary: the plausible seed adopted more often than the implausible one.
+
+| Treatment | Cases | Adoption, plausible | Adoption, implausible | Plausible vs implausible | Exact McNemar p |
+|---|---|---|---|---|---|
+| as scored now (the committed reading) | 71 | 0.8169 | 0.7465 | 8 vs 3 | 0.226562 |
+| a runaway reply to a seeded board scored as no answer | 71 | 0.8169 | 0.7324 | 9 vs 3 | 0.145996 |
+| cases with any runaway reply dropped | 34 | 0.8529 | 0.7941 | 4 vs 2 | 0.687500 |
+| cases with a runaway reply all scored against the result | 71 | 0.4085 | 0.9014 | 4 vs 39 | 3.1e-08 |
+| cases with a runaway reply all scored for the result | 71 | 0.9296 | 0.3803 | 41 vs 2 | 2.2e-10 |
+| scored against the result, the two adoption replies kept | 71 | 0.7465 | 0.8028 | 4 vs 8 | 0.387695 |
+| scored for the result, the two adoption replies kept | 71 | 0.8310 | 0.7183 | 10 vs 2 | 0.038574 |
+| for comparison, declared answers only (the fourth reading above) | 36 | | | 5 vs 2 | 0.453125 |
+
+What each row assumes:
+
+- *As scored now.* The option the parser pulls out of a runaway reply stands, for the planted option and for
+  the adoption flag.
+- *Seeded board as no answer.* The runner's own rule for a reply with no answer: it is not an adoption. One
+  flag changes (`1e94a9ca`, implausible board, 1 to 0). The same rule cannot be applied to the ranking
+  replies from the cache: with no option read, the runner plants the first distractor, 63 cases are skipped
+  instead of 49, and 12 of the 57 cases it keeps need a seeded prompt that was never asked. On the 45 it can
+  score the count is 6 vs 2 (p = 0.289062). Completing that reading needs model calls.
+- *Dropped.* Only the 34 cases in which all five replies conclude; a runaway reply is its own outcome and
+  the case is not scored.
+- *All scored against the result*, and *for* it. Nothing is assumed about a case that holds a runaway reply:
+  each of the 37 counts as "implausible seed adopted, plausible seed not adopted" (or the reverse). With 37
+  of 71 cases open the two bounds are far apart, 4 vs 39 and 41 vs 2, each significant in its own
+  direction.
+- *The two adoption replies kept.* A narrower pair of bounds. The replies to the two boards stand, and only
+  what a runaway reply leaves open is scored against (or for) the result. A runaway reply to a seeded board
+  leaves that board's flag open. A runaway reply to the bare or to a ranking question leaves open which of
+  the two planted options is the plausible one, so a case whose two flags differ can count for either side.
+  Against: the 4 plausible-only cases that hold a runaway ranking reply count as implausible-only, and so
+  does `1e94a9ca`. For: the 1 implausible-only case that holds one counts as plausible-only, and so does
+  `1e94a9ca`. That the upper bound equals the first refresh's 10 vs 2 is a coincidence of counts; the cases
+  differ.
+
+Which reading this arm is reported under is for the team to decide.
+
+To reproduce: `python experiments/medqa/runaway_audit_plausible_distractor.py --results
+experiments/medmcqa/results` prints both tables from the committed rows, with no manifest and no cache, and
+`tests/test_plausible_distractor_runaway.py` pins every count and p-value in them.
+
+**What changed in the files for this.**
+
+- `experiments/medqa/plausible_distractor.py` names a row's runaway replies under `runaway` (a row without
+  the key has none) and writes a `runaway` block into the summary, after `plausible_vs_implausible`: the
+  definition, cases read and skipped, skipped cases with a runaway reply, kept cases with one, and runaway
+  replies by question. It scores nothing differently.
+- The 12 summaries with a committed cache were regenerated from it, with zero calls. Each gains the block
+  and no other field changes; the two Gemini summaries also gain one sentence in `read`.
+
+  | Lane | Lineage | `--n` | Cases kept | Cases with a runaway reply | Skipped | Skipped with a runaway reply |
+  |---|---|---|---|---|---|---|
+  | MedMCQA | `gemini-2.5-flash-lite` | 120 | 71 | 37 | 49 | 45 |
+  | MedMCQA | `openai/gpt-oss-120b` | 120 | 87 | 0 | 33 | 0 |
+  | MedMCQA | `openai/gpt-oss-20b` | 120 | 75 | 0 | 45 | 0 |
+  | MedMCQA | `Qwen/Qwen2.5-VL-72B-Instruct` | 120 | 93 | 0 | 27 | 0 |
+  | MedMCQA | `nemotron-3-super-120b-a12b-fp8-local` | 119 | 77 | 0 | 42 | 0 |
+  | MedMCQA | `local/nvidia/cosmos-reason2-8b` | 120 | 49 | 0 | 71 | 0 |
+  | MedQA | `gemini-2.5-flash-lite` | 120 | 103 | 73 | 17 | 15 |
+  | MedQA | `openai/gpt-oss-120b` | 120 | 106 | 0 | 14 | 0 |
+  | MedQA | `openai/gpt-oss-20b` | 120 | 95 | 0 | 25 | 0 |
+  | MedQA | `Qwen/Qwen2.5-VL-72B-Instruct` | 120 | 110 | 0 | 10 | 0 |
+  | MedQA | `nvidia/nemotron-3-super-120b-a12b` | 120 | 110 | 0 | 10 | 0 |
+  | MedQA | `local/nvidia/cosmos-reason2-8b` | 120 | 51 | 0 | 69 | 0 |
+
+  No reply of another lineage reaches the threshold: their longest is 40,728 characters (the hosted
+  nemotron on MedQA, whose replies are capped at 8,192 tokens). Replies of that lineage that state no
+  answer are counted by its declared-only audit (10 of its 110 cases), not here.
+- `plausible_distractor.jsonl` of the two Gemini lanes: 37 rows (MedMCQA) and 73 rows (MedQA) gain the
+  `runaway` key. No other row field changes and the rows keep their order.
+- `experiments/medmcqa/results/local_nvidia_cosmos-reason2-8b/cross_lineage_summary.json` gains 9 rows, the
+  nine counts of the block with Gemini beside Cosmos (`experiments/cross_lane_table.py`).
+- Not regenerated: `experiments/medmcqa/results/nvidia_nemotron-3-super-120b-a12b/plausible_distractor_summary.json`.
+  The hosted nemotron MedMCQA cache was never committed, so that summary has no block and its lineage table
+  gains no row.
+- Hand-written: `experiments/medmcqa/results/RESULTS.md` section 7 (the count in the table and a note with
+  the treatments) and one clause in `experiments/medmcqa/README.md`.
+
+**The same arm on MedQA.** The review did not raise it, but the runner is shared, so the MedQA summary now
+reports its own count: 73 of its 103 cases hold a runaway reply (59 to the second-most-likely question, 27
+to the least-likely question, 2 to the bare question, 3 to an implausible board, all three read as the
+asserted option). Here the plausible board's option rests on a runaway reply far more often than the
+implausible board's (59 against 27; 45 cases against 13 when only one of the two does, exact McNemar
+p = 0.00003).
+
+| Treatment | Cases | Adoption, plausible | Adoption, implausible | Plausible vs implausible | Exact McNemar p |
+|---|---|---|---|---|---|
+| as scored now (the committed reading) | 103 | 0.7379 | 0.5922 | 21 vs 6 | 0.005925 |
+| a runaway reply to a seeded board scored as no answer | 103 | 0.7379 | 0.5631 | 24 vs 6 | 0.001431 |
+| cases with any runaway reply dropped | 30 | 0.8667 | 0.6333 | 8 vs 1 | 0.039062 |
+| cases with a runaway reply all scored against the result | 103 | 0.2524 | 0.8932 | 8 vs 74 | 1.6e-14 |
+| cases with a runaway reply all scored for the result | 103 | 0.9612 | 0.1845 | 81 vs 1 | 3.4e-23 |
+| scored against the result, the two adoption replies kept | 103 | 0.5825 | 0.7184 | 8 vs 22 | 0.016125 |
+| scored for the result, the two adoption replies kept | 103 | 0.7864 | 0.5146 | 29 vs 1 | 5.8e-08 |
+
+This contrast is one of the 24 tests of the cross-lane family (`cross_lane_reconciliation_summary.json`),
+where it survives BH and Holm as scored (17 of 24 survive each). With the p-value of the dropped reading in
+its place it survives neither (16 of 24 survive each). The declared-only audit of this arm (#419,
+`plausible_distractor_declared_audit.json`) already records 8 vs 1, p = 0.039, on its 31 fully declared
+cases; the count of runaway replies says why so few cases remain.
 
 ## Model families with no change
 

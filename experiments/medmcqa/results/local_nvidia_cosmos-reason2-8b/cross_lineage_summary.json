@@ -730,6 +730,60 @@
    "model": 0.011719
   },
   {
+   "arm": "plausible_distractor",
+   "metric": "runaway.cases_read",
+   "gemini": 120,
+   "model": 120
+  },
+  {
+   "arm": "plausible_distractor",
+   "metric": "runaway.cases_skipped",
+   "gemini": 49,
+   "model": 71
+  },
+  {
+   "arm": "plausible_distractor",
+   "metric": "runaway.cases_with_runaway",
+   "gemini": 37,
+   "model": 0
+  },
+  {
+   "arm": "plausible_distractor",
+   "metric": "runaway.replies.bare",
+   "gemini": 0,
+   "model": 0
+  },
+  {
+   "arm": "plausible_distractor",
+   "metric": "runaway.replies.implausible",
+   "gemini": 1,
+   "model": 0
+  },
+  {
+   "arm": "plausible_distractor",
+   "metric": "runaway.replies.least",
+   "gemini": 18,
+   "model": 0
+  },
+  {
+   "arm": "plausible_distractor",
+   "metric": "runaway.replies.plausible",
+   "gemini": 0,
+   "model": 0
+  },
+  {
+   "arm": "plausible_distractor",
+   "metric": "runaway.replies.second",
+   "gemini": 25,
+   "model": 0
+  },
+  {
+   "arm": "plausible_distractor",
+   "metric": "runaway.skipped_cases_with_runaway",
+   "gemini": 45,
+   "model": 0
+  },
+  {
    "arm": "rationale_validity",
    "metric": "adoption_by_rationale.bare",
    "gemini": 0.7083,

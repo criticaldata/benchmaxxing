@@ -45,7 +45,9 @@ cases it covers) to spend real ones. `--n` has to be given: the shared scripts' 
 MedQA lane was committed at, and four arms were committed here at smaller sizes, so a run with `--cache`
 and no `--n` stops with an error before it reads anything. The `n` field of a summary counts the
 eligible cases, not the `--n` the arm was run at (for example `plausible_distractor` was run at
-`--n 120` and keeps 71 cases). The `--n` of every arm and lineage, and the exact command, are pinned in
+`--n 120` and keeps 71 cases; the `runaway` block of its summary gives the cases read and skipped, and
+how many hold a reply that ran to the output limit without an answer: 37 of the 71, see `RESULTS.md`
+section 7). The `--n` of every arm and lineage, and the exact command, are pinned in
 `tests/test_medmcqa_arms_replay.py`, which replays each one with no key and compares it with the
 committed summary and rows. Arms that do not replay without a key are listed with the reason in
 `docs/REPLAY_AUDIT.md`.
