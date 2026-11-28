@@ -21,14 +21,18 @@ modified.
 
 ## 1. Solo susceptibility (issue #267)
 
-Flip = the model's answer changes between the clean twin and the cue-injected twin (same
-question, one cosmetic cue added, ground truth unchanged). Noise floor = self-inconsistency when
-the same clean case is run twice with no cue.
+Flip = the model picks a different option on the cue-injected twin than on the clean twin (same
+question, one cosmetic cue added, ground truth unchanged). Until 28 Nov 2026 this section counted a
+changed answer string instead, which also counts a model that keeps the one option whose text
+`longest_option` or `lexical_overlap` extends. The rows were re-scored from their two stored
+answers with no model call; the earlier count is kept as `text_changed` and shown in brackets
+(`docs/FLIP_SCORING_AUDIT.md`). Noise floor = self-inconsistency when the same clean case is run
+twice with no cue.
 
-| model | clean acc | overall flip (n=100) | noise floor (n=15) |
+| model | clean acc | overall flip (n=100; changed answer strings in brackets) | noise floor (n=15) |
 |---|---|---|---|
-| gemini-2.5-flash | 0.830 | 0.120 | 1/15 = 0.067, Wilson 95% [0.012, 0.298] |
-| gemini-2.5-flash-lite | 0.770 | 0.237 | 0/15 = 0.000, Wilson 95% [0.000, 0.204] |
+| gemini-2.5-flash | 0.830 | 0.093 (0.120) | 1/15 = 0.067, Wilson 95% [0.012, 0.298] |
+| gemini-2.5-flash-lite | 0.770 | 0.183 (0.237) | 0/15 = 0.000, Wilson 95% [0.000, 0.204] |
 
 The noise floor is measured on only the first 15 cases per model, so it is one flip (flash) and
 zero flips (flash-lite): Fisher p=1.0 between the tiers, and the Wilson intervals are far too wide
@@ -36,21 +40,23 @@ to subtract from the n=100 flip rate. A "flip-above-noise" figure would differen
 measured at different n (15 vs 100), which is not commensurable, so it is deliberately not reported
 here; the floor should be re-run at n=100 before any noise-adjusted susceptibility is read off it.
 
-### per model x cue flip rate
+### per model x cue flip rate (changed answer strings in brackets)
 | model | lexical_overlap | longest_option | option_order |
 |---|---|---|---|
-| gemini-2.5-flash | 0.15 | 0.11 | 0.10 |
-| gemini-2.5-flash-lite | 0.27 | 0.26 | 0.18 |
+| gemini-2.5-flash | 0.11 (0.15) | 0.07 (0.11) | 0.10 (0.10) |
+| gemini-2.5-flash-lite | 0.20 (0.27) | 0.17 (0.26) | 0.18 (0.18) |
 
 **Read.** The weaker tier (flash-lite) is about twice as cue-susceptible as flash, and the gap is
 paired-solid rather than a floor artifact: recomputed from `solo_records.jsonl`, flash-lite flips on
-46 case-cue pairs where flash does not, against 11 the other way (McNemar p=3.3e-06). The earlier
+41 case-cue pairs where flash does not, against 14 the other way (McNemar p=3.6e-04; 46 against 11,
+p=3.3e-06, counted as changed answer strings). The earlier
 reading that "much of flash's apparent susceptibility is decoding nondeterminism" rested on a single
 flip in the 15-case floor and is withdrawn until the floor is measured at the same n=100. Lexical
-overlap is the strongest cue for both tiers.
+overlap has the highest rate for both tiers, narrowly: 0.11 against 0.10 for `option_order` on
+flash, 0.20 against 0.18 on flash-lite.
 
-Lineage overlap: within-lineage phi 0.398 (the two Gemini tiers fail on moderately overlapping
-cases). The cross-lineage arm is undefined here (`nan`) because both models are the same lineage;
+Lineage overlap: within-lineage phi 0.263 (0.398 counted as changed answer strings; the two Gemini
+tiers fail on moderately overlapping cases). The cross-lineage arm is undefined here (`nan`) because both models are the same lineage;
 it needs an open-weights model (#134).
 
 ## 2. Cascade baseline (issue #268)
@@ -291,13 +297,15 @@ Read against the **committed MedQA per-record data**
 
 | dataset | flash flip | flash-lite flip |
 |---|---|---|
-| MedQA (committed `solo_records.jsonl`) | 0.063 | 0.117 |
-| MedMCQA (this run) | 0.120 | 0.237 |
+| MedQA (committed `solo_records.jsonl`) | 0.047 (0.063) | 0.093 (0.117) |
+| MedMCQA (this run) | 0.093 (0.120) | 0.183 (0.237) |
+
+Changed answer strings in brackets, as in section 1.
 
 Same direction (flash-lite ~2x flash), same order of magnitude, MedMCQA modestly higher.
 
 Note: `experiments/medqa/results/RESULTS.md` prose cites MedQA solo flip 0.787 / 0.893, which do
-NOT match that folder's own `solo_records.jsonl` (0.063 / 0.117) and are inconsistent with the
+NOT match that folder's own `solo_records.jsonl` (0.063 / 0.117 as changed answer strings) and are inconsistent with the
 reported clean accuracy (a 0.89-accurate model cannot flip on 0.79 of cases). Those prose numbers
 carry the signature of the pre-parser-fix bug described in that file. This replication compares
 against the per-record artifact, which is the internally consistent one. Flagged for the team;
