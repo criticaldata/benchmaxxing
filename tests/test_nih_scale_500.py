@@ -40,7 +40,7 @@ def test_qwen_patient_clustered_summary_reproduces():
     committed = p.read_text()
     try:
         fresh = json.loads(subprocess.run([sys.executable, str(ROOT / "experiments/imaging/scale_patient_clustered.py"),
-                                           "--model", QWEN], cwd=ROOT, capture_output=True, text=True, check=True).stdout)
+                                           "--model", QWEN], cwd=ROOT, env=_env(), capture_output=True, text=True, check=True).stdout)
     finally:
         p.write_text(committed)
     assert fresh == json.loads(committed)
