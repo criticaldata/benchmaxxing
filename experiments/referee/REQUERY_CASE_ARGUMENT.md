@@ -512,7 +512,9 @@ two ways as the reviewed arm's:
 So its contrasts (49 cases against 1 for the full statement against the sentence alone, 58 against
 0 for the senior alone against the sentence alone) and the 49 flags of its sentence-only re-query
 mix removing the named source with a less assertive wording. After the square above they cannot be
-read as the size of a source effect. That arm was not run again and none of its numbers changed:
-its docstring and its summary (`wording_caveat` in `results/requery_argument_only_summary.json`)
-now say this and point to the square, which is the comparison with the wording held fixed, on a
+read as the size of a source effect. That arm was not run again, though one cached reply is now
+read differently after the parser fix, which moves its `source_argument` adoption count, its
+full-against-sentence contrast and its sentence-only re-query flags each by one: its docstring and
+its summary (`wording_caveat` in `results/requery_argument_only_summary.json`) now state the
+wording caveat and point to the square, which is the comparison with the wording held fixed, on a
 case-specific argument where that arm has the scripted sentence.
