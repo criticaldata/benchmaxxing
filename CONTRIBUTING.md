@@ -312,6 +312,27 @@ python -m pytest tests/ -q     # whole suite, offline, no key
 A run that reaches an uncached prompt exits instead of calling the API, so a cached claim cannot
 quietly become a billed one.
 
+### The MedQA and MedMCQA replay tests need their manifests
+
+The SUPPORT2 replay tests always run, because that manifest is committed. The MedQA and MedMCQA ones
+skip when the manifest is not on the machine, and a run in which they skip is not a check of those
+lanes. Both manifests are built from public releases:
+
+```bash
+# MedQA: the test split of the public release (github.com/jind11/MedQA, data_clean/questions/US/test.jsonl)
+benchmaxxing datasets stage medqa --raw-root /path/to/test.jsonl --out data/medqa_manifest_test.csv
+export BENCHMAXXING_MEDQA_MANIFEST="$PWD/data/medqa_manifest_test.csv"    # sha256 0f2076a4...
+
+# MedMCQA: the 500 rows the committed caches were built on; the script checks the sha256 (5b2ce971...)
+pip install -e ".[manifest]"
+python experiments/medmcqa/fetch_dev.py                                   # writes data/medmcqa_dev.csv
+
+python -m pytest -q -rs        # -rs lists every skipped test; no skip reason may name a manifest
+```
+
+A change to `benchmaxxing/extract.py` is run this way before it is merged, and is merged together with
+the result files it moves. `tests/test_parser_pin.py` (section 12) fails on any such change until then.
+
 ## 12. Guards that are tests, not conventions
 
 Each of these pins a property that failed at least once during the work, which is why it is a test:
@@ -325,4 +346,11 @@ Each of these pins a property that failed at least once during the work, which i
   tree or (under `-m history`) anywhere in git history. MIMIC-specific by design, see section 10.
 - `tests/test_board_render.py`: every committee runner renders the shared board through one function,
   so a seeded rationale cannot be dropped before it reaches the holdout.
+- `tests/test_parser_pin.py`: the code of `benchmaxxing/extract.py` is pinned to the version the
+  committed result files were last replayed with. Four parser commits changed what the committed
+  MedMCQA caches replay to without the result files being recomputed, which went unnoticed for four
+  months (`docs/REPLAY_AUDIT.md`), and a fifth passed the suite wherever the manifests were missing,
+  because the replay tests skip there. The pin fails on any change to the parser's code, on every
+  machine, and its message gives the steps: rebuild the manifests, replay, re-score what moves, then
+  update the pin (section 11).
 
