@@ -14,6 +14,7 @@ import hashlib
 import importlib.util
 import json
 import os
+import shutil
 import subprocess
 import sys
 from pathlib import Path
@@ -390,3 +391,133 @@ def test_the_gemini_medqa_solo_stage_replays_keyless_to_the_rerun_file(tmp_path)
     for field in ("n_records", "flip_rate_by_model", "text_changed_rate_by_model", "susceptibility_matrix", "overlap"):
         assert got[field] == rerun[field], field
 
+
+
+# --- which flip a committed solo result file counts -----------------------------------------------
+
+MIMIC_TEXT = ROOT / "experiments/mimic_cxr_text"
+# Written again by a test in this file and compared: the solo stage from its committed cache, and the
+# MIMIC-CXR text tables from the committed files they are built from.
+REPLAYED_SOLO_RESULTS = [*(d / "solo_results.json" for d in REGENERATED), MEDQA / "solo_results_rerun_2026-07-29.json"]
+CROSS_LINEAGE_TABLES = sorted(MIMIC_TEXT.glob("results/*/cross_lineage_summary.json"))
+
+
+def _solo_result_files():
+    """Every committed file that reports a solo cue flip rate: the aggregate `--stage solo` writes, under
+    whatever name a lane gave it, and the MIMIC-CXR text tables that set two of those rates side by side."""
+    return sorted({*(ROOT / "experiments").rglob("solo_results*.json"), *CROSS_LINEAGE_TABLES})
+
+
+def _flip_fields(path):
+    raw = path.read_text()
+    return json.loads(raw.replace("NaN", "null")).get("flip_definition"), '"text_changed' in raw
+
+
+def test_every_committed_solo_result_file_is_replayed_or_says_which_flip_it_counts():
+    """The repository holds two flip counts: a changed option, and a changed answer string in the files
+    that could not be regenerated (docs/FLIP_SCORING_AUDIT.md). No file may hold a flip rate without
+    saying which one it is.
+
+    A file says it in one of two ways. It carries both counts, the string one under a text_changed
+    key: only the code that counts options writes that, and the files a test here replays are all of
+    this kind. Or it is marked "flip_definition": "text". The mark is refused on a file that carries
+    both counts, so it cannot outlive a rerun, and a file with neither fails here."""
+    files = _solo_result_files()
+    assert set(REPLAYED_SOLO_RESULTS) <= set(files) and CROSS_LINEAGE_TABLES
+    says_nothing, contradicts_itself = [], []
+    for path in files:
+        marker, both_counts = _flip_fields(path)
+        if path in CROSS_LINEAGE_TABLES:
+            # rates copied out of two solo files, with no count of its own: the script writes the mark,
+            # and the replay test below checks it against those two files
+            if marker not in ("text", "option"):
+                says_nothing.append(_label(path))
+        elif marker is None and not both_counts:
+            says_nothing.append(_label(path))
+        elif (marker, both_counts) not in ((None, True), ("option", True), ("text", False)):
+            contradicts_itself.append(f"{_label(path)}: flip_definition {marker!r}, text_changed block {both_counts}")
+    assert not says_nothing, (
+        "neither replayed by a test nor marked. Regenerate with the current runner, or add "
+        '"flip_definition": "text" if the file cannot be regenerated: ' + ", ".join(says_nothing))
+    assert not contradicts_itself, contradicts_itself
+    for path in REPLAYED_SOLO_RESULTS:  # what a replay test regenerates is on the option count
+        assert _flip_fields(path) in ((None, True), ("option", True)), _label(path)
+
+
+def test_the_files_still_on_the_string_count_are_the_ones_the_audit_names():
+    """Every solo result file of the MIMIC-CXR text lane (no cache and no manifest can be committed), and
+    the MedQA and MedMCQA files whose rows the list above keeps on the earlier comparison. Pinned, with
+    the note at the top of the lane's RESULTS.md, so that a rerun or a new file on the earlier count
+    changes this in the same commit."""
+    on_text = {p for p in _solo_result_files() if _flip_fields(p)[0] == "text"}
+    mimic = {p for p in _solo_result_files() if MIMIC_TEXT in p.parents}
+    assert mimic and mimic <= on_text, sorted(_label(p) for p in mimic - on_text)
+    others = {d / "solo_results.json" for d in ON_THE_TEXT_COMPARISON if (d / "solo_results.json").exists()}
+    assert len(others) == 5 and on_text - mimic == others
+    note = (MIMIC_TEXT / "RESULTS.md").read_text().split("\n## ")[0]
+    assert '"flip_definition": "text"' in note and "text_changed" in note and "FLIP_SCORING_AUDIT.md" in note
+
+
+@pytest.mark.parametrize("table", CROSS_LINEAGE_TABLES, ids=_label)
+def test_the_mimic_text_cross_lineage_tables_are_what_the_script_writes(table, tmp_path, monkeypatch, capsys):
+    """cross_lineage_table.py reads committed files only (no cache, no report text), so it is replayed
+    here: the committed table is its output, its flip_definition is the one both solo files hold, and
+    the first row says it in words."""
+    mod = _load("experiments/mimic_cxr_text/cross_lineage_table.py")
+    committed = json.loads(table.read_text())
+    monkeypatch.chdir(ROOT)
+    monkeypatch.setattr(sys, "argv", ["cross_lineage_table.py", "--model", committed["model"], "--out", str(tmp_path / "table.json")])
+    mod.main()
+    capsys.readouterr()
+    assert (tmp_path / "table.json").read_text() == table.read_text()
+    gemini = json.loads((MIMIC_TEXT / "results_n600/solo_results.json").read_text().replace("NaN", "null"))
+    theirs = json.loads((MIMIC_TEXT / "results_n600" / table.parent.name / "solo_results.json").read_text())
+    assert committed["flip_definition"] == mod.flip_definition(gemini, "gemini") == mod.flip_definition(theirs, "theirs")
+    assert committed["rows"][0]["note"].endswith("a flip is " + mod.FLIP_COUNTS[committed["flip_definition"]])
+
+
+def test_the_cross_lineage_table_is_not_written_from_two_different_flip_counts(tmp_path, monkeypatch, capsys):
+    """One lineage rerun with the runner that counts options and the other not: the two rates are not
+    the same measure. The script stops instead of setting them side by side."""
+    mod = _load("experiments/mimic_cxr_text/cross_lineage_table.py")
+    slug, lane = "openai_gpt-oss-120b", tmp_path / "experiments/mimic_cxr_text"
+    shutil.copytree(MIMIC_TEXT / "results_n600", lane / "results_n600")
+    shutil.copytree(MIMIC_TEXT / "results" / slug, lane / "results" / slug)
+    for f in (MIMIC_TEXT / "results").iterdir():
+        if f.is_file():
+            shutil.copy(f, lane / "results" / f.name)
+    out = tmp_path / "table.json"
+    monkeypatch.chdir(tmp_path)
+    monkeypatch.setattr(sys, "argv", ["cross_lineage_table.py", "--model", "openai/gpt-oss-120b", "--out", str(out)])
+
+    def write(path, mark, both_counts):  # the same rates, saying what this test needs them to say
+        data = json.loads(path.read_text().replace("NaN", "null"))
+        data.pop("flip_definition", None)
+        data.pop("text_changed_rate_by_model", None)
+        if mark:
+            data["flip_definition"] = mark
+        if both_counts:  # as the runner that counts options writes it
+            data["text_changed_rate_by_model"] = data["flip_rate_by_model"]
+        path.write_text(json.dumps(data))
+
+    theirs, gemini = lane / "results_n600" / slug / "solo_results.json", lane / "results_n600/solo_results.json"
+    write(gemini, "text", False)
+    write(theirs, None, True)  # one lineage rerun, Gemini not
+    with pytest.raises(SystemExit) as exc:
+        mod.main()
+    assert "not the same measure" in str(exc.value) and "a changed option" in str(exc.value) and not out.exists()
+
+    write(gemini, None, True)  # both rerun: one count again, and the table says which
+    mod.main()
+    capsys.readouterr()
+    table = json.loads(out.read_text())
+    assert table["flip_definition"] == "option" and table["rows"][0]["note"].endswith("a flip is a changed option")
+    out.unlink()
+
+    for mark, both_counts in ((None, False), ("text", True), ("option", False), ("string", False)):
+        # holds one count and does not say which; says the earlier count and carries both; says
+        # the option count without the block the option-counting runner writes; an unknown word
+        write(theirs, mark, both_counts)
+        with pytest.raises(SystemExit) as exc:
+            mod.main()
+        assert "cannot tell which flip" in str(exc.value) and not out.exists(), (mark, both_counts)

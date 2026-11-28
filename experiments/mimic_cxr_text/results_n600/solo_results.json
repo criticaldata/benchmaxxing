@@ -1,4 +1,5 @@
 {
+  "flip_definition": "text",
   "n_records": 3600,
   "noise_floor_by_model": {
     "gemini-2.5-flash": 0.0,

@@ -1,5 +1,18 @@
 # MIMIC-CXR text (Lane B): solo susceptibility + noise floor
 
+> **Which flip these numbers count (28 Nov 2026).** Every solo flip rate in this file, and in this
+> lane's `solo_results*.json` and `cross_lineage_summary.json`, counts a changed answer string. Each
+> of those files says so: `"flip_definition": "text"`. The regenerated MedQA, MedMCQA and
+> cross-dataset files count a changed option, and keep the string count beside it as
+> `text_changed`. `longest_option` and `lexical_overlap` rewrite the text of one wrong option, so a
+> model that picks that option on both twins is a flip here and is not one there. Set a rate from
+> this lane beside a `text_changed` rate, never beside a flip rate from a regenerated file.
+> `option_order` is the same under both counts. The MedQA rates quoted below for comparison (0.063
+> and 0.117) are string counts too. These files cannot be regenerated in the repository, because
+> the caches and manifests are not committed (PhysioNet terms); `docs/FLIP_SCORING_AUDIT.md` says
+> what a rerun needs on the host that holds the data, and why the other arms in this file are not
+> affected.
+
 Real-API results for #316, using `benchmaxxing/datasets/mimic_cxr_text.py` (adapter design per
 #330) and `experiments/medqa/reproduce.py` reused as-is (per #316: "do not rewrite the method,
 replicate it"), `--stage solo`.

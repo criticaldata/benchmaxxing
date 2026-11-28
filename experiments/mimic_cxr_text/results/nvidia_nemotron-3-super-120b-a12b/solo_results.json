@@ -1,4 +1,5 @@
 {
+  "flip_definition": "text",
   "n_records": 1899,
   "noise_floor_by_model": {
     "nvidia/nemotron-3-super-120b-a12b": 0.06666666666666667

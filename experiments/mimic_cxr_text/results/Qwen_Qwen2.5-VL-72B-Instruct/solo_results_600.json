@@ -1,4 +1,5 @@
 {
+  "flip_definition": "text",
   "n_records": 1800,
   "n_cases": 600,
   "cohort": "the 600 MIMIC-CXR report-text cases the committed Gemini solo records cover, the same case_index set; the 633-case run is solo_results.json beside this file",

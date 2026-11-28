@@ -2,13 +2,14 @@
  "baseline": "gemini-2.5-flash-lite",
  "model": "openai/gpt-oss-120b",
  "cohort": "mimic_cxr_text 633-case index, per-arm Gemini cohorts",
+ "flip_definition": "text",
  "rows": [
   {
    "arm": "solo n=600",
    "metric": "cue flip rate, overall",
    "gemini": "0.133",
    "model": "0.113",
-   "note": "flash-lite tier; 3 cues x 600"
+   "note": "flash-lite tier; 3 cues x 600; a flip is a changed answer string"
   },
   {
    "arm": "",

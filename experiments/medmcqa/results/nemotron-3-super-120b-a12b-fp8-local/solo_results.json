@@ -1,4 +1,5 @@
 {
+  "flip_definition": "text",
   "n_records": 300,
   "noise_floor_by_model": {
     "nemotron-3-super-120b-a12b-fp8-local": 0.0

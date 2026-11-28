@@ -3,6 +3,11 @@
 Reads the committed Gemini summaries and the model-scoped copies for --model, and prints the
 Markdown table the PR body and the paper quote, and writes the same rows as JSON beside the
 model-scoped results, which is the lane's committed format. No API calls, no report text touched.
+
+The solo rows put two flip rates side by side, so both files must count the same thing. A flip
+is either a changed answer string ("text", the earlier count) or a changed option ("option"); see
+``flip_definition``. The table says which one it holds, in the note of its first row and in the
+``flip_definition`` field of the JSON, and it is not written when the two files disagree.
 """
 from __future__ import annotations
 
@@ -11,10 +16,33 @@ import json
 from pathlib import Path
 
 R = Path("experiments/mimic_cxr_text")
+FLIP_COUNTS = {"text": "a changed answer string", "option": "a changed option"}
 
 
 def load(p):
     return json.load(open(p)) if Path(p).exists() else {}
+
+
+def flip_definition(solo: dict, path) -> str:
+    """Which comparison the flip rates of a ``solo_results.json`` count: "text" or "option".
+
+    "text": the two answer strings differ. A file on that count says so in a ``flip_definition``
+    field. "option": the model chose a different option on the cued twin
+    (``benchmaxxing.analysis.chose_same_option``). The runner that counts options writes both counts,
+    the text one under ``text_changed_rate_by_model``, so its file is known by that block. A file
+    that says neither, or says one thing and holds the other, stops the table."""
+    if not solo:
+        raise SystemExit(f"{path}: no solo results there")
+    marked, both_counts = solo.get("flip_definition"), "text_changed_rate_by_model" in solo
+    if both_counts and marked in (None, "option"):
+        return "option"
+    if marked == "text" and not both_counts:
+        return "text"
+    raise SystemExit(
+        f"{path}: cannot tell which flip this file counts (flip_definition is {marked!r}, "
+        f"text_changed_rate_by_model is {'present' if both_counts else 'absent'}). A file on the earlier "
+        'count carries "flip_definition": "text" and no text_changed block; a file the current runner '
+        "wrote carries text_changed_rate_by_model.")
 
 
 def main():
@@ -34,9 +62,16 @@ def main():
     # results/<model>/solo_results.json is the full 633-case run; the 600-case solo sample the Gemini
     # comparison uses lives under results_n600/<model>/, the lane's own layout for that cohort.
     gs, ns = load(G600 / "solo_results.json"), load(N600 / "solo_results.json")
+    flip, theirs = flip_definition(gs, G600 / "solo_results.json"), flip_definition(ns, N600 / "solo_results.json")
+    if flip != theirs:
+        raise SystemExit(
+            f"{G600 / 'solo_results.json'} counts a flip as {FLIP_COUNTS[flip]} and {N600 / 'solo_results.json'} as "
+            f"{FLIP_COUNTS[theirs]}. The two rates are not the same measure, so no table is written. "
+            "Rerun the solo stage of the file on the text count with the current runner first.")
     gf = gs["flip_rate_by_model"]["gemini-2.5-flash-lite"]
     nf = ns["flip_rate_by_model"][a.model]
-    row("solo n=600", "cue flip rate, overall", f"{gf['overall']:.3f}", f"{nf['overall']:.3f}", "flash-lite tier; 3 cues x 600")
+    row("solo n=600", "cue flip rate, overall", f"{gf['overall']:.3f}", f"{nf['overall']:.3f}",
+        f"flash-lite tier; 3 cues x 600; a flip is {FLIP_COUNTS[flip]}")
     for c in ("lexical_overlap", "longest_option", "option_order"):
         row("", f"  {c}", f"{gf['per_cue'][c]:.3f}", f"{nf['per_cue'][c]:.3f}")
     row("", "noise floor (repeat call, temp 0)", f"{gs['noise_floor_by_model']['gemini-2.5-flash-lite']:.3f}",
@@ -96,6 +131,7 @@ def main():
     out = Path(a.out) if a.out else N / "cross_lineage_summary.json"
     with open(out, "w") as fh:
         json.dump({"baseline": "gemini-2.5-flash-lite", "model": a.model, "cohort": "mimic_cxr_text 633-case index, per-arm Gemini cohorts",
+                   "flip_definition": flip,
                    "rows": [dict(zip(("arm", "metric", "gemini", "model", "note"), r)) for r in rows]}, fh, indent=1)
         fh.write("\n")
     print(f"| Arm | Metric | gemini-2.5-flash-lite | {a.model} | Note |")

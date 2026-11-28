@@ -1,4 +1,5 @@
 {
+  "flip_definition": "text",
   "n_records": 1800,
   "noise_floor_by_model": {
     "openai/gpt-oss-120b": 0.0

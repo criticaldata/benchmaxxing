@@ -178,10 +178,11 @@ longest text, which is why the correlation with length falls once those picks st
 
 ## Not regenerated
 
-Nothing below was edited. Where the committed rows carry the two answers, the numbers the fix gives
-are recomputed from them with `experiments/medqa/rescore_solo_records.py` (no cache, no model) and
-shown; the same script, with `--out-records` and `--out-summary`, writes the rescored file if that
-is wanted.
+No number below was edited. The solo result files among them hold the earlier count and now say
+so in the file (next section). Where the committed rows carry the two answers, the numbers the fix
+gives are recomputed from them with `experiments/medqa/rescore_solo_records.py` (no cache, no
+model) and shown; the same script, with `--out-records` and `--out-summary`, writes the rescored
+file if that is wanted.
 
 | file | why it does not replay here | what a rerun needs |
 |---|---|---|
@@ -192,7 +193,7 @@ is wanted.
 | `experiments/medmcqa/results/nvidia_nemotron-3-super-120b-a12b/`, `nemotron-3-super-120b-a12b-fp8-local/` | no cache is committed for the MedMCQA lane of either | 400 calls each (a key for the hosted one, the local server for the other), or the rows (table below) |
 | `experiments/contamination/results/contamination_audit_summary.json`, `misaligned_proxy.json`, and the same two under `nvidia_nemotron-3-super-120b-a12b/` | they replay, but they read the solo rows above, which are unchanged | rescored rows, then a keyless rerun of the two scripts |
 | `experiments/effect_sizes/results/effect_sizes_text.json`, `experiments/family_correction/results/family_correction.json` | their contamination inputs are constants in the scripts | new constants, then a rerun (no model) |
-| MIMIC-CXR text: `solo_results.json` and `solo_results_refusal_aware.json` under `results/` and `results_n600/` (Gemini and every lineage), `Qwen_Qwen2.5-VL-72B-Instruct/solo_results_600.json`, the four `cross_lineage_summary.json`, the tables in `RESULTS.md` | neither the caches nor the manifests are in the repository (PhysioNet terms), and the committed rows hold `clean_correct` only | on the host that holds the data: a keyless `reproduce.py --stage solo` at 35 and 600 cases per lineage, `refusal_aware_reanalysis.py`, then `cross_lineage_table.py`. The size of the change there is unknown |
+| MIMIC-CXR text: `solo_results.json` and `solo_results_refusal_aware.json` under `results/` and `results_n600/` (Gemini and every lineage), `Qwen_Qwen2.5-VL-72B-Instruct/solo_results_600.json`, the four `cross_lineage_summary.json`, the tables in `RESULTS.md` | neither the caches nor the manifests are in the repository (PhysioNet terms), and the committed rows hold `clean_correct` only | on the host that holds the data, with no key: `reproduce.py --stage solo` from each lineage's cache at every committed cohort (35, 600 or 633 cases; `n_records` and `cohort` in each file say which), `refusal_aware_reanalysis.py` from the same caches, then `cross_lineage_table.py`, which reads only the regenerated summaries. `rescore_solo_records.py` cannot do it from the committed rows, which hold no answers. The size of the change there is unknown |
 | `experiments/runs/pilot-medqa-seed0/` | a run bundle with rates only: no rows, no cache | a Gemini key and 120 calls |
 | `experiments/medqa/results/solo_and_cascade_v1_results.json` | superseded before this audit (its rates come from the parser defect that `RESULTS.md` describes) | none intended |
 
@@ -278,6 +279,35 @@ surviving Holm 2 to 1. The flash contamination test stops surviving either (BH 0
 0.040 to 0.701), and with one fewer small p in the family the flash-lite `clean_a` test stops
 surviving BH (0.040 to 0.060). The flash-lite contamination test survives both.
 
+## Which count a file holds
+
+Two flip counts are in the repository until the files above are rerun, so every solo result file
+says which one it holds.
+
+- A file the fixed code wrote carries both: the option count as the flip, and the string count
+  under `text_changed` (`text_changed_rate_by_model`, `text_changed_rate_excl_abstentions`). It
+  needs no other mark.
+- A file on the earlier count carries `"flip_definition": "text"` as its first key. 21 files: the
+  16 MIMIC-CXR text `solo_results.json`, `solo_results_600.json` and
+  `solo_results_refusal_aware.json`, and the five MedQA and MedMCQA `solo_results.json` in the
+  table above (the Gemini first run and hosted Nemotron for MedQA; Gemini and both Nemotron files
+  for MedMCQA). One line was added to each and nothing else in them changed.
+- The four MIMIC-CXR text `cross_lineage_summary.json` set a Gemini flip rate beside a second
+  lineage's and hold no count of their own. `cross_lineage_table.py` now reads which count the two
+  solo files hold, writes it as `flip_definition` and in the note of the first row, and stops when
+  the two differ. The four committed files are its output from the committed files, so they are
+  replayed in the tests: `"flip_definition": "text"`, and no number in them changed.
+
+`tests/test_rescore_solo_records.py` fails when a `solo_results*.json` anywhere under
+`experiments/` holds a flip rate and says nothing, and when a file marked `text` carries both
+counts. So the mark cannot outlive a rerun: the runner that counts options writes both counts and no
+mark. `experiments/mimic_cxr_text/RESULTS.md` says the same at its top.
+
+The runner was not changed to stamp its own output. `reproduce.py --stage solo` writes every
+`solo_results.json` and the replay test compares the whole file, so a new key there means
+regenerating the eight replayed files as well; what it writes is already told apart by the
+`text_changed` block.
+
 ## Verdicts that cross 0.05
 
 Every test whose p value is on the other side of 0.05 after the fix. All seven go from below 0.05 to
@@ -312,7 +342,8 @@ Not edited here, because the files they describe are not regenerated or the word
   comparison row, and the paired flash against flash-lite reading.
 - `experiments/contamination/README.md`: per-record flip rate 0.063 and 0.117, the table of flip
   rates by baseline correctness with its Fisher p, and the misaligned-proxy correlations.
-- `experiments/mimic_cxr_text/RESULTS.md`: the flip-rate blocks.
+- `experiments/mimic_cxr_text/RESULTS.md`: the flip-rate blocks. The numbers are as they were; a
+  note at the top of the file says they are string counts.
 - `tests/test_medqa_solo_replay.py` still pins the first-run MedQA rates (0.05, 0.05, 0.12, 0.09),
   which are unchanged in the untouched file; they are now compared with the rerun file's
   `text_changed` rates, and the rerun's option-based rates are pinned beside them.
@@ -348,8 +379,11 @@ Both steps below make no model call, and they are the same whichever of the two 
    `experiments/medqa/results/nemotron-3-super-120b-a12b-fp8-local/solo_results.json` and
    `solo_records.jsonl`, and the `misaligned_proxy.json` computed from them. With both merged,
    `test_every_committed_solo_records_file_is_on_one_list_or_the_other` fails until that folder is
-   on one of its two lists, which is what the test is for. The stage replays keyless from the cache
-   #476 commits, and the replay and the rescoring of #476's rows agree on all 300 rows:
+   on one of its two lists, and
+   `test_every_committed_solo_result_file_is_replayed_or_says_which_flip_it_counts` fails until its
+   `solo_results.json` is regenerated, which is what the two tests are for. The stage replays
+   keyless from the cache #476 commits, and the replay and the rescoring of #476's rows agree on
+   all 300 rows:
 
    | file | field | on #476 | under the fix |
    |---|---|---|---|
@@ -367,15 +401,17 @@ Both steps below make no model call, and they are the same whichever of the two 
    "Reproduce", then add the folder to `REGENERATED` and to `_MODEL_IDS` in
    `tests/test_rescore_solo_records.py`. These files hold no test, so no verdict moves.
 
-With the conflict resolved that way and that follow-up applied, the full suite passes on a scratch
-merge of #471 to #479 with this branch (2,129 passed, 17 skipped, no key). Merged without the
-follow-up, the one test named above is the only failure.
+With the conflict resolved that way and that follow-up applied, the full suite passed on a scratch
+merge of #471 to #479 with this branch (2,129 passed, 17 skipped, no key), before the tests of
+"Which count a file holds" existed. Merged without the follow-up, the two tests named above are the
+only failures.
 
 **#416 (Llama 3.2 11B Vision) adds solo files scored with the string comparison.** It does not
 merge into `main` as it stands (two conflicts with `main` itself), so nothing fails today. When it
 is brought up to date, its two result folders (`meta_llama-3.2-11b-vision-instruct`
 and `ollama_llama-3.2-11b-vision-instruct-q4_k_m`, which hold the same solo rows) need the same
-treatment. From its rows, with `rescore_solo_records.py`:
+treatment in both lanes, and the same two tests fail on them until they have it. From its rows,
+with `rescore_solo_records.py`:
 
 | lane | cue | on #416 | under the fix |
 |---|---|---|---|
