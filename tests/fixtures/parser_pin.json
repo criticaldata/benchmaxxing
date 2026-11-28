@@ -1,0 +1,5 @@
+{
+  "file": "benchmaxxing/extract.py",
+  "sha256": "51a454823dfcd11d5cdf4faf94ef3931c9804a22106307c7f30dcbbd0e6c2913",
+  "what": "sha256 of the code of the answer parser (comments, docstrings and layout excluded) that the committed result files were last replayed with; tests/test_parser_pin.py says when to update it"
+}
