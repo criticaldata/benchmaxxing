@@ -1,0 +1,5 @@
+git rev-parse HEAD: e6d15072b27c4733e234ba353cd4f33da9ff3762
+git branch: exp/t1-3-chexpert-fresh-tiers
+benchmaxxing.__file__: /data/PROJECTS/SEBASTIAN/benchmaxxing/benchmaxxing/__init__.py
+total_new_api_calls_this_run: 210
+n_sha256_recorded: 35
