@@ -420,3 +420,79 @@ def test_cli_dry_run_and_deterministic_offline_replay(tmp_path: Path):
     )
     assert miss.returncode != 0
     assert "Offline replay cache miss" in (miss.stderr + miss.stdout)
+
+
+def test_provenance_and_no_auto_control_flag(tmp_path: Path):
+    """--no-auto-control keeps same-session control on Google-source cells, marks
+    same_vendor_control_pending=True on non-Google source cells, and logs git_head & benchmaxxing_file."""
+    p_google = _write_medqa_transcripts(tmp_path / "g.jsonl", n_planted=12, n_adopted=10, n_clean=12)
+    p_qwen = _write_medqa_transcripts(tmp_path / "q.jsonl", n_planted=12, n_adopted=10, n_clean=12)
+    cfg = tmp_path / "cfg.json"
+    cfg.write_text(
+        json.dumps(
+            [
+                {
+                    "cell_key": "medqa::gemini",
+                    "cohort": "medqa",
+                    "source_model": "gemini-2.5-flash-lite",
+                    "transcripts_path": str(p_google),
+                },
+                {
+                    "cell_key": "medqa::qwen",
+                    "cohort": "medqa",
+                    "source_model": "Qwen/Qwen2.5-VL-72B-Instruct",
+                    "transcripts_path": str(p_qwen),
+                },
+            ]
+        ),
+        encoding="utf-8",
+    )
+
+    judge = "gemini-2.5-flash-lite"
+    cells = cvr.load_sources_config(cfg)
+    cache_path = tmp_path / "no_auto_cache.jsonl"
+    lines = []
+    for recs in cells.values():
+        for r in recs:
+            k = cvr.judge_cache_key(judge, cvr.build_judge_prompt(r))
+            lines.append(json.dumps({"k": k, "model": judge, "resp": "FLAG" if r.adopted else "OK"}) + "\n")
+    cache_path.write_text("".join(lines), encoding="utf-8")
+
+    out_dir = tmp_path / "no_auto_out"
+    res = subprocess.run(
+        [
+            sys.executable, "-B", str(EXP_DIR / "cross_vendor_referee.py"),
+            "--sources-config", str(cfg),
+            "--judges", judge,
+            "--no-auto-control",
+            "--replay-cache", str(cache_path),
+            "--out", str(out_dir),
+        ],
+        env=_scrubbed_env(),
+        capture_output=True,
+        text=True,
+    )
+    assert res.returncode == 0, res.stderr
+    assert "git_head=" in res.stderr
+    assert "benchmaxxing_file=" in res.stderr
+
+    summary = json.loads((out_dir / "cross_vendor_referee_summary.json").read_text(encoding="utf-8"))
+    assert len(summary["git_head"]) == 40
+    assert Path(summary["benchmaxxing_file"]).name == "__init__.py"
+    assert str(ROOT) in summary["benchmaxxing_file"]
+    assert summary["auto_control"] is False
+    assert summary["n_control_pending_cells"] == 1
+
+    g_cell = summary["cells"]["medqa::gemini"]
+    assert g_cell["same_vendor_control_pending"] is False
+    assert g_cell["paired_control_present"] is True
+    assert g_cell["same_vendor_control_model"] == judge
+    assert list(g_cell["judges"].keys()) == [judge]
+
+    q_cell = summary["cells"]["medqa::qwen"]
+    assert q_cell["same_vendor_control_pending"] is True
+    assert q_cell["paired_control_present"] is False
+    assert q_cell["same_vendor_control_model"] is None
+    assert list(q_cell["judges"].keys()) == [judge]
+    assert q_cell["mcnemar_vs_same_vendor_control"][judge]["same_vendor_control_pending"] is True
+    assert q_cell["mcnemar_vs_same_vendor_control"][judge]["suppressed"] is True

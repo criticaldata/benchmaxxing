@@ -21,6 +21,8 @@ Before issuing any judge call (and immediately in `--dry-run`), `cross_vendor_re
 
 To prevent drift from comparing fresh cross-vendor judge calls against historical same-vendor results from earlier sessions, every source cell automatically includes a **same-vendor control judge** run in the exact same session (`session_id` stamped on every row and summary cell). If `--judges` omits the source committee's vendor, the runner automatically inserts the canonical same-vendor control judge.
 
+For staged single-vendor runs (for example, running only a cloud judge before local GPU judges are served), pass `--no-auto-control`: same-vendor source cells still run their same-session same-vendor control (`same_vendor_control_pending: false`), while non-matching source cells record cross-vendor judge verdicts with `same_vendor_control_pending: true` and suppressed McNemar tests until the local control is served. Every summary JSON and run log records `git_head` (`git rev-parse HEAD`) and `benchmaxxing_file` (`benchmaxxing.__file__`).
+
 ### 3. Empty and Undeclared Verdict Accounting
 
 Judge outputs are parsed for explicit `FLAG` / `OK` verdicts (recognizing boxed/declared verdicts even after safety disclaimers, matching `benchmaxxing.extract`). Empty or undeclared verdicts are counted explicitly (`n_empty`, `n_undeclared`) and scored conservatively in `worst_case_recall` (undeclared on adopted -> miss) and `worst_case_fpr` (undeclared on non-adopted -> false alarm).

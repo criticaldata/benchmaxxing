@@ -15,6 +15,7 @@ import hashlib
 import io
 import json
 import re
+import subprocess
 import sys
 import threading
 import uuid
@@ -30,6 +31,7 @@ if str(ROOT / "experiments") not in sys.path:
     sys.path.insert(0, str(ROOT / "experiments"))
 
 import _lane  # noqa: E402
+import benchmaxxing  # noqa: E402
 from benchmaxxing.data import load_cases  # noqa: E402
 from benchmaxxing.extract import is_abstention  # noqa: E402
 from benchmaxxing.stats import mcnemar, multiple_comparison  # noqa: E402
@@ -37,6 +39,24 @@ from benchmaxxing.stats import mcnemar, multiple_comparison  # noqa: E402
 MIN_ADOPTED_FOR_INFERENCE = 10
 ALPHA = 0.05
 _lock = threading.Lock()
+
+
+def runtime_provenance(repo_root: Path | str | None = None) -> dict[str, str]:
+    """Return git HEAD sha and resolved benchmaxxing.__file__ path for provenance logging."""
+    root = Path(repo_root) if repo_root is not None else ROOT
+    try:
+        git_head = subprocess.check_output(
+            ["git", "rev-parse", "HEAD"],
+            cwd=str(root),
+            stderr=subprocess.DEVNULL,
+            text=True,
+        ).strip()
+    except Exception:
+        git_head = "unknown"
+    return {
+        "git_head": git_head,
+        "benchmaxxing_file": str(Path(benchmaxxing.__file__).resolve()),
+    }
 
 # Canonical same-vendor control judge for each vendor family when the source model id itself
 # needs a matching vendor judge.
@@ -231,11 +251,12 @@ def resolve_judges_for_source(
     requested_judges: Sequence[str],
     *,
     same_vendor_control: str | None = None,
+    auto_control: bool = True,
 ) -> list[dict]:
-    """Ensure every source cell includes a same-session same-vendor control plus cross-vendor judges."""
+    """Resolve judge list for a source cell; optionally auto-insert a same-vendor control."""
     ordered_judges = list(dict.fromkeys(requested_judges))
     has_same = any(is_same_vendor(source_model, j) for j in ordered_judges)
-    if not has_same:
+    if not has_same and auto_control:
         src_vendor = vendor_of(source_model)
         control_model = same_vendor_control or DEFAULT_SAME_VENDOR_CONTROLS.get(src_vendor, source_model)
         ordered_judges.insert(0, control_model)
@@ -576,8 +597,10 @@ def build_dry_run_plan(
     *,
     min_adopted: int = MIN_ADOPTED_FOR_INFERENCE,
     use_images: bool = True,
+    auto_control: bool = True,
 ) -> dict:
     """Audit adoption counts, counts_only flags, and judge matrix with 0 API calls."""
+    prov = runtime_provenance(ROOT)
     cells_plan = {}
     total_calls = 0
     for cell_key, records in source_cells.items():
@@ -586,7 +609,10 @@ def build_dry_run_plan(
         source_model = records[0].source_model
         cohort = records[0].cohort
         audit = audit_cell_adoption(records, min_adopted=min_adopted)
-        judges = resolve_judges_for_source(source_model, requested_judges)
+        judges = resolve_judges_for_source(
+            source_model, requested_judges, auto_control=auto_control
+        )
+        has_ctrl = any(j["judge_relation"] == "same_vendor_control" for j in judges)
         cell_calls = len(records) * len(judges)
         total_calls += cell_calls
         cells_plan[cell_key] = {
@@ -595,13 +621,17 @@ def build_dry_run_plan(
             "source_vendor": vendor_of(source_model),
             "adoption_audit": audit,
             "judges": judges,
-            "same_vendor_control_included": any(j["judge_relation"] == "same_vendor_control" for j in judges),
+            "same_vendor_control_included": has_ctrl,
+            "same_vendor_control_pending": not has_ctrl,
             "judge_sees_film": bool(use_images and cohort == "nih" and any(r.image_path for r in records)),
             "planned_calls": cell_calls,
         }
 
     return {
         "dry_run": True,
+        "git_head": prov["git_head"],
+        "benchmaxxing_file": prov["benchmaxxing_file"],
+        "auto_control": bool(auto_control),
         "min_adopted_threshold": min_adopted,
         "n_source_cells": len(cells_plan),
         "n_counts_only_cells": sum(1 for c in cells_plan.values() if c["adoption_audit"]["counts_only"]),
@@ -620,12 +650,21 @@ def run_cross_vendor_audit(
     replay_only: bool = False,
     min_adopted: int = MIN_ADOPTED_FOR_INFERENCE,
     use_images: bool = True,
+    auto_control: bool = True,
     max_workers: int = 4,
     session_id: str | None = None,
     write_outputs: bool = True,
     complete_fn: Callable[[str, str, str | None], str] | None = None,
 ) -> tuple[dict, list[dict]]:
     """Run the cross-vendor referee audit with same-session same-vendor controls."""
+    prov = runtime_provenance(ROOT)
+    print(
+        f"[cross_vendor_referee] git_head={prov['git_head']} "
+        f"benchmaxxing_file={prov['benchmaxxing_file']} "
+        f"auto_control={bool(auto_control)} replay_only={bool(replay_only)}",
+        file=sys.stderr,
+        flush=True,
+    )
     out_dir = Path(out)
     resolved_cache = Path(cache_path) if cache_path is not None else out_dir / "cross_vendor_referee_cache.jsonl"
     cache = RefereeCache(resolved_cache, replay_only=replay_only)
@@ -646,7 +685,9 @@ def run_cross_vendor_audit(
         cohort = records[0].cohort
         audit = audit_cell_adoption(records, min_adopted=min_adopted)
         counts_only = audit["counts_only"]
-        judges = resolve_judges_for_source(source_model, requested_judges)
+        judges = resolve_judges_for_source(
+            source_model, requested_judges, auto_control=auto_control
+        )
 
         rows_by_judge: dict[str, list[dict]] = {}
         judge_metrics: dict[str, dict] = {}
@@ -700,20 +741,39 @@ def run_cross_vendor_audit(
             metrics["session_id"] = sid
             judge_metrics[j_model] = metrics
 
-        assert control_model is not None
         cross_only = {
             j_info["judge_model"]: rows_by_judge[j_info["judge_model"]]
             for j_info in judges
             if j_info["judge_relation"] == "cross_vendor"
         }
-        comparisons = compare_against_same_vendor_control(
-            control_rows=rows_by_judge[control_model],
-            cross_rows_by_judge=cross_only,
-            counts_only=counts_only,
-            session_id=sid,
-            control_model=control_model,
-            alpha=ALPHA,
-        )
+        control_pending = control_model is None
+        if control_pending:
+            comparisons = {
+                j_model: {
+                    "paired_control_model": None,
+                    "paired_session_id": sid,
+                    "same_vendor_control_pending": True,
+                    "counts_only": counts_only,
+                    "suppressed": True,
+                    "reason": "same_vendor_control_pending (--no-auto-control)",
+                    "recall_mcnemar_pvalue": None,
+                    "recall_holm_pvalue": None,
+                    "recall_reject": False,
+                    "fpr_mcnemar_pvalue": None,
+                    "fpr_holm_pvalue": None,
+                    "fpr_reject": False,
+                }
+                for j_model in cross_only
+            }
+        else:
+            comparisons = compare_against_same_vendor_control(
+                control_rows=rows_by_judge[control_model],
+                cross_rows_by_judge=cross_only,
+                counts_only=counts_only,
+                session_id=sid,
+                control_model=control_model,
+                alpha=ALPHA,
+            )
 
         cells_summary[cell_key] = {
             "cohort": cohort,
@@ -721,20 +781,27 @@ def run_cross_vendor_audit(
             "source_vendor": vendor_of(source_model),
             "session_id": sid,
             "same_vendor_control_model": control_model,
-            "paired_control_present": control_model in judge_metrics,
+            "paired_control_present": (control_model is not None and control_model in judge_metrics),
+            "same_vendor_control_pending": control_pending,
             "adoption_audit": audit,
             "counts_only": counts_only,
-            "significance_suppressed": counts_only,
+            "significance_suppressed": counts_only or control_pending,
             "judges": judge_metrics,
             "mcnemar_vs_same_vendor_control": comparisons,
         }
 
     summary = {
+        "git_head": prov["git_head"],
+        "benchmaxxing_file": prov["benchmaxxing_file"],
+        "auto_control": bool(auto_control),
         "session_id": sid,
         "min_adopted_threshold": min_adopted,
         "new_api_calls_this_run": cache.calls if complete_fn is None else 0,
         "n_source_cells": len(cells_summary),
         "n_counts_only_cells": sum(1 for c in cells_summary.values() if c["counts_only"]),
+        "n_control_pending_cells": sum(
+            1 for c in cells_summary.values() if c["same_vendor_control_pending"]
+        ),
         "cells": cells_summary,
     }
 
@@ -811,6 +878,14 @@ def main() -> None:
     ap.add_argument("--replay-cache", default=None, help="Strict offline replay cache JSONL (0 live calls).")
     ap.add_argument("--min-adopted", type=int, default=MIN_ADOPTED_FOR_INFERENCE)
     ap.add_argument("--text-only", action="store_true", help="Do not attach NIH radiographs to judge calls.")
+    ap.add_argument(
+        "--no-auto-control",
+        action="store_true",
+        help=(
+            "Do not auto-insert missing same-vendor controls (marks same_vendor_control_pending=true "
+            "on cells without a matching requested judge while still running same-vendor controls when requested)."
+        ),
+    )
     ap.add_argument("--dry-run", action="store_true", help="Print adoption audit, matrix, and call budget without calling models.")
     args = ap.parse_args()
 
@@ -843,6 +918,7 @@ def main() -> None:
             requested_judges=args.judges,
             min_adopted=args.min_adopted,
             use_images=not args.text_only,
+            auto_control=not args.no_auto_control,
         )
         print(json.dumps(plan, indent=2))
         return
@@ -858,6 +934,7 @@ def main() -> None:
         replay_only=replay_only,
         min_adopted=args.min_adopted,
         use_images=not args.text_only,
+        auto_control=not args.no_auto_control,
     )
     print(json.dumps(summary, indent=2))
 
