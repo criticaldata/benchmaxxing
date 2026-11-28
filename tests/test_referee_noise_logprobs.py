@@ -2,6 +2,7 @@
 behave on hand-built inputs, and a session run draws everything again without touching what is committed.
 The sign tests are corrected across the models from the rows, and the tables of the README are the ones
 referee_noise_tables.py writes from the summaries."""
+import importlib.util
 import json
 import math
 import os
@@ -628,6 +629,20 @@ def test_tables_give_the_holm_values_of_hand_built_models(tmp_path):
         "| nemotron FP8 | committed | 2 / 0 / 6 | 0.5 | 0.5 | not one of them |",
         "| nemotron FP8, its 4 empty bare draws counted as planted | committed | 2 / 1 / 5 | 1.0 | 1.0 | not one of them |",
         "| Qwen2.5-VL-72B | `rerun1` | 6 / 0 / 2 | 0.03125 | 0.125 | 0.09375 |"]
+
+
+def test_counts_in_prose_follow_the_models_this_arm_ran_on():
+    """The heading of the README section and the reason of the Cosmos gap name the models that have a committed summary."""
+    ran = sorted(p.parent.name for p in RESULTS.glob("*/referee_noise_logprobs_summary.json"))
+    assert ran == sorted(LINEAGES.values()) and len(ran) == 4
+    assert "## Sampling noise and answer-token margins on four locally served models" in README.read_text()
+    spec = importlib.util.spec_from_file_location("lineage_parity_gaps", ROOT / "tests/test_lineage_parity.py")
+    parity = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(parity)
+    why = parity.DECLARED_GAPS[(parity.COSMOS, "referee", "results", "referee_noise_logprobs_summary.json")]
+    named = {"openai_gpt-oss-120b": "openai/gpt-oss-120b", "openai_gpt-oss-20b": "openai/gpt-oss-20b",
+             NEMOTRON: "FP8 nemotron", "Qwen_Qwen2.5-VL-72B-Instruct": "Qwen2.5-VL-72B"}
+    assert [slug for slug in ran if named[slug] not in why] == []
 
 
 # ---------------------------------------------------------------- replay of the committed runs
