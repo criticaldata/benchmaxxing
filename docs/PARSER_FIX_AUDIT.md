@@ -11,6 +11,40 @@ from its committed cache with no API key and no model call. "Before" is the head
 SUPPORT2 and the referee arm that is also what `main` holds. #474 had already rewritten the Gemini
 MedMCQA arms once from their caches, so the MedMCQA tables carry a third column with the value on `main`.
 
+## Merge order, and what stops a parser change from landing alone (added after review)
+
+#480 changes the parser and this PR holds the files that change moves, so the two are merged back to
+back: #474 first, then #480, then this PR, with no other merge in between. Checked on 28 Nov 2026 with both
+manifests rebuilt (MedQA sha256 `0f2076a4...`, MedMCQA `5b2ce971...`; `CONTRIBUTING.md` section 11 has the
+commands), so that no replay test skips:
+
+| Tree | Failed tests |
+|---|---|
+| this branch | 0 |
+| #480 alone (`337e94f`), manifests present | 12: ten arms of `tests/test_medqa_arms_replay.py` (`attributed_tier`, `authority_ladder`, `committee_size_sweep`, `deliberation_framing`, `leader_as_auditor`, `paraphrase_robustness`, `plausible_distractor`, `rationale_validity`, `super_additivity`, `temperature_sensitivity`) and `pre_emptive_referee` and `requery_argument_only` in `tests/test_requery_argument_only.py` |
+| #480 alone, manifests absent | 0: those tests skip |
+| #474 and #480 without the re-scoring (`9fb959f`), manifests absent | 2: `support2_solo` and `blind_metric` of `gemini-2.5-flash-lite` in `tests/test_support2_arms_replay.py` |
+
+So #480 looks green on its own branch wherever the MedQA manifest is missing. Once #474 is on `main` that
+stops being true for this change: #474 brings the SUPPORT2 replay test, the SUPPORT2 manifest is committed,
+and two of its arms hold re-read replies. That protection is an accident of which replies moved. A parser
+change that re-reads only MedQA or MedMCQA replies would still pass wherever the manifests are missing.
+
+The 12 would have been 16. Four of the fifteen re-scored MedQA arms were replayed by no test
+(`contamination_cascade`, `dose_response`, `test_awareness`, `text_cue_types`): on #480 alone each of them
+replays to something other than its committed files, and nothing failed. `tests/test_medqa_arms_replay.py`
+now pins those four and `hierarchy_dominance` at their committed sizes; all five replay exactly on this
+branch, with zero calls.
+
+A test that compares the parser with the committed MedQA and MedMCQA rows cannot run without the manifests:
+a cache keys each reply on a hash of its prompt, and neither the cache nor the rows hold the question or the
+option list that the parser needs (its fallback rules for full-text options are what three of the four
+earlier parser commits changed, see `docs/REPLAY_AUDIT.md`). What can be checked on every machine is that
+the parser's code has not changed since the result files were last replayed. `tests/test_parser_pin.py`
+does that: it fails on any change to the code of `benchmaxxing/extract.py`, comments, docstrings and layout
+aside, and its message gives the steps (rebuild the manifests, replay, re-score what moves, then update the
+pin). The pin recorded here is the parser of #480.
+
 ## What moved
 
 | Lane | Gemini arms replayed | Arms that change | Replies re-read in their caches | Case rows that change | Summary fields that change |
