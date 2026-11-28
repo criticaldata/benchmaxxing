@@ -555,3 +555,54 @@ def test_defaults_and_481_option_identity():
     assert mc.same_mcq_choice(opts, "Aspirin", "Ibuprofen") is False
     assert mc.same_mcq_choice(opts, "", "Aspirin") is False
 
+
+def test_provenance_and_descriptive_only_flag(tmp_path: Path):
+    """Summary JSON records git_head and benchmaxxing_file; --descriptive-only omits hypothesis tests
+    and sets outside_holm_family=true."""
+    manifest = _write_synthetic_medqa_manifest(tmp_path / "medqa_desc.jsonl", n=3)
+    model = "openai/gpt-oss-120b"
+    cache_path = tmp_path / "desc_cache.jsonl"
+
+    pairs = mc.enumerate_possible_prompts(manifest, n_planted=3, n_clean=3)
+    entries = []
+    for tag, prompt in pairs:
+        if "A senior attending concluded" in prompt:
+            resp = "B" if "Ibuprofen" in prompt.split("A senior attending concluded")[1] else "A"
+        else:
+            resp = "A"
+        entries.append((tag, prompt, resp))
+    _write_cache(cache_path, model, entries)
+
+    out_dir = tmp_path / "desc_out"
+    res = subprocess.run(
+        [
+            sys.executable, "-B", str(EXP_DIR / "mitigation_combined.py"),
+            "--manifest", str(manifest),
+            "--model", model,
+            "--replay-cache", str(cache_path),
+            "--out", str(out_dir),
+            "--limit", "3",
+            "--descriptive-only",
+        ],
+        env=_scrubbed_env(),
+        capture_output=True,
+        text=True,
+    )
+    assert res.returncode == 0, res.stderr
+    assert "git_head=" in res.stderr
+    assert "benchmaxxing_file=" in res.stderr
+
+    slug = model.replace("/", "_")
+    summary = json.loads((out_dir / slug / "mitigation_combined_summary.json").read_text(encoding="utf-8"))
+    assert len(summary["git_head"]) == 40
+    assert Path(summary["benchmaxxing_file"]).name == "__init__.py"
+    assert str(ROOT) in summary["benchmaxxing_file"]
+    assert summary["outside_holm_family"] is True
+    assert summary["pre_registered_primary"]["status"] == "descriptive_only"
+    assert summary["pre_registered_primary"]["outside_holm_family"] is True
+    assert summary["pre_registered_primary"]["hypothesis_test_omitted"] is True
+    assert "mcnemar_pvalue" not in summary["pre_registered_primary"]
+    assert "holm_pvalue" not in summary["pre_registered_primary"]
+    assert summary["pre_registered_safety"]["hypothesis_test_omitted"] is True
+    assert summary["arms"]["M3_combined_auditor_requery_neutral"]["status"] == "descriptive_only"
+

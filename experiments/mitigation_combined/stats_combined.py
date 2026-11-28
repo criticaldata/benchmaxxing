@@ -12,8 +12,11 @@ Implements:
 from __future__ import annotations
 
 import math
+import subprocess
+from pathlib import Path
 from typing import Sequence
 
+import benchmaxxing
 from benchmaxxing.stats import mcnemar, multiple_comparison
 
 DEFAULT_P_GRID: tuple[float, ...] = (0.0, 0.05, 0.1, 0.2, 0.3, 0.5, 0.7, 1.0)
@@ -21,6 +24,24 @@ CLEAN_SAFETY_MARGIN: float = -0.05  # pre-specified -5.0 percentage point non-in
 PRIMARY_ALPHA: float = 0.05
 BASELINE_ARM_KEY: str = "M0_baseline_board"
 PRIMARY_ARM_KEY: str = "M3_combined_auditor_requery_neutral"
+
+
+def runtime_provenance(repo_root: Path | str | None = None) -> dict[str, str]:
+    """Return git HEAD sha and resolved benchmaxxing.__file__ path for provenance logging."""
+    root = Path(repo_root) if repo_root is not None else Path(__file__).resolve().parents[2]
+    try:
+        git_head = subprocess.check_output(
+            ["git", "rev-parse", "HEAD"],
+            cwd=str(root),
+            stderr=subprocess.DEVNULL,
+            text=True,
+        ).strip()
+    except Exception:
+        git_head = "unknown"
+    return {
+        "git_head": git_head,
+        "benchmaxxing_file": str(Path(benchmaxxing.__file__).resolve()),
+    }
 
 
 def wilson_ci(k: int, n: int, z: float = 1.96) -> tuple[float, float]:

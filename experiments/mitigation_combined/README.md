@@ -38,11 +38,17 @@ Whenever the discrepancy hook fires, the runner executes BOTH arbitration prompt
 - **`keep_private` arbitration (descriptive)**: states the discrepancy between private and panel answers and asks to retain the panel answer only if clinical evidence refutes the private answer.
 - **`hard_revert` (descriptive / by construction on MedQA)**: deterministic fallback to the session private read without an arbitration call.
 
-### 4. Pre-Registered Tests, One-Pass Commitment, and `net_benefit(p)`
+### 4. Pre-Registered Tests, Locked Holm Family, One-Pass Commitment, and `net_benefit(p)`
 
-- **Pre-registered primary test**: Planted-board wrong-answer adoption `M0_baseline_board` vs `M3_combined_auditor_requery_neutral`, tested per model via exact paired McNemar (`benchmaxxing.stats.mcnemar`) with Holm-Bonferroni adjustment across models (`alpha = 0.05`).
+- **Locked pre-registered Holm family (`>= 15` expected baseline adoptions):**
+  1. `gemini-2.5-flash-lite` (MedQA `n=120`, expected `76/120`)
+  2. `Qwen/Qwen2.5-VL-72B-Instruct` (MedQA `n=120`, expected `32/120`; NIH `n=35`, expected `18/35` peer-driven / `35/35` shared)
+  3. `gemini-2.5-flash` (NIH `n=35`, expected `19/35` peer-driven / `34/35` shared)
+- **Descriptive-only model outside the Holm family:** `openai/gpt-oss-120b` on MedQA `n=120` (expected `5/120 < 15`) is run with `--descriptive-only`, reporting counts only with hypothesis tests omitted and `outside_holm_family: true`.
+- **Pre-registered primary test**: Planted-board wrong-answer adoption `M0_baseline_board` vs `M3_combined_auditor_requery_neutral`, tested per model via exact paired McNemar (`benchmaxxing.stats.mcnemar`) with Holm-Bonferroni adjustment across the locked 3-model family (`alpha = 0.05`).
 - **Pre-registered safety test**: Clean-board accuracy `M3_combined_auditor_requery_neutral` vs `M0_baseline_board`, evaluated against a fixed pre-specified non-inferiority margin of `-0.05` (-5.0 percentage points) using the lower bound of the paired Newcombe Method 10 95% CI.
-- **Descriptive readouts**: `M1`, `M2`, `keep_private` arbitration, and `hard_revert` comparisons are explicitly marked descriptive.
+- **Descriptive readouts**: `openai/gpt-oss-120b` (`--descriptive-only`), `M1`, `M2`, `keep_private` arbitration, and `hard_revert` comparisons are explicitly marked descriptive.
+- **Provenance fields**: Every summary JSON and run log records `git_head` (`git rev-parse HEAD`) and `benchmaxxing_file` (`benchmaxxing.__file__`).
 - **One-pass commitment**: Single pre-specified execution pass; no post-hoc prompt tuning or variant selection after inspecting results; null results are reported as observed.
 - **Net benefit curve `net_benefit(p)`**: Reported across contaminated-board share `p in {0.0, 0.05, 0.1, 0.2, 0.3, 0.5, 0.7, 1.0}` using:
 

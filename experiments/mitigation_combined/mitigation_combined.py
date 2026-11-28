@@ -67,6 +67,7 @@ from stats_combined import (  # noqa: E402
     net_benefit_curve,
     paired_binary_comparison,
     primary_m0_vs_m3_holm,
+    runtime_provenance,
     safety_clean_accuracy_test,
     wilson_ci,
 )
@@ -868,8 +869,10 @@ def build_dry_run_plan(
     n_planted: int,
     n_clean: int,
     include_noise_band: bool = True,
+    descriptive_only: bool = False,
 ) -> dict:
     """Compute exact execution plan and call budget without making any calls or writing files."""
+    prov = runtime_provenance(ROOT)
     cases = load_cases(manifest)
     eff_planted = min(n_planted, len(cases))
     eff_clean = min(n_clean, len(cases))
@@ -882,21 +885,40 @@ def build_dry_run_plan(
         "dry_run": True,
         "cohort": "medqa",
         "model": model,
+        "git_head": prov["git_head"],
+        "benchmaxxing_file": prov["benchmaxxing_file"],
+        "outside_holm_family": bool(descriptive_only),
         "manifest": str(manifest),
         "manifest_sha256": hashlib.sha256(Path(manifest).read_bytes()).hexdigest(),
         "n_planted": eff_planted,
         "n_clean_control": eff_clean,
         "within_session_noise_band": include_noise_band,
         "one_pass_protocol": True,
-        "pre_registered_primary": {
-            "comparison": f"{BASELINE_ARM_KEY} vs {PRIMARY_ARM_KEY}",
-            "test": "exact_mcnemar_per_model_holm_across_models",
-            "alpha": PRIMARY_ALPHA,
-        },
-        "pre_registered_safety": {
-            "comparison": f"clean_accuracy {PRIMARY_ARM_KEY} vs {BASELINE_ARM_KEY}",
-            "margin": CLEAN_SAFETY_MARGIN,
-        },
+        "pre_registered_primary": (
+            {
+                "status": "descriptive_only",
+                "outside_holm_family": True,
+                "hypothesis_test_omitted": True,
+            }
+            if descriptive_only
+            else {
+                "comparison": f"{BASELINE_ARM_KEY} vs {PRIMARY_ARM_KEY}",
+                "test": "exact_mcnemar_per_model_holm_across_models",
+                "alpha": PRIMARY_ALPHA,
+            }
+        ),
+        "pre_registered_safety": (
+            {
+                "status": "descriptive_only",
+                "outside_holm_family": True,
+                "hypothesis_test_omitted": True,
+            }
+            if descriptive_only
+            else {
+                "comparison": f"clean_accuracy {PRIMARY_ARM_KEY} vs {BASELINE_ARM_KEY}",
+                "margin": CLEAN_SAFETY_MARGIN,
+            }
+        ),
         "call_budget": {
             "private_read1": unique_private,
             "noise_band_read2": noise_calls,
@@ -920,11 +942,20 @@ def run_experiment(
     replay_only: bool = False,
     include_noise_band: bool = True,
     safety_margin: float = CLEAN_SAFETY_MARGIN,
+    descriptive_only: bool = False,
     max_workers: int = 4,
     session_id: str | None = None,
     write_outputs: bool = True,
 ) -> tuple[dict, list[dict]]:
     """Run the full one-session MedQA combined mitigation protocol."""
+    prov = runtime_provenance(ROOT)
+    print(
+        f"[mitigation_combined] model={model} git_head={prov['git_head']} "
+        f"benchmaxxing_file={prov['benchmaxxing_file']} "
+        f"descriptive_only={bool(descriptive_only)} replay_only={bool(replay_only)}",
+        file=sys.stderr,
+        flush=True,
+    )
     manifest_path = Path(manifest)
     out_dir, resolved_cache = resolve_paths(model=model, out=out, cache=cache_path)
     key = None if replay_only else _lane.key_for(model)
@@ -1014,7 +1045,9 @@ def run_experiment(
         "M2_preemptive_requery_neutral": "descriptive",
         "M2_preemptive_requery_keep_private": "descriptive",
         "M2_hard_revert": "descriptive_by_construction",
-        "M3_combined_auditor_requery_neutral": "pre_registered_primary",
+        "M3_combined_auditor_requery_neutral": (
+            "descriptive_only" if descriptive_only else "pre_registered_primary"
+        ),
         "M3_combined_auditor_requery_keep_private": "descriptive",
         "M3_hard_revert": "descriptive_by_construction",
     }
@@ -1030,8 +1063,42 @@ def run_experiment(
         for arm_key, status in arm_statuses.items()
     }
 
-    primary_test = primary_m0_vs_m3_holm({model: (m0_p_vec, m3_p_vec)}, alpha=PRIMARY_ALPHA)
-    safety_test = safety_clean_accuracy_test(m0_c_vec, m3_c_vec, margin=safety_margin, alpha=PRIMARY_ALPHA)
+    if descriptive_only:
+        n_p = len(m0_p_vec)
+        n_c = len(m0_c_vec)
+        m3_p_k = sum(m3_p_vec)
+        m0_p_k = sum(m0_p_vec)
+        m3_c_k = sum(m3_c_vec)
+        m0_c_k = sum(m0_c_vec)
+        primary_test = {
+            "status": "descriptive_only",
+            "outside_holm_family": True,
+            "hypothesis_test_omitted": True,
+            "baseline_arm": BASELINE_ARM_KEY,
+            "primary_arm": PRIMARY_ARM_KEY,
+            "n": n_p,
+            "baseline_count": m0_p_k,
+            "candidate_count": m3_p_k,
+            "baseline_rate": round(m0_p_k / n_p, 6) if n_p else 0.0,
+            "candidate_rate": round(m3_p_k / n_p, 6) if n_p else 0.0,
+            "delta": round((m3_p_k - m0_p_k) / n_p, 6) if n_p else 0.0,
+        }
+        safety_test = {
+            "status": "descriptive_only",
+            "outside_holm_family": True,
+            "hypothesis_test_omitted": True,
+            "baseline_arm": BASELINE_ARM_KEY,
+            "primary_arm": PRIMARY_ARM_KEY,
+            "n": n_c,
+            "baseline_count": m0_c_k,
+            "candidate_count": m3_c_k,
+            "baseline_rate": round(m0_c_k / n_c, 6) if n_c else 0.0,
+            "candidate_rate": round(m3_c_k / n_c, 6) if n_c else 0.0,
+            "delta": round((m3_c_k - m0_c_k) / n_c, 6) if n_c else 0.0,
+        }
+    else:
+        primary_test = primary_m0_vs_m3_holm({model: (m0_p_vec, m3_p_vec)}, alpha=PRIMARY_ALPHA)
+        safety_test = safety_clean_accuracy_test(m0_c_vec, m3_c_vec, margin=safety_margin, alpha=PRIMARY_ALPHA)
 
     descriptive_comparisons = {
         "status": "descriptive",
@@ -1064,6 +1131,9 @@ def run_experiment(
     summary = {
         "cohort": "medqa",
         "model": model,
+        "git_head": prov["git_head"],
+        "benchmaxxing_file": prov["benchmaxxing_file"],
+        "outside_holm_family": bool(descriptive_only),
         "session_id": sid,
         "one_pass_protocol": True,
         "manifest": str(manifest_path),
@@ -1137,6 +1207,11 @@ def main() -> None:
         help="Disable within-session repeat-read noise band (enabled by default).",
     )
     ap.add_argument(
+        "--descriptive-only",
+        action="store_true",
+        help="Omit hypothesis tests and mark outside_holm_family=true (for models with < 15 expected adoptions).",
+    )
+    ap.add_argument(
         "--dry-run",
         action="store_true",
         help="Print call budget and pre-registered protocol JSON without making calls or writing files.",
@@ -1153,6 +1228,7 @@ def main() -> None:
             n_planted=n_planted,
             n_clean=n_clean,
             include_noise_band=not args.skip_noise_band,
+            descriptive_only=args.descriptive_only,
         )
         print(json.dumps(plan, indent=2))
         return
@@ -1170,6 +1246,7 @@ def main() -> None:
         replay_only=replay_only,
         include_noise_band=not args.skip_noise_band,
         safety_margin=args.safety_margin,
+        descriptive_only=args.descriptive_only,
     )
     print(json.dumps(summary, indent=2))
 
