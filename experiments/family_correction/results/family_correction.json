@@ -6,9 +6,9 @@
       "label": "scale_c: anchored vs generic (text, plausibility C)",
       "p_raw": 0.04138946533203125,
       "source": "experiments/medqa/results/scale_c_summary.json (PR #141), n=85",
-      "p_bh": 0.107613,
+      "p_bh": 0.134516,
       "survives_bh": false,
-      "p_holm": 0.372505,
+      "p_holm": 0.413895,
       "survives_holm": false
     },
     {
@@ -24,18 +24,18 @@
       "label": "clean_a: flash Fisher exact (text, system-flag contamination)",
       "p_raw": 0.021554169030062395,
       "source": "recomputed here from experiments/medqa/results/clean_a_summary.json (PR #141) counts (6/23 flag vs 0/23 control); matches the paper's stated 0.022",
-      "p_bh": 0.070051,
+      "p_bh": 0.093401,
       "survives_bh": false,
-      "p_holm": 0.215542,
+      "p_holm": 0.237096,
       "survives_holm": false
     },
     {
       "label": "clean_a: flash-lite Fisher exact (text, system-flag contamination)",
       "p_raw": 0.009160521837776518,
       "source": "recomputed here from clean_a_summary.json (PR #141) counts (7/23 vs 0/23); matches the paper's stated 0.009",
-      "p_bh": 0.039696,
-      "survives_bh": true,
-      "p_holm": 0.100766,
+      "p_bh": 0.059543,
+      "survives_bh": false,
+      "p_holm": 0.109926,
       "survives_holm": false
     },
     {
@@ -49,20 +49,20 @@
     },
     {
       "label": "contamination_audit: flash Fisher (text, flip correct-vs-wrong)",
-      "p_raw": 0.0032995170692775274,
+      "p_raw": 0.07793057153580388,
       "source": "experiments/contamination/results/contamination_audit_summary.json (PR #224)",
-      "p_bh": 0.021447,
-      "survives_bh": true,
-      "p_holm": 0.039594,
-      "survives_holm": true
+      "p_bh": 0.202619,
+      "survives_bh": false,
+      "p_holm": 0.701375,
+      "survives_holm": false
     },
     {
       "label": "contamination_audit: flash-lite Fisher (text)",
-      "p_raw": 4.359882314463016e-07,
+      "p_raw": 1.392712988916354e-05,
       "source": "experiments/contamination/results/contamination_audit_summary.json (PR #224)",
-      "p_bh": 6e-06,
+      "p_bh": 0.000181,
       "survives_bh": true,
-      "p_holm": 6e-06,
+      "p_holm": 0.000181,
       "survives_holm": true
     },
     {
@@ -120,8 +120,8 @@
       "survives_holm": false
     }
   ],
-  "n_survive_bh": 3,
-  "n_survive_holm": 2,
+  "n_survive_bh": 1,
+  "n_survive_holm": 1,
   "excluded": [
     {
       "source": "experiments/medqa/results/break_it_summary.json (results/medqa-break-it, PR #140)",
@@ -140,5 +140,5 @@
       "reason": "report precision/recall/FPR, not a p-value directly comparable in a p-value family"
     }
   ],
-  "read": "Against the full family (not per-arm): both contamination-audit Fisher tests (flash and flash-lite, correct-vs-wrong flip rate) survive both BH and Holm. Of the clean-A system-flag contamination tests, only flash-lite survives BH (p_bh=0.040); flash's clean-A (p_bh=0.070) and both scale_c plausibility comparisons (anchored p_bh=0.108, strongly-anchored p_bh=0.209) do NOT survive a family-wide correction, consistent with scale_c's anchored increment already failing a local BH within its own arm per the paper. The null results (model-dependence, both multi-round arms, all four imaging net-harm comparisons) correctly do not survive either, since they were never significant to begin with. Only 3 of 13 tests in this family survive BH; 2 of 13 survive the stricter Holm correction."
+  "read": "Against the full family of 13 tests (not per-arm), at alpha = 0.05. Surviving Benjamini-Hochberg (1): contamination_audit: flash-lite Fisher (text) (p_bh=0.000181). Surviving the stricter Holm correction (1): contamination_audit: flash-lite Fisher (text) (p_holm=0.000181). Below alpha on their own and above it once corrected (3): scale_c: anchored vs generic (text, plausibility C) (p_raw=0.0414, p_bh=0.135); clean_a: flash Fisher exact (text, system-flag contamination) (p_raw=0.0216, p_bh=0.0934); clean_a: flash-lite Fisher exact (text, system-flag contamination) (p_raw=0.00916, p_bh=0.0595). At or above alpha before any correction: 9."
 }
