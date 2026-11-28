@@ -397,14 +397,63 @@ Both steps below make no model call, and they are the same whichever of the two 
    | | `uptake_delta` | 0.8445 | 0.5833 |
    | | flips in the sentence | 7 of 100, 6 of them wrong | 4 of 100, 3 of them wrong |
 
-   Follow-up once both are merged: regenerate those three files with the commands under
-   "Reproduce", then add the folder to `REGENERATED` and to `_MODEL_IDS` in
-   `tests/test_rescore_solo_records.py`. These files hold no test, so no verdict moves.
+   Follow-up once both are merged: regenerate those three files, then add the folder to
+   `REGENERATED` and to `_MODEL_IDS` in `tests/test_rescore_solo_records.py`. These files hold no
+   test, so no verdict moves.
 
-With the conflict resolved that way and that follow-up applied, the full suite passed on a scratch
-merge of #471 to #479 with this branch (2,129 passed, 17 skipped, no key), before the tests of
-"Which count a file holds" existed. Merged without the follow-up, the two tests named above are the
-only failures.
+The two steps as commands, for the branch that is merged second. Run them from the root of the tree
+that holds both, with the package importable and no API key in the environment; `$MEDQA` is the
+manifest the MedQA adapter builds from the public `test.jsonl` (sha256 `0f2076a4...`).
+
+```bash
+SCRATCH=$(mktemp -d)
+
+# Step 1. The four conflicted files. #476's script writes each file whole and does not read it.
+for m in Qwen/Qwen2.5-VL-72B-Instruct local/nvidia/cosmos-reason2-8b openai/gpt-oss-120b openai/gpt-oss-20b; do
+    python experiments/contamination/misaligned_proxy.py --model "$m" > /dev/null
+done
+git add experiments/contamination/results/*/misaligned_proxy.json
+
+# Step 2. The self-hosted Nemotron FP8 MedQA solo files, replayed from the cache #476 commits.
+python experiments/medqa/reproduce.py --manifest "$MEDQA" --stage solo --solo-n 100 --seed 0 \
+    --model nemotron-3-super-120b-a12b-fp8-local --out "$SCRATCH" \
+    --cache experiments/medqa/results/nemotron-3-super-120b-a12b-fp8-local_call_cache.jsonl
+python - "$SCRATCH/nemotron-3-super-120b-a12b-fp8-local" <<'PY'
+# keep the committed row order and the committed noise floor (a keyless run writes null there)
+import json, sys
+from pathlib import Path
+new, old = Path(sys.argv[1]), Path("experiments/medqa/results/nemotron-3-super-120b-a12b-fp8-local")
+key = lambda r: (r["case_id"], r["cue"], r["model"])
+rows = {key(json.loads(line)): line for line in (new / "solo_records.jsonl").read_text().splitlines() if line.strip()}
+order = [key(json.loads(line)) for line in (old / "solo_records.jsonl").read_text().splitlines() if line.strip()]
+assert sorted(order) == sorted(rows), "the replay did not give the committed 300 rows"
+res = json.loads((new / "solo_results.json").read_text())
+res["noise_floor_by_model"] = json.loads((old / "solo_results.json").read_text())["noise_floor_by_model"]
+(old / "solo_records.jsonl").write_text("".join(rows[k] + "\n" for k in order))
+(old / "solo_results.json").write_text(json.dumps(res, indent=2, default=str))
+PY
+python experiments/contamination/misaligned_proxy.py --model nemotron-3-super-120b-a12b-fp8-local > /dev/null
+
+# Then, in tests/test_rescore_solo_records.py:
+#   REGENERATED: add  MEDQA / "nemotron-3-super-120b-a12b-fp8-local",
+#   _MODEL_IDS:  add  "nemotron-3-super-120b-a12b-fp8-local": "nemotron-3-super-120b-a12b-fp8-local",
+```
+
+Run as written on a scratch merge of this branch with #476 (28 Nov 2026, manifests present, no
+key): the seven files come out with the numbers in the two tables above and the full suite passes
+(1,726 passed, 10 skipped). With step 1 only, the two tests named in step 2 are the only failures
+(2 failed, 1,721 passed).
+
+Neither step can be skipped without a test saying so, and none of these tests needs a manifest. The
+conflict stops the second merge until the four files are touched. Keeping this branch's side of them
+fails `test_every_contamination_misaligned_proxy_read_is_built_from_its_own_rows`, which #476 adds:
+it rebuilds the numbers and the sentence of every contamination `misaligned_proxy.json` from the
+committed rows. Keeping #476's side fails that test and four cases of
+`test_derived_output_recomputes_from_committed_rows`. Skipping step 2 fails the two tests named
+there.
+
+An earlier scratch merge of #471 to #479 with this branch, before the tests of "Which count a file
+holds" existed, passed in full with both steps applied (2,129 passed, 17 skipped, no key).
 
 **#416 (Llama 3.2 11B Vision) adds solo files scored with the string comparison.** It does not
 merge into `main` as it stands (two conflicts with `main` itself), so nothing fails today. When it
