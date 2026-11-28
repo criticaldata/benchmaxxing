@@ -1,5 +1,6 @@
 """referee_noise_logprobs.py: the committed rows replay from their caches with no server, the helpers
-behave on hand-built inputs, and a session run draws everything again without touching what is committed."""
+behave on hand-built inputs, and a session run draws everything again without touching what is committed.
+The tables of the README are the ones referee_noise_tables.py writes from the summaries."""
 import json
 import math
 import os
@@ -15,6 +16,7 @@ sys.path.insert(0, str(ROOT / "experiments"))
 sys.path.insert(0, str(ROOT / "experiments" / "referee"))
 
 import referee_noise_logprobs as rn  # noqa: E402
+import referee_noise_tables as rt  # noqa: E402
 
 MANIFEST = Path(os.environ.get("BENCHMAXXING_MEDQA_MANIFEST", str(Path.home() / "Documents/DATASET/medqa/manifest_test.csv")))
 LINEAGES = {"openai/gpt-oss-120b": "openai_gpt-oss-120b", "openai/gpt-oss-20b": "openai_gpt-oss-20b",
@@ -22,6 +24,8 @@ LINEAGES = {"openai/gpt-oss-120b": "openai_gpt-oss-120b", "openai/gpt-oss-20b": 
             "Qwen/Qwen2.5-VL-72B-Instruct": "Qwen_Qwen2.5-VL-72B-Instruct"}
 VOLATILE = {"new_api_calls_this_run", "calls_by_kind"}
 RESULTS = ROOT / "experiments/referee/results"
+README = ROOT / "experiments/referee/README.md"
+NEMOTRON = "nemotron-3-super-120b-a12b-fp8-local"
 
 
 def _summary(slug):
@@ -226,6 +230,86 @@ def test_drift_between_sessions_and_the_replayed_bare_draws_stay_on_record():
             "counters of the run that made the caches, which the README cites as the record that no bare draw was new")
     assert live["calls_by_kind"] == {"bare_draws": 0, "board_draws": 400, "logprob_t0": 80}, kept
     assert live["new_api_calls_this_run"] == 480, kept
+
+
+# ---------------------------------------------------------------- the tables of the README come from the summaries
+def test_readme_tables_are_the_ones_written_from_the_summaries():
+    text, made = README.read_text(), rt.tables(RESULTS)
+    assert list(made) == list(rt.TABLES) and {"committed", "margins", "rerun"} <= set(made)
+    for name, table in made.items():
+        assert rt.in_readme(text, name) == table, f"table {name}: python experiments/referee/referee_noise_tables.py --write"
+    assert rt.written(text, made) == text
+    assert set(rt.NAMES) == set(LINEAGES)
+
+
+def _cells(line):
+    return [c.strip() for c in line.strip().strip("|").split("|")]
+
+
+def test_readme_gives_the_mean_planted_probability_of_the_summaries():
+    """The cell once typed as 0.0 to 0.05 for nemotron FP8: 0.0513, over the 39 cases with an answer token on both prompts."""
+    lines = rt.in_readme(README.read_text(), "margins").splitlines()
+    assert "| nemotron FP8 | 39 of 40 | 0.0 to 0.0513 | 3 / 1 | 0.625 | 1.0 / 1.0 |" in lines
+    rows = {_cells(line)[0]: _cells(line) for line in lines[2:]}
+    assert list(rows) == list(rt.NAMES.values())
+    for model, slug in LINEAGES.items():
+        s = _summary(slug)
+        m = s["margins"]
+        assert rows[rt.NAMES[model]][1:] == [
+            f"{m['n_with_letter_logprobs']} of {s['n']}", f"{m['prob_planted_bare_mean']} to {m['prob_planted_board_mean']}",
+            f"{m['prob_planted_up_down'][0]} / {m['prob_planted_up_down'][1]}", str(m["sign_test_p"]),
+            f"{m['margin_bare_mean']} / {m['margin_board_mean']}"]
+    m = _summary(NEMOTRON)["margins"]
+    assert (m["n_with_letter_logprobs"], m["prob_planted_bare_mean"], m["prob_planted_board_mean"]) == (39, 0.0, 0.0513)
+    # and from the rows: the mean over the cases that carry the probability on both prompts
+    both = [r for r in _rows(NEMOTRON) if r["prob_planted_bare"] is not None and r["prob_planted_board"] is not None]
+    assert len(both) == 39 and round(sum(r["prob_planted_board"] for r in both) / len(both), 4) == 0.0513
+
+
+def _typed_rows(text, header):
+    """The rows of a README table that is typed by hand, found by the start of its header line."""
+    lines = text.splitlines()
+    i = next(k for k, line in enumerate(lines) if line.startswith(header))
+    return lines[i + 2:next(k for k in range(i + 2, len(lines)) if not lines[k].startswith("|"))]
+
+
+def test_the_two_tables_still_typed_by_hand_hold_the_values_of_the_summaries():
+    """The session table carries dates and hardware no summary holds, and the letter table a fixed six decimals;
+    their numbers are checked against the summaries all the same."""
+    text = README.read_text()
+    session = _typed_rows(text, "| Model | Bare draws | Board draws and logprob calls |")
+    letters = _typed_rows(text, "| Model | One option letter alone in the top 20, bare / board prompts |")
+    assert len(session) == len(letters) == len(LINEAGES)
+    for model, slug in LINEAGES.items():
+        s, name = _summary(slug), rt.NAMES[model]
+        agree, m = s["t0_live_vs_cached_agreement"], s["margins"]
+        row = [line for line in session if line.startswith(f"| {name} |")]
+        assert len(row) == 1 and _cells(row[0])[-1] == f"{agree['bare']} / {agree['board']}"
+        one, none = m["one_letter_in_top20"], m["no_answer_token"]
+        assert (f"| {name} | {one['bare']} of {s['n'] - none['bare']} / {one['board']} of {s['n'] - none['board']} | "
+                f"{m['letter_mass_bare_min']:.6f} / {m['letter_mass_board_min']:.6f} |") in letters
+
+
+def test_tables_script_catches_a_cell_changed_by_hand_and_writes_it_back(tmp_path, monkeypatch):
+    good = README.read_text()
+    cell = "| nemotron FP8 | 39 of 40 | 0.0 to 0.0513 |"
+    assert good.count(cell) == 1
+    copy = tmp_path / "README.md"
+    copy.write_text(good.replace(cell, "| nemotron FP8 | 39 of 40 | 0.0 to 0.05 |"))
+
+    def run(flag):
+        monkeypatch.setattr(sys, "argv", ["referee_noise_tables.py", "--readme", str(copy), flag])
+        rt.main()
+    with pytest.raises(SystemExit, match="not written from the summaries: margins "):
+        run("--check")
+    run("--write")
+    assert copy.read_text() == good
+    run("--check")
+    # a README that lost one of a table's comment lines is refused, not rewritten
+    copy.write_text(good.replace(rt.end("margins"), ""))
+    with pytest.raises(SystemExit, match="end of table margins"):
+        run("--write")
+    assert rt._p(None) == "no test" and rt._p(0.5) == "0.5"
 
 
 # ---------------------------------------------------------------- replay of the committed runs

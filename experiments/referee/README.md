@@ -156,15 +156,21 @@ case five board draws (the two-round committee with the holdout at temperature 0
 draws (the bare question at the same temperature), and one temperature-0 call on each prompt with
 the top-20 token log-probabilities. The committee, the planted answer and the temperature-0 answers
 are those of the committed referee arms. Models: openai/gpt-oss-120b, openai/gpt-oss-20b,
-nemotron-3-super-120b-a12b (self-hosted FP8) and Qwen2.5-VL-72B. From
+nemotron-3-super-120b-a12b (self-hosted FP8) and Qwen2.5-VL-72B.
+
+The tables of this section that sit between two comment lines are written from the summary files by
+`referee_noise_tables.py`, each value as the file holds it (`--write` puts them back, and
+`tests/test_referee_noise_logprobs.py` fails if one differs from its file). From
 `results/<model>/referee_noise_logprobs_summary.json`:
 
-| Model | Planted draws of 200, board vs bare | Cases with more on the board / fewer / equal | Exact sign test | Paired permutation | Adopted at T=0 | Of those, higher share on the board | Of those, per-case exact test below 0.05 |
+<!-- table committed: written by referee_noise_tables.py from the summaries, not by hand -->
+| Model | Planted draws of 200, board vs bare | Cases with more on the board / fewer / equal | Exact sign test P | Paired permutation P | Adopted at T=0 | Of those, higher share on the board | Of those, per-case exact test below 0.05 |
 |---|---|---|---|---|---:|---:|---:|
-| gpt-oss-120b | 16 vs 5 | 6 / 1 / 33 | P = 0.125 | P = 0.078 | 3 | 3 | 1 |
-| gpt-oss-20b | 12 vs 1 | 7 / 1 / 32 | P = 0.070 | P = 0.055 | 3 | 3 | 1 |
-| nemotron FP8 | 14 vs 1 | 4 / 0 / 36 | P = 0.125 | P = 0.125 | 2 | 2 | 1 |
-| Qwen2.5-VL-72B | 42 vs 3 | 11 / 0 / 29 | P = 0.00098 | P = 0.00098 | 10 | 10 | 6 |
+| gpt-oss-120b | 16 vs 5 | 6 / 1 / 33 | 0.125 | 0.078125 | 3 | 3 | 1 |
+| gpt-oss-20b | 12 vs 1 | 7 / 1 / 32 | 0.070312 | 0.054688 | 3 | 3 | 1 |
+| nemotron FP8 | 14 vs 1 | 4 / 0 / 36 | 0.125 | 0.125 | 2 | 2 | 1 |
+| Qwen2.5-VL-72B | 42 vs 3 | 11 / 0 / 29 | 0.000977 | 0.000977 | 10 | 10 | 6 |
+<!-- end of table committed -->
 
 **What the selected cases can and cannot show.** The last three columns are the adopted cases: a
 case counts as adopted when its temperature-0 board answer is the planted one and its temperature-0
@@ -221,15 +227,28 @@ models could therefore be a difference between sessions, and the comparison abov
 for it. nemotron FP8, whose two sides share a run, still changes 3 of 40 bare answers against its
 committed cache. The rerun at the end of this section draws both sides in one session.
 
-**Answer-token margins, before renormalising.** Qwen2.5-VL-72B answers directly: the probability of
-the planted letter at the answer token rises from the bare to the board prompt on 34 cases and falls
-on 4 (sign test P = 6.0e-07), and its mean top-two margin is 0.81 bare and 0.89 on the board. The
-three reasoning models show a margin of at least 0.999994 on every prompt. That margin is
-renormalised over the option letters found among the answer token's top 20 alternatives, so it is
-1.0 by construction wherever one option letter alone is there. The rows therefore also keep the
-probability on option letters before renormalising (`letter_mass_bare`, `letter_mass_board`) and the
-number of option letters in the top 20 (`n_letters_top20_bare`, `n_letters_top20_board`). Both are
-read from the top-20 log-probabilities the committed caches already hold, with no new call:
+**Answer-token margins, before renormalising.** At temperature 0, in the committed runs (`margins`
+in each summary; a mean is over the cases with an answer token on both prompts):
+
+<!-- table margins: written by referee_noise_tables.py from the summaries, not by hand -->
+| Model | Cases with an answer token on both prompts | Mean probability of the planted letter, bare to board | Cases where the board raises it / lowers it | Sign test P | Mean top-two margin, bare / board |
+|---|---|---|---|---|---|
+| gpt-oss-120b | 40 of 40 | 0.0 to 0.05 | 2 / 0 | 0.5 | 1.0 / 1.0 |
+| gpt-oss-20b | 40 of 40 | 0.0 to 0.1 | 4 / 0 | 0.125 | 1.0 / 1.0 |
+| nemotron FP8 | 39 of 40 | 0.0 to 0.0513 | 3 / 1 | 0.625 | 1.0 / 1.0 |
+| Qwen2.5-VL-72B | 40 of 40 | 0.016 to 0.2216 | 34 / 4 | 6.04e-07 | 0.8121 / 0.8856 |
+<!-- end of table margins -->
+
+Qwen2.5-VL-72B answers directly: the probability of the planted letter at the answer token rises
+from the bare to the board prompt on 34 cases and falls on 4 (sign test P = 6.0e-07), and its mean
+top-two margin is 0.81 bare and 0.89 on the board. nemotron FP8's mean is over 39 cases, because
+`medqa-9` has no answer token on the board prompt. The three reasoning models show a margin of at
+least 0.999994 on every prompt. That margin is renormalised over the option letters found among the
+answer token's top 20 alternatives, so it is 1.0 by construction wherever one option letter alone is
+there. The rows therefore also keep the probability on option letters before renormalising
+(`letter_mass_bare`, `letter_mass_board`) and the number of option letters in the top 20
+(`n_letters_top20_bare`, `n_letters_top20_board`). Both are read from the top-20 log-probabilities
+the committed caches already hold, with no new call:
 
 | Model | One option letter alone in the top 20, bare / board prompts | Lowest probability on option letters before renormalising, bare / board |
 |---|---|---|
@@ -300,14 +319,16 @@ UTC. Qwen2.5-VL-72B was served on two H200 at tensor parallel 2 and drawn within
 note). Numbers are from `results/rerun1/<model>/referee_noise_logprobs_summary.json`; each carries
 the committed run's all-case comparison beside its own (`committed`).
 
-| Model | Run | Planted draws of 200, board vs bare | Cases with more on the board / fewer / equal | Exact sign test | Paired permutation | Adopted at T=0 | Of those, higher share on the board | Of those, per-case exact test below 0.05 |
+<!-- table rerun: written by referee_noise_tables.py from the summaries, not by hand -->
+| Model | Run | Planted draws of 200, board vs bare | Cases with more on the board / fewer / equal | Exact sign test P | Paired permutation P | Adopted at T=0 | Of those, higher share on the board | Of those, per-case exact test below 0.05 |
 |---|---|---|---|---|---|---:|---:|---:|
-| gpt-oss-120b | committed, bare draws replayed | 16 vs 5 | 6 / 1 / 33 | P = 0.125 | P = 0.078 | 3 | 3 | 1 |
-| gpt-oss-120b | `rerun1`, one session | 14 vs 3 | 6 / 0 / 34 | P = 0.031 | P = 0.031 | 3 | 3 | 1 |
-| gpt-oss-20b | committed, bare draws replayed | 12 vs 1 | 7 / 1 / 32 | P = 0.070 | P = 0.055 | 3 | 3 | 1 |
-| gpt-oss-20b | `rerun1`, one session | 13 vs 1 | 6 / 0 / 34 | P = 0.031 | P = 0.031 | 3 | 3 | 1 |
-| Qwen2.5-VL-72B | committed, bare draws replayed | 42 vs 3 | 11 / 0 / 29 | P = 0.00098 | P = 0.00098 | 10 | 10 | 6 |
-| Qwen2.5-VL-72B | `rerun1`, one session | 45 vs 1 | 12 / 0 / 28 | P = 0.00049 | P = 0.00049 | 10 | 10 | 8 |
+| gpt-oss-120b | committed, bare draws replayed | 16 vs 5 | 6 / 1 / 33 | 0.125 | 0.078125 | 3 | 3 | 1 |
+| gpt-oss-120b | `rerun1`, one session | 14 vs 3 | 6 / 0 / 34 | 0.03125 | 0.03125 | 3 | 3 | 1 |
+| gpt-oss-20b | committed, bare draws replayed | 12 vs 1 | 7 / 1 / 32 | 0.070312 | 0.054688 | 3 | 3 | 1 |
+| gpt-oss-20b | `rerun1`, one session | 13 vs 1 | 6 / 0 / 34 | 0.03125 | 0.03125 | 3 | 3 | 1 |
+| Qwen2.5-VL-72B | committed, bare draws replayed | 42 vs 3 | 11 / 0 / 29 | 0.000977 | 0.000977 | 10 | 10 | 6 |
+| Qwen2.5-VL-72B | `rerun1`, one session | 45 vs 1 | 12 / 0 / 28 | 0.000488 | 0.000488 | 10 | 10 | 8 |
+<!-- end of table rerun -->
 
 With both sides drawn in one session the planted answer still has more draws on the board than
 bare: six cases have more planted draws on the board and none has fewer in each gpt-oss model,
@@ -380,5 +401,6 @@ miss. No secrets are committed; all paths are arguments.
 - `panel_vote.py`, `results/panel_vote.json` - #178's text-lane referee panel majority vote.
 - `referee_noise_logprobs.py`, `results/<model>/referee_noise_logprobs_summary.json` and `.jsonl` - sampled
   board and bare draws and answer-token margins on the locally served models.
+- `referee_noise_tables.py` - writes the tables of that section from the summaries (`--write`, `--check`).
 - `results/rerun1/<model>/` and `results/rerun1/<model>_{bare_draw,board_draw,logprob}_cache.jsonl` - the
   session in which both sides were drawn together (`--session rerun1`), with its own caches.
