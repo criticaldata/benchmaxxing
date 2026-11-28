@@ -266,6 +266,7 @@ def test_the_mimic_text_reanalysis_counts_options_and_keeps_the_text_count(tmp_p
 REGENERATED = [
     MEDQA / "Qwen_Qwen2.5-VL-72B-Instruct", MEDQA / "local_nvidia_cosmos-reason2-8b",
     MEDQA / "openai_gpt-oss-120b", MEDQA / "openai_gpt-oss-20b",
+    MEDQA / "nemotron-3-super-120b-a12b-fp8-local",
     MEDMCQA / "Qwen_Qwen2.5-VL-72B-Instruct", MEDMCQA / "local_nvidia_cosmos-reason2-8b",
     MEDMCQA / "openai_gpt-oss-120b", MEDMCQA / "openai_gpt-oss-20b",
 ]
@@ -358,6 +359,7 @@ _MODEL_IDS = {
     "local_nvidia_cosmos-reason2-8b": "local/nvidia/cosmos-reason2-8b",
     "openai_gpt-oss-120b": "openai/gpt-oss-120b",
     "openai_gpt-oss-20b": "openai/gpt-oss-20b",
+    "nemotron-3-super-120b-a12b-fp8-local": "nemotron-3-super-120b-a12b-fp8-local",
 }
 
 
