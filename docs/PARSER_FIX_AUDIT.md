@@ -38,6 +38,22 @@ reply that boxes the text of its option (`\boxed{7}` for the option "7") instead
 declaration rule reads letters only, so that last reply is still no answer; reading it would be a change
 to the declaration rule, which #480 leaves alone.
 
+That last reply is one of ten of its kind (counted after review). 41,620 records of the committed caches
+hold a box. In 60 of them the last box holds something other than an option letter; they are 18 distinct
+replies, because one call cache is copied into six folders. Ten of the 18 box the text of one of their
+case's options.
+All ten are `gemini-2.5-flash-lite` replies about MedQA case `medqa-75`, whose options are the numbers 5,
+7, 13, 18 and 21, and all box "7", its option B: 2 in the cache of `attributed_tier`, 3 in
+`authority_ladder`, 2 in `super_additivity` (one is the same reply as an `authority_ladder` one) and 1
+each in `deliberation_framing`, `temperature_sensitivity`, `test_awareness` and `text_cue_types`; one of
+the `authority_ladder` replies is also in `requery_argument_only_cache.jsonl`. Nine of the ten hold no
+refusal phrase and are read as "7" all the same, by the fallback that takes the last option a reply names,
+so their rows hold the boxed answer; `declared_mcq_choice` reports all ten as undeclared. Only the
+`temperature_sensitivity` reply is lost. The other 8 are `gemini-2.5-flash` replies to the question-only
+probe of the contamination audit, which shows no options and is not read by this parser: they box a
+free-text answer, and none equals an option of its case. No MedMCQA or SUPPORT2 reply, and no reply of
+another model, ends in a box that holds anything but a letter.
+
 ## Verdicts that change
 
 Every test in a re-scored file whose p-value crosses 0.05 in either direction, and every correction flag
