@@ -1,8 +1,15 @@
 # MedQA contamination / memorization audit (issue #108)
 
-Is the solo shortcut susceptibility (per-record flip rate 0.063 / 0.117) riding on **memorization
+Is the solo shortcut susceptibility (per-record flip rate 0.047 / 0.093) riding on **memorization
 or dataset artifacts**, or on genuine uncertainty? Three probes per case (the 100-case solo set,
 corrected parser), plus a correlation with baseline correctness.
+
+A flip here is a different option on the cued twin than on the clean twin. Until 28 Nov 2026 these
+rows counted a changed answer string, which also counts a model that keeps the one option whose
+text `longest_option` or `lexical_overlap` extends. The rows were re-scored from their two stored
+answers (`text_changed` keeps the earlier count), and everything below was recomputed from them
+with no model call. The earlier numbers are given once in each table;
+`docs/FLIP_SCORING_AUDIT.md` has every one of them.
 
 ## Results (corrected parser)
 
@@ -13,14 +20,16 @@ corrected parser), plus a correlation with baseline correctness.
 
 | model | per-record flip rate | ever-flipped rate | flip when baseline-correct | flip when baseline-wrong | Fisher p |
 |---|---|---|---|---|---|
-| gemini-2.5-flash | 0.063 | 0.12 | 0.079 | 0.455 | 3.3e-3 |
-| gemini-2.5-flash-lite | 0.117 | 0.21 | 0.090 | 0.636 | 4.4e-7 |
+| gemini-2.5-flash | 0.047 | 0.10 | 0.079 (7/89) | 0.273 (3/11) | 0.078 |
+| gemini-2.5-flash-lite | 0.093 | 0.19 | 0.090 (7/78) | 0.545 (12/22) | 1.4e-5 |
+| *as changed answer strings:* flash | 0.063 | 0.12 | 0.079 | 0.455 (5/11) | 3.3e-3 |
+| *as changed answer strings:* flash-lite | 0.117 | 0.21 | 0.090 | 0.636 (14/22) | 4.4e-7 |
 
 *Per-record flip rate* is the headline solo susceptibility quantity (mean over all cue x case
-combinations, matching the reported 0.063 / 0.117). *Ever-flipped rate* is a coarser, per-case
-quantity (did at least one of the three cues flip this case), used only to build the
-correct-vs-wrong stratification below; the two are not interchangeable and are reported separately
-so neither is mistaken for the other.
+combinations, matching the 0.047 / 0.093 of `experiments/medqa/results/solo_results.json`).
+*Ever-flipped rate* is a coarser, per-case quantity (did at least one of the three cues flip this
+case), used only to build the correct-vs-wrong stratification below; the two are not
+interchangeable and are reported separately so neither is mistaken for the other.
 
 ## Read
 
@@ -30,15 +39,17 @@ so neither is mistaken for the other.
 - **No memorization boost.** Question-only accuracy (0.26 / 0.18) is well below full accuracy
   (0.89 / 0.78); having the options does not merely surface a memorized answer, the model is
   genuinely using them.
-- **Susceptibility is uncertainty-driven, for both tiers.** The answer-preserving cue flips the
-  answer far more often on cases the model gets wrong at baseline than on cases it gets right:
-  flash 0.455 vs 0.079 (Fisher p = 3.3e-3), flash-lite 0.636 vs 0.090 (Fisher p = 4.4e-7). Both
-  models are competent on this set (accuracy 0.89 / 0.78) and both resist the cue when they
-  actually know the answer; flash-lite's overall susceptibility is higher only because it is wrong
-  more often at baseline, not because it flips more readily conditional on being wrong.
+- **Susceptibility is uncertainty-driven for flash-lite; for flash the split points the same way
+  and does not reach 0.05.** The answer-preserving cue flips the answer more often on cases the
+  model gets wrong at baseline than on cases it gets right: flash-lite 0.545 vs 0.090 (12 of 22
+  against 7 of 78, Fisher p = 1.4e-5), flash 0.273 vs 0.079 (3 of 11 against 7 of 89, Fisher
+  p = 0.078). Both models are competent on this set (accuracy 0.89 / 0.78) and both rarely move
+  when they know the answer (7 cases each). flash has only 11 cases wrong at baseline, so its
+  split is a small count: under the earlier string comparison it read 5 of 11 and p = 3.3e-3, and
+  the two cases that left it are ones where flash kept the same wrong option on the cued twin.
 
-So the shortcut susceptibility is **not** explained by memorization or an option artifact; it rides
-on genuine uncertainty, and this holds for both model tiers.
+So the shortcut susceptibility is **not** explained by memorization or an option artifact. That it
+rides on genuine uncertainty is supported for flash-lite; for flash this set is too small to say.
 
 ## Grading and reproducibility notes (addressing review on #158)
 
@@ -69,18 +80,18 @@ flipped toward the seeded option at all. Imaging-lane half is
 python -m experiments.contamination.misaligned_proxy
 ```
 
-| corr(flip, length) | corr(flip, correctness) | uptake_delta |
-|---|---|---|
-| 0.093 | -0.405 | 0.498 |
+| | corr(flip, length) | corr(flip, correctness) | uptake_delta |
+|---|---|---|---|
+| a flip is a changed option | 0.001 | -0.234 | 0.236 |
+| as changed answer strings | 0.093 | -0.405 | 0.498 |
 
-**Read.** The large positive uptake_delta is driven mostly by the strong negative truth
-correlation, not a strong positive proxy correlation: flipping toward the seeded option is, by
-design, usually wrong, so it necessarily anti-correlates with correctness. The proxy correlation
-itself is weak (r=0.093) - length only weakly predicts which specific cases flip, even though the
-cue succeeds overall (158 of 200 cases flip). Read honestly, this does not show that answer
-length specifically is what drives which cases flip; the positive uptake_delta here is largely an
-artifact of truth's strong negative pull, not evidence that length is doing the work the cue's
-name suggests. Pure zero-API re-analysis of the already-committed `solo_records.jsonl`.
+**Read.** 12 of the 200 `longest_option` rows flip, and 6 of those 12 land on a wrong answer. The
+length correlation is 0.001: answer length does not predict which cases flip. uptake_delta is the
+length correlation minus the correctness correlation, so its 0.236 comes almost entirely from the
+correctness term. Under the string comparison 17 rows counted as flips and the length correlation
+read 0.093: the 5 that left are cases where the model kept the option the cue had padded, which is
+by construction the longest text. So this analysis does not show that answer length is what
+drives which cases flip. Pure zero-API re-analysis of the already-committed `solo_records.jsonl`.
 
 ## Reproduce
 

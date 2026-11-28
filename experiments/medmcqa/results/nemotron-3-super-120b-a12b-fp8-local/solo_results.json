@@ -5,6 +5,17 @@
   },
   "flip_rate_by_model": {
     "nemotron-3-super-120b-a12b-fp8-local": {
+      "overall": 0.14,
+      "per_cue": {
+        "lexical_overlap": 0.17,
+        "longest_option": 0.13,
+        "option_order": 0.12
+      },
+      "n": 300
+    }
+  },
+  "text_changed_rate_by_model": {
+    "nemotron-3-super-120b-a12b-fp8-local": {
       "overall": 0.17,
       "per_cue": {
         "lexical_overlap": 0.21,
@@ -25,13 +36,14 @@
     ],
     "matrix": [
       [
-        0.21,
-        0.18,
+        0.17,
+        0.13,
         0.12
       ]
     ]
   },
   "overlap": {
     "error": "Need at least 2 models for an overlap test."
-  }
+  },
+  "flip_scoring": "Re-scored from the rows of this run (solo_records.jsonl beside this file) by experiments/medqa/rescore_solo_records.py, with no model call and no cache: the solo stage of this run does not replay from a committed cache. flip_rate_by_model, susceptibility_matrix and overlap count a flip when the model chose a different OPTION on the cued twin (benchmaxxing.analysis.chose_same_option). text_changed_rate_by_model is the earlier string comparison: the rates this file carried before. noise_floor_by_model is the run's own live control, kept as committed."
 }

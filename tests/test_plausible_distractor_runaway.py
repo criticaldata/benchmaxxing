@@ -148,6 +148,7 @@ REGENERATED = {
     "medqa/results": 73,
     "medqa/results/Qwen_Qwen2.5-VL-72B-Instruct": 0,
     "medqa/results/local_nvidia_cosmos-reason2-8b": 0,
+    "medqa/results/nemotron-3-super-120b-a12b-fp8-local": 0,
     "medqa/results/nvidia_nemotron-3-super-120b-a12b": 0,
     "medqa/results/openai_gpt-oss-120b": 0,
     "medqa/results/openai_gpt-oss-20b": 0,

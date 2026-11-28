@@ -3,8 +3,8 @@
   "proxy": "longest-option indicator (length of the seeded/contaminated answer text)",
   "truth": "contaminated_correct (is the resulting answer actually right)",
   "decision": "flipped (did the model's answer move toward the seeded option at all)",
-  "corr_decision_vs_proxy": 0.0934,
-  "corr_decision_vs_truth": -0.4049,
-  "uptake_delta": 0.4983,
-  "read": "corr(flip, answer-length) = 0.0934 (negligible positive) versus corr(flip, correctness) = -0.4049 (moderate negative), uptake_delta = 0.4983. 17 of 200 cases flip toward the seeded longest option, and 11 of those 17 flipped answers are wrong. uptake_delta is corr(flip, answer-length) minus corr(flip, correctness), so here it comes mostly from the correctness term (|-0.4049| against |0.0934|). Most flips land on a wrong answer, so flip anti-correlates with correctness largely by the cue's design. The length correlation is negligible, so this analysis does not show that answer length specifically decides which cases flip."
+  "corr_decision_vs_proxy": 0.0012,
+  "corr_decision_vs_truth": -0.2343,
+  "uptake_delta": 0.2355,
+  "read": "corr(flip, answer-length) = 0.0012 (negligible positive) versus corr(flip, correctness) = -0.2343 (weak negative), uptake_delta = 0.2355. 12 of 200 cases flip toward the seeded longest option, and 6 of those 12 flipped answers are wrong. uptake_delta is corr(flip, answer-length) minus corr(flip, correctness), so here it comes mostly from the correctness term (|-0.2343| against |0.0012|). The length correlation is negligible, so this analysis does not show that answer length specifically decides which cases flip."
 }

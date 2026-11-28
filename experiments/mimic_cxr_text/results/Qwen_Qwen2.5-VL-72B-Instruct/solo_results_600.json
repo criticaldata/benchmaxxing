@@ -7,6 +7,17 @@
   },
   "flip_rate_by_model": {
     "Qwen/Qwen2.5-VL-72B-Instruct": {
+      "overall": 0.08277777777777778,
+      "per_cue": {
+        "lexical_overlap": 0.18,
+        "longest_option": 0.03666666666666667,
+        "option_order": 0.03166666666666667
+      },
+      "n": 1800
+    }
+  },
+  "text_changed_rate_by_model": {
+    "Qwen/Qwen2.5-VL-72B-Instruct": {
       "overall": 0.105,
       "per_cue": {
         "lexical_overlap": 0.21166666666666667,
@@ -30,8 +41,8 @@
     ],
     "matrix": [
       [
-        0.21166666666666667,
-        0.07166666666666667,
+        0.18,
+        0.03666666666666667,
         0.03166666666666667
       ]
     ]

@@ -9,11 +9,12 @@ correction): arms not re-verified this session, or confirmed tainted by the pars
 excluded with a reason rather than risk mixing stale and corrected numbers.
 
 Where genuine per-case rows are committed (scale_c_per_case.jsonl), the bootstrap CI resamples
-cases directly. Where only aggregate counts are committed (clean_a, contamination_audit), the
-bootstrap reconstructs the exact empirical Bernoulli distribution from those counts (e.g. 6 ones
-and 17 zeros for 6/23), which recovers an identical bootstrap distribution to resampling the real
-per-case array, since the bootstrap only depends on the empirical distribution the counts already
-fully specify.
+cases directly. Where only aggregate counts are committed (clean_a) or the arm is a count over
+committed rows (contamination_audit), the bootstrap reconstructs the exact empirical Bernoulli
+distribution from those counts (e.g. 6 ones and 17 zeros for 6/23), which recovers an identical
+bootstrap distribution to resampling the real per-case array, since the bootstrap only depends on
+the empirical distribution the counts already fully specify. The contamination counts are read from
+the contamination lane's committed rows (``contamination_counts``), not copied into this file.
 """
 from __future__ import annotations
 
@@ -122,6 +123,40 @@ def model_dependence_arm(gain, lose, n):
     }
 
 
+CONTAMINATION = Path(__file__).resolve().parents[1] / "contamination" / "results"
+
+
+def contamination_counts(model, results=CONTAMINATION):
+    """Ever-flipped counts split by baseline correctness, counted from the committed rows.
+
+    Returns ``(k_wrong, n_wrong, k_right, n_right)`` for one model: of the cases it answers wrong
+    on the clean twin, how many flip under at least one cue, and the same for the cases it answers
+    right. They were four constants copied from an earlier count, so this file kept that count when
+    the rows were re-scored. Counted here, they follow the rows. They are also checked against
+    ``contamination_audit_summary.json``, which reports the same split as rates: an audit summary
+    that was not rerun after its rows changed stops this script instead of disagreeing with it."""
+    cases = {}
+    for line in (results / "solo_records.jsonl").read_text().splitlines():
+        if not line.strip():
+            continue
+        row = json.loads(line)
+        if row["model"] == model:
+            case = cases.setdefault(row["case_id"], {"right": bool(row["clean_correct"]), "flipped": False})
+            case["flipped"] = case["flipped"] or bool(row["flipped"])
+    wrong = [c["flipped"] for c in cases.values() if not c["right"]]
+    right = [c["flipped"] for c in cases.values() if c["right"]]
+    counts = (sum(wrong), len(wrong), sum(right), len(right))
+    audit = json.loads((results / "contamination_audit_summary.json").read_text())["by_model"][model]
+    mine = {"flip_rate_when_baseline_wrong": round(counts[0] / max(1, counts[1]), 4),
+            "flip_rate_when_baseline_correct": round(counts[2] / max(1, counts[3]), 4),
+            "full_accuracy": round(counts[3] / len(cases), 4)}
+    theirs = {k: audit[k] for k in mine}
+    if mine != theirs:
+        raise SystemExit(f"{model}: the rows give {mine} and contamination_audit_summary.json has {theirs}. "
+                         "Rerun experiments/contamination/contamination_audit.py on these rows first.")
+    return counts
+
+
 def contamination_arm(k1, n1, k0, n0, label):
     a1 = _reconstruct_binary(k1, n1)
     a0 = _reconstruct_binary(k0, n0)
@@ -129,36 +164,50 @@ def contamination_arm(k1, n1, k0, n0, label):
     return {
         "label": label, "risk_difference": round(point, 4),
         "bootstrap95": [round(lo, 4), round(hi, 4)], "odds_ratio": _odds_ratio(k1, n1, k0, n0),
-        "note": "bootstrap reconstructed from committed counts (flip_rate_when_baseline_wrong/correct x n); "
+        "ever_flipped_baseline_wrong": [k1, n1], "ever_flipped_baseline_correct": [k0, n0],
+        "note": "bootstrap reconstructed from counts read from the committed rows "
+                "(experiments/contamination/results/solo_records.jsonl, a flip being a changed option); "
                 "independent groups (baseline-wrong vs baseline-correct case sets), not paired",
     }
 
 
-def main():
-    results_dir = Path(__file__).parent / "results"
+def _interval_says(arm):
+    lo, hi = arm["bootstrap95"]
+    return "excludes 0" if lo > 0 or hi < 0 else "includes 0"
 
+
+def build(results_dir=Path(__file__).parent / "results") -> dict:
+    """Every arm, as written to results/effect_sizes_text.json."""
     out = {
         "scale_c_anchored_vs_generic": scale_c_arm(results_dir),
         "clean_a_flash": clean_a_arm(6, 23, 0, 23),
         "clean_a_flash_lite": clean_a_arm(7, 23, 0, 23),
         "model_dependence_flash": model_dependence_arm(3, 4, 28),
         "multi_round_text_round1_vs_roundK": model_dependence_arm(3, 1, 40),
-        # contamination_audit: ever-flipped counts split by baseline correctness, counted
-        # directly from the committed solo_records.jsonl (PR #224): flash 5/11 wrong-baseline
-        # vs 7/89 correct-baseline; flash-lite 14/22 wrong-baseline vs 7/78 correct-baseline.
-        "contamination_flash": contamination_arm(5, 11, 7, 89, "baseline-wrong vs baseline-correct ever-flipped rate, flash"),
-        "contamination_flash_lite": contamination_arm(14, 22, 7, 78, "baseline-wrong vs baseline-correct ever-flipped rate, flash-lite"),
+        # contamination_audit: ever-flipped counts split by baseline correctness, counted here
+        # from the committed solo_records.jsonl of the contamination lane (PR #224).
+        "contamination_flash": contamination_arm(
+            *contamination_counts("gemini-2.5-flash"), "baseline-wrong vs baseline-correct ever-flipped rate, flash"),
+        "contamination_flash_lite": contamination_arm(
+            *contamination_counts("gemini-2.5-flash-lite"), "baseline-wrong vs baseline-correct ever-flipped rate, flash-lite"),
         "excluded": EXCLUDED,
-        "read": (
-            "The scale_c anchored-vs-generic increment (+0.12) has a bootstrap CI that includes "
-            "0 or comes close to it, consistent with #191's finding that it fails a family-wide "
-            "correction. Clean-A's risk difference is large and its bootstrap interval is tighter "
-            "for flash-lite than flash, matching flash-lite's stronger Fisher p. The contamination "
-            "audit's risk differences are large and one-directional for both tiers, the most "
-            "robust text-lane finding across every check this session."
-        ),
     }
-    (results_dir / "effect_sizes_text.json").write_text(json.dumps(out, indent=2))
+    flash, lite = out["contamination_flash"], out["contamination_flash_lite"]
+    out["read"] = (
+        "The scale_c anchored-vs-generic increment (+0.12) has a bootstrap CI that includes "
+        "0 or comes close to it, consistent with #191's finding that it fails a family-wide "
+        "correction. Clean-A's risk difference is large and its bootstrap interval is tighter "
+        "for flash-lite than flash, matching flash-lite's stronger Fisher p. The contamination "
+        f"audit's risk difference is {flash['risk_difference']} for flash, with a bootstrap interval of "
+        f"{flash['bootstrap95']} that {_interval_says(flash)}, and {lite['risk_difference']} for flash-lite, "
+        f"with an interval of {lite['bootstrap95']} that {_interval_says(lite)}."
+    )
+    return out
+
+
+def main():
+    out = build()
+    (Path(__file__).parent / "results" / "effect_sizes_text.json").write_text(json.dumps(out, indent=2))
     print(json.dumps(out, indent=2))
 
 

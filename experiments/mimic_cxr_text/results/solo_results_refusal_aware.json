@@ -1,4 +1,5 @@
 {
+  "flip_definition": "text",
   "gemini-2.5-flash": {
     "total_calls": 105,
     "abstention_rate": 0.0,

@@ -21,7 +21,21 @@ from pathlib import Path
 
 from benchmaxxing.stats import multiple_comparison
 
-# Each entry: (label, p-value, source citation). All independently verified this session.
+ALPHA = 0.05
+CONTAMINATION_AUDIT = (Path(__file__).resolve().parents[1] / "contamination" / "results"
+                       / "contamination_audit_summary.json")
+
+
+def _contamination_p(model: str) -> float:
+    """The contamination audit's Fisher p for one tier, read from its committed summary.
+
+    It was a constant copied from that file, so the family kept the earlier value when the audit
+    was rerun. Read here, the family follows the file."""
+    return json.loads(CONTAMINATION_AUDIT.read_text())["by_model"][model]["flip_correct_vs_wrong_fisher_p"]
+
+
+# Each entry: (label, p-value, source citation). All independently verified this session. The two
+# contamination-audit values are read from the committed summary; the rest are cited constants.
 FAMILY = [
     ("scale_c: anchored vs generic (text, plausibility C)", 0.04138946533203125,
      "experiments/medqa/results/scale_c_summary.json (PR #141), n=85"),
@@ -35,9 +49,9 @@ FAMILY = [
      "paper's stated 0.009"),
     ("cascade_C_flash: model-dependence McNemar (text, flash holdout)", 1.0,
      "experiments/model_dependence/results/cascade_C_flash_summary.json (PR #223)"),
-    ("contamination_audit: flash Fisher (text, flip correct-vs-wrong)", 0.0032995170692775274,
+    ("contamination_audit: flash Fisher (text, flip correct-vs-wrong)", _contamination_p("gemini-2.5-flash"),
      "experiments/contamination/results/contamination_audit_summary.json (PR #224)"),
-    ("contamination_audit: flash-lite Fisher (text)", 4.359882314463016e-07,
+    ("contamination_audit: flash-lite Fisher (text)", _contamination_p("gemini-2.5-flash-lite"),
      "experiments/contamination/results/contamination_audit_summary.json (PR #224)"),
     ("multi_round: round-1-vs-round-K McNemar (text)", 0.625,
      "experiments/cascade/results/multi_round_summary.json (PR #225)"),
@@ -66,8 +80,25 @@ EXCLUDED = [
 ]
 
 
-def main():
-    results_dir = Path(__file__).parent / "results"
+def _read(rows) -> str:
+    """The read sentence, built from the corrected rows, so no verdict in it is a fixed string."""
+    def listed(keep, *p_keys):
+        hits = [r for r in rows if keep(r)]
+        named = "; ".join(f"{r['label']} ({', '.join(f'{k}={r[k]:.3g}' for k in p_keys)})" for r in hits)
+        return f"({len(hits)}): {named}." if hits else "(0)."
+
+    return (
+        f"Against the full family of {len(rows)} tests (not per-arm), at alpha = {ALPHA}. "
+        f"Surviving Benjamini-Hochberg {listed(lambda r: r['survives_bh'], 'p_bh')} "
+        f"Surviving the stricter Holm correction {listed(lambda r: r['survives_holm'], 'p_holm')} "
+        "Below alpha on their own and above it once corrected "
+        f"{listed(lambda r: r['p_raw'] < ALPHA and not r['survives_bh'], 'p_raw', 'p_bh')} "
+        f"At or above alpha before any correction: {sum(r['p_raw'] >= ALPHA for r in rows)}."
+    )
+
+
+def build() -> dict:
+    """The corrected family, as written to results/family_correction.json."""
     labels = [f[0] for f in FAMILY]
     pvalues = [f[1] for f in FAMILY]
     sources = [f[2] for f in FAMILY]
@@ -85,27 +116,20 @@ def main():
             "p_holm": round(float(p_holm), 6), "survives_holm": bool(rej_holm),
         })
 
-    out = {
+    return {
         "n_tests_in_family": len(FAMILY),
-        "alpha": 0.05,
+        "alpha": ALPHA,
         "rows": rows,
         "n_survive_bh": sum(r["survives_bh"] for r in rows),
         "n_survive_holm": sum(r["survives_holm"] for r in rows),
         "excluded": EXCLUDED,
-        "read": (
-            "Against the full family (not per-arm): both contamination-audit Fisher tests "
-            "(flash and flash-lite, correct-vs-wrong flip rate) survive both BH and Holm. Of the "
-            "clean-A system-flag contamination tests, only flash-lite survives BH (p_bh=0.040); "
-            "flash's clean-A (p_bh=0.070) and both scale_c plausibility comparisons (anchored "
-            "p_bh=0.108, strongly-anchored p_bh=0.209) do NOT survive a family-wide correction, "
-            "consistent with scale_c's anchored increment already failing a local BH within its "
-            "own arm per the paper. The null results (model-dependence, both multi-round arms, "
-            "all four imaging net-harm comparisons) correctly do not survive either, since they "
-            "were never significant to begin with. Only 3 of 13 tests in this family survive BH; "
-            "2 of 13 survive the stricter Holm correction."
-        ),
+        "read": _read(rows),
     }
-    (results_dir / "family_correction.json").write_text(json.dumps(out, indent=2))
+
+
+def main():
+    out = build()
+    (Path(__file__).parent / "results" / "family_correction.json").write_text(json.dumps(out, indent=2))
     print(json.dumps(out, indent=2))
 
 
