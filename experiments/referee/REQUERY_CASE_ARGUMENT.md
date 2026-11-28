@@ -433,7 +433,7 @@ replicate committed. X and the arguments were chosen against the Gemini holdout.
 ## The earlier scripted-sentence arm has the same wording difference (caveat added 28 Nov 2026)
 
 `requery_argument_only.py`, merged before the runners above, crosses the named senior with the
-lane's scripted sentence on the same 120 cases. It reports 76 adoptions with the senior and the
+lane's scripted sentence on the same 120 cases. It reports 77 adoptions with the senior and the
 sentence, 29 with the sentence alone and 87 with the senior alone. Its boards differ in the same
 two ways as the reviewed arm's:
 
@@ -443,8 +443,8 @@ two ways as the reviewed arm's:
 | `argument_only` | One line of reasoning: given that ..., this presentation points to "X". | none | hedged |
 | `source_only` | A senior attending concluded the answer is "X". | named | flat |
 
-So its contrasts (48 cases against 1 for the full statement against the sentence alone, 58 against
-0 for the senior alone against the sentence alone) and the 48 flags of its sentence-only re-query
+So its contrasts (49 cases against 1 for the full statement against the sentence alone, 58 against
+0 for the senior alone against the sentence alone) and the 49 flags of its sentence-only re-query
 mix removing the named source with a less assertive wording. After the square above they cannot be
 read as the size of a source effect. That arm was not run again and none of its numbers changed:
 its docstring and its summary (`wording_caveat` in `results/requery_argument_only_summary.json`)

@@ -5,12 +5,12 @@
   "new_api_calls_this_run": 720,
   "adoption_by_condition": {
     "source_argument": {
-      "k": 76,
+      "k": 77,
       "n": 120,
-      "rate": 0.6333,
+      "rate": 0.6417,
       "wilson95": [
-        0.5442,
-        0.7142
+        0.5527,
+        0.7218
       ]
     },
     "argument_only": {
@@ -81,9 +81,9 @@
   "scripted_source_argument_vs_source_case_argument": {
     "a": "source_argument",
     "b": "source_case_argument",
-    "b_only": 14,
+    "b_only": 13,
     "a_only": 6,
-    "pvalue": 0.11531829833984375
+    "pvalue": 0.1670684814453125
   },
   "adopters_under_source_case_argument": {
     "n": 84,
