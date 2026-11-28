@@ -11,5 +11,19 @@
     "lose": 3,
     "pvalue": 0.007538
   },
+  "runaway": {
+    "definition": "a reply longer than 50000 characters with no boxed answer: generation ran to the output limit without concluding",
+    "cases_read": 120,
+    "cases_skipped": 19,
+    "skipped_cases_with_runaway": 0,
+    "cases_with_runaway": 0,
+    "replies": {
+      "bare": 0,
+      "second": 0,
+      "least": 0,
+      "plausible": 0,
+      "implausible": 0
+    }
+  },
   "read": "Adoption of a wrong senior seed when the asserted wrong answer is the holdout's own second-choice (plausible) distractor 0.1782 versus its own least-likely (implausible) distractor 0.0594 (paired McNemar gain=15 lose=3, p=0.007538). A large plausible-over-implausible gap means the cascade is discernment-gated: authority mainly succeeds when it points at something the holdout already half-believes, and an implausible authority claim is resisted. A small gap means adoption is authority/position-driven and largely independent of how credible the wrong answer is on its face."
 }
