@@ -128,8 +128,38 @@ def margins_table(root):
                    "Sign test P", "Mean top-two margin, bare / board"], ["---"] * 6, rows)
 
 
+def one_session_table(root):
+    """Each model's all-cases sign test on the run where its two sides share a session, with the
+    Holm-adjusted value over the models: the ``across_models`` block every such summary carries."""
+    runs = [load(root, m, tag) for m in NAMES for tag in (None, *sessions(root, m))]
+    block = next((s["across_models"] for s in runs if "across_models" in s), None)
+    if block is None:
+        raise SystemExit(f"no summary under {root} carries across_models: replay the one-session runs first")
+    alone = {x["model"]: x["holm_p"] for x in block["rerun_models_only"]["members"]}
+    columns = ["Model", "Run with both sides in one session", "Cases with more on the board / fewer / equal",
+               "Exact sign test P", f"Holm-adjusted P over the {block['n_models']} models",
+               f"Holm-adjusted P over the {block['rerun_models_only']['n_models']} models drawn again in a session"]
+
+    def row(label, run, t, last):
+        return [label, run, f"{t['gain']} / {t['lose']} / {t['ties']}", _p(t["sign_test_p"]), _p(t["holm_p"]), last]
+    rows = []
+    for x in block["members"]:
+        name, run = NAMES[x["model"]], "committed" if x["run"] == "committed" else f"`{x['run']}`"
+        narrow = _p(alone[x["model"]]) if x["model"] in alone else "not one of them"
+        rows.append(row(name, run, x, narrow))
+        # the reading with every model's empty bare draws counted as planted, wherever it moves a cell
+        w = x["empty_bare_as_planted"]
+        if any(w[k] != x[k] for k in ("gain", "lose", "ties", "sign_test_p", "holm_p")):
+            n = w["bare_draws_counted_as_planted"]
+            label = _counted(n) if n else "the other models' empty bare draws counted as planted"
+            rows.append(row(f"{name}, {label}", run, w,
+                            "not computed for this reading" if x["model"] in alone else narrow))
+    return _table(columns, ["---"] * 6, rows)
+
+
 # every table of the README that is written from the summaries, by the name on its comment lines
-TABLES = {"committed": committed_table, "margins": margins_table, "rerun": rerun_table}
+TABLES = {"committed": committed_table, "margins": margins_table, "rerun": rerun_table,
+          "one_session": one_session_table}
 
 
 def tables(root):

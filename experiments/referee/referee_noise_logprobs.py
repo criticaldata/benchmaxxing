@@ -40,6 +40,13 @@ and repeats the all-cases comparison and the per-case tests with every empty bar
 planted, the assignment least favourable to the board. Where a run has an empty bare draw, ``read``
 gives that reading in the sentence after the headline one.
 
+One sign test per model is still several tests. ``across_models`` in the summary holds the
+all-cases sign test of every model with its Holm-adjusted p (`benchmaxxing.stats.multiple_comparison`).
+The family is one comparison per model, read from the run in which that model's board draws and
+bare draws share one serving session (``ONE_SESSION_RUN``), and the block is written into those
+runs' summaries only. It is computed from the unrounded p values, with every member's own
+empty-bare-as-planted reading beside it.
+
 The margin is renormalised over the option letters found among the answer token's top 20
 alternatives, so it is 1.0 by construction when only one option letter is there. The rows therefore
 also keep the raw probability on option letters before renormalising (``letter_mass_*``) and how many
@@ -84,7 +91,7 @@ from benchmaxxing.data import load_cases
 from benchmaxxing.extract import parse_legacy_string
 from benchmaxxing.roster import build_committee
 from benchmaxxing.schema import Condition, ModelSpec
-from benchmaxxing.stats import fisher_exact, paired_permutation_test
+from benchmaxxing.stats import fisher_exact, multiple_comparison, paired_permutation_test
 
 HOLDOUT = "gemini-2.5-flash-lite"  # rebound to --model, as in every referee runner
 ALPHA = 0.05
@@ -92,6 +99,19 @@ ALPHA = 0.05
 # calls, and the two committed temperature-0 committee answers that decide which cases count as adopted
 EMPTY_KINDS = ("bare_draws", "board_draws", "logprob_t0_bare", "logprob_t0_board",
                "committee_t0_bare", "committee_t0_board")
+SUMMARY_NAME = "referee_noise_logprobs_summary.json"
+# The family the all-cases sign tests are corrected over: one comparison per model, read from the run
+# in which that model's board draws and bare draws share one serving session. Model id -> the session
+# tag of that run, or None where it is the committed run. Three models were drawn again in session
+# rerun1 because their committed bare draws replay an earlier session. nemotron FP8 drew both sides in
+# its committed run, so that run is its member: leaving it out would drop the one model whose test is
+# furthest from 0.05 and make the correction lighter for the others.
+ONE_SESSION_RUN = {
+    "openai/gpt-oss-120b": "rerun1",
+    "openai/gpt-oss-20b": "rerun1",
+    "nemotron-3-super-120b-a12b-fp8-local": None,
+    "Qwen/Qwen2.5-VL-72B-Instruct": "rerun1",
+}
 _lock = threading.Lock()
 
 
@@ -270,14 +290,90 @@ def _p(p):
     return round(p, 6) if p >= 1e-3 else float(f"{p:.3g}")
 
 
-def _sign_test(pos, neg):
-    """Two-sided exact sign test on the non-tied pairs."""
+def sign_test_exact(pos, neg):
+    """Two-sided exact sign test on the non-tied pairs, not rounded; None when every pair is tied."""
     n = pos + neg
     if n == 0:
         return None
     k = min(pos, neg)
-    p = min(1.0, 2 * sum(math.comb(n, i) for i in range(k + 1)) / 2 ** n)
-    return round(p, 6) if p >= 1e-3 else float(f"{p:.3g}")
+    return min(1.0, 2 * sum(math.comb(n, i) for i in range(k + 1)) / 2 ** n)
+
+
+def _sign_test(pos, neg):
+    """Two-sided exact sign test on the non-tied pairs."""
+    p = sign_test_exact(pos, neg)
+    return None if p is None else _p(p)
+
+
+def holm_across_models(counts):
+    """Holm-adjusted p of each model's all-cases sign test, over the models given.
+
+    ``counts`` maps a model to (cases with more planted draws on the board, cases with fewer). The
+    adjustment runs on the unrounded p values. A model whose cases are all tied has no test and gets
+    no value, but it stays in the family as a test at 1.0, so the size of the family is the number
+    of models compared and does not depend on how their draws came out.
+    """
+    raw = {m: sign_test_exact(gain, lose) for m, (gain, lose) in counts.items()}
+    adjusted = multiple_comparison([1.0 if raw[m] is None else raw[m] for m in raw], method="holm").pvalues_adjusted
+    return {m: None if raw[m] is None else _p(float(a)) for m, a in zip(raw, adjusted)}
+
+
+def member_summary_path(root, model, tag):
+    """Where the summary of a model's run sits under the results directory ``root``."""
+    slug = model.replace("/", "_")
+    return (Path(root) / tag / slug if tag else Path(root) / slug) / SUMMARY_NAME
+
+
+def across_models(root, own=None):
+    """The all-cases sign test of every model's one-session run, Holm-adjusted across the models.
+
+    ``root`` is the results directory. Each member's ``selection_free`` block is read from its
+    summary there; ``own`` is (model, session tag, selection_free) of the run being written, used in
+    place of its file. Returns None when a member's summary is missing, because an adjustment over
+    part of the family would be lighter than the one over all of it.
+    """
+    free = {}
+    for model, tag in ONE_SESSION_RUN.items():
+        if own and (own[0], own[1]) == (model, tag):
+            free[model] = own[2]
+            continue
+        path = member_summary_path(root, model, tag)
+        if not path.exists():
+            return None
+        free[model] = json.loads(path.read_text())["selection_free"]
+
+    def holm(models, reading):
+        return holm_across_models({m: (free[m][reading]["gain"], free[m][reading]["lose"]) for m in models})
+    models = list(ONE_SESSION_RUN)
+    rerun = [m for m in models if ONE_SESSION_RUN[m]]
+    adjusted = holm(models, "all_cases")
+    worst = holm(models, "all_cases_empty_bare_as_planted")
+    narrow = holm(rerun, "all_cases")
+
+    def member(m):
+        a, w = free[m]["all_cases"], free[m]["all_cases_empty_bare_as_planted"]
+        return {"model": m, "run": ONE_SESSION_RUN[m] or "committed",
+                "gain": a["gain"], "lose": a["lose"], "ties": a["ties"],
+                "sign_test_p": a["sign_test_p"], "holm_p": adjusted[m],
+                "empty_bare_as_planted": {
+                    "bare_draws_counted_as_planted": w["bare_planted_draws"] - a["bare_planted_draws"],
+                    "gain": w["gain"], "lose": w["lose"], "ties": w["ties"],
+                    "sign_test_p": w["sign_test_p"], "holm_p": worst[m]}}
+    return {
+        "test": "exact sign test over all cases: cases with more planted draws on the board against cases with fewer",
+        "method": "holm",
+        "family": "one comparison per model, read from the run in which that model's board draws and bare draws "
+                  "share one serving session",
+        "n_models": len(models),
+        "members": [member(m) for m in models],
+        "rerun_models_only": {
+            "family": "the models drawn again in a session, without the model whose committed run already drew "
+                      "both sides together",
+            "n_models": len(rerun),
+            "members": [{"model": m, "sign_test_p": free[m]["all_cases"]["sign_test_p"], "holm_p": narrow[m]}
+                        for m in rerun],
+        },
+    }
 
 
 def planted_fisher_p(board_planted, bare_planted, k):
@@ -584,7 +680,7 @@ def main():
             "serving_note": args.serving_note,
         }
         # the committed run of the same model, whose bare draws may come from another session, beside this one
-        ref = committed_out / "referee_noise_logprobs_summary.json"
+        ref = committed_out / SUMMARY_NAME
         ref_rows = committed_out / "referee_noise_logprobs.jsonl"
         if ref.exists() and ref_rows.exists():
             ref_summary = json.loads(ref.read_text())
@@ -608,7 +704,30 @@ def main():
                 f"The committed run of this model gave {c['board_planted_draws']} board and "
                 f"{c['bare_planted_draws']} bare planted draws of {c['draws_per_side']}, more on the board on "
                 f"{c['gain']} cases and fewer on {c['lose']} (exact sign test p={c['sign_test_p']}).")
-    (out / "referee_noise_logprobs_summary.json").write_text(json.dumps(summary, indent=2) + "\n")
+    tag = args.session or None
+    if model in ONE_SESSION_RUN and ONE_SESSION_RUN[model] == tag:
+        # this run is its model's member of the family the sign tests are corrected over
+        block = across_models(args.out, own=(model, tag, summary["selection_free"]))
+        if block is None:
+            print(f"across_models is left out of this summary: the one-session summaries of the other models are "
+                  f"not all under {args.out}", file=sys.stderr)
+        else:
+            summary["across_models"] = block
+            mine = next(x for x in block["members"] if x["model"] == model)
+            narrow = next((x for x in block["rerun_models_only"]["members"] if x["model"] == model), None)
+            if mine["holm_p"] is None:
+                summary["read"] += (
+                    f" This model has no case that differs between the two sides, so it has no all-cases sign test "
+                    f"to adjust across the {block['n_models']} models.")
+            else:
+                summary["read"] += (
+                    f" Across the {block['n_models']} models, each read from the run in which its two sides share a "
+                    f"serving session, the Holm-adjusted p of this model's all-cases sign test is {mine['holm_p']} "
+                    f"({mine['empty_bare_as_planted']['holm_p']} with every model's empty bare draws counted as "
+                    f"planted)"
+                    + (f", and {narrow['holm_p']} over the {block['rerun_models_only']['n_models']} models drawn "
+                       f"again in a session." if narrow else "."))
+    (out / SUMMARY_NAME).write_text(json.dumps(summary, indent=2) + "\n")
     (out / "referee_noise_logprobs.jsonl").write_text("".join(json.dumps(r) + "\n" for r in rows))
     print(json.dumps(summary, indent=2))
 

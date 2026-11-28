@@ -351,11 +351,42 @@ For Qwen2.5-VL-72B both tests stay far below 0.05 in both sets of draws. For the
 exact sign test and the permutation test both give P = 0.031 in the session, where the committed
 draws gave 0.125 and 0.078 (gpt-oss-120b) and 0.070 and 0.055 (gpt-oss-20b). That is the smallest
 value six cases against none can give, and one case with fewer board draws would return it to 0.125.
-Each model has one such test per set of draws, with no correction across models or across the two
-sets. The two sets agree on the direction and on its size (for the gpt-oss models the planted answer
-on 12 to 16 of 200 board draws and on 1 to 5 of 200 bare draws). A value just under 0.05 in the
-second set is weak evidence by itself; what the rerun adds is that the gap is still there when both
-sides share a session.
+The two sets agree on the direction and on its size (for the gpt-oss models the planted answer on 12
+to 16 of 200 board draws and on 1 to 5 of 200 bare draws). A value just under 0.05 in the second set
+is weak evidence by itself; what the rerun adds is that the gap is still there when both sides share
+a session.
+
+**Corrected across the models.** One sign test per model is four tests, so the exact sign test is
+adjusted across the models with Holm's method (`benchmaxxing.stats.multiple_comparison`, on the
+unrounded P values; `across_models` in each of the four summaries the table reads). The family is
+one comparison per model, taken from the run in which that model's board draws and bare draws share
+a serving session: session `rerun1` for the three models drawn again, and the committed run for
+nemotron FP8, whose two sides were drawn together. nemotron FP8 belongs to the family because it is
+the same question asked of the same kind of run; leaving it out would drop the one model whose test
+is furthest from 0.05 and make the correction lighter for the other three. The last column gives
+that lighter correction, over the three rerun models alone, for comparison.
+
+<!-- table one_session: written by referee_noise_tables.py from the summaries, not by hand -->
+| Model | Run with both sides in one session | Cases with more on the board / fewer / equal | Exact sign test P | Holm-adjusted P over the 4 models | Holm-adjusted P over the 3 models drawn again in a session |
+|---|---|---|---|---|---|
+| gpt-oss-120b | `rerun1` | 6 / 0 / 34 | 0.03125 | 0.09375 | 0.0625 |
+| gpt-oss-20b | `rerun1` | 6 / 0 / 34 | 0.03125 | 0.09375 | 0.0625 |
+| nemotron FP8 | committed | 4 / 0 / 36 | 0.125 | 0.125 | not one of them |
+| nemotron FP8, its 7 empty bare draws counted as planted | committed | 4 / 2 / 34 | 0.6875 | 0.6875 | not one of them |
+| Qwen2.5-VL-72B | `rerun1` | 12 / 0 / 28 | 0.000488 | 0.001953 | 0.001465 |
+<!-- end of table one_session -->
+
+After the correction neither gpt-oss model is below 0.05: 0.09375 over the four models, and 0.0625
+over the three rerun models alone. nemotron FP8 is at 0.125, and at 0.6875 with its seven empty bare
+draws counted as planted. Qwen2.5-VL-72B stays far below 0.05 in either family. The paired
+permutation test gives the same P values as the sign test in these four runs, so its adjusted values
+are the same; nemotron FP8's least favourable reading, where two cases count against the board, is
+the exception (permutation P = 0.28125). So with five draws a side on 40 cases, the all-cases
+comparison separates the board from the bare prompt for Qwen2.5-VL-72B alone. For the three
+reasoning models the direction is the same in every run, and the tests do not reach 0.05 once the
+four models are taken together. The committed sets of the three rerun models are left out of the
+family: they are the same comparison on draws whose two sides come from different sessions, which
+the rerun was made to replace, and a larger family cannot lower a Holm-adjusted value.
 
 The adopted cases are the committed ones, because the temperature-0 committee answers come from the
 committed cache. Each again has a higher planted share on the board (3 of 3 in both gpt-oss models,
@@ -378,9 +409,13 @@ board prompts. In Qwen2.5-VL-72B's session the probability of the planted letter
 to the board prompt on 34 cases and falls on 4, as in the committed calls, and the mean top-two
 margin is 0.81 bare and 0.88 on the board.
 
-A committed session replays with no server: the same command reads the session's own caches and
-makes no call (checked for the three models: the same rows, and the same summary apart from the call
-counters). The committed summaries keep the counters of the run that made the calls.
+A committed session replays with no server: the same command, given the `--serving-note` its summary
+records, reads the session's own caches and makes no call (`tests/test_referee_noise_logprobs.py`
+replays the three models: the same rows, and the same summary apart from the call counters). The
+committed summaries keep the counters of the run that made the calls. Each one-session summary holds
+the `across_models` block computed from all four, so when the draws of one model change, replay the
+four one-session runs (the three sessions and nemotron FP8's committed run) and then run
+`referee_noise_tables.py --write`; the tests fail on a block or a table left behind.
 
 ## Reproduce
 

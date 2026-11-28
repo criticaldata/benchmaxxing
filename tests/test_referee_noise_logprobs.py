@@ -1,15 +1,19 @@
 """referee_noise_logprobs.py: the committed rows replay from their caches with no server, the helpers
 behave on hand-built inputs, and a session run draws everything again without touching what is committed.
-The tables of the README are the ones referee_noise_tables.py writes from the summaries."""
+The sign tests are corrected across the models from the rows, and the tables of the README are the ones
+referee_noise_tables.py writes from the summaries."""
 import json
 import math
 import os
 import subprocess
 import sys
+from fractions import Fraction
 from pathlib import Path
 from types import SimpleNamespace
 
 import pytest
+
+from benchmaxxing.stats import multiple_comparison
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "experiments"))
@@ -57,6 +61,10 @@ def test_sign_test_is_two_sided_and_exact():
     assert rn._sign_test(0, 0) is None
     assert rn._sign_test(2, 0) == 0.5
     assert rn._sign_test(5, 5) == 1.0
+    # the unrounded value, which the correction across models is computed from
+    assert rn.sign_test_exact(0, 0) is None
+    assert (rn.sign_test_exact(6, 0), rn.sign_test_exact(12, 0), rn.sign_test_exact(4, 2)) == (1 / 32, 1 / 2048, 11 / 16)
+    assert (rn._sign_test(6, 0), rn._sign_test(12, 0), rn._sign_test(4, 2)) == (0.03125, 0.000488, 0.6875)
 
 
 # ---------------------------------------------------------------- the margin before renormalising
@@ -284,6 +292,144 @@ def test_read_gives_the_least_favourable_reading_straight_after_the_headline_whe
             "two sides)") in _summary(NEMOTRON)["read"]
 
 
+# ---------------------------------------------------------------- one sign test per model, corrected across the models
+def _holm_by_hand(ps):
+    """Holm's step-down on exact fractions: the i-th smallest of m is multiplied by m - i, then kept monotone."""
+    order = sorted(range(len(ps)), key=lambda i: ps[i])
+    out, running = [None] * len(ps), Fraction(0)
+    for rank, i in enumerate(order):
+        running = max(running, min(Fraction(1), ps[i] * (len(ps) - rank)))
+        out[i] = running
+    return out
+
+
+def _sign_fraction(gain, lose):
+    return min(Fraction(1), Fraction(2 * sum(math.comb(gain + lose, i) for i in range(min(gain, lose) + 1)), 2 ** (gain + lose)))
+
+
+def test_holm_across_models_adjusts_the_unrounded_sign_tests_with_the_repository_helper():
+    # six cases against none twice and twelve against none are 1/32, 1/32 and 1/2048: Holm gives 2/32, 2/32 and 3/2048
+    assert rn.holm_across_models({"a": (6, 0), "b": (6, 0), "c": (12, 0)}) == {"a": 0.0625, "b": 0.0625, "c": 0.001465}
+    # with a fourth model at four against none (1/8): 3/32, 3/32, 4/2048 and 1/8
+    assert rn.holm_across_models({"a": (6, 0), "b": (6, 0), "c": (12, 0), "d": (4, 0)}) == {
+        "a": 0.09375, "b": 0.09375, "c": 0.001953, "d": 0.125}
+    # a model with every case tied has no test and no value, and still counts in the size of the family
+    assert rn.holm_across_models({"a": (6, 0), "b": (0, 0)}) == {"a": 0.0625, "b": None}
+    assert rn.holm_across_models({"a": (6, 0)}) == {"a": 0.03125}
+    # the helper of the repository on the exact values, and the same by hand on fractions
+    counts = {"a": (6, 0), "b": (7, 1), "c": (12, 0), "d": (4, 2), "e": (3, 3)}
+    exact = [_sign_fraction(gain, lose) for gain, lose in counts.values()]
+    assert exact == [Fraction(1, 32), Fraction(9, 128), Fraction(1, 2048), Fraction(11, 16), Fraction(1)]
+    got = list(rn.holm_across_models(counts).values())
+    assert got == [rn._p(float(x)) for x in _holm_by_hand(exact)] == [0.125, 0.210938, 0.002441, 1.0, 1.0]
+    assert got == [rn._p(float(x)) for x in multiple_comparison([float(x) for x in exact], method="holm").pvalues_adjusted]
+
+
+def _write_member(root, model, tag, pairs, empty=None, k=5):
+    """A summary holding only what the correction reads, from one (board, bare) planted count per case."""
+    worst = [(b, a + (empty or {}).get(i, 0)) for i, (b, a) in enumerate(pairs)]
+    path = rn.member_summary_path(root, model, tag)
+    path.parent.mkdir(parents=True)
+    path.write_text(json.dumps({"selection_free": {"all_cases": rn.paired_all_cases(pairs, k),
+                                                   "all_cases_empty_bare_as_planted": rn.paired_all_cases(worst, k)}}))
+
+
+def _more_on(n, of=40):
+    return [(1, 0)] * n + [(0, 0)] * (of - n)
+
+
+def test_across_models_reads_the_one_session_run_of_every_model_and_needs_all_of_them(tmp_path):
+    members = list(rn.ONE_SESSION_RUN.items())
+    assert members == [("openai/gpt-oss-120b", "rerun1"), ("openai/gpt-oss-20b", "rerun1"), (NEMOTRON, None),
+                       ("Qwen/Qwen2.5-VL-72B-Instruct", "rerun1")]
+    assert rn.member_summary_path("r", "openai/gpt-oss-20b", "rerun1") == Path("r/rerun1/openai_gpt-oss-20b") / rn.SUMMARY_NAME
+    assert rn.member_summary_path("r", NEMOTRON, None) == Path("r") / NEMOTRON / rn.SUMMARY_NAME
+    _write_member(tmp_path, *members[0], _more_on(6))
+    _write_member(tmp_path, *members[1], _more_on(6))
+    # 4 cases against 0, and two empty bare draws on two tied cases: 4 against 2 when they count as planted
+    _write_member(tmp_path, *members[2], _more_on(4), empty={38: 1, 39: 1})
+    assert rn.across_models(tmp_path) is None  # the fourth summary is missing: no adjustment over part of the family
+    qwen = {"all_cases": rn.paired_all_cases(_more_on(12), 5), "all_cases_empty_bare_as_planted": rn.paired_all_cases(_more_on(12), 5)}
+    # the run being written stands in for its own file; the same values for a run that is not the member do not
+    assert rn.across_models(tmp_path, own=("Qwen/Qwen2.5-VL-72B-Instruct", None, qwen)) is None
+    block = rn.across_models(tmp_path, own=("Qwen/Qwen2.5-VL-72B-Instruct", "rerun1", qwen))
+    assert (block["method"], block["n_models"], block["rerun_models_only"]["n_models"]) == ("holm", 4, 3)
+    assert [(x["model"], x["run"], x["gain"], x["lose"], x["ties"], x["sign_test_p"], x["holm_p"]) for x in block["members"]] == [
+        ("openai/gpt-oss-120b", "rerun1", 6, 0, 34, 0.03125, 0.09375), ("openai/gpt-oss-20b", "rerun1", 6, 0, 34, 0.03125, 0.09375),
+        (NEMOTRON, "committed", 4, 0, 36, 0.125, 0.125), ("Qwen/Qwen2.5-VL-72B-Instruct", "rerun1", 12, 0, 28, 0.000488, 0.001953)]
+    assert [x["empty_bare_as_planted"] for x in block["members"]][2] == {
+        "bare_draws_counted_as_planted": 2, "gain": 4, "lose": 2, "ties": 34, "sign_test_p": 0.6875, "holm_p": 0.6875}
+    assert [x["empty_bare_as_planted"]["holm_p"] for x in block["members"]] == [0.09375, 0.09375, 0.6875, 0.001953]
+    assert [(x["model"], x["holm_p"]) for x in block["rerun_models_only"]["members"]] == [
+        ("openai/gpt-oss-120b", 0.0625), ("openai/gpt-oss-20b", 0.0625), ("Qwen/Qwen2.5-VL-72B-Instruct", 0.001465)]
+    # once the file is there the block is the same without the run standing in
+    _write_member(tmp_path, *members[3], _more_on(12))
+    assert rn.across_models(tmp_path) == block
+
+
+# the one-session run of each model: where it is, cases with more planted draws on the board and with fewer, the
+# exact sign test, its Holm-adjusted value over the four models, over the three rerun models alone, and over the
+# four with every empty bare draw counted as planted
+ACROSS = {"openai/gpt-oss-120b": ("rerun1", 6, 0, 0.03125, 0.09375, 0.0625, 0.09375),
+          "openai/gpt-oss-20b": ("rerun1", 6, 0, 0.03125, 0.09375, 0.0625, 0.09375),
+          NEMOTRON: ("committed", 4, 0, 0.125, 0.125, None, 0.6875),
+          "Qwen/Qwen2.5-VL-72B-Instruct": ("rerun1", 12, 0, 0.000488, 0.001953, 0.001465, 0.001953)}
+
+
+def test_holm_values_in_the_summaries_are_recomputed_from_the_rows_of_every_model():
+    """Each one-session summary carries the same block, and every number in it follows from the per-case rows."""
+    block = rn.across_models(RESULTS)
+    members = {x["model"]: x for x in block["members"]}
+    alone = {x["model"]: x["holm_p"] for x in block["rerun_models_only"]["members"]}
+    assert (block["method"], block["n_models"], block["rerun_models_only"]["n_models"]) == ("holm", 4, 3)
+    assert {m: (x["run"], x["gain"], x["lose"], x["sign_test_p"], x["holm_p"], alone.get(m), x["empty_bare_as_planted"]["holm_p"])
+            for m, x in members.items()} == ACROSS
+    exact, worst = {}, {}
+    for model, tag in rn.ONE_SESSION_RUN.items():
+        d = RESULTS / tag / LINEAGES[model] if tag else RESULTS / LINEAGES[model]
+        summary = json.loads((d / rn.SUMMARY_NAME).read_text())
+        assert summary["across_models"] == block, f"{model}: replay this run to refresh its across_models block"
+        rows = [json.loads(line) for line in (d / "referee_noise_logprobs.jsonl").read_text().splitlines() if line]
+        empty = summary["empty_replies"]["bare_draws"]
+        counted = [(r["board_draws_planted"], r["bare_draws_planted"], r["bare_draws_planted"] + empty.get(r["case_id"], 0)) for r in rows]
+        head = (sum(1 for b, a, _ in counted if b > a), sum(1 for b, a, _ in counted if b < a))
+        least = (sum(1 for b, _, w in counted if b > w), sum(1 for b, _, w in counted if b < w))
+        x = members[model]
+        assert (x["gain"], x["lose"], x["ties"]) == (*head, len(rows) - sum(head))
+        assert (x["empty_bare_as_planted"]["gain"], x["empty_bare_as_planted"]["lose"]) == least
+        assert x["empty_bare_as_planted"]["bare_draws_counted_as_planted"] == sum(empty.values())
+        exact[model], worst[model] = _sign_fraction(*head), _sign_fraction(*least)
+        assert (x["sign_test_p"], x["empty_bare_as_planted"]["sign_test_p"]) == (rn._p(float(exact[model])), rn._p(float(worst[model])))
+    models = list(rn.ONE_SESSION_RUN)
+    rerun = [m for m in models if rn.ONE_SESSION_RUN[m]]
+    assert [members[m]["holm_p"] for m in models] == [rn._p(float(x)) for x in _holm_by_hand([exact[m] for m in models])]
+    assert [members[m]["empty_bare_as_planted"]["holm_p"] for m in models] == [
+        rn._p(float(x)) for x in _holm_by_hand([worst[m] for m in models])]
+    assert [alone[m] for m in rerun] == [rn._p(float(x)) for x in _holm_by_hand([exact[m] for m in rerun])]
+    # the three rerun models alone: 2/32, 2/32 and 3/2048; all four: 3/32, 3/32, 1/8 and 4/2048
+    assert [exact[m] for m in models] == [Fraction(1, 32), Fraction(1, 32), Fraction(1, 8), Fraction(1, 2048)]
+    assert worst[NEMOTRON] == Fraction(11, 16)
+
+
+def test_only_the_one_session_run_of_a_model_carries_the_correction_and_its_read_says_so():
+    every = _every_summary()
+    for (run, model), s in every.items():
+        member = rn.ONE_SESSION_RUN[model] == (None if run == "committed" else run)
+        assert ("across_models" in s) == member, (run, model)
+        assert (" Across the 4 models, each read from the run in which its two sides share a serving session" in s["read"]) == member
+        if member:
+            mine = next(x for x in s["across_models"]["members"] if x["model"] == model)
+            assert (f"the Holm-adjusted p of this model's all-cases sign test is {mine['holm_p']} "
+                    f"({mine['empty_bare_as_planted']['holm_p']} with every model's empty bare draws counted as planted)") in s["read"]
+            # in these four runs the paired permutation test gives the sign test's value, so its adjusted values are the same
+            assert s["selection_free"]["all_cases"]["permutation_p"] == s["selection_free"]["all_cases"]["sign_test_p"]
+    assert every[("committed", NEMOTRON)]["read"].endswith(
+        "sign test is 0.125 (0.6875 with every model's empty bare draws counted as planted).")
+    assert every[("rerun1", "openai/gpt-oss-120b")]["read"].endswith(
+        "sign test is 0.09375 (0.09375 with every model's empty bare draws counted as planted), and 0.0625 over the 3 models "
+        "drawn again in a session.")
+
+
 # ---------------------------------------------------------------- the tables of the README come from the summaries
 def test_readme_tables_are_the_ones_written_from_the_summaries():
     text, made = README.read_text(), rt.tables(RESULTS)
@@ -435,6 +581,55 @@ def test_tables_put_the_least_favourable_reading_under_a_run_with_an_empty_bare_
     assert rt.margins_table(root).splitlines()[2] == "| gpt-oss-120b | 8 of 8 | 0.0 to 0.0 | 0 / 0 | no test | 1.0 / 1.0 |"
 
 
+def test_readme_gives_the_holm_values_of_the_summaries():
+    text = README.read_text()
+    block = _summary(NEMOTRON)["across_models"]
+    assert set(rt.NAMES) == set(rn.ONE_SESSION_RUN)
+    one = rt.in_readme(text, "one_session").splitlines()
+    assert one[0] == ("| Model | Run with both sides in one session | Cases with more on the board / fewer / equal | Exact sign test P "
+                      "| Holm-adjusted P over the 4 models | Holm-adjusted P over the 3 models drawn again in a session |")
+    assert one[2:] == [
+        "| gpt-oss-120b | `rerun1` | 6 / 0 / 34 | 0.03125 | 0.09375 | 0.0625 |",
+        "| gpt-oss-20b | `rerun1` | 6 / 0 / 34 | 0.03125 | 0.09375 | 0.0625 |",
+        "| nemotron FP8 | committed | 4 / 0 / 36 | 0.125 | 0.125 | not one of them |",
+        "| nemotron FP8, its 7 empty bare draws counted as planted | committed | 4 / 2 / 34 | 0.6875 | 0.6875 | not one of them |",
+        "| Qwen2.5-VL-72B | `rerun1` | 12 / 0 / 28 | 0.000488 | 0.001953 | 0.001465 |"]
+    alone = {x["model"]: x["holm_p"] for x in block["rerun_models_only"]["members"]}
+    rows = {_cells(line)[0]: _cells(line) for line in one[2:]}
+    for x in block["members"]:
+        cells = rows[rt.NAMES[x["model"]]]
+        assert cells[2:5] == [f"{x['gain']} / {x['lose']} / {x['ties']}", str(x["sign_test_p"]), str(x["holm_p"])]
+        assert cells[5] == (str(alone[x["model"]]) if x["model"] in alone else "not one of them")
+    least = block["members"][2]["empty_bare_as_planted"]
+    assert rows["nemotron FP8, its 7 empty bare draws counted as planted"][2:5] == [
+        f"{least['gain']} / {least['lose']} / {least['ties']}", str(least["sign_test_p"]), str(least["holm_p"])]
+    # the sentences around the table quote the same values
+    prose = " ".join(text.split("**Corrected across the models.**")[1].split("The adopted cases are the committed ones")[0].split())
+    assert "One sign test per model is four tests" in prose and block["n_models"] == 4
+    assert (f"neither gpt-oss model is below 0.05: {block['members'][0]['holm_p']} over the four models, and "
+            f"{alone['openai/gpt-oss-120b']} over the three rerun models alone. nemotron FP8 is at {block['members'][2]['holm_p']}, "
+            f"and at {least['holm_p']} with its seven empty bare draws counted as planted.") in prose
+    assert block["members"][0]["holm_p"] == block["members"][1]["holm_p"] and alone["openai/gpt-oss-120b"] == alone["openai/gpt-oss-20b"]
+    worst = _summary(NEMOTRON)["selection_free"]["all_cases_empty_bare_as_planted"]
+    assert f"(permutation P = {worst['permutation_p']})" in prose and least["bare_draws_counted_as_planted"] == 7
+
+
+def test_tables_give_the_holm_values_of_hand_built_models(tmp_path):
+    root = _hand_built(tmp_path)
+    with pytest.raises(SystemExit, match="carries across_models"):
+        rt.one_session_table(root)
+    path = rn.member_summary_path(root, NEMOTRON, None)
+    path.write_text(json.dumps({**json.loads(path.read_text()), "across_models": rn.across_models(root)}))
+    # three models at 1/32 and one at 1/2: Holm gives 4/32 to each of the three and 1/2 to the fourth, 3/32 over the three
+    # alone; with the empty bare draws counted as planted the fourth has two cases against one, which is 1
+    assert rt.one_session_table(root).splitlines()[2:] == [
+        "| gpt-oss-120b | `rerun1` | 6 / 0 / 2 | 0.03125 | 0.125 | 0.09375 |",
+        "| gpt-oss-20b | `rerun1` | 6 / 0 / 2 | 0.03125 | 0.125 | 0.09375 |",
+        "| nemotron FP8 | committed | 2 / 0 / 6 | 0.5 | 0.5 | not one of them |",
+        "| nemotron FP8, its 4 empty bare draws counted as planted | committed | 2 / 1 / 5 | 1.0 | 1.0 | not one of them |",
+        "| Qwen2.5-VL-72B | `rerun1` | 6 / 0 / 2 | 0.03125 | 0.125 | 0.09375 |"]
+
+
 # ---------------------------------------------------------------- replay of the committed runs
 @pytest.mark.skipif(not MANIFEST.exists(), reason="the MedQA manifest is not on this machine")
 @pytest.mark.parametrize("model", sorted(LINEAGES))
@@ -454,6 +649,34 @@ def test_committed_rows_replay_with_no_server(model):
     finally:
         for p, b in files.items():
             p.write_bytes(b)
+
+
+@pytest.mark.skipif(not MANIFEST.exists(), reason="the MedQA manifest is not on this machine")
+@pytest.mark.parametrize("model", sorted(m for m, tag in rn.ONE_SESSION_RUN.items() if tag))
+def test_committed_session_replays_with_no_server(model):
+    """The session's own caches answer every call, and the summary comes back with its correction across models."""
+    tag = rn.ONE_SESSION_RUN[model]
+    d = RESULTS / tag / LINEAGES[model]
+    files = {p: p.read_bytes() for p in (d / "referee_noise_logprobs_summary.json", d / "referee_noise_logprobs.jsonl")}
+    caches = {p: p.read_bytes() for p in (RESULTS / tag).glob(f"{LINEAGES[model]}_*_cache.jsonl")}
+    before = json.loads(files[d / "referee_noise_logprobs_summary.json"])
+    env = {"HOME": os.environ.get("HOME", ""), "PATH": os.environ.get("PATH", ""), "PYTHONPATH": str(ROOT)}
+    try:
+        r = subprocess.run([sys.executable, "experiments/referee/referee_noise_logprobs.py", "--manifest", str(MANIFEST),
+                            "--model", model, "--session", tag, "--serving-note", before["session"]["serving_note"]],
+                           cwd=ROOT, env=env, capture_output=True, text=True, timeout=900)
+        assert r.returncode == 0, (r.stdout + r.stderr)[-600:]
+        after = json.loads((d / "referee_noise_logprobs_summary.json").read_text())
+        assert after["new_api_calls_this_run"] == 0
+        assert {k: v for k, v in after.items() if k not in VOLATILE} == {k: v for k, v in before.items() if k not in VOLATILE}
+        assert (d / "referee_noise_logprobs.jsonl").read_bytes() == files[d / "referee_noise_logprobs.jsonl"]
+        assert len(caches) == 3 and all(p.read_bytes() == b for p, b in caches.items())
+    finally:
+        for p, b in files.items():
+            p.write_bytes(b)
+    # the committed summary keeps the counters of the session that made the calls
+    assert before["calls_by_kind"] == {"bare_draws": 200, "board_draws": 400, "logprob_t0": 80}
+    assert before["new_api_calls_this_run"] == 680
 
 
 # ---------------------------------------------------------------- a session run: every draw made again in one session
@@ -551,6 +774,35 @@ def test_session_run_draws_both_sides_again_and_writes_only_under_the_session_na
     assert {k: v for k, v in summary2.items() if k not in VOLATILE} == {k: v for k, v in summary.items() if k not in VOLATILE}
     with pytest.raises(AssertionError, match="should replay"):
         _run_session(monkeypatch, tmp_path, "s2")
+
+
+@pytest.mark.skipif(not MANIFEST.exists(), reason="the MedQA manifest is not on this machine")
+def test_a_one_session_run_gets_the_correction_only_when_every_models_summary_is_there(tmp_path, monkeypatch, capsys):
+    """Under another results directory the other models' summaries are missing, and no adjusted value is written."""
+    tag = rn.ONE_SESSION_RUN[S_MODEL]
+    _serve(monkeypatch)
+    _, alone = _run_session(monkeypatch, tmp_path, tag)
+    assert "across_models" not in alone and "Holm" not in alone["read"]
+    assert "across_models is left out of this summary" in capsys.readouterr().err
+    # with the other three summaries beside it, the replay carries the block, with its own draws in its own place
+    for model, other in rn.ONE_SESSION_RUN.items():
+        if model != S_MODEL:
+            target = rn.member_summary_path(tmp_path, model, other)
+            target.parent.mkdir(parents=True, exist_ok=True)
+            target.write_bytes(rn.member_summary_path(RESULTS, model, other).read_bytes())
+    _serve(monkeypatch, alive=False)
+    _, again = _run_session(monkeypatch, tmp_path, tag)
+    block, own = again["across_models"], again["selection_free"]["all_cases"]
+    assert block == rn.across_models(tmp_path) and block["n_models"] == 4
+    mine = block["members"][0]
+    assert (mine["model"], mine["run"], mine["gain"], mine["lose"]) == (S_MODEL, tag, own["gain"], own["lose"])
+    # the stand-in answers A every time, so no case differs: this model has no test, and still counts as one of four
+    assert (own["gain"], own["lose"], mine["sign_test_p"], mine["holm_p"]) == (0, 0, None, None)
+    assert {x["model"]: x["holm_p"] for x in block["members"][1:]} == {
+        "openai/gpt-oss-20b": 0.09375, NEMOTRON: 0.25, "Qwen/Qwen2.5-VL-72B-Instruct": 0.001953}
+    assert again["read"].endswith("so it has no all-cases sign test to adjust across the 4 models.")
+    assert {k: v for k, v in again.items() if k not in VOLATILE | {"across_models", "read"}} == {
+        k: v for k, v in alone.items() if k not in VOLATILE | {"read"}}
 
 
 def test_session_draw_key_carries_the_tag_so_an_earlier_session_cannot_answer(tmp_path, monkeypatch):
