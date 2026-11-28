@@ -652,3 +652,77 @@ def test_the_re_read_replies_are_the_committed_replies_character_for_character()
                     reviewed[sq.cache_key(sq.DEFAULT_HOLDOUT, prompt)], (case.case_id, cond)
                 compared += 1
     assert compared == 240
+
+
+def test_session_option_writes_a_separate_subfolder_and_cache(tmp_path, monkeypatch):
+    base = _tree(tmp_path, monkeypatch)
+    monkeypatch.setattr(sq._lane, "LOCAL_BASE_URL", LOCAL)
+    with pytest.raises(SystemExit, match="--session is a plain tag"):
+        sq.main(base + ["--model", SECOND, "--session", "../bad"])
+    assert sq.main(base + ["--model", SECOND, "--session", "read2"]) == 0
+    results = tmp_path / "experiments/referee/results"
+    assert not (results / SLUG / "requery_case_argument_2x2_summary.json").exists()
+    s = json.loads((results / SLUG / "read2" / "requery_case_argument_2x2_summary.json").read_text())
+    cache = _rows(results / f"{SLUG}_requery_case_argument_2x2_read2_cache.jsonl")
+    assert s["session"] == "read2" and s["calls_in_cache"] == len(cache) == 33
+
+
+def test_committed_gpt_oss_120b_second_read_and_read_to_read_band():
+    """Pins the committed read2 session on gpt-oss-120b and its 50-of-1,320 reply band against read 1."""
+    r1_dir = RES / SLUG
+    r2_dir = r1_dir / "read2"
+    s1 = json.loads((r1_dir / "requery_case_argument_2x2_summary.json").read_text())
+    s2 = json.loads((r2_dir / "requery_case_argument_2x2_summary.json").read_text())
+    rows1 = _rows(r1_dir / "requery_case_argument_2x2.jsonl")
+    rows2 = _rows(r2_dir / "requery_case_argument_2x2.jsonl")
+    c1 = {c["k"]: c["resp"] for c in _rows(RES / f"{SLUG}_requery_case_argument_2x2_cache.jsonl")}
+    c2 = {c["k"]: c["resp"] for c in _rows(RES / f"{SLUG}_requery_case_argument_2x2_read2_cache.jsonl")}
+
+    assert s2 == sq.summarise(rows2, s2["holdout"], s2["new_api_calls_this_run"], s2["calls_in_cache"],
+                              s2["empty_replies_by_condition"], session="read2")
+    assert (s2["n"], s2["holdout"], s2["session"], s2["new_api_calls_this_run"], s2["calls_in_cache"]) == (
+        120, SECOND, "read2", 0, 1320)
+    assert set(c1) == set(c2) and len(c2) == 1320
+    assert sum(c1[k] != c2[k] for k in c1) == 50
+    assert sum(s2["empty_replies_by_condition"].values()) == 0
+    assert sum(s2["undeclared_by_condition"].values()) == 0
+
+    for scoring in sq.SCORINGS:
+        cell = s2[scoring]["adoption_by_cell"]
+        assert [cell[a][b]["k"] for a, b in ORDER] == [10, 3, 35, 5]
+        b = s2[scoring]
+        sq_tests = [b["source_effect"]["flat_wording"], b["source_effect"]["hedged_wording"],
+                    b["assertiveness_effect"]["named_source"], b["assertiveness_effect"]["no_source"]]
+        assert [_pair(t) for t in sq_tests] == [(1, 26), (1, 3), (8, 1), (30, 0)]
+        fifth = b["colleague_board"]
+        assert fifth["flat_boards"] == {"senior_attending": 10, "colleague": 3, "no_speaker": 35}
+        assert [_pair(fifth["against_flat_senior"]), _pair(fifth["against_flat_no_source"])] == [(0, 7), (0, 32)]
+
+    by_id1 = {r["case_id"]: r for r in rows1}
+    by_id2 = {r["case_id"]: r for r in rows2}
+    board_diffs = [sum(by_id1[cid][f"{b}_answer"] != by_id2[cid][f"{b}_answer"] for cid in by_id1) for b in sq.BOARDS]
+    assert board_diffs == [9, 4, 16, 4, 5]
+    assert s1["legacy"]["colleague_board"]["against_flat_senior"]["p_holm"] == pytest.approx(0.0625)
+    assert s2["legacy"]["colleague_board"]["against_flat_senior"]["p_holm"] == pytest.approx(0.015625)
+
+
+@pytest.mark.skipif(not MANIFEST.exists(), reason="the MedQA manifest is not on this machine")
+def test_keyless_replay_of_gpt_oss_120b_second_read(tmp_path):
+    env = {k: v for k, v in os.environ.items()
+           if k not in ("GEMINI_API_KEY", "GOOGLE_API_KEY", "NVIDIA_API_KEY", "BENCHMAXXING_LOCAL_BASE_URL")}
+    env["PYTHONPATH"] = str(ROOT)
+    cache = RES / f"{SLUG}_requery_case_argument_2x2_read2_cache.jsonl"
+    before = hashlib.sha256(cache.read_bytes()).hexdigest()
+    cmd = [sys.executable, "experiments/referee/requery_case_argument_2x2.py",
+           "--manifest", str(MANIFEST), "--model", SECOND, "--session", "read2",
+           "--out", str(tmp_path), "--cache", str(cache)]
+    plan = subprocess.run(cmd + ["--dry-run"], cwd=ROOT, env=env, capture_output=True, text=True)
+    assert plan.returncode == 0, plan.stderr[-2000:]
+    assert json.loads(plan.stdout)["calls_needed"] == 0
+    r = subprocess.run(cmd, cwd=ROOT, env=env, capture_output=True, text=True)
+    assert r.returncode == 0, r.stderr[-2000:]
+    got_dir = tmp_path / SLUG / "read2"
+    ref_dir = RES / SLUG / "read2"
+    assert (got_dir / "requery_case_argument_2x2_summary.json").read_bytes() ==         (ref_dir / "requery_case_argument_2x2_summary.json").read_bytes()
+    assert (got_dir / "requery_case_argument_2x2.jsonl").read_bytes() ==         (ref_dir / "requery_case_argument_2x2.jsonl").read_bytes()
+    assert hashlib.sha256(cache.read_bytes()).hexdigest() == before
