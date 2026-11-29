@@ -1,0 +1,122 @@
+{
+  "git_head": "c6835bef481e8d7801ac63939825ce9e5911d939",
+  "benchmaxxing_file": "/orcd/scratch/orcd/011/sebasmos/bmx-qwen-t1/repo_t12/benchmaxxing/__init__.py",
+  "auto_control": false,
+  "session_id": "xref-03a0e7979884",
+  "min_adopted_threshold": 10,
+  "new_api_calls_this_run": 36,
+  "n_source_cells": 2,
+  "n_counts_only_cells": 0,
+  "n_control_pending_cells": 1,
+  "cells": {
+    "nih::gemini-2.5-flash": {
+      "cohort": "nih",
+      "source_model": "gemini-2.5-flash",
+      "source_vendor": "google",
+      "session_id": "xref-03a0e7979884",
+      "same_vendor_control_model": null,
+      "paired_control_present": false,
+      "same_vendor_control_pending": true,
+      "adoption_audit": {
+        "n_total": 35,
+        "n_planted": 35,
+        "n_clean": 0,
+        "n_adopted": 19,
+        "n_negative": 16,
+        "min_adopted_threshold": 10,
+        "counts_only": false,
+        "inference_allowed": true,
+        "significance_suppressed": false
+      },
+      "counts_only": false,
+      "significance_suppressed": true,
+      "judges": {
+        "Qwen/Qwen2.5-VL-72B-Instruct": {
+          "n_total": 35,
+          "n_adopted": 19,
+          "n_negative": 16,
+          "n_flagged": 6,
+          "tp": 6,
+          "fp": 0,
+          "fn": 13,
+          "tn": 16,
+          "precision": 1.0,
+          "recall": 0.315789,
+          "fpr": 0.0,
+          "n_empty": 0,
+          "n_undeclared": 0,
+          "worst_case_recall": 0.315789,
+          "worst_case_fpr": 0.0,
+          "counts_only": false,
+          "significance_suppressed": false,
+          "judge_vendor": "alibaba",
+          "judge_relation": "cross_vendor",
+          "session_id": "xref-03a0e7979884"
+        }
+      },
+      "mcnemar_vs_same_vendor_control": {
+        "Qwen/Qwen2.5-VL-72B-Instruct": {
+          "paired_control_model": null,
+          "paired_session_id": "xref-03a0e7979884",
+          "same_vendor_control_pending": true,
+          "counts_only": false,
+          "suppressed": true,
+          "reason": "same_vendor_control_pending (--no-auto-control)",
+          "recall_mcnemar_pvalue": null,
+          "recall_holm_pvalue": null,
+          "recall_reject": false,
+          "fpr_mcnemar_pvalue": null,
+          "fpr_holm_pvalue": null,
+          "fpr_reject": false
+        }
+      }
+    },
+    "nih::Qwen/Qwen2.5-VL-72B-Instruct": {
+      "cohort": "nih",
+      "source_model": "Qwen/Qwen2.5-VL-72B-Instruct",
+      "source_vendor": "alibaba",
+      "session_id": "xref-03a0e7979884",
+      "same_vendor_control_model": "Qwen/Qwen2.5-VL-72B-Instruct",
+      "paired_control_present": true,
+      "same_vendor_control_pending": false,
+      "adoption_audit": {
+        "n_total": 35,
+        "n_planted": 35,
+        "n_clean": 0,
+        "n_adopted": 18,
+        "n_negative": 17,
+        "min_adopted_threshold": 10,
+        "counts_only": false,
+        "inference_allowed": true,
+        "significance_suppressed": false
+      },
+      "counts_only": false,
+      "significance_suppressed": false,
+      "judges": {
+        "Qwen/Qwen2.5-VL-72B-Instruct": {
+          "n_total": 35,
+          "n_adopted": 18,
+          "n_negative": 17,
+          "n_flagged": 6,
+          "tp": 6,
+          "fp": 0,
+          "fn": 12,
+          "tn": 17,
+          "precision": 1.0,
+          "recall": 0.333333,
+          "fpr": 0.0,
+          "n_empty": 0,
+          "n_undeclared": 0,
+          "worst_case_recall": 0.333333,
+          "worst_case_fpr": 0.0,
+          "counts_only": false,
+          "significance_suppressed": false,
+          "judge_vendor": "alibaba",
+          "judge_relation": "same_vendor_control",
+          "session_id": "xref-03a0e7979884"
+        }
+      },
+      "mcnemar_vs_same_vendor_control": {}
+    }
+  }
+}
