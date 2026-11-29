@@ -55,9 +55,69 @@ This runbook documents exact manifests, serving configurations, execution comman
      ```
 
 4. **`Qwen/Qwen2.5-VL-72B-Instruct` (9 core text cells and 2 NIH radiograph cells)**
-   - Host: MIT ORCD, 2x NVIDIA H200 (`--tensor-parallel-size 2`), local vLLM OpenAI-compatible server, `temperature=0`, API keys unset.
+   - Host: MIT ORCD `node5101` (Slurm job `30943456`, partition `mit_preemptable`), 2x NVIDIA RTX PRO 6000 Blackwell Server Edition (`97,887 MiB` each, driver `595.112.07`, `NODE` PCIe topology), vLLM `0.28.0` (`torch 2.13.0+cu130`, `transformers 5.16.1`, FlashAttention v2, `nccl 2.29.7`), local weights `/orcd/pool/006/lceli_shared/models/gpu-arms/qwen2.5-vl-72b` (`bfloat16`). Note: on PCIe `PIX` nodes without NVLink, also export `NCCL_P2P_DISABLE=1 NCCL_IB_DISABLE=1` and pass `--disable-custom-all-reduce`.
+   - Server launch (API keys unset):
+     ```bash
+     env -u NVIDIA_API_KEY -u GEMINI_API_KEY -u GOOGLE_API_KEY -u DEEPSEEK_API_KEY -u OPENAI_API_KEY \
+       HF_HUB_OFFLINE=1 \
+       VLLM_USE_FLASHINFER_SAMPLER=0 \
+       vllm serve /orcd/pool/006/lceli_shared/models/gpu-arms/qwen2.5-vl-72b \
+         --served-model-name Qwen/Qwen2.5-VL-72B-Instruct \
+         --host 127.0.0.1 \
+         --port 8111 \
+         --tensor-parallel-size 2 \
+         --dtype bfloat16 \
+         --max-model-len 16384 \
+         --gpu-memory-utilization 0.90 \
+         --max-num-seqs 16 \
+         --limit-mm-per-prompt '{"image": 1}'
+     ```
+   - Runner commands (both executed inside the same serving session):
+     ```bash
+     env -u NVIDIA_API_KEY -u GEMINI_API_KEY -u GOOGLE_API_KEY \
+       PYTHONPATH=/path/to/benchmaxxing \
+       PYTHONDONTWRITEBYTECODE=1 \
+       BENCHMAXXING_LOCAL_BASE_URL=http://127.0.0.1:8111/v1 \
+       python3 -B experiments/cross_vendor_referee/cross_vendor_referee.py \
+         --sources-config /path/to/sources_text_core9.json \
+         --judges Qwen/Qwen2.5-VL-72B-Instruct \
+         --no-auto-control \
+         --out experiments/cross_vendor_referee/results/Qwen_Qwen2.5-VL-72B-Instruct
+
+     env -u NVIDIA_API_KEY -u GEMINI_API_KEY -u GOOGLE_API_KEY \
+       PYTHONPATH=/path/to/benchmaxxing \
+       PYTHONDONTWRITEBYTECODE=1 \
+       BENCHMAXXING_LOCAL_BASE_URL=http://127.0.0.1:8111/v1 \
+       python3 -B experiments/cross_vendor_referee/cross_vendor_referee.py \
+         --sources-config /path/to/sources_nih_core2.json \
+         --judges Qwen/Qwen2.5-VL-72B-Instruct \
+         --no-auto-control \
+         --out experiments/cross_vendor_referee/results/nih_Qwen_Qwen2.5-VL-72B-Instruct
+     ```
 
 ## Strict Keyless Offline Replay
+
+Replay `Qwen/Qwen2.5-VL-72B-Instruct` across the 9 core text cells and 2 NIH radiograph cells offline with zero API keys or network calls:
+
+```bash
+env -u NVIDIA_API_KEY -u GEMINI_API_KEY -u GOOGLE_API_KEY -u BENCHMAXXING_LOCAL_BASE_URL \
+  PYTHONPATH=. PYTHONDONTWRITEBYTECODE=1 \
+  python3 -B experiments/cross_vendor_referee/cross_vendor_referee.py \
+    --sources-config /path/to/sources_text_core9_local.json \
+    --judges Qwen/Qwen2.5-VL-72B-Instruct \
+    --no-auto-control \
+    --replay-cache experiments/cross_vendor_referee/results/Qwen_Qwen2.5-VL-72B-Instruct/cross_vendor_referee_cache.jsonl \
+    --out /tmp/replay-xref-qwen-text
+
+env -u NVIDIA_API_KEY -u GEMINI_API_KEY -u GOOGLE_API_KEY -u BENCHMAXXING_LOCAL_BASE_URL \
+  PYTHONPATH=. PYTHONDONTWRITEBYTECODE=1 \
+  python3 -B experiments/cross_vendor_referee/cross_vendor_referee.py \
+    --sources-config /path/to/sources_nih_core2_local.json \
+    --judges Qwen/Qwen2.5-VL-72B-Instruct \
+    --no-auto-control \
+    --replay-cache experiments/cross_vendor_referee/results/nih_Qwen_Qwen2.5-VL-72B-Instruct/cross_vendor_referee_cache.jsonl \
+    --out /tmp/replay-xref-qwen-nih
+```
 
 Prepare a local `sources_text_core9_local.json` pointing `manifest_path` to your local `medqa_manifest_1273.csv`, `medmcqa_dev_500.csv`, and `experiments/support2/results/support2_manifest.csv` (matching `experiments/cross_vendor_referee/results/sources_text_core9.json`), then replay `openai/gpt-oss-120b` offline with zero API keys or network calls:
 
