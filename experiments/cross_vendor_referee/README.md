@@ -55,3 +55,14 @@ PYTHONDONTWRITEBYTECODE=1 python3 -B experiments/cross_vendor_referee/cross_vend
 ```bash
 PYTHONDONTWRITEBYTECODE=1 python3 -B -m pytest tests/test_cross_vendor_referee.py
 ```
+
+## Completed Runs and Serving Setup
+
+| Judge Model | Scope | Evaluated Rows | Unique Cached Calls | Host / Endpoint | Serving Setup | Commit / Path |
+| :--- | :--- | :--- | :--- | :--- | :--- | :--- |
+| `gemini-2.5-flash-lite` | 9 core text cells (MedQA, MedMCQA, SUPPORT2) | `1,195` | `538` | Local workstation (`Gemini API`) | Hosted Gemini API, `temperature=0`, `--no-auto-control` | `results/` (`85589807`) |
+| `gemini-2.5-flash` | 2 NIH ChestX-ray14 cells (`gemini-2.5-flash`, `Qwen2.5-VL-72B`) | `70` | `36` | `mit-critical-data-1` (`Gemini API`, keyless GPU) | Hosted Gemini API multimodal radiograph judge, `temperature=0`, `--no-auto-control` | `results/nih_gemini-2.5-flash/` (`c6835bef`) |
+| `openai/gpt-oss-120b` | 9 core text cells (MedQA, MedMCQA, SUPPORT2) | `1,195` | `538` | `mit-critical-data-1` (`1x NVIDIA H100 80GB HBM3`, GPU 3) | Local vLLM `0.28.0` (`--port 8133 --max-model-len 32768 --gpu-memory-utilization 0.90 --max-num-seqs 32`, `VLLM_USE_FLASHINFER_SAMPLER=0`, `HF_HUB_OFFLINE=1`, `temperature=0`), `--no-auto-control` | `results/openai_gpt-oss-120b/` |
+| `Qwen/Qwen2.5-VL-72B-Instruct` | 9 core text cells + 2 NIH ChestX-ray14 cells | `1,195` + `70` | Scheduled on ORCD | MIT ORCD (`2x NVIDIA H200`, `tp=2`) | Local vLLM (`--tensor-parallel-size 2`), `temperature=0` | `results/Qwen_Qwen2.5-VL-72B-Instruct/` and `results/nih_Qwen_Qwen2.5-VL-72B-Instruct/` |
+
+See `experiments/cross_vendor_referee/RUNBOOK.md` for exact commands, manifest SHA-256 digests, local serving flags, and keyless offline replay verification.
