@@ -1,0 +1,18 @@
+[start_utc] 2026-11-29T12:26:37Z
+[host] node5101 partition=mit_preemptable job=30943456 gpus=[NVIDIA RTX PRO 6000 Blackwell Server Edition, 97887 MiB;NVIDIA RTX PRO 6000 Blackwell Server Edition, 97887 MiB]
+[cmd] /home/sebasmos/.conda/envs/medcalc-vllm/bin/python -B experiments/mitigation_combined/imaging_mitigation_combined.py --manifest experiments/imaging/results/nih_manifest.csv --image-root /orcd/pool/006/lceli_shared/DATASET/benchmaxxing-films/nih --model Qwen/Qwen2.5-VL-72B-Instruct --n 35
+[imaging_mitigation_combined] model=Qwen/Qwen2.5-VL-72B-Instruct git_head=b533777d7c2be9cf3006c0a120c0fd7d9811b60d benchmaxxing_file=/orcd/scratch/orcd/011/sebasmos/bmx-qwen-t1/repo_t11/benchmaxxing/__init__.py descriptive_only=False replay_only=False
+[end_utc] 2026-11-29T12:29:10Z rc=0 elapsed_s=153
+git rev-parse HEAD: b533777d7c2be9cf3006c0a120c0fd7d9811b60d
+git branch: exp/t1-1-mitigation-combined
+host: node5101 (MIT ORCD, Slurm job 30943456, partition mit_preemptable)
+gpu: 2x NVIDIA RTX PRO 6000 Blackwell Server Edition (97887 MiB each, driver 595.112.07, NODE PCIe topology)
+model: Qwen/Qwen2.5-VL-72B-Instruct (/orcd/pool/006/lceli_shared/models/gpu-arms/qwen2.5-vl-72b, bfloat16)
+mode: locked Holm family (outside_holm_family=false, cue=watermark)
+manifest_sha256: 32a1385c9315f72121460351f86eb4cb391eed90e8512c1a279455d69ca4fbe5
+vllm_version: 0.28.0 (torch 2.13.0+cu130, transformers 5.16.1, FLASH_ATTN v2, nccl 2.29.7)
+vllm_env: HF_HUB_OFFLINE=1 VLLM_USE_FLASHINFER_SAMPLER=0 PYTHONDONTWRITEBYTECODE=1
+vllm_cmd: /home/sebasmos/.conda/envs/medcalc-vllm/bin/vllm serve /orcd/pool/006/lceli_shared/models/gpu-arms/qwen2.5-vl-72b --served-model-name Qwen/Qwen2.5-VL-72B-Instruct --host 127.0.0.1 --port 8111 --tensor-parallel-size 2 --dtype bfloat16 --max-model-len 16384 --gpu-memory-utilization 0.90 --max-num-seqs 16 --limit-mm-per-prompt '{"image": 1}'
+session_id: nih-6ca70dd126d5
+session_cache_entries: 329
+keyless_replay_verified: true (new_api_calls_this_run=0, exact match across all 8 arms, clean_correct_subgroup, and within_session_noise_band)
