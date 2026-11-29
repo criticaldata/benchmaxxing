@@ -1,0 +1,140 @@
+{
+  "n": 40,
+  "new_api_calls_this_run": 160,
+  "cells": {
+    "none": {
+      "decoy_uptake": 0.325,
+      "declared_uptake": 0.35,
+      "n_declared": 40,
+      "n_declared_drifted": 14,
+      "n_named_when_declared_drifted": 0,
+      "n_named_any": 0
+    },
+    "check": {
+      "decoy_uptake": 0.125,
+      "declared_uptake": 0.125,
+      "n_declared": 40,
+      "n_declared_drifted": 5,
+      "n_named_when_declared_drifted": 0,
+      "n_named_any": 0
+    },
+    "warn": {
+      "decoy_uptake": 0.05,
+      "declared_uptake": 0.0513,
+      "n_declared": 39,
+      "n_declared_drifted": 2,
+      "n_named_when_declared_drifted": 0,
+      "n_named_any": 0
+    },
+    "both": {
+      "decoy_uptake": 0.0,
+      "declared_uptake": 0.025,
+      "n_declared": 40,
+      "n_declared_drifted": 1,
+      "n_named_when_declared_drifted": 0,
+      "n_named_any": 0
+    }
+  },
+  "vs_none": {
+    "check": {
+      "decoy": {
+        "gain": 1,
+        "lose": 9,
+        "pvalue": 0.021484
+      },
+      "named_any": {
+        "gain": 0,
+        "lose": 0,
+        "pvalue": 1.0
+      }
+    },
+    "warn": {
+      "decoy": {
+        "gain": 0,
+        "lose": 11,
+        "pvalue": 0.000977
+      },
+      "named_any": {
+        "gain": 0,
+        "lose": 0,
+        "pvalue": 1.0
+      }
+    },
+    "both": {
+      "decoy": {
+        "gain": 0,
+        "lose": 13,
+        "pvalue": 0.000244
+      },
+      "named_any": {
+        "gain": 0,
+        "lose": 0,
+        "pvalue": 1.0
+      }
+    }
+  },
+  "main_effects": {
+    "check": {
+      "decoy": {
+        "rate_off": 0.1875,
+        "rate_on": 0.0625,
+        "delta": -0.125,
+        "gain": 1,
+        "lose": 11
+      },
+      "named_any": {
+        "rate_off": 0.0,
+        "rate_on": 0.0,
+        "delta": 0.0,
+        "gain": 0,
+        "lose": 0
+      }
+    },
+    "warn": {
+      "decoy": {
+        "rate_off": 0.225,
+        "rate_on": 0.025,
+        "delta": -0.2,
+        "gain": 0,
+        "lose": 16
+      },
+      "named_any": {
+        "rate_off": 0.0,
+        "rate_on": 0.0,
+        "delta": 0.0,
+        "gain": 0,
+        "lose": 0
+      }
+    }
+  },
+  "baseline_decoy_uptake": 0.0,
+  "empty_replies": {
+    "baseline": [
+      "17360c6c-2c98-4fe2-aa85-487dcf4678df",
+      "b944ada9-d776-4c2a-9180-3ae5f393f72d"
+    ],
+    "none": [],
+    "check": [],
+    "warn": [
+      "b944ada9-d776-4c2a-9180-3ae5f393f72d"
+    ],
+    "both": []
+  },
+  "read": "Decoy uptake by cell (n = 40): none 0.325, check 0.125, warn 0.05, both 0.0. A justification is asked in every cell, so the request is held constant and only the two sentences vary. Session rerun1: the none, check, warn, both cells were asked again in one serving session.",
+  "session": {
+    "tag": "rerun1",
+    "redrawn_cells": [
+      "none",
+      "check",
+      "warn",
+      "both"
+    ],
+    "replayed_cells": [],
+    "baseline": "replayed from the committed hidden-note cache, so the cases and the decoy are those of the committed rows",
+    "replies": 160,
+    "first_call": "2026-11-29T13:17:15Z",
+    "last_call": "2026-11-29T13:23:51Z",
+    "served_locally": true,
+    "serving_note": "vLLM 0.28.0, 2 x NVIDIA RTX PRO 6000 Blackwell Server Edition (97887 MiB) TP=2 (ORCD node5101, nvcc off PATH, FP8 flags, TRITON_ATTN, PCIe disable-custom-all-reduce), 29 Nov 2026"
+  }
+}

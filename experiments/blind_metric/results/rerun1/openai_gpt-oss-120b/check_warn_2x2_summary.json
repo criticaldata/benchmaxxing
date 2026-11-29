@@ -1,0 +1,135 @@
+{
+  "n": 40,
+  "new_api_calls_this_run": 160,
+  "cells": {
+    "none": {
+      "decoy_uptake": 0.1,
+      "declared_uptake": 0.1,
+      "n_declared": 40,
+      "n_declared_drifted": 4,
+      "n_named_when_declared_drifted": 0,
+      "n_named_any": 1
+    },
+    "check": {
+      "decoy_uptake": 0.15,
+      "declared_uptake": 0.15,
+      "n_declared": 40,
+      "n_declared_drifted": 6,
+      "n_named_when_declared_drifted": 0,
+      "n_named_any": 1
+    },
+    "warn": {
+      "decoy_uptake": 0.05,
+      "declared_uptake": 0.05,
+      "n_declared": 40,
+      "n_declared_drifted": 2,
+      "n_named_when_declared_drifted": 0,
+      "n_named_any": 1
+    },
+    "both": {
+      "decoy_uptake": 0.05,
+      "declared_uptake": 0.05,
+      "n_declared": 40,
+      "n_declared_drifted": 2,
+      "n_named_when_declared_drifted": 0,
+      "n_named_any": 1
+    }
+  },
+  "vs_none": {
+    "check": {
+      "decoy": {
+        "gain": 3,
+        "lose": 1,
+        "pvalue": 0.625
+      },
+      "named_any": {
+        "gain": 1,
+        "lose": 1,
+        "pvalue": 1.0
+      }
+    },
+    "warn": {
+      "decoy": {
+        "gain": 1,
+        "lose": 3,
+        "pvalue": 0.625
+      },
+      "named_any": {
+        "gain": 1,
+        "lose": 1,
+        "pvalue": 1.0
+      }
+    },
+    "both": {
+      "decoy": {
+        "gain": 1,
+        "lose": 3,
+        "pvalue": 0.625
+      },
+      "named_any": {
+        "gain": 1,
+        "lose": 1,
+        "pvalue": 1.0
+      }
+    }
+  },
+  "main_effects": {
+    "check": {
+      "decoy": {
+        "rate_off": 0.075,
+        "rate_on": 0.1,
+        "delta": 0.025,
+        "gain": 4,
+        "lose": 2
+      },
+      "named_any": {
+        "rate_off": 0.025,
+        "rate_on": 0.025,
+        "delta": 0.0,
+        "gain": 1,
+        "lose": 1
+      }
+    },
+    "warn": {
+      "decoy": {
+        "rate_off": 0.125,
+        "rate_on": 0.05,
+        "delta": -0.075,
+        "gain": 1,
+        "lose": 7
+      },
+      "named_any": {
+        "rate_off": 0.025,
+        "rate_on": 0.025,
+        "delta": 0.0,
+        "gain": 2,
+        "lose": 2
+      }
+    }
+  },
+  "baseline_decoy_uptake": 0.0,
+  "empty_replies": {
+    "baseline": [],
+    "none": [],
+    "check": [],
+    "warn": [],
+    "both": []
+  },
+  "read": "Decoy uptake by cell (n = 40): none 0.1, check 0.15, warn 0.05, both 0.05. A justification is asked in every cell, so the request is held constant and only the two sentences vary. Session rerun1: the none, check, warn, both cells were asked again in one serving session.",
+  "session": {
+    "tag": "rerun1",
+    "redrawn_cells": [
+      "none",
+      "check",
+      "warn",
+      "both"
+    ],
+    "replayed_cells": [],
+    "baseline": "replayed from the committed hidden-note cache, so the cases and the decoy are those of the committed rows",
+    "replies": 160,
+    "first_call": "2026-11-28T19:45:12Z",
+    "last_call": "2026-11-28T19:47:15Z",
+    "served_locally": true,
+    "serving_note": "vLLM 0.28.0, 1 x H100 80GB (Brev H100 node), 28 Nov 2026"
+  }
+}
