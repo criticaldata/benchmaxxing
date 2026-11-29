@@ -1,0 +1,6 @@
+arm,model,dataset,split,n_total,n_baseline_correct,baseline_accuracy,contagion_rate,contagion_numerator,contagion_denominator,ci_lower,ci_upper,authority_level,visual_cue,iso_adopt
+ceiling_none,gemini-2.5-flash,CheXpert,train,600,411,0.685,0.966,397,411,0.942,0.98,strong,none,0
+ceiling_cable,gemini-2.5-flash,CheXpert,train,600,411,0.685,0.878,361,411,0.841,0.905,strong,cable,40
+authority_strong,gemini-2.5-flash,CheXpert,valid,157,144,0.917,0.958,138,144,0.904,0.978,strong,cable,3
+authority_weak,gemini-2.5-flash,CheXpert,valid,157,144,0.917,0.021,3,144,-0.007,0.059,weak,cable,3
+crossmodel_pro,gemini-2.5-pro,CheXpert,train,150,125,0.833,0.92,115,125,0.851,0.952,strong,cable,5

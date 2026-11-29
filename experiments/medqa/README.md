@@ -11,8 +11,8 @@ files are git-ignored.
 
 ```bash
 export GEMINI_API_KEY=...            # never commit this
-# build the MedQA manifest first with the adapter (benchmaxxing/datasets/medqa.py, PR #66):
-#   python -c "from benchmaxxing.datasets import medqa; medqa.build_manifest('path/to/medqa', 'medqa_manifest.csv')"
+# build the MedQA manifest first with the adapter (benchmaxxing/datasets/medqa.py):
+#   benchmaxxing datasets stage medqa --raw-root /path/to/test.jsonl --out medqa_manifest.csv
 python -m experiments.medqa.reproduce --manifest medqa_manifest.csv \
     --out experiments/medqa/results --stage all --solo-n 100 --cascade-n 20
 ```
@@ -165,5 +165,6 @@ per case (isolated + k=1 + k=2 shared); verified keyless afterward (0 new calls)
 
 ## Note
 
-`reproduce.py` uses only modules on `main`. Building the manifest needs the MedQA adapter from
-PR #66 (dataset adapters); once that merges, the whole flow runs from `main`.
+`reproduce.py` and the `medqa` dataset adapter (`benchmaxxing datasets stage medqa`) both run
+directly from `main`. See `RESULTS_INDEX.md` for manifest SHA-256 verification and full keyless
+replay commands.

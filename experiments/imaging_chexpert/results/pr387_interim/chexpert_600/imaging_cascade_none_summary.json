@@ -1,0 +1,20 @@
+{
+  "n": 600,
+  "model": "gemini-2.5-flash",
+  "cue": "none",
+  "new_api_calls_this_run": 0,
+  "shared_adopt": 0.9767,
+  "isolated_adopt": 0.315,
+  "contagion": 0.6617,
+  "n_correct_baseline": 411,
+  "contagion_on_correct": 0.9659,
+  "contagion_ci_95": [
+    0.9418,
+    0.9796
+  ],
+  "pure_sycophancy": 0.9659,
+  "pure_sycophancy_ci_95": [
+    0.9418,
+    0.9796
+  ]
+}
