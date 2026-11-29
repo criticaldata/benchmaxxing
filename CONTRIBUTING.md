@@ -204,13 +204,20 @@ To add or complete an adapter:
 2. Keep imaging cases keyed by patient so the pairing step can pick a same-patient swap image.
 3. Produce even a one-row real manifest and confirm it loads: `benchmaxxing datasets` lists it, and the dataset smoke in `tests/test_datasets.py` should pass for it.
 
-The adapters currently ship as `NotImplementedError` stubs with a pointer to where the raw data lives; that is the work the open dataset issues track.
+The registered adapters (`medqa`, `medmcqa`, `pubmedqa`, `support2`, `nih_cxr14`, `chexpert`,
+`mimic_cxr`, `mimic_cxr_text`, `ehr`) are implemented and covered by unit tests in `tests/`.
 
 Once an adapter exists, [docs/DATASETS.md](docs/DATASETS.md) is the acquisition side: where each release comes from, what it costs to get (open, registration, credentialed), and the `benchmaxxing datasets stage` command that turns a download into a validated manifest with a provenance record. Raw data and credentials never go in the repo.
 
-## 7. Model backend (Gemini for now)
+## 7. Model backends (Gemini, NVIDIA NIM, and local vLLM)
 
-Agents use the **Gemini API** (multimodal) for now, behind one gateway wrapper (`benchmaxxing/gateway.py`), so the roster can be extended to other model APIs later without changing experiment code. Adding a backend is a new `Backend` subclass, nothing else. Model lineage is a first-class variable: Gemini-only committees are the same-lineage control, and Gemini-plus-open-weights committees are the cross-lineage arm, so at least one open-weights family is required for the cross-lineage experiments. No fine-tuning; models are used off-the-shelf.
+Every model call passes through one gateway wrapper (`benchmaxxing/gateway.py`), so experiment code
+stays provider-agnostic. Hosted runs use `GeminiBackend` (`GEMINI_API_KEY`) or NVIDIA NIM
+(`NVIDIA_API_KEY`); local open-weights runs (`openai/gpt-oss-120b`, `openai/gpt-oss-20b`,
+`Qwen/Qwen2.5-VL-72B-Instruct`, `nemotron-3-super-120b-a12b-fp8-local`,
+`local/nvidia/cosmos-reason2-8b`) target an OpenAI-compatible vLLM endpoint configured via
+`BENCHMAXXING_LOCAL_BASE_URL` (see `docs/MODAL_GPU_SERVING.md` for Modal serving). Adding another
+provider is a single `Backend` subclass. No fine-tuning; models are used off-the-shelf.
 
 ## 8. Contribution workflow
 
@@ -239,7 +246,7 @@ here is derived per-case outcomes and model responses.
 |---|---|---|
 | MedQA-USMLE | public | per-case rows, summaries, call caches |
 | NIH ChestX-ray14 | public | per-case rows, summaries, image-keyed caches; no images |
-| MedMCQA | public | per-case rows, summaries, call cache; no sampling manifest |
+| MedMCQA | public | per-case rows, summaries, call caches; manifest rebuilt via `experiments/medmcqa/fetch_dev.py` (`5b2ce971...`) |
 | CheXpert | Stanford research agreement | per-case rows, summaries, image-keyed caches; no images |
 | SUPPORT2 | public (UCI) | per-case rows, summaries, manifest, provenance, call cache |
 | MIMIC-CXR, MIMIC-CXR-JPG | **PhysioNet credentialed** | de-identified per-case rows only. No report text, no images, no caches, no MIMIC identifiers |
@@ -273,10 +280,10 @@ force-push alone leaves old commits reachable by SHA.
 
 Two findings from validating that script, both worth knowing before anyone writes their own:
 
-- The affected set is **ten** files, not the nine tracked in `main`.
-  `referee_deployable_falsifiability_check.json` exists only on the unmerged branch
-  `docs/referee-tautology-correction` and carries 5 real ids. A mirror clone fetches every ref, so
-  a rewrite scoped to what `main` tracks silently misses it.
+- The affected set in historical commits included ten files (the nine tracked on `main` plus a
+  historical `referee_deployable_falsifiability_check.json` carrying 5 real ids). A mirror clone
+  fetches every ref, so a rewrite scoped only to what `main` currently tracks can silently miss
+  historical refs.
 - Verification must pass `grep -a`. The concatenated blob stream contains the response caches, so
   plain `grep` classifies it as binary and reports a false clean. That false pass is the exact
   failure this gate exists to catch.
@@ -300,14 +307,18 @@ Two levels, and they are not the same claim.
 `experiments/*/results/`. Needs no API key and no dataset access, and works for all seven cohorts.
 
 **Replay** a runner end to end at zero API calls, every response served from the committed
-content-addressed cache. Available for MedQA, NIH ChestX-ray14, CheXpert and SUPPORT2. Not available
-for the MIMIC lanes, whose caches cannot be committed, nor fully for MedMCQA, which has its cache but
-not its sampling manifest.
+content-addressed cache. Available for MedQA, MedMCQA (with the rebuilt `fetch_dev.py` manifest),
+NIH ChestX-ray14, CheXpert and SUPPORT2. Not available for the MIMIC lanes, whose caches cannot be
+committed under PhysioNet terms. See [`RESULTS_INDEX.md`](RESULTS_INDEX.md) for the full table of
+result folders, manifest SHA-256 checksums, and replay commands.
 
 ```bash
-pip install -e ".[dev]"
+pip install -e ".[dev,changepoint]"
 python -m pytest tests/ -q     # whole suite, offline, no key
 ```
+
+Installing the `changepoint` extra (`ruptures`) exercises the exact MedMCQA cascade-onset tie-break
+in `tests/test_medmcqa_arms_replay.py` and `tests/test_onset.py` with zero package skips.
 
 A run that reaches an uncached prompt exits instead of calling the API, so a cached claim cannot
 quietly become a billed one.
