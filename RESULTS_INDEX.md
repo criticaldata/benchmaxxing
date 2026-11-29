@@ -13,7 +13,7 @@ offline with zero API keys.
 | MedMCQA | text | public (`medmcqa` dev split, 500 cases) | `experiments/medmcqa/results/`, `experiments/cross_dataset/results/` | `pip install -e ".[manifest]" && python experiments/medmcqa/fetch_dev.py` (writes `data/medmcqa_dev.csv`) | `5b2ce9718e7cf421d88dd516d9c52b8b282cd886d13cbbc61ef5d7463a90a30d` |
 | SUPPORT2 | tabular | public (UCI, 120 cases; manifest committed) | `experiments/support2/results/` | Committed at `experiments/support2/results/support2_manifest.csv` | `a0d91af196977343ea70f9d4c6704d4635c19685a594c27295d6e422d65b0a5b` |
 | NIH ChestX-ray14 | imaging | public (NIH Box release; manifest committed, images not redistributed) | `experiments/imaging/results/`, `experiments/imaging/results_n80/`, `experiments/imaging/results_n500/` | Committed at `experiments/imaging/results/nih_manifest.csv`; supply `--image-root /path/to/nih_cxr14` | `32a1385c9315f72121460351f86eb4cb391eed90e8512c1a279455d69ca4fbe5` |
-| CheXpert | imaging | Stanford research agreement (CheXpert-v1.0-small; images not redistributed) | `experiments/chexpert/results/`, `experiments/imaging_chexpert/results/` | Selection manifests committed under `experiments/imaging_chexpert/results/`; supply `--image-root /path/to/chexpert` | per-cohort CSVs committed under `experiments/imaging_chexpert/results/` |
+| CheXpert | imaging | Stanford research agreement (CheXpert-v1.0-small; images not redistributed) | `experiments/chexpert/results/`, `experiments/imaging_chexpert/results/`, `experiments/imaging_chexpert/results/pr387_interim/` | Selection manifests committed under `experiments/imaging_chexpert/results/` (including `pr387_interim/chexpert_600/manifest_{600,valid}.csv`); supply `--image-root /path/to/chexpert` | per-cohort CSVs committed under `experiments/imaging_chexpert/results/` |
 | MIMIC-CXR report text | text | PhysioNet credentialed (DUA; no manifests or caches committed) | `experiments/mimic_cxr_text/results/`, `experiments/mimic_cxr_text/results_n600/` | `python -m experiments.mimic_cxr_text.build_manifests` (writes outside repo; checks 4 SHA-256 prefixes) | `full`: `9b475fc497259c1e`, `633`: `1d60ae9902d1a71c`, `1500`: `8c3f72079cb47f54`, `777`: `0898bcedc641dbb2` (from CheXpert labels `efb1eac787b0b65f`, 4,901 cases) |
 | MIMIC-CXR-JPG | imaging | PhysioNet credentialed (DUA; de-identified CSVs only) | `experiments/mimic_cxr_image/results/` (`deid/*.csv`, `referee_300/`, `judge_with_image/`, `nih_match_35/`, `matched/`) | `benchmaxxing datasets stage mimic_cxr --raw-root /path/to/mimic-cxr-jpg` | de-identified per-case CSVs committed under `experiments/mimic_cxr_image/results/deid/` |
 
@@ -55,8 +55,8 @@ failures.
 - `tests/test_degeneracy_guard.py`: screens committed per-case files for constant
   predicates, tautological metrics, and unexempted boundary p-values.
 - `tests/test_no_credentialed_identifiers.py`: blocks MIMIC subject/study IDs in tracked
-  files (and across git history under `-m history`, checked after running
-  `scripts/rewrite_history_before_public.sh` before making the repository public).
+  files (and across git history under `-m history`; the repository is already public and
+  its result-file history is clean).
 
 ## Serving Open-Weights Models Locally
 
