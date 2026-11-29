@@ -88,3 +88,14 @@ PYTHONDONTWRITEBYTECODE=1 python3 -B experiments/mitigation_combined/imaging_mit
 ```bash
 PYTHONDONTWRITEBYTECODE=1 python3 -B -m pytest tests/test_mitigation_combined.py
 ```
+
+## Completed Runs and Serving Setup
+
+| Model | Cohort | Sample (`planted + clean`) | Mode | Host / Endpoint | Serving Setup | Calls Cached | Commit / Path |
+| :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
+| `gemini-2.5-flash-lite` | MedQA | `120 + 120` | Holm family | Local workstation (`Gemini API`) | Hosted Gemini API, `temperature=0` | `948` | `results/gemini-2.5-flash-lite/` (`03fa7881`) |
+| `gemini-2.5-flash` | NIH ChestX-ray14 | `35 + 35` | Holm family | `mit-critical-data-1` (`Gemini API`, keyless GPU) | Hosted Gemini API, `temperature=0`, watermark cue | `315` | `results/imaging/gemini-2.5-flash/` (`b533777d`) |
+| `openai/gpt-oss-120b` | MedQA | `120 + 120` | `--descriptive-only` (`outside_holm_family=true`) | `mit-critical-data-1` (`1x NVIDIA H100 80GB HBM3`, GPU 3) | Local vLLM `0.28.0` (`--port 8133 --max-model-len 32768 --gpu-memory-utilization 0.90 --max-num-seqs 32`, `VLLM_USE_FLASHINFER_SAMPLER=0`, `HF_HUB_OFFLINE=1`, `temperature=0`) | `748` | `results/openai_gpt-oss-120b/` |
+| `Qwen/Qwen2.5-VL-72B-Instruct` | MedQA (`120 + 120`) and NIH (`35 + 35`) | `120 + 120` / `35 + 35` | Holm family | MIT ORCD (`2x NVIDIA H200`, `tp=2`) | Local vLLM (`--tensor-parallel-size 2`), `temperature=0` | Scheduled on ORCD | `results/Qwen_Qwen2.5-VL-72B-Instruct/` and `results/imaging/Qwen_Qwen2.5-VL-72B-Instruct/` |
+
+See `experiments/mitigation_combined/RUNBOOK.md` for exact commands, manifest SHA-256 digests, local serving flags, and keyless offline replay verification.
