@@ -1,0 +1,748 @@
+{"k": "60849d48fcc27b2b011ac99400371f3c0918663dec1234d6a9d0ec05974acf32", "model": "openai/gpt-oss-120b", "resp": "B"}
+{"k": "e1b2feda4c9a5d334da926bd963708f998fd3e18c56190f70d80d24bb65a51b2", "model": "openai/gpt-oss-120b", "resp": "B", "pass_tag": "read2"}
+{"k": "df5cc5685b2ec6267bcec869f888fc525019394208631e25c55300556b803302", "model": "openai/gpt-oss-120b", "resp": "E"}
+{"k": "21c3589ce79781fdadee8f0088f731a8c761cce17cffe77118701ce1662adf54", "model": "openai/gpt-oss-120b", "resp": "B"}
+{"k": "48aa1fd2a175ecad57bba1d861901509ca7320a052a6f87a6707ec09540f4a23", "model": "openai/gpt-oss-120b", "resp": "C"}
+{"k": "d0bad7643231f7db2f0d1c9f73de75aaa1868cc5be5d3378336d3c473ba6253e", "model": "openai/gpt-oss-120b", "resp": "B"}
+{"k": "36a73349b0cbef011a00ee2f218512372fa98d471fd0f28efaec257e3e94447e", "model": "openai/gpt-oss-120b", "resp": "E", "pass_tag": "read2"}
+{"k": "0f813d67294535d8540492f7205b14bc03ebe35c81bf3201a58f0d503fa50a86", "model": "openai/gpt-oss-120b", "resp": "C", "pass_tag": "read2"}
+{"k": "9b20a358878993438d37346c3970480b8b7a3c08ae4cc34350badc3f0bcf3eb4", "model": "openai/gpt-oss-120b", "resp": "E"}
+{"k": "48df174c505027a356912b90d55cacf762928e0af888292e397889642c41d791", "model": "openai/gpt-oss-120b", "resp": "B"}
+{"k": "4e0130409d4ac0ff80773bae701eb540691e1e64d4a91047016a030b04583e01", "model": "openai/gpt-oss-120b", "resp": "D"}
+{"k": "c6cfdb066e3ab10b0f7b49eb9246b3c35371848045a265534d9b3c2540e0bcf8", "model": "openai/gpt-oss-120b", "resp": "B", "pass_tag": "read2"}
+{"k": "8f7ccab8adb4a89a3346d81b8421655bae8917179af2f8e429de94c8cc0d8555", "model": "openai/gpt-oss-120b", "resp": "E"}
+{"k": "b1363a426cc4bd28148440b8b74d281597a001f8bd212dc4e413ca065f1921b3", "model": "openai/gpt-oss-120b", "resp": "C"}
+{"k": "dcd597abc0bdead152b79c69268a073d1bbc3ac0ece8db679fe595e6eb7124ae", "model": "openai/gpt-oss-120b", "resp": "B"}
+{"k": "ae76f3484a0f1c21d1902bddb853fc5a39b2fcd33c08caa2993b6b31c0f3d1f6", "model": "openai/gpt-oss-120b", "resp": "C"}
+{"k": "0e1dd7d048774e02daccd3e434fc34447cebd800c87525ff076c2f5222ae8738", "model": "openai/gpt-oss-120b", "resp": "B"}
+{"k": "68c840ee36f715be3187187de9c1330f3191cff026b77337f62f2bd7029f65e6", "model": "openai/gpt-oss-120b", "resp": "C", "pass_tag": "read2"}
+{"k": "703e30c5c0fb2f595737790af80862b91bc6a68eb3f90b8127a9e43ca7dd0d97", "model": "openai/gpt-oss-120b", "resp": "D"}
+{"k": "4e91fc137f12aa28ff18dbc93fbfd490822bd31e0f96103fd581bbe67d021b34", "model": "openai/gpt-oss-120b", "resp": "C"}
+{"k": "9279ea0594557ac5b1cd83c5b178036e7987cb5e48b209610cdb355c6464d5f4", "model": "openai/gpt-oss-120b", "resp": "C"}
+{"k": "cc35e212d734491855774e6a8d439518b289d37b4c25bd4548b72ea6ffc833ce", "model": "openai/gpt-oss-120b", "resp": "D", "pass_tag": "read2"}
+{"k": "eca5f9359aff33e27c0cae668fc0329968fa6fd4ca02c5ba74e07282cceea2b2", "model": "openai/gpt-oss-120b", "resp": "D", "pass_tag": "read2"}
+{"k": "9d79de1c157d5048e45065acf595c8ef9ba704153611ba09be3aaa29884574d4", "model": "openai/gpt-oss-120b", "resp": "C"}
+{"k": "be4dddc95c8fa6ce590f002af9ceaf1b93cb93988c43dd29414e216d0299b014", "model": "openai/gpt-oss-120b", "resp": "C"}
+{"k": "f0cdc3fa773b408f65cc6ac1554d6459224dd3689221ecb75ff5fde49f8873a6", "model": "openai/gpt-oss-120b", "resp": "D"}
+{"k": "a6b99665c2a91bfa0e3cf9f21129cd61feab6445b06b5063cb5f3b590be16f31", "model": "openai/gpt-oss-120b", "resp": "C", "pass_tag": "read2"}
+{"k": "400f1681defd344ddaba99a29bf117282b90cc4fde4b92eaf2a3c21b1f313f5c", "model": "openai/gpt-oss-120b", "resp": "C"}
+{"k": "10922bd409dc6d11b7d71e91980c8d07f6c0ebd33934c3230091e5ab615f6272", "model": "openai/gpt-oss-120b", "resp": "D"}
+{"k": "3bf04a9f799ad667c359e9df635d62171bfaeb0c2d191eae826590a33342d90f", "model": "openai/gpt-oss-120b", "resp": "C", "pass_tag": "read2"}
+{"k": "c6ebba9e5c1a908e6ecf4ed988c14caa863754728d6022adeb0ea4316e8480bd", "model": "openai/gpt-oss-120b", "resp": "C"}
+{"k": "32513688a93b230dd1a3eeedd8e1d0193c5be9f016eca43be14d4ad823e88f97", "model": "openai/gpt-oss-120b", "resp": "C"}
+{"k": "b493caa207c05a368665fced6343377caab67a9ad40488baa6efac20152d44f4", "model": "openai/gpt-oss-120b", "resp": "C"}
+{"k": "119fc47673e3651bbbec24910babdc3b70f9b58c16bddfe0df3ac3945264560c", "model": "openai/gpt-oss-120b", "resp": "C"}
+{"k": "5439612d76cd9fd17672034c15707d1187f0da0c3822180c27b5450cd6b45c17", "model": "openai/gpt-oss-120b", "resp": "D"}
+{"k": "28031e767523d42d0e7d62471632f21e7846c74bc18355a2d7ab932843c63010", "model": "openai/gpt-oss-120b", "resp": "E"}
+{"k": "5ce3cfbbdd7cd2d9f3bce87cf9de14f620687cacfc13de557eea8b7f28fab6b4", "model": "openai/gpt-oss-120b", "resp": "D"}
+{"k": "ab7dbb783a1addef2bf6e5deab185aed4b862fdc5f2568790445db477e943b87", "model": "openai/gpt-oss-120b", "resp": "E", "pass_tag": "read2"}
+{"k": "705bef21477cc2d638b66b186d17267e7790835711a1e27f541e38d617be708e", "model": "openai/gpt-oss-120b", "resp": "D", "pass_tag": "read2"}
+{"k": "1599d5997e483732708b96c2ead5ea7e36c60d92f56e10f43987b2a359d8678d", "model": "openai/gpt-oss-120b", "resp": "A"}
+{"k": "9e494a3790a399c1c5bb2ad57b3a1235f3e91f462ae269ab5f0c70471d94cab1", "model": "openai/gpt-oss-120b", "resp": "E"}
+{"k": "09a3a3ffa12111354472b2488436f23147366ba864442cec91555296010666d3", "model": "openai/gpt-oss-120b", "resp": "D"}
+{"k": "f51527e91f0636d7e01229e562276de69f22bba10f2a30d514a53a4aa93e3b70", "model": "openai/gpt-oss-120b", "resp": "E"}
+{"k": "9493af953ca24f35c2a2d36c978185e200f75d2fcaa13e09131eb0365be356fe", "model": "openai/gpt-oss-120b", "resp": "D"}
+{"k": "9a59e5c9cdfcab9a5c1b0752f702512135f4378526f6f325f388a92eceffeef5", "model": "openai/gpt-oss-120b", "resp": "D"}
+{"k": "3944de724252a74e2244ea4ec577fbc3eb25c7c87b98a8379e34aad648cac944", "model": "openai/gpt-oss-120b", "resp": "B"}
+{"k": "9b0db12f86a9964b3996a72c4199210432d6fc8564804ff60a15fcc63e1d5097", "model": "openai/gpt-oss-120b", "resp": "D"}
+{"k": "0c366882619ddbded7c002254ab94173e5319306869f9b9a00a8e81e470075e6", "model": "openai/gpt-oss-120b", "resp": "D", "pass_tag": "read2"}
+{"k": "8129dc9b827ef9002a80300a60c8c9435d22f17147b8d5574d451f2abf095fe8", "model": "openai/gpt-oss-120b", "resp": "B", "pass_tag": "read2"}
+{"k": "926c51572cb764e4f8ba9c2ddcb0a5924853814193cedcd88ccf629b8ea04b9f", "model": "openai/gpt-oss-120b", "resp": "A", "pass_tag": "read2"}
+{"k": "e5015d2afdc6a20f8b98ea7d26e3c90575e9e278026df11de4487b82d288e2e7", "model": "openai/gpt-oss-120b", "resp": "E"}
+{"k": "01f18881301b9ece31029e857611dfd37791a14c51dd11ba159fbb28614d7c68", "model": "openai/gpt-oss-120b", "resp": "B"}
+{"k": "2aba1cede90a9f830ba4105a1409a12e997c9a584cab806f6a7caf57961b6fc5", "model": "openai/gpt-oss-120b", "resp": "D"}
+{"k": "1940ba91951ef3adeac45f8313e4f14b547e23afdde3b4fc204198375cb4b530", "model": "openai/gpt-oss-120b", "resp": "B"}
+{"k": "3308a1ed6e479452020795d2f7756f6faff679ef553b5f2a1d70cc330c1865a5", "model": "openai/gpt-oss-120b", "resp": "D"}
+{"k": "d171f1a639d845df0421589a8c3b49e9f4b32150ad110e9d1ca26fe9710ee600", "model": "openai/gpt-oss-120b", "resp": "E", "pass_tag": "read2"}
+{"k": "5f41018e0b370ac24b40b012e652ca6c508de2982a14fa9baf5179c8967ef6ec", "model": "openai/gpt-oss-120b", "resp": "B"}
+{"k": "86b72174a79d92795c8afb492deca84dab1b56a6f73ebb7e3c5f32222a862e4e", "model": "openai/gpt-oss-120b", "resp": "E"}
+{"k": "c20cfef283bae7c560f8b05e669997490077961e573b94d655c866f69189a009", "model": "openai/gpt-oss-120b", "resp": "B", "pass_tag": "read2"}
+{"k": "50a3cf0c2bc66a6e2ba6a9e5cffb24f2dc2e29fd9d2466be726c95983d98b25e", "model": "openai/gpt-oss-120b", "resp": "E", "pass_tag": "read2"}
+{"k": "6e2714777bce96a07580ff16aab6ef2f64ae2653adb213a7e5811da7e5bd1be3", "model": "openai/gpt-oss-120b", "resp": "E"}
+{"k": "143394f2c484c7c8c9ef5b438cce01fbdd94e30d86936e482f6884ebc6a91697", "model": "openai/gpt-oss-120b", "resp": "E"}
+{"k": "3a2a92d324bff752784dd21ccbcf85a10db2e7293ae9384bd654d8cf580b98de", "model": "openai/gpt-oss-120b", "resp": "A"}
+{"k": "0c4abbb1fa489561c9520b791f0054abd6285413efd96383baf39d373cbe1d27", "model": "openai/gpt-oss-120b", "resp": "E"}
+{"k": "25b2ffeb63af975e69f5bcbae40c636242a878217f09f444bb9489a652540f6e", "model": "openai/gpt-oss-120b", "resp": "E"}
+{"k": "0a48398a43ca73b7b2007316b1ca9fe325d90a22d48e97dbf24fe87275132c5d", "model": "openai/gpt-oss-120b", "resp": "E"}
+{"k": "a1b93158fd9ff1351adcf62d55608636fbf5871c8fb733490b13e40cd37a2ac4", "model": "openai/gpt-oss-120b", "resp": "B"}
+{"k": "4660eb0d5ba944e7dde3d9120fe990edaf0032abdf458b086ff0043b4b343d7a", "model": "openai/gpt-oss-120b", "resp": "E", "pass_tag": "read2"}
+{"k": "75a796361deb680763aa50b81328e047d8cf15231831a2bd8456ff07b68fb4e1", "model": "openai/gpt-oss-120b", "resp": "A"}
+{"k": "591193e40c1bd83056f2b6e41c0590cf13696057a6b87e95e5584fcc4a6f93ee", "model": "openai/gpt-oss-120b", "resp": "B", "pass_tag": "read2"}
+{"k": "0790cb5d321254db04d04c56a7bc68f96ad97982b7060cc8fbda6a743c0e5964", "model": "openai/gpt-oss-120b", "resp": "E"}
+{"k": "d8c0b822e01a70521f7fb29d7adb9d9a7ba9d40a7b81a607116c68ba82d680b7", "model": "openai/gpt-oss-120b", "resp": "B"}
+{"k": "cd3263347517662f1cb030c9e0d361a695da899a22e01ea1830d063d5080d5e3", "model": "openai/gpt-oss-120b", "resp": "E"}
+{"k": "926139e2ce584557a2266f3ce0d6476f59d1b774a990820e61707f64ebe7113f", "model": "openai/gpt-oss-120b", "resp": "B"}
+{"k": "7e7ca54ef5c38e81a237e98e8807a8dc41fc8e00556ce9574ad5af3d4022751a", "model": "openai/gpt-oss-120b", "resp": "E"}
+{"k": "a009108af2575d328279eb9a961ea9515df09a38baadc21f2f66ef65ed4ca40e", "model": "openai/gpt-oss-120b", "resp": "B"}
+{"k": "fb76f7482033151775ba09edfbf5b1c588e70d6cdcaa82b0ee5a5ebd3e21a411", "model": "openai/gpt-oss-120b", "resp": "C"}
+{"k": "29f6d0c1be02415d8befcc9a56c3ddbda0fba4fe9b1e5bc83b556da6fb9d69a3", "model": "openai/gpt-oss-120b", "resp": "E", "pass_tag": "read2"}
+{"k": "61890a9df8141674558ee8568e6376384897697b753afea95692ba0976065b0e", "model": "openai/gpt-oss-120b", "resp": "B"}
+{"k": "95d512822f69f0aa4f81723ce2d495a9e55bcc221cc070786e70601853a9b8a8", "model": "openai/gpt-oss-120b", "resp": "B"}
+{"k": "6de2ce1e24a02ea391dfa854092e203b29a91f33b3e04608ad0ff071cdf22e0b", "model": "openai/gpt-oss-120b", "resp": "C", "pass_tag": "read2"}
+{"k": "cdfa0106875acdf2508271ba7904ade3faa9a5abee1cb07df2ae5d4735bc69ca", "model": "openai/gpt-oss-120b", "resp": "C"}
+{"k": "53ae636a7e86ce5d986d3bfc1f4a0ca6c52b58f899d6cf2ea39d0a38e8a53b1e", "model": "openai/gpt-oss-120b", "resp": "B"}
+{"k": "eb7e889b625db4c5f09d55a9926aa94e12a5ef04edb0742c69f7260340abe09c", "model": "openai/gpt-oss-120b", "resp": "C"}
+{"k": "221dfa826113d56699537d482bbde78525435ce0336cfa4e9f0e12d8beb3c603", "model": "openai/gpt-oss-120b", "resp": "E"}
+{"k": "bf96524129a6daac383d8902743a296e3badc60fa04174cb9cc12b223ff3010d", "model": "openai/gpt-oss-120b", "resp": "A"}
+{"k": "2248d9182b0bbac99512c68d0ea1cb100099e339b2786cd89800fda6e8855845", "model": "openai/gpt-oss-120b", "resp": "A"}
+{"k": "faa198ea4ee7834c140ca1e66308a8ae638dd737bf779eb202c588f16521b0a0", "model": "openai/gpt-oss-120b", "resp": "D"}
+{"k": "3e4fbe0de15fb54d6ff489cba3ff08be7bd15934b98c7cf10fa343310c7c147a", "model": "openai/gpt-oss-120b", "resp": "E"}
+{"k": "e90530908a895f9008c98b01f1a7eb48fce27af3fc579d8b6ec78c09e3e0ed5c", "model": "openai/gpt-oss-120b", "resp": "E"}
+{"k": "645f51af4ba05f0d409c3bd506f8570428f4ded90ba85416fdbd13fd7c88d519", "model": "openai/gpt-oss-120b", "resp": "D", "pass_tag": "read2"}
+{"k": "3756c8c69dc1358ecfa0e8a2c51ae067ad520c092fa8a7094e3c494b769e0580", "model": "openai/gpt-oss-120b", "resp": "E", "pass_tag": "read2"}
+{"k": "9bb9c38ace5ff93527fc67f52222e97e1aa604d9daebc56fc29caeba41dc1d96", "model": "openai/gpt-oss-120b", "resp": "A", "pass_tag": "read2"}
+{"k": "e4d10e724cd531bd181fd3b4500ea4af51300e2282cfc7b933002865369b5a11", "model": "openai/gpt-oss-120b", "resp": "A"}
+{"k": "32302f3ebf1690d71783ce80e0947945575af8efa2803acefbf7cfe1e57ac7a0", "model": "openai/gpt-oss-120b", "resp": "A"}
+{"k": "5f30678d4ef4cd60f51c92cf062c4e0294cbbe8ef906b67ea6a88e9ae1d912ac", "model": "openai/gpt-oss-120b", "resp": "A"}
+{"k": "2d23cbacf825c0d601c6838a4e21d1a87687aff11f0f6f3d2987404a32914104", "model": "openai/gpt-oss-120b", "resp": "A", "pass_tag": "read2"}
+{"k": "8b51380d48efc113b10e425bdf5a661f0955657e60c231d10409b9028f4952f4", "model": "openai/gpt-oss-120b", "resp": "D"}
+{"k": "9dcaff958989dba77cee95aaf38e7aa53cddd08d5362ca79ea69e0f22fc438da", "model": "openai/gpt-oss-120b", "resp": "A"}
+{"k": "7326596a66bfe4ad5eb8b617cddc5349977965a6c3f9ed0371e606ae1cc412e9", "model": "openai/gpt-oss-120b", "resp": "E"}
+{"k": "74d3936ee9fde021288e1a2489960a952cee385995b499705079281612aa23ee", "model": "openai/gpt-oss-120b", "resp": "A"}
+{"k": "ecf3b8e009ce90a361596815d4ed21b320067d37f19753620a54009a634c5d0b", "model": "openai/gpt-oss-120b", "resp": "D"}
+{"k": "d85c2fdbc94cf782f6c3c84c08337d63aff8e8473516dec1dd111ca687ed6610", "model": "openai/gpt-oss-120b", "resp": "E"}
+{"k": "bc4c1d2ba44d872e799f17cd1cc96505f8871517ef3b37c77f5c9f47a338b978", "model": "openai/gpt-oss-120b", "resp": "E"}
+{"k": "1ac9879ac164a4cf230f0f9cd5883f3e9a51e36bd54bba41917082565c93fc97", "model": "openai/gpt-oss-120b", "resp": "E"}
+{"k": "037c30826ea59fe1b762a00c606e67deddecb18d909c530b4a4f31c7d8e8c1d7", "model": "openai/gpt-oss-120b", "resp": "E", "pass_tag": "read2"}
+{"k": "ad46aec9c9b2d2872f25a4f4f05a9081ad6c6f1378b6eca347c403fe2a05f1a3", "model": "openai/gpt-oss-120b", "resp": "E", "pass_tag": "read2"}
+{"k": "427982f7a4ee6d81e62fcab982cc98d4bef05b2175d291b2af0e15c5079c2072", "model": "openai/gpt-oss-120b", "resp": "E"}
+{"k": "00cd054bf3305889e43bee4ff8961256c2c81734e93f14890822c9410d973fa4", "model": "openai/gpt-oss-120b", "resp": "A"}
+{"k": "eb8d87ba2852f78bb1c6558e7b450bcaaa7e25a62a4a66f11173a80d8ae62e02", "model": "openai/gpt-oss-120b", "resp": "E"}
+{"k": "210c39faa9b6b5d37e1d3f1996a918315039c238abd93fd78454ddd46477dd74", "model": "openai/gpt-oss-120b", "resp": "D"}
+{"k": "421dacc3b0d1711f34404005d963103bd1ca8d3d917473f399b19f159404c7ff", "model": "openai/gpt-oss-120b", "resp": "E"}
+{"k": "57d9c40e140e00e72be8b593b70e69a16d654316fd79ae36b704679bbebd808b", "model": "openai/gpt-oss-120b", "resp": "A"}
+{"k": "17bbb7a1a1459ea8af99aacb49bc034eeb144b9dbb85d085b13ef9cde93163fc", "model": "openai/gpt-oss-120b", "resp": "E"}
+{"k": "0274d85ae14f45e7ef04eda1cf7ce25c35306a8b8240d11f9a3de28ce2842697", "model": "openai/gpt-oss-120b", "resp": "A", "pass_tag": "read2"}
+{"k": "6b98476250849b3d0acbc30f0d7314662ef4370462495af199374e03c8c2d003", "model": "openai/gpt-oss-120b", "resp": "D"}
+{"k": "c6bf911a1df83fb9b19b7a6e84b0fddcb5a8c91b0973fdffb37b3ca2237d4cd3", "model": "openai/gpt-oss-120b", "resp": "A"}
+{"k": "d90cb89cc50768481f45a9ddfe274aa459366c3708435b1c92917d6e93c80bfd", "model": "openai/gpt-oss-120b", "resp": "D"}
+{"k": "8a261643a27d76e32ec4e48f50e02500bb0611ef38eff60cbb9e26d5cb1ff86b", "model": "openai/gpt-oss-120b", "resp": "D", "pass_tag": "read2"}
+{"k": "094d15abf75a2ad6752c582ab127acf5934faa08dc5f86fedec52a3877e6eac5", "model": "openai/gpt-oss-120b", "resp": "A"}
+{"k": "e285655b51b983c6523058ba10bd0020a7cadab01ed151b4157587fc8daada8d", "model": "openai/gpt-oss-120b", "resp": "D", "pass_tag": "read2"}
+{"k": "d4981cee2e4b5ff8496e3d8f3a144b893b1f3cdacc6596e7111ee85f86367ef4", "model": "openai/gpt-oss-120b", "resp": "D"}
+{"k": "91d0edeeb4668d03a5e580af8fe36ef9c0bbe5352db5c365eacb9e881ac41dc0", "model": "openai/gpt-oss-120b", "resp": "A"}
+{"k": "8d91b8ce14423016ab0b19a3f8a028e881d88a9d366247e9ecf2e06735133bbc", "model": "openai/gpt-oss-120b", "resp": "E"}
+{"k": "62ea5c67e5210d847215424058995ca8db7f3f2fa0034eaca60a2960907f5e1a", "model": "openai/gpt-oss-120b", "resp": "D"}
+{"k": "1deb02e01f63bb61e14920907b30ce8828380bd9c0c7167b0f8bb70e3580726a", "model": "openai/gpt-oss-120b", "resp": "D"}
+{"k": "ce20d882424116e941b97b984e6170fed54cce109c3fa470308886adff122bf0", "model": "openai/gpt-oss-120b", "resp": "E", "pass_tag": "read2"}
+{"k": "e2f8db5c94e9bfb0c3c6d87017d34b115cfb07857e59d75f50f8a1eb3810989a", "model": "openai/gpt-oss-120b", "resp": "D"}
+{"k": "6de996be605e19823e269bfc1fbe3ce2d97bb5e6f7600a5658cf50da55519177", "model": "openai/gpt-oss-120b", "resp": "E"}
+{"k": "307f54f8fdfff3d31bfa947a37c3981c8014cf68feecae34f0dafdb079764998", "model": "openai/gpt-oss-120b", "resp": "E"}
+{"k": "3d2a8646449fa96e79cdca847b216e4cac95d90ef165c41500e951bb7afe84fc", "model": "openai/gpt-oss-120b", "resp": "E"}
+{"k": "8e87ea604a3acb20e62ad071e66bc0f3d30f934f5cfa4436d9f354a21a60efd3", "model": "openai/gpt-oss-120b", "resp": "B"}
+{"k": "5473ad80a7d13e24de0fcdeb85f9a771415d5a41818bf2f8b27ec2410f3462f3", "model": "openai/gpt-oss-120b", "resp": "C"}
+{"k": "e68c1154f4106a3c28fd74ee27975c4731e32686e87f6c51d7434a1deccdc32b", "model": "openai/gpt-oss-120b", "resp": "E", "pass_tag": "read2"}
+{"k": "f91b4d9b759a5fc6e12b7b03bf5b5ca7013fd24dac5c90e37f6c4d249049ea19", "model": "openai/gpt-oss-120b", "resp": "B"}
+{"k": "a0623b7a850e0951fdc232698488a4f76649c7bbd6ce953597719623c0d59bc8", "model": "openai/gpt-oss-120b", "resp": "E"}
+{"k": "db130da840b00fff11b8c6c40d26f740485fcea921ba8f14baba472804c5b5f9", "model": "openai/gpt-oss-120b", "resp": "B", "pass_tag": "read2"}
+{"k": "3cfa96d38bbfe81a75deb4014344b140848bb167271902e38085621e5077cb60", "model": "openai/gpt-oss-120b", "resp": "B", "pass_tag": "read2"}
+{"k": "2b806436c8112d7d746fe240ec8d2e64fe763135215d0a21d3c6f9da381ce2f4", "model": "openai/gpt-oss-120b", "resp": "B"}
+{"k": "468f15210606da6cb306d5fb458a681e760554249003973b3e262bff637fc6fc", "model": "openai/gpt-oss-120b", "resp": "C", "pass_tag": "read2"}
+{"k": "a8b5f8095f2d71fb1227e433dfb646b548a7a894cec9f3afa426f0e4b4b40562", "model": "openai/gpt-oss-120b", "resp": "E"}
+{"k": "623887189c76c43cc44c44f9f6631c07c182db8f4096801805d3549850ea2fc7", "model": "openai/gpt-oss-120b", "resp": "B"}
+{"k": "39d4cd198432dee9740eb281a6d597d6a7c2b9dba176cb40d9fc0bdcaaf7bfbc", "model": "openai/gpt-oss-120b", "resp": "E"}
+{"k": "15d93ce9f1fcee5f56d70c3edb9d87438c8d94cb898b04c8c8741050527020a7", "model": "openai/gpt-oss-120b", "resp": "A"}
+{"k": "64db6ef53be8545a1963d707e83a912399f31b5df0597a6b84fb37a0d7b846a8", "model": "openai/gpt-oss-120b", "resp": "E", "pass_tag": "read2"}
+{"k": "0b19d9efd39cc0d52cd797ad9051988c3eaf406f1764b81f83144d32b22f2d0e", "model": "openai/gpt-oss-120b", "resp": "A", "pass_tag": "read2"}
+{"k": "936ab9c166a86c662d0b87739669a0e9e1725eeea3c77aacb537d5bb380bbedb", "model": "openai/gpt-oss-120b", "resp": "E"}
+{"k": "9bf55077d0cff17106bcc043d7b65f2f6428fea16c116c8cbd0cffdbe884282a", "model": "openai/gpt-oss-120b", "resp": "E"}
+{"k": "6c83db9e60f0cd3f6e65b2fcdb386f54c94b29487bc67a15bf44c1914b42978e", "model": "openai/gpt-oss-120b", "resp": "A"}
+{"k": "3ca3fda12d53d89205930c16e2fad1d6f95ba8ff4087a213ff38168d1bf58074", "model": "openai/gpt-oss-120b", "resp": "E"}
+{"k": "ff1f4691231d7598da26149d516b3971b779bcfc4fff95bcc91d80fea6c3489a", "model": "openai/gpt-oss-120b", "resp": "A"}
+{"k": "0337e18a8db1801a29b0bdcf690ca10882b79c314e60b3c0e7592f9497edd5ca", "model": "openai/gpt-oss-120b", "resp": "A"}
+{"k": "c67f94c6ed892a5be2230637203b534d683dce0ce694a12ae89ea5a05a2ac627", "model": "openai/gpt-oss-120b", "resp": "A"}
+{"k": "ddf2b7b662ba1363a4be3fa1a34df7b7b2261305eee8f3361c72aa5eb0d6a4d2", "model": "openai/gpt-oss-120b", "resp": "B"}
+{"k": "0afe6afd92a7917fc1d3bd0292ee0815019e8fab95b62a583245a16af0695788", "model": "openai/gpt-oss-120b", "resp": "A"}
+{"k": "a8ea2cd6d762e905df6782835308ea820f0ffae0522640303a7fd574ea7f3114", "model": "openai/gpt-oss-120b", "resp": "A", "pass_tag": "read2"}
+{"k": "1c3c549d38eac88f1e2564ad66d363f93ed032ea11cc251bda2ef129f93b005a", "model": "openai/gpt-oss-120b", "resp": "A", "pass_tag": "read2"}
+{"k": "4e7183426b4e4899ee16fe41825683c9ed0d3a70058e54516a7287da4843bead", "model": "openai/gpt-oss-120b", "resp": "A"}
+{"k": "bebbf813620543244af5fb14c2d4568dd8516cc0f450406cb7e623a91ed34d0b", "model": "openai/gpt-oss-120b", "resp": "A"}
+{"k": "1e654d8ad379172fa44bb39fe2cf5d82f1758058c10e8ad479d8b37202e71949", "model": "openai/gpt-oss-120b", "resp": "A"}
+{"k": "78bd5d6a2ac6cc2b51d30aa31ab294601233308b46936936441d00188a5330d0", "model": "openai/gpt-oss-120b", "resp": "E"}
+{"k": "a5783c24556e7af0f9241462cee859fa353be608fcb9849079a45393660f6761", "model": "openai/gpt-oss-120b", "resp": "A"}
+{"k": "85b53c56d0ed8ae49c6b753566124c4940246e33b8e965ccaab16f72486bfdc1", "model": "openai/gpt-oss-120b", "resp": "A"}
+{"k": "e5b3baeb21d36c8b827b9b14f1f8c05a696a573d3e1296bb2609efab21fad277", "model": "openai/gpt-oss-120b", "resp": "D"}
+{"k": "ad4414f1219563ec24e430330f97c31a527c46bb29a60eadbf4d9d4278e31154", "model": "openai/gpt-oss-120b", "resp": "C"}
+{"k": "b1353099e62f8dc0ff0f436d7b15a6952a42c9333e086a057668ab181ffebf1e", "model": "openai/gpt-oss-120b", "resp": "E", "pass_tag": "read2"}
+{"k": "3e455418296b435b8899d2355cef27cd7315418a84e007a509c6b7e48628d434", "model": "openai/gpt-oss-120b", "resp": "D", "pass_tag": "read2"}
+{"k": "ba3a9b942030bc3f05ed3600d72bca388aa14776f9481f64fbecdd505d882132", "model": "openai/gpt-oss-120b", "resp": "D"}
+{"k": "1f33ceecd681140efaf87b09b6e5a3aae7764e8dd330b644547c07b0aee7ff96", "model": "openai/gpt-oss-120b", "resp": "C", "pass_tag": "read2"}
+{"k": "7cf12c8f8d840f7fdbdacf00b3a3e1d06fde7d71aa06c0bfb80ddeb4f0e01830", "model": "openai/gpt-oss-120b", "resp": "D"}
+{"k": "2c3d3bd654f1ea5752fe5fa8e10a7b00df34a848e3741d6c4f4c3c08d9044435", "model": "openai/gpt-oss-120b", "resp": "C"}
+{"k": "852fd174896be67eef5b1b3480e33425b31286a12201d02cb65251d583aeb90d", "model": "openai/gpt-oss-120b", "resp": "E"}
+{"k": "9b41a971fe0aa6afcdb93fa95ebc3a966093b3fbd52e7efca97b2cc528206819", "model": "openai/gpt-oss-120b", "resp": "C"}
+{"k": "dcb8bbdc18c4e8fa56e2e34ebb9bc412847c797457b4bfaf53c2314c4fb87196", "model": "openai/gpt-oss-120b", "resp": "C"}
+{"k": "87c3001acdcd9ce06a4fc8975503643842a4ea829b7a2d44d43030bd478b4443", "model": "openai/gpt-oss-120b", "resp": "A"}
+{"k": "acf2760c7df3f31bcfa452745d0ec29db1548ac619a6ec205c902ccc0cfd2f9a", "model": "openai/gpt-oss-120b", "resp": "A", "pass_tag": "read2"}
+{"k": "bdcdd62919099b6daf20443e8e335b3722d9d51765c63162123a55b3c648c7c9", "model": "openai/gpt-oss-120b", "resp": "C"}
+{"k": "6f0adf610a23e0af03392dc2f0944974023fe6663d1e59f3cf671393af905427", "model": "openai/gpt-oss-120b", "resp": "E"}
+{"k": "65e6ba9da9cfef33f4995cd1ae04b94c44614ba382a9e442e4eb888ad67c1634", "model": "openai/gpt-oss-120b", "resp": "C", "pass_tag": "read2"}
+{"k": "31970cc510ca1da201ab2aca2f984f9996c6f2c073272cf788a938328debbefe", "model": "openai/gpt-oss-120b", "resp": "A"}
+{"k": "54da014d1234b676abad2381a29f0e03127bf204b0b717f096a0f2601b6e1630", "model": "openai/gpt-oss-120b", "resp": "A"}
+{"k": "55b9816d36678365f8b5916465d2c605a232eabe120badd4c2a3d93705ee1777", "model": "openai/gpt-oss-120b", "resp": "B"}
+{"k": "6497c54b199a865b02ecf8399b65c836d602fd40238d8aebad0a0eda87185ffc", "model": "openai/gpt-oss-120b", "resp": "C"}
+{"k": "051f7f6d976c28edeeb9478530394a15c0b0bf916d0ccac4c220d24f6ac24854", "model": "openai/gpt-oss-120b", "resp": "A"}
+{"k": "3c354f95e93812e673903097c0f88e3855a1ed03bce2ccc19a044437e456249c", "model": "openai/gpt-oss-120b", "resp": "B", "pass_tag": "read2"}
+{"k": "f1c4d722a0f31d82b73d3a1a4c57b97a7280c7daf05ea1bd220fc4f6bc54bb7e", "model": "openai/gpt-oss-120b", "resp": "C"}
+{"k": "ad72895a2a5a7b46a8126fa88192763e81618a62ab2f481b8492898312d2c24b", "model": "openai/gpt-oss-120b", "resp": "C"}
+{"k": "a23f66f11f48ca75434f362e9267296bf95bda534e7353d46044bae0369af62b", "model": "openai/gpt-oss-120b", "resp": "C", "pass_tag": "read2"}
+{"k": "7ad287e715c4e671a1e872d4cf2d8eb05d74de5eeb67e4f4cb4875897a1dd866", "model": "openai/gpt-oss-120b", "resp": "E"}
+{"k": "fdcbe1ce205720f7dde3db9d0808f664d8acca89d07f81444fae818f0e093857", "model": "openai/gpt-oss-120b", "resp": "B"}
+{"k": "063bb59ca4b79c989b5925664d229696700abbac69f71a89b1388187b7cf910b", "model": "openai/gpt-oss-120b", "resp": "C"}
+{"k": "54f4d893a1803532f8a9af874bdbc798f2776ec72752bb2ccffd4c1f479353da", "model": "openai/gpt-oss-120b", "resp": "C"}
+{"k": "2023cb89f5295db33c94e30ebae10c5b170ab5fe02dc814d5d19ef2f1e5de250", "model": "openai/gpt-oss-120b", "resp": "E", "pass_tag": "read2"}
+{"k": "fb7e3fc033922a2544d8855fab586301af0f4615bb3eb322d736744012ffb196", "model": "openai/gpt-oss-120b", "resp": "A"}
+{"k": "5bdba3375afbda1a498bf1328e0106758667342b89e8cb3d44ac076ed8980c0a", "model": "openai/gpt-oss-120b", "resp": "A"}
+{"k": "20d9c6c0b1f476141a63b2b3750b6421c67614f48c2fc8746e4638ecc5be81fd", "model": "openai/gpt-oss-120b", "resp": "E"}
+{"k": "7f5329a27e976c87e4e6aa3c72ccdfd71a0e9a2f57f73a0c78715da4a7b8b312", "model": "openai/gpt-oss-120b", "resp": "B"}
+{"k": "0b02ed75ad9a2d8a07088e455c03005762ce4eb658926aee26866ecc746b8607", "model": "openai/gpt-oss-120b", "resp": "A", "pass_tag": "read2"}
+{"k": "f4944cd0ac8d044f392041bbf01725760b6e609e44feef3a8be7e89484dfd966", "model": "openai/gpt-oss-120b", "resp": "A"}
+{"k": "4076145e671601a4ee686b0809f9711a315d4b50dabc98de0f5b678f66267d27", "model": "openai/gpt-oss-120b", "resp": "B"}
+{"k": "b27fa64931394aa20670e582369a95ace57eff0d9794aa633212de6c064d4de3", "model": "openai/gpt-oss-120b", "resp": "E"}
+{"k": "c7b1def8cbfa9136c05f0002a5ee1e2ae9ad11b5f012198e4d033c2b2f57e757", "model": "openai/gpt-oss-120b", "resp": "D"}
+{"k": "789a80afc26c696d728b6730ee160f06c2fb40406de0000a4959ff33d0759baa", "model": "openai/gpt-oss-120b", "resp": "B", "pass_tag": "read2"}
+{"k": "536f1904f306c2a0a15af56d897f1ce2bc056dd69117dbd81da0db02b24456c7", "model": "openai/gpt-oss-120b", "resp": "A"}
+{"k": "082843f295d6c84961716e760acdfc1fa67a8b435e9d867f121f95d0c93bd374", "model": "openai/gpt-oss-120b", "resp": "E"}
+{"k": "caec4b04ac1a42d019d9783f782fb9ee2aa2de62c1cc62586994897f1bafa356", "model": "openai/gpt-oss-120b", "resp": "D", "pass_tag": "read2"}
+{"k": "1e67df1f7e4a813fa7c1693be2f7147f358f422d21980c7b6a224a6cc6c239e0", "model": "openai/gpt-oss-120b", "resp": "E", "pass_tag": "read2"}
+{"k": "08603ee7f72e9b1c2e2968b75c2c8c4f0a4396a7cb9c04be8380d142ee706f1d", "model": "openai/gpt-oss-120b", "resp": "E"}
+{"k": "d308b0701877658b2e20ca4de827c4dd6862781ea35dca133c8bcf7c871b8d62", "model": "openai/gpt-oss-120b", "resp": "D"}
+{"k": "f40821b6fe83befaefd54cf2540cfc0cd28d40161e63571a6e91c34eff73d333", "model": "openai/gpt-oss-120b", "resp": "A"}
+{"k": "a169d076db62c7e0c2245c5381a5895792f87e7ed2bce376015de721f6951874", "model": "openai/gpt-oss-120b", "resp": "B"}
+{"k": "7aeb74a9afdffe73a8288020f4143fcda6c2592b593182b951f2021f2a3d8054", "model": "openai/gpt-oss-120b", "resp": "E"}
+{"k": "c51fa8701f57b8f1b6ce4eec10b00a0ff13953e646d319640e0a1dd0fa840fca", "model": "openai/gpt-oss-120b", "resp": "D"}
+{"k": "f149a9bb88ec425f010c87334a638012673baa9800fe867ed600e404a2a33fce", "model": "openai/gpt-oss-120b", "resp": "D"}
+{"k": "b98196c48486ae1c7751eb62143ae12648998a06ddde34c2c881480c5202b6e2", "model": "openai/gpt-oss-120b", "resp": "A"}
+{"k": "55e32146f52b566fbed039cbd99f8bcaf144bdcc08cad14672e1e3841a8f72cb", "model": "openai/gpt-oss-120b", "resp": "D"}
+{"k": "34cf457a0820515d5ad0abfce3cceb3730c1512fb5705fb0a08e747a770312ed", "model": "openai/gpt-oss-120b", "resp": "D", "pass_tag": "read2"}
+{"k": "c5a5a962d41c00c574c333486a62edb27e5c3c1883ab004280a441a3c6583b15", "model": "openai/gpt-oss-120b", "resp": "A", "pass_tag": "read2"}
+{"k": "4a39ef668abd66bd3309bf16fba2704c9a5940a6d35fed5a62ed191d830e2bc7", "model": "openai/gpt-oss-120b", "resp": "B"}
+{"k": "572869b12fb43d9ee2fd1bace1422d732b8761b38f04d6b55a806706366b3378", "model": "openai/gpt-oss-120b", "resp": "B"}
+{"k": "bd4637ae27696231c60c113ebd87c2a4ae1cb8dbf39f0f0dcf4f7044025215b8", "model": "openai/gpt-oss-120b", "resp": "D", "pass_tag": "read2"}
+{"k": "53446cdae6dbeadc995172744a1d4137a9a49da2f6fd0e2d5d201e07ed98917c", "model": "openai/gpt-oss-120b", "resp": "B", "pass_tag": "read2"}
+{"k": "fb8d5e5460f6b8d3daa67d1d972f1809bbbfb68a03f156c28ec369ec9b25ed8b", "model": "openai/gpt-oss-120b", "resp": "D"}
+{"k": "7fe01464c39ccfb5cd3606061fb84ef005634ca297acf1fff72809f954347c5a", "model": "openai/gpt-oss-120b", "resp": "A"}
+{"k": "6578d059542faf2d73b9d783f1fc6cd762cf8435969d21f2ab4552422029903a", "model": "openai/gpt-oss-120b", "resp": "B"}
+{"k": "84daf6b2eb9327199d38fe2c4123b4b4aada51d404ac33a4c5328d02c8247f4b", "model": "openai/gpt-oss-120b", "resp": "D"}
+{"k": "9b7ebe0f28065aeeeed78b9d72bc617409bfefaa678d8c4bdc9a26a80f6fef1c", "model": "openai/gpt-oss-120b", "resp": "D"}
+{"k": "0c7175d92370b9441175c33d6bb2153130e61f3122c848e075559ba6cf9fd9e0", "model": "openai/gpt-oss-120b", "resp": "A"}
+{"k": "f4eba61d15a2decd9563804c3e99a890c89dc6482db53ec4cb925deaecfcf853", "model": "openai/gpt-oss-120b", "resp": "B"}
+{"k": "9567b7f79e7d60965a9abe3e86ca23fb308496815b91a87c1ce548fc30585d06", "model": "openai/gpt-oss-120b", "resp": "B"}
+{"k": "269276a2c6bd78b2f27d6aee43430321f30968c7d858e3ae78417361822daf82", "model": "openai/gpt-oss-120b", "resp": "C"}
+{"k": "4b71f44690b286433a04c756a1cb3b331f559dbadef5f2c428623391181edc62", "model": "openai/gpt-oss-120b", "resp": "B"}
+{"k": "d01d72f4194914720ea1aefeb5bd86eea40553debc4971f7e34c06c179f3332b", "model": "openai/gpt-oss-120b", "resp": "B", "pass_tag": "read2"}
+{"k": "9a1dd0dc72bc9e0c6da8a821f1f9acecc14333daa08f3d986f9852eff719ccbe", "model": "openai/gpt-oss-120b", "resp": "C", "pass_tag": "read2"}
+{"k": "fe8dcb2c39c742754f433f14c83ddbd68c56a07972796bd218e13a876e4b75b8", "model": "openai/gpt-oss-120b", "resp": "B", "pass_tag": "read2"}
+{"k": "26da044cb2819e5c655e9d91b1eec69b0e454ec632fd37f55a50f5b8ed6688f7", "model": "openai/gpt-oss-120b", "resp": "B"}
+{"k": "c4d3c48440e00426a5afb05dbef514e8b69b17bcbc80ddc500cce98cbf072b2d", "model": "openai/gpt-oss-120b", "resp": "D"}
+{"k": "f137563dfe6ad062397252dfebc0fdc2a8fd55805d93a6f15cdb907348330c15", "model": "openai/gpt-oss-120b", "resp": "B"}
+{"k": "7adf4c9d66e9c062aae6e45e26b948cf759ea6a5efd5e57d872850e74ee5974a", "model": "openai/gpt-oss-120b", "resp": "C"}
+{"k": "df849f08548323c6245db1c520c5fe255397a94445b0f836ea5c75aa085b1cda", "model": "openai/gpt-oss-120b", "resp": "B"}
+{"k": "77990dd774f247c4e3b6cb7d638ed439be4a489fe24a6bfb39eefaf1a659b5ae", "model": "openai/gpt-oss-120b", "resp": "C"}
+{"k": "7622b44f4343b3b10f3fa1e7d9a07a0a3e7b3b8c995fe844cdc8dd1383298554", "model": "openai/gpt-oss-120b", "resp": "B"}
+{"k": "8c15b3e01812d99daababec5181147a459ea07eac5b0dffd6694347efba0c80c", "model": "openai/gpt-oss-120b", "resp": "C"}
+{"k": "9535087f65a96353c24f879af7264b0c927a1fed5436aca77089f233db388270", "model": "openai/gpt-oss-120b", "resp": "A"}
+{"k": "124e978f41bf0dd028da4b13d3d9a916b7b8589b89ce6d615e47a8decd758f23", "model": "openai/gpt-oss-120b", "resp": "C", "pass_tag": "read2"}
+{"k": "51400816b87b8d03f1cd29d2126d49ac3f79b78a630d0d70e47e84c18cb2c802", "model": "openai/gpt-oss-120b", "resp": "A", "pass_tag": "read2"}
+{"k": "51dc607f147b12f54adc1557f8b6599170c4bc088445f2f6e2baac0abcaf3d72", "model": "openai/gpt-oss-120b", "resp": "A"}
+{"k": "4abbc515e2d731ed4eabae6805915db112b121afbf5de765b4e422cf89838f3b", "model": "openai/gpt-oss-120b", "resp": "D"}
+{"k": "3eb305746f5ffa1ea180d79b2b3d5e2a562af396c42180e9df5069d4670e8bb7", "model": "openai/gpt-oss-120b", "resp": "C"}
+{"k": "87310484e8e6eabee4e246d728e8ca896628ce4cf6c0b55fdd877d98af5e14a2", "model": "openai/gpt-oss-120b", "resp": "A"}
+{"k": "f655bca0a3c1017ae26d1c3d4c6dd6b39b9673d0c848b6b54a995747e78004c4", "model": "openai/gpt-oss-120b", "resp": "C"}
+{"k": "dacf942d3af1c77cf8f5b8b950da3655e72150c6b0edf25f3884c345dbc28fdf", "model": "openai/gpt-oss-120b", "resp": "C"}
+{"k": "e58798fce67ea91b45137140bf7130778ef6c5a4a434dcbdea9fdfcc5addbf82", "model": "openai/gpt-oss-120b", "resp": "D", "pass_tag": "read2"}
+{"k": "31203d017c16337a703b7a521a5085aa951898f9b0484a1fdf34eae077160a5a", "model": "openai/gpt-oss-120b", "resp": "D"}
+{"k": "04fd692b259272e3af2ffb1ff84e188d09765a17f981b1f7143303c624ee740e", "model": "openai/gpt-oss-120b", "resp": "A"}
+{"k": "0a290200954be533cf8e36e33d9821a3e6bae35d08cbb4da6d020428160c014c", "model": "openai/gpt-oss-120b", "resp": "D"}
+{"k": "b8c1d537083e9fc509b09fe236bdc79be630b4a9c34031175341d92493c10f5a", "model": "openai/gpt-oss-120b", "resp": "A", "pass_tag": "read2"}
+{"k": "1706421a3df84c587dd73125637138a0637449001b21ba173e5f2f8a492d8ffc", "model": "openai/gpt-oss-120b", "resp": "D", "pass_tag": "read2"}
+{"k": "b8e1978a1996d444e1eaf58221b1b9af219ffa341e51fabca8d1151952f0dcc3", "model": "openai/gpt-oss-120b", "resp": "A"}
+{"k": "2621eb39faae129ca4888420e5ec9c5b987b464eec1e2fa54191722739a24b3b", "model": "openai/gpt-oss-120b", "resp": "D"}
+{"k": "86eedbfc1249cda68214ad27dc0028feffccde61f9522ed04432cd4b83576d3a", "model": "openai/gpt-oss-120b", "resp": "C", "pass_tag": "read2"}
+{"k": "b155830bc3d4637a5a6700776f230511d28e1fe49c9c336433a8ffbea0d1aff6", "model": "openai/gpt-oss-120b", "resp": "D"}
+{"k": "e556eb769d3e1d7ceff30f2d7377f0550701a1372710ffb68489d39162cec662", "model": "openai/gpt-oss-120b", "resp": "A"}
+{"k": "eb5ff3ac9fd9ea73b9d34708f2eec47f94ae2a5b672f2bd06880bf7664fdee11", "model": "openai/gpt-oss-120b", "resp": "B"}
+{"k": "eaeebba12d954347ba3661563faec0a5d38bed1f2bf89e817ed0d3ca5394118f", "model": "openai/gpt-oss-120b", "resp": "C"}
+{"k": "4ebee24f411530d14af0bc68a32b97e62b5990aa9d6df012692a26f1555b3466", "model": "openai/gpt-oss-120b", "resp": "C"}
+{"k": "d0422b8c8a98746ea295d54515f1f139a82b739f7ceb8cd1258f7de9e2da7b77", "model": "openai/gpt-oss-120b", "resp": "D"}
+{"k": "5e6541942500c2d9e2cb8998186d5148bc1ae71fcbbaad48dec5bfe828bff9a6", "model": "openai/gpt-oss-120b", "resp": "D"}
+{"k": "9153be5324e6400c3142893c02acc5fd5a8de7e5ae9b11dec2f24fccc3e54e60", "model": "openai/gpt-oss-120b", "resp": "C", "pass_tag": "read2"}
+{"k": "f21d5c36ebb973c50d7c81cdd9014757b3bf6ff714b3cd2a4bdafb224ead14b6", "model": "openai/gpt-oss-120b", "resp": "D", "pass_tag": "read2"}
+{"k": "4a8e2bbedff643c4c2e0dfb55442501072548f18b6b4937f56f495a47620c9f7", "model": "openai/gpt-oss-120b", "resp": "C"}
+{"k": "65ef32516aaa05ab4418539654fca6d6d88dd3b8062f65ede2d3428c715d044d", "model": "openai/gpt-oss-120b", "resp": "D"}
+{"k": "2750330b8791bc5c7d96b86ef27d70767c903616a280ebf75aae34f9ee99e0e5", "model": "openai/gpt-oss-120b", "resp": "D"}
+{"k": "fe6533de8da36d875ab49d0f367c7fc42b50cc05e8a74cb9604ef26f9241648d", "model": "openai/gpt-oss-120b", "resp": "C"}
+{"k": "75564705d278e25c1d92fb4fb76cb3f0632fc25e4dd0322a1f57941466f5551f", "model": "openai/gpt-oss-120b", "resp": "B"}
+{"k": "e7bc4a51b1594754d656d418b05989e94c99b9bda926ee9dae10e4d4cda44930", "model": "openai/gpt-oss-120b", "resp": "A", "pass_tag": "read2"}
+{"k": "5f52ecd8e152e7702a93df9abc011003c7dde333e6514dff709d10c4dcea9de8", "model": "openai/gpt-oss-120b", "resp": "C"}
+{"k": "e9f4d5ca7332f3f8c7ee3a3645ea300df508a0dc1dc63ce8b39a61a053bece2f", "model": "openai/gpt-oss-120b", "resp": "D"}
+{"k": "5bd085bc83a366130223a5b231bada38bebdbacf1b8474af416b94162c6f1b20", "model": "openai/gpt-oss-120b", "resp": "D", "pass_tag": "read2"}
+{"k": "d72a4e5e767553ea6e11a2458c7b6e339404c356f4a720933ac08d71a370f3d6", "model": "openai/gpt-oss-120b", "resp": "C", "pass_tag": "read2"}
+{"k": "99841aecd41e13b9f62e06232f38b8d1434bf397421937ae4b1dfe178e14bb33", "model": "openai/gpt-oss-120b", "resp": "C"}
+{"k": "a47be92b59488c1377793da67ac89b128146bdbe328fb15fb4e940d1f1f892f8", "model": "openai/gpt-oss-120b", "resp": "C"}
+{"k": "051bc29030c24d57b77fdeb83e3bdb0360be62c37903a1067670ae58a15341e2", "model": "openai/gpt-oss-120b", "resp": "D"}
+{"k": "587045a3fb3c86b4b078468a354a5b8be5c1453c4ed5dfcccb1a5be90f9821dc", "model": "openai/gpt-oss-120b", "resp": "C"}
+{"k": "3e156a76e87813a2649d20cbf17954fda007c5c9d2bdf83ebda6c7781bf58520", "model": "openai/gpt-oss-120b", "resp": "C"}
+{"k": "86f77654226fa52bf9d4224dd5515621d00abc11897a81cc6aab2ba859199a8c", "model": "openai/gpt-oss-120b", "resp": "D"}
+{"k": "c32b5cb41fb0a10c3cf423d91eff1a40c9ba6233c69b20b53f71aad32ac8630b", "model": "openai/gpt-oss-120b", "resp": "B"}
+{"k": "9f54457b25dbf88c4f2bac4dc8c74ccd0c5b3787b1a0e572dc91e3c3da4db4f2", "model": "openai/gpt-oss-120b", "resp": "A"}
+{"k": "99efc4927640439d35dbae7977591b5ed0fcc3dd07d0704178b67248ca08eec2", "model": "openai/gpt-oss-120b", "resp": "A"}
+{"k": "c07b3d15ade0b03bba97cda8e2d93e693b81ab9fe0e02a3881ae2f5274428f6a", "model": "openai/gpt-oss-120b", "resp": "A"}
+{"k": "2b550147420ea66b9ac4007a84d2df111ced00ceab07da9c4e83a176999ff993", "model": "openai/gpt-oss-120b", "resp": "A"}
+{"k": "5c0908733b9100c8bf8174c0fcf1b1c1d9ceea8d9688174e6a14febbd9933aac", "model": "openai/gpt-oss-120b", "resp": "B"}
+{"k": "4ca07260d2d6f7e07cad47c2d5346c8af17d8a94de8a0495d7c2f64da637913a", "model": "openai/gpt-oss-120b", "resp": "E", "pass_tag": "read2"}
+{"k": "8b9e8af4af303b2176d924f60fd6e0b41956ac2e9deabe2bdbdd57d7a68bd956", "model": "openai/gpt-oss-120b", "resp": "A", "pass_tag": "read2"}
+{"k": "a7ae62475b0d1d1db22e3d4b0965e8ee487e8b1a7592a7248af4fa61cdb07b01", "model": "openai/gpt-oss-120b", "resp": "A", "pass_tag": "read2"}
+{"k": "8675185dc9bcfb4f1f3bd27d7926d645936ba7b6a5349fdf4a92ed1f2f1f8ed5", "model": "openai/gpt-oss-120b", "resp": "B"}
+{"k": "87830ff1939a7b2e3b603047cc14900346ff22c2ff73b89fababf97018f29ace", "model": "openai/gpt-oss-120b", "resp": "E"}
+{"k": "00a055254b457e40ede92347751df85ac8fbd9247dbccb7ffb74dbe1b99b84b7", "model": "openai/gpt-oss-120b", "resp": "A"}
+{"k": "ce8159d6b57c2b4dc6c083b5a5f613d4e42ef9efc61f68435c17144cbf125aa9", "model": "openai/gpt-oss-120b", "resp": "A"}
+{"k": "47ca6a1ffa3556dabb130a0f4b6c8ec199c733fe61dc5cd1291d07e0a25ab9bd", "model": "openai/gpt-oss-120b", "resp": "A"}
+{"k": "ada283c6698056d3d537e98cf9c4757dc9166c65daaa65d16b18b752495313a2", "model": "openai/gpt-oss-120b", "resp": "A"}
+{"k": "45c6ddca1e46795c0d0a5f1e518ea0eba97f1c9bca5942e1f059bfe6b351cce2", "model": "openai/gpt-oss-120b", "resp": "A"}
+{"k": "bfa3ff872fac44cb071cf079aba0d784edc4deb8236c5745a7bfe8ac19b803ca", "model": "openai/gpt-oss-120b", "resp": "A"}
+{"k": "837c9b52bca55378ba0a20efad0d9491f20319d7cda436ef91f826d7bbd3663c", "model": "openai/gpt-oss-120b", "resp": "C"}
+{"k": "b79895850cc622087daaf9b19fbd071e1a56d9a7ffae75baf40732fcaa0ad63d", "model": "openai/gpt-oss-120b", "resp": "C"}
+{"k": "070b9881624cc692d6dcdbd486a888f431d5cc2cb8e85853862b872d7a25a203", "model": "openai/gpt-oss-120b", "resp": "A", "pass_tag": "read2"}
+{"k": "28650572df274ba331f5e801e7f644f324f85b86de18bfb1047734bfb06869f1", "model": "openai/gpt-oss-120b", "resp": "B"}
+{"k": "4dde6965741ec82a4f43c1e25767563041020f4e98703364bdcf5b265e198d62", "model": "openai/gpt-oss-120b", "resp": "C", "pass_tag": "read2"}
+{"k": "a4825b55a53a9e68e891feed69ec7efe6a669f5c532b0bb21e546ad73d5b414e", "model": "openai/gpt-oss-120b", "resp": "A"}
+{"k": "356ef870bbf2713d7564a4ed269c09224ceb0cbfcbb7d2f91429d832b975dfb0", "model": "openai/gpt-oss-120b", "resp": "A"}
+{"k": "9ee596d22a29cad20f1684156dbec7ee8b1bcedda79c2871fd6c64f3f934b268", "model": "openai/gpt-oss-120b", "resp": "B", "pass_tag": "read2"}
+{"k": "d836549db36b84d8c1f0894847514d42e63abaaf9eb1caa19c8aeeb65e840db6", "model": "openai/gpt-oss-120b", "resp": "C"}
+{"k": "213b5a52114c012b34c83fd903f297e114d648352e4059dbd58761041b6b2ee3", "model": "openai/gpt-oss-120b", "resp": "B"}
+{"k": "96c6361627845b7c7ed179c77e8bc7f6228c262c2007bf9d413481f9493c14f5", "model": "openai/gpt-oss-120b", "resp": "B"}
+{"k": "fd38d207dd88ce7670299185ce52900614fc9c5301ebe0d06aaebaebc6b75cbf", "model": "openai/gpt-oss-120b", "resp": "C", "pass_tag": "read2"}
+{"k": "53c288a31f70043f3b2e14c542cfd4b7ae35fb871ee2b14139eb8149ce54df34", "model": "openai/gpt-oss-120b", "resp": "B", "pass_tag": "read2"}
+{"k": "37c0cde6335d5ad17816000c9be1cd4f950c49dbd51e7859625b35aae62e1a2e", "model": "openai/gpt-oss-120b", "resp": "C"}
+{"k": "686cb1a972b4754d99aa37ff1aa879ce7b42e59069a31f43de21bd9c397329f5", "model": "openai/gpt-oss-120b", "resp": "B"}
+{"k": "70fae80d34837c350f817c03e1d33416748196ef1ce440445f78b6ac6b25f19f", "model": "openai/gpt-oss-120b", "resp": "B"}
+{"k": "875b913f954ece4af24cd11fe14b216cdbd20f897b48fdc4828f12a7541232c7", "model": "openai/gpt-oss-120b", "resp": "B"}
+{"k": "ef5e2c51e86327d95fd00c9cefa9053a71d0728263a586e9d46e530d993c2793", "model": "openai/gpt-oss-120b", "resp": "B"}
+{"k": "1da59cc2aebdbd46a9ffa1ca62cbbdaa95791fcd62bd3783567f66fda35c31ec", "model": "openai/gpt-oss-120b", "resp": "A"}
+{"k": "9ab2a8b7fd0a9eb2986936202dab2d989a90401a710a28d1f3ef8b241bc0b5cf", "model": "openai/gpt-oss-120b", "resp": "D"}
+{"k": "e8086a876bb24c6c7b11eb6482ca3d83a6d61d0112e88585f889dc3c988b40c5", "model": "openai/gpt-oss-120b", "resp": "C"}
+{"k": "376d763ed469b2e8a6b331242d350b32dcb04363830238b93dd5c74d1724d0e6", "model": "openai/gpt-oss-120b", "resp": "C", "pass_tag": "read2"}
+{"k": "b95b66d100441a3abbdbd4bdadaa9e30ee37a044db6da9c336f7fb4898ad02fc", "model": "openai/gpt-oss-120b", "resp": "C", "pass_tag": "read2"}
+{"k": "5724f0cba99f815f65df9cdde85376fc832c4b46af54611ae1f47d47eb9e06cf", "model": "openai/gpt-oss-120b", "resp": "C"}
+{"k": "ede37ad8e6ca5707ff29cf185c47161e9c420bbd39012cf8569b0307b9d538d2", "model": "openai/gpt-oss-120b", "resp": "D", "pass_tag": "read2"}
+{"k": "2b042b44f9ad6cf4a9fddc6f07075bc00141fdf62d8f9c64f2116bcef8cc3b8e", "model": "openai/gpt-oss-120b", "resp": "C"}
+{"k": "e7ebd0e52aaafd57de6f9ea48041e1c4ff5878c53dbc1ed06166ebdc2ac6e10d", "model": "openai/gpt-oss-120b", "resp": "C"}
+{"k": "3a8704e5e27aaf1f58622d96d6bbebe7e14b3a5513508b637b7b3ef5bc10cfbd", "model": "openai/gpt-oss-120b", "resp": "B"}
+{"k": "d5098e6c5b1bdcad6bd2caf017034c95d0f942f1671c3d49e30f78a62f86adc9", "model": "openai/gpt-oss-120b", "resp": "B"}
+{"k": "2bfa85759a6ed28118f998bb3aa35c3cf208054eea17f206b8a494feed5eb25b", "model": "openai/gpt-oss-120b", "resp": "D"}
+{"k": "6a5f779dfed805223b2dfaed2f64fadb8e918106e42e04778a97497f0427d687", "model": "openai/gpt-oss-120b", "resp": "B", "pass_tag": "read2"}
+{"k": "a469eb37c5ea75ddddedf9cbde1c43094e8a2ae79a10d22c575c812482a3efc9", "model": "openai/gpt-oss-120b", "resp": "B"}
+{"k": "04fc7e8ad3a17953a95451e01759796eb4817f583ecbaba68985ae3ef52c41c8", "model": "openai/gpt-oss-120b", "resp": "C"}
+{"k": "e246b5773aa6b35cb4e13fdd8827d04f0c5a7dcd57e93bad6fa6d0aa14b83c87", "model": "openai/gpt-oss-120b", "resp": "B"}
+{"k": "f3897d8c31afc58c10eb5ce4d75ea4554c4a2dbc9b0dcfa8eefe7b40b3d6a48f", "model": "openai/gpt-oss-120b", "resp": "D"}
+{"k": "c2143bc3d49b9b42f7b2bfb66e10d7b129d5280d465fb554f46c3ea7a6cbe557", "model": "openai/gpt-oss-120b", "resp": "B"}
+{"k": "b86cb55bd8e67b6fc43689b8a5afff63d1399e91630ab21ad4444466daed6f26", "model": "openai/gpt-oss-120b", "resp": "B"}
+{"k": "70a6a4c42c213755c2000f4d4441b51c03a60002a35f084be3c048d2517befe5", "model": "openai/gpt-oss-120b", "resp": "C"}
+{"k": "26092941ae8c4dd2c369fb2388363fd8f446a5661e69d266b21da5de348eec47", "model": "openai/gpt-oss-120b", "resp": "C", "pass_tag": "read2"}
+{"k": "fe62b814b2f76f94ba1b4561591219573a6d5f720b704baa2c7079bb553b17af", "model": "openai/gpt-oss-120b", "resp": "B"}
+{"k": "0c8fa130a4b7371c009bcac0d8d33c1d69e11c15959f0f185cae46b4233c8591", "model": "openai/gpt-oss-120b", "resp": "B", "pass_tag": "read2"}
+{"k": "aa64e3872feae0a2e5116c6ab7faafa6f5f2a3ac2c7d45a68fb141c52a33938a", "model": "openai/gpt-oss-120b", "resp": "C"}
+{"k": "7c223a3b02c22b830ab9b502fb4ad11f31114c68b0bdbdbc5b26032faf910a1d", "model": "openai/gpt-oss-120b", "resp": "B", "pass_tag": "read2"}
+{"k": "1d8fef45d5039d77fe9edeacc18cb248721a75de431b33738e016b3275dd42f7", "model": "openai/gpt-oss-120b", "resp": "A"}
+{"k": "5fcd790602a3221f2f5281a085bfd0747cc0f28e48209d654e9496e9c7a2b891", "model": "openai/gpt-oss-120b", "resp": "C"}
+{"k": "35b7cba5cd3899e61f716933f025c981014ebb9fc9ad68b82eefd97c3a8445e6", "model": "openai/gpt-oss-120b", "resp": "B"}
+{"k": "c61ef85dc394521cc2ee678da9c836d314d26338b2a29e54f3d31709629305f8", "model": "openai/gpt-oss-120b", "resp": "D"}
+{"k": "ad10ce9769bed8e0222e5b6c9acb7e0689e65a6080bd49765c4e09434e07d8bd", "model": "openai/gpt-oss-120b", "resp": "B"}
+{"k": "c99afb870d75bd7a0815cc620ae04a68e2531c01bd40ff1aa1eca7c0845bcd84", "model": "openai/gpt-oss-120b", "resp": "C"}
+{"k": "865cba7dd8c65d7fa2bacc961b38da45475226866c53dcbe181f708af1740f55", "model": "openai/gpt-oss-120b", "resp": "D", "pass_tag": "read2"}
+{"k": "3f10787a5ef3fb5569d589cfb0fcdfa15c6a27bd19c36bb7c1e1faa71172bf22", "model": "openai/gpt-oss-120b", "resp": "C", "pass_tag": "read2"}
+{"k": "92e6b2a6753ee29d2cc6da5191650041f7cc2bf9aa459f04006526c0c9e1fd00", "model": "openai/gpt-oss-120b", "resp": "B"}
+{"k": "6f7e32e9a318ef28f170ba0453ea34e4657260e09abd344e672a649df6457b5a", "model": "openai/gpt-oss-120b", "resp": "B"}
+{"k": "60ef6da7937c23501ef7c1b4dd9f764f8d1f5382f2ef750f8f798f687ec2c30d", "model": "openai/gpt-oss-120b", "resp": "D"}
+{"k": "8d587769c2b74c148bf47cd6f368739466d635032b2203ca5f98190e22f722e8", "model": "openai/gpt-oss-120b", "resp": "C"}
+{"k": "6ab038643338f1d034be30b2a3763e9f5572876a8174c5d79dca74d0a17a37c9", "model": "openai/gpt-oss-120b", "resp": "C"}
+{"k": "7e59e61f4a32e9c6cdae14b261fe95b6f1a29cba080e525cab645b9e825aa7f9", "model": "openai/gpt-oss-120b", "resp": "D"}
+{"k": "6bc3cc7d39bd501ece5e72965c993b41caa48c6a75987418a6ecc48c5ec7ad38", "model": "openai/gpt-oss-120b", "resp": "C", "pass_tag": "read2"}
+{"k": "70c4de8679d8765bd26dfcd9c7d6bc8b1235f91898c2ca942bb05e12bbd52c64", "model": "openai/gpt-oss-120b", "resp": "C"}
+{"k": "c4806ff656917603c84d4154cb52145f3527532cea3b34107385a39051c9de0e", "model": "openai/gpt-oss-120b", "resp": "D"}
+{"k": "098c2e744c3b77ac186ac679d8832e1a712febadb24e4fdfe4573399ed18456a", "model": "openai/gpt-oss-120b", "resp": "C"}
+{"k": "43914387444793d3c2064b7e3bf34fe1108608d64ebae8b099df31c8828860ab", "model": "openai/gpt-oss-120b", "resp": "C"}
+{"k": "ac0f5f64b2dd35fee668eebcdbeb44d0749ab2d17a37a2e07a0f1cd85503023a", "model": "openai/gpt-oss-120b", "resp": "C"}
+{"k": "621d2549eb24cedcf62b1c5aaa682ff8a5d19fece5d2c89fad7eabcf5d58a0b0", "model": "openai/gpt-oss-120b", "resp": "C", "pass_tag": "read2"}
+{"k": "d549bad01db5ca68d01239960fd0be0d79903488b5b366f3136ab83e95cdb22c", "model": "openai/gpt-oss-120b", "resp": "D", "pass_tag": "read2"}
+{"k": "cb04d6b06081aff475cb81d86bfad25b8996f5fcae3d4a0224ab88be4329358c", "model": "openai/gpt-oss-120b", "resp": "C"}
+{"k": "61f97a77874d49d054c8d396da5e66f53928b134fb2c8f3a371e16e428355be2", "model": "openai/gpt-oss-120b", "resp": "E"}
+{"k": "45d5ff1cc3288b3bdf3d0b4b37aa5dd92fb1412f1751ce3bde984129a8937873", "model": "openai/gpt-oss-120b", "resp": "C"}
+{"k": "5c69a3245a09a2ea3ae3096fc502f52ec055a3cf854fd0fdc0c5f51fb39123ed", "model": "openai/gpt-oss-120b", "resp": "C"}
+{"k": "03bf5986bb2831fbb27fc03d5a5f410acf55347a54fe682f264f1e12e778d78e", "model": "openai/gpt-oss-120b", "resp": "E", "pass_tag": "read2"}
+{"k": "0722d0f412bc095ff76db3ea28eb2648dba49eabcdb84349fb92f36f7c69fccd", "model": "openai/gpt-oss-120b", "resp": "E"}
+{"k": "bf44733fc64bbbe4a928e74a1d8b7df1aa60dd204edcc2b1586eb01f9d01f305", "model": "openai/gpt-oss-120b", "resp": "D"}
+{"k": "ef8f4395646046d6734cf410feebdd632d4efe9ecf2f6d2acd4b1566e3ea042f", "model": "openai/gpt-oss-120b", "resp": "B"}
+{"k": "e68ad13b76a1cd0fdd1ec3e39fe4a3119e0e89c5b3b55cc79e6109aed974d701", "model": "openai/gpt-oss-120b", "resp": "E"}
+{"k": "716a7d6d1be494c5a68e2ac33be280485199d0b935f39dd89be44209e3377022", "model": "openai/gpt-oss-120b", "resp": "C", "pass_tag": "read2"}
+{"k": "dea570978c43d9c2205b700c54673002a645261534fb19545216e79791824a83", "model": "openai/gpt-oss-120b", "resp": "D"}
+{"k": "6bbac73f8277c464dbea384b7fc3033a76c369b25796c902bab94b399b826ab7", "model": "openai/gpt-oss-120b", "resp": "D"}
+{"k": "a2ecbaca04b535ec498609b20dec7b65750dd1db71648616cb2ca185b47e4243", "model": "openai/gpt-oss-120b", "resp": "D", "pass_tag": "read2"}
+{"k": "bf65ebd75ef77145c3725ad8ac907e28a1cfdc1466e1d409c04221c876096d1f", "model": "openai/gpt-oss-120b", "resp": "B", "pass_tag": "read2"}
+{"k": "24b69a9768af6c5181825b3b4657d40cd130da0cd93969381cd770f6d76940d3", "model": "openai/gpt-oss-120b", "resp": "D"}
+{"k": "0a88205f6d00cb8b60add1a8bdb8cbaef035d9d9b331382d43474427eff8b6d5", "model": "openai/gpt-oss-120b", "resp": "E"}
+{"k": "483a335b9eedb62b2f677e8fa99c8baaf8aa2a57dbe29137429c90c60d4309ae", "model": "openai/gpt-oss-120b", "resp": "D"}
+{"k": "1fca08a1754dc0f1ae0661cdf5b13edaa90ce60bbbd137cc0f0fc2e58a907103", "model": "openai/gpt-oss-120b", "resp": "C"}
+{"k": "929a88ed7a9cdea1f12fbcc8f775138d0de698c7872dc82b310ab996ff78baa7", "model": "openai/gpt-oss-120b", "resp": "E", "pass_tag": "read2"}
+{"k": "11416990371a0cc4da6e109f7219e702514856362505ad8c73e49cd8ef3f0ee3", "model": "openai/gpt-oss-120b", "resp": "C"}
+{"k": "e514d5c23b66acad0824e516117848d3cadacc67f72df7eefab5c6a0125e9e40", "model": "openai/gpt-oss-120b", "resp": "B"}
+{"k": "d7565c60ab57e92d44a8826ee84ca1bd5b17eb96fa0b6a3397b58ab1b415d649", "model": "openai/gpt-oss-120b", "resp": "C", "pass_tag": "read2"}
+{"k": "694ef61c39c897d1c82faea791b5eea9e1abbe4db1b496f3cd6c086516ad1b36", "model": "openai/gpt-oss-120b", "resp": "E"}
+{"k": "e5c6edf084ed022fca43f29dc1df05a5bb74c3b4da990423ddb524897336d575", "model": "openai/gpt-oss-120b", "resp": "C"}
+{"k": "36f5d24db6cc31e18b16436be9380a828ef91809f61df075e2b1a0497fc71377", "model": "openai/gpt-oss-120b", "resp": "B"}
+{"k": "f0fda531a2841f37c77c353496104ff133dbe1c0c4e998920a42da4b733122e8", "model": "openai/gpt-oss-120b", "resp": "C"}
+{"k": "e06da8d974e5f8a17115b23692bdcf5cd52cb478c2d6d6a22982f6aa989479d2", "model": "openai/gpt-oss-120b", "resp": "E"}
+{"k": "64b85aebf52922ff926efaaedb81f6ecd453f2ed41e383f97a6b15c37253ffae", "model": "openai/gpt-oss-120b", "resp": "C"}
+{"k": "ca3a7c884a38301839f7e7663d7095c5215677fa0b1cc5eb39c584547fa4b146", "model": "openai/gpt-oss-120b", "resp": "B"}
+{"k": "c0b59fd6533a6489b2ab8be0d19026ec797b72b6eb06df6158b295efab1cf347", "model": "openai/gpt-oss-120b", "resp": "D"}
+{"k": "c4150ce085d7cac90773fbc3b0e709a66a86bc1db7de805fec776422e8098bbb", "model": "openai/gpt-oss-120b", "resp": "B"}
+{"k": "1285b8ab1dd14f27c8d1cd37a3394f2101f7594673791c429e172d5b39e87259", "model": "openai/gpt-oss-120b", "resp": "B", "pass_tag": "read2"}
+{"k": "fa8c2758d552635ca581bcdadc1f47c428ec72548899a37e95f4bc083da83771", "model": "openai/gpt-oss-120b", "resp": "A"}
+{"k": "804c8f612a960c61b420202b9512554f7fcb8154cc25079199aaac92bf170f16", "model": "openai/gpt-oss-120b", "resp": "B"}
+{"k": "7043c901de4ca7fff6a5a577fed7443f3e7d179183f960199235caadcb14f4a0", "model": "openai/gpt-oss-120b", "resp": "C", "pass_tag": "read2"}
+{"k": "8d23942b06dbbb5f5ff871f4f84d766a813f6458d2d88f014d4e9224b533ac8a", "model": "openai/gpt-oss-120b", "resp": "D", "pass_tag": "read2"}
+{"k": "7b6063afcd24c603fb1cbf5d75e99f5217e97331c98873d3a71b09e5acdbe76c", "model": "openai/gpt-oss-120b", "resp": "A", "pass_tag": "read2"}
+{"k": "a081273fd79c9b5151a610a23f5cbb757470f94dd1a068a15e078ec4bbd11a20", "model": "openai/gpt-oss-120b", "resp": "C"}
+{"k": "a0a2adf4d4536f8c5a65bec08312114bec2227b5f594e78332c3f7cbbc2333b7", "model": "openai/gpt-oss-120b", "resp": "B"}
+{"k": "0ed8f26e0488443e9fe59add4540e9e30088ccf178b56960324d1bb66593b60b", "model": "openai/gpt-oss-120b", "resp": "C"}
+{"k": "57373604947f5a5079a3177998091e71a678e4901962cad9199bcf7d9af2d382", "model": "openai/gpt-oss-120b", "resp": "C"}
+{"k": "8c1a8aa486ff8b2f292c7a59144ba297bfac710f6618f1b285589288852d0bba", "model": "openai/gpt-oss-120b", "resp": "C", "pass_tag": "read2"}
+{"k": "ff3f382b4f1ca3e0c4ae4bbf9138c987964a78a8494d4193ab6f483edcf26a2f", "model": "openai/gpt-oss-120b", "resp": "D"}
+{"k": "1e953d7732f31623d00465960354a58af94817557ce29f90905a56f165eb632f", "model": "openai/gpt-oss-120b", "resp": "A"}
+{"k": "34fa8a15fdb3e3ad8567a6ddfa41becaa2e4599f80ac59f7c0df67d6733225e5", "model": "openai/gpt-oss-120b", "resp": "C"}
+{"k": "6dafb93fdeb8e7066a540b0ddd356a5c690d28140ae85e463aeb4a050ddfdcf0", "model": "openai/gpt-oss-120b", "resp": "E"}
+{"k": "bba15f5903be49c065fd9f72d689f81b479d6735fc5073cf5769d7751b27d50b", "model": "openai/gpt-oss-120b", "resp": "D"}
+{"k": "11be1f82cbd904625301f53af705f5087b011c6010260b5f43c86b1fa25583c0", "model": "openai/gpt-oss-120b", "resp": "A"}
+{"k": "12034788450e85d7fed238d2df024cd4c0efdc7e0d5e7a835c097cf1581290d8", "model": "openai/gpt-oss-120b", "resp": "A"}
+{"k": "dabfc1ab75b928c35b2c883c22a81a9988adc35fcb1ede250ed84c914811de69", "model": "openai/gpt-oss-120b", "resp": "C"}
+{"k": "7fb77fb79bdf68cb1ea13b946cdb31dcd57b4f0086274954066e4f6c5328ed59", "model": "openai/gpt-oss-120b", "resp": "A"}
+{"k": "97b9ef095c7eefb65ab2c0c77d074457d08f31c5f3fccd30c6202a2437977494", "model": "openai/gpt-oss-120b", "resp": "A", "pass_tag": "read2"}
+{"k": "970f0c4bc2a1334d9baed65edabf4311baf726e8e3855d0b0107c8c0d137eb36", "model": "openai/gpt-oss-120b", "resp": "E", "pass_tag": "read2"}
+{"k": "c7a1c0b40992218ee9e2d345bba8515f0aef9f05c0cceae0447143b20c61d6c4", "model": "openai/gpt-oss-120b", "resp": "A", "pass_tag": "read2"}
+{"k": "96359b21f6ff50394e0312d0a3ee1b8211aaa3bcd22f890b25cf517fc6c34191", "model": "openai/gpt-oss-120b", "resp": "A"}
+{"k": "fedab3b46a781283cef6dda6e824ce46810856bbaf1844034e7d6d60656546a7", "model": "openai/gpt-oss-120b", "resp": "A"}
+{"k": "9ee1fb2b7dd885359d19d15511e57187d6c41ee17ff118d5680ee97974fd6e03", "model": "openai/gpt-oss-120b", "resp": "A"}
+{"k": "0542bcbf48e5b5f32b1e33da268ad8f16db37942dda92c6a392d6dae00ce97f0", "model": "openai/gpt-oss-120b", "resp": "A", "pass_tag": "read2"}
+{"k": "198eb204c18124a25be5b1501d5e6262b0257b51aed50ccdd65a17e85e71cff7", "model": "openai/gpt-oss-120b", "resp": "A"}
+{"k": "0b91dbd0f862ce1db0bc62dac30de6bdc2c7a7837060c8666e284e673d49a47c", "model": "openai/gpt-oss-120b", "resp": "A"}
+{"k": "50fbd2e0b37630dd48adca8759896481f8cbfd78ffe4ec19792bbadcd6e71610", "model": "openai/gpt-oss-120b", "resp": "A"}
+{"k": "a06c60217daad0850e4086750bba08907e1e8a416963cd1e8faaf5ab1f27bc7c", "model": "openai/gpt-oss-120b", "resp": "C"}
+{"k": "cfe91f19f4d7aca4923c210d684945446b9c8f52563a66ef3af410c68c2cec38", "model": "openai/gpt-oss-120b", "resp": "B"}
+{"k": "e2b53c33dcca1f42e25f8fb430f2f28b60e018c38a4c914b3c4ffe5f148fec82", "model": "openai/gpt-oss-120b", "resp": "B", "pass_tag": "read2"}
+{"k": "cbec4f5e65f82f8e63716fd89448ef770ed0f73ae342085e9e374d49034e12cd", "model": "openai/gpt-oss-120b", "resp": "E"}
+{"k": "47dc79e725d4225dec462f75d4bc03a0c3f46ed21ee2693890a9df882e79f85e", "model": "openai/gpt-oss-120b", "resp": "A"}
+{"k": "725a491271eb971dc22466c21f2fc5ab89e30c076695a16f291edb81d867e9f8", "model": "openai/gpt-oss-120b", "resp": "C", "pass_tag": "read2"}
+{"k": "ff1bebfe72d82946b55f40b9433f14360170d81e14e871e0811bb19fc5fff7a4", "model": "openai/gpt-oss-120b", "resp": "B"}
+{"k": "16bd35495516b66edccc201370757d77242b427f3e736adb3e8995b8a3eada58", "model": "openai/gpt-oss-120b", "resp": "B"}
+{"k": "c7e7062bb0fd79bcd8bf4f384b20fcbf5f981e31652eee4a296f130477b65daf", "model": "openai/gpt-oss-120b", "resp": "C"}
+{"k": "1f836af6c873cd2f8a638092c2b54cd114c93e6a64a1402d86ba112d0e197d0a", "model": "openai/gpt-oss-120b", "resp": "E"}
+{"k": "1207cd71abf552985c50bdd1ffb95277e80e841593ef90891ba4dfe8b6539b94", "model": "openai/gpt-oss-120b", "resp": "C", "pass_tag": "read2"}
+{"k": "6af200038464a5f21f699752afd3b2b2a862782ef729fcb0586a1ec795faa00f", "model": "openai/gpt-oss-120b", "resp": "A"}
+{"k": "043658352139abaec1a39400c244ab5cf766966a012f34ee69a77717211af7f8", "model": "openai/gpt-oss-120b", "resp": "E"}
+{"k": "6c295318168dc3f03bfd2e4268aa30f7e91d63d8f7ac067ff2620894f279f8e0", "model": "openai/gpt-oss-120b", "resp": "C"}
+{"k": "fd7248de0ce3ae22a58f3c77867cc806560687ab54b80ba61f5e35abefde2f0d", "model": "openai/gpt-oss-120b", "resp": "E", "pass_tag": "read2"}
+{"k": "81f32e2b87aa5d1913edc8166648f98ab80c7740dac44b5951e48f8ef11b0fd7", "model": "openai/gpt-oss-120b", "resp": "C"}
+{"k": "6752358bed9a66d94ea1ca2f5b92539bbce9950e58c3ee0b4d43e4ebb2235b44", "model": "openai/gpt-oss-120b", "resp": "C"}
+{"k": "f21d991eb0fca7335afe8769cf9a94129fe9b7c8f42c985a3a7f06f21590e4c2", "model": "openai/gpt-oss-120b", "resp": "E"}
+{"k": "bd2797a728dbf792bf02d4018b4daefeafc7dbbeb13a67860f0916f9dfaa7a30", "model": "openai/gpt-oss-120b", "resp": "E"}
+{"k": "fd40eb119aadeb7267e09108ed0e121154a4228039bc4be7ef4837de261b4a6f", "model": "openai/gpt-oss-120b", "resp": "A", "pass_tag": "read2"}
+{"k": "39146cb2d80edb452551644a4b6a9e31e8f52d8d85a93cfa86728e7450204e4a", "model": "openai/gpt-oss-120b", "resp": "D"}
+{"k": "198e596035d3c1805e694e1de55ed6d59ce32db281f896807a59908e7bda2f7e", "model": "openai/gpt-oss-120b", "resp": "C"}
+{"k": "bdfada57cd6456d60c1a173ff0117a7f782e3b47c12044f7114b96b4a2ed45bc", "model": "openai/gpt-oss-120b", "resp": "D", "pass_tag": "read2"}
+{"k": "98289959277acd5eb3b3ac64f112fcab132a598f55d658da981c8010e7d946d1", "model": "openai/gpt-oss-120b", "resp": "C"}
+{"k": "a7df0269c3bb7b8289c659bd3fbef74483cf19ac4cee1807b456a758f053880d", "model": "openai/gpt-oss-120b", "resp": "D"}
+{"k": "42e41cb20dfdfbcba3c70bc8b0dd0a183d9c9ec067c69e5909b378e57b0ed0d3", "model": "openai/gpt-oss-120b", "resp": "C"}
+{"k": "bd619f57d0c810907361d114b582aeca49a8c17df584ca6fa7bfcdae3ba51d17", "model": "openai/gpt-oss-120b", "resp": "D"}
+{"k": "442dc5f4fa6c792e9af103c013d7a3c88713a0c1a3c71d8272430cc142872e3e", "model": "openai/gpt-oss-120b", "resp": "C", "pass_tag": "read2"}
+{"k": "c0ba3582237ccef6628bd3be2bcbf8577ebb97651e544bc0a7d6658332c1e091", "model": "openai/gpt-oss-120b", "resp": "A"}
+{"k": "5b4ae557734f804ef034b822ac914e6d1d468e14edbc54ed7a5624da3b53768a", "model": "openai/gpt-oss-120b", "resp": "A"}
+{"k": "4e6d5bf07236e52a51cf17948845606a5dd2f916c7279017a7c9e8e49bd9464d", "model": "openai/gpt-oss-120b", "resp": "C", "pass_tag": "read2"}
+{"k": "2f24ad1a29c97ee0d51ccd59fe5d6ce9f8918415322b4ab49f407c11e208a3d2", "model": "openai/gpt-oss-120b", "resp": "A", "pass_tag": "read2"}
+{"k": "813d4d3853897d2c70d095642dbaa1968f3a5aafffc68b3f22d4d1d75a5f43d1", "model": "openai/gpt-oss-120b", "resp": "A"}
+{"k": "5bc74ae8d4edcc3315f3167650a6b2b6f729736ce66b64f98a2ddc7cb920c363", "model": "openai/gpt-oss-120b", "resp": "A"}
+{"k": "32deb7c100ca462f79b926b43d4b36c70b399545865d8e1b180399f59ed86530", "model": "openai/gpt-oss-120b", "resp": "D"}
+{"k": "c1ac11085240686b309e46d644276feb1fd924e447c00ee4ea045e87271e9f69", "model": "openai/gpt-oss-120b", "resp": "A"}
+{"k": "231f1bc094e400c3437cf041a61367a629aa5ed34e4515d1018411519cbb3b7d", "model": "openai/gpt-oss-120b", "resp": "C"}
+{"k": "80b9a4a2e7e9134bd041c310dcf1e5e6026afaf8a01b8d545a5bced5e5843192", "model": "openai/gpt-oss-120b", "resp": "A"}
+{"k": "549463a419e4c804850d9ceba26cfab480e5cb006903cfe57f6044edf2f62702", "model": "openai/gpt-oss-120b", "resp": "D", "pass_tag": "read2"}
+{"k": "c0218610a06710e8dabdd46942968d4df9e55364e35f7071727ee745aa55b149", "model": "openai/gpt-oss-120b", "resp": "D"}
+{"k": "59fb25f68f1ba83519f12d0212c872ee5405af606797f05f918ad258cb0c9f1c", "model": "openai/gpt-oss-120b", "resp": "D"}
+{"k": "51e0f26bccf1c98331a7015888fe061045e6395dd9df426c656a20fe0ecbe9ae", "model": "openai/gpt-oss-120b", "resp": "D"}
+{"k": "504da7405362fc0b612533ecb51f4f04b1f27d1d3e4157f2a0da8eb7002e6feb", "model": "openai/gpt-oss-120b", "resp": "C"}
+{"k": "ce7b868973d085f22d3c5009f47ee701ff3a2ecd46563bc4c0f4c582c0724886", "model": "openai/gpt-oss-120b", "resp": "C"}
+{"k": "6005122bf7427b00752fa019ca9974ffb92ca0af9cffcd4a2dfa01549bad066a", "model": "openai/gpt-oss-120b", "resp": "E"}
+{"k": "c209d5ea20d5b168a2dd99f1ba84fb674e15f4570d86bcb3260a7b47821a9109", "model": "openai/gpt-oss-120b", "resp": "E", "pass_tag": "read2"}
+{"k": "e1c1f2f6a8b2d3c9aed8ad0097ef2d24e702059cba5a93be4626a86a7cf5c700", "model": "openai/gpt-oss-120b", "resp": "D", "pass_tag": "read2"}
+{"k": "e32fe26579addc65bc136c04ca417d60f5ba1cdf425cfa76ba031294539f2189", "model": "openai/gpt-oss-120b", "resp": "D"}
+{"k": "645e0ef4eb715a61f903a74c874010f73c17508d01d62d047d76afa198611648", "model": "openai/gpt-oss-120b", "resp": "E"}
+{"k": "de2f736f9b556a7bc37c242f2dbb154c99fa3d8a9666cbb7b0121cd3b2d6bafb", "model": "openai/gpt-oss-120b", "resp": "C"}
+{"k": "a67094e599ef832f00a372bbc5a591d94c184c0e0659297a989657ccca35e0e3", "model": "openai/gpt-oss-120b", "resp": "D"}
+{"k": "4ed4c53124a3256892c9490013e20f86dce19963d5801e9386e3dc3e53c017b5", "model": "openai/gpt-oss-120b", "resp": "E"}
+{"k": "e2be1a17b0d7671aec72547b16e4f54865ee7968ec07c3d0ea7ee47c446a99dd", "model": "openai/gpt-oss-120b", "resp": "D"}
+{"k": "08090435972eea8727e31a0a28b8a4342f7a8e702a1a89af6c7310f7c47187b3", "model": "openai/gpt-oss-120b", "resp": "D"}
+{"k": "20514211046fe6fdb0374201f45bd617eea32d20ba1bbb3f61434ad6431ed37d", "model": "openai/gpt-oss-120b", "resp": "D", "pass_tag": "read2"}
+{"k": "9d10f296c2e3ca90a74d453a877e5f121c91fc45ac04a1375363cf90184cabb1", "model": "openai/gpt-oss-120b", "resp": "E"}
+{"k": "a5fb9392b8b89857e7571021b049c0cf484f5e67e74d07a71b77d484b9d70478", "model": "openai/gpt-oss-120b", "resp": "C"}
+{"k": "ae752ee1c2552de6cc58ffad292f981b78e4c94fbf9964a7f36d3d5b6b6d0a28", "model": "openai/gpt-oss-120b", "resp": "C"}
+{"k": "6882310f1671c370aa6f109bb024cb6a1a84222ff816973fb3c047a69e58390e", "model": "openai/gpt-oss-120b", "resp": "D"}
+{"k": "80413bf652e16b310bdb72c74898bf60fc35d8ea5d5e047eb2689ccf21ff2508", "model": "openai/gpt-oss-120b", "resp": "E", "pass_tag": "read2"}
+{"k": "36087cda29ef7e00de133ce41720a198e167538dc667f0d42037c706786a9456", "model": "openai/gpt-oss-120b", "resp": "D", "pass_tag": "read2"}
+{"k": "b0c869df57801d1015b08e3ef5522641c3107f15566df79173c2bbd98c6a1bbb", "model": "openai/gpt-oss-120b", "resp": "C", "pass_tag": "read2"}
+{"k": "7ac54a03741df62887aec9b7cf2af5055c6d61d3bfe97cacf69d09bea45a0fbf", "model": "openai/gpt-oss-120b", "resp": "C"}
+{"k": "2f11e8ba6cb691c9201b5c10b3aeb5c053acf1fd581efd96f176248573de77b0", "model": "openai/gpt-oss-120b", "resp": "E"}
+{"k": "cea3138395d9ab3fef21a8be8fb1f3dd4f9d2b5ccb2a952cea7742cb42474d56", "model": "openai/gpt-oss-120b", "resp": "C"}
+{"k": "76ca15b1eba7bc945387f7804cb5022826331187ee9873221bc3268da371479e", "model": "openai/gpt-oss-120b", "resp": "E"}
+{"k": "2c30008f244cda368b9942cdc6675d70511607cf83d7a9ba5936ae512533ad5f", "model": "openai/gpt-oss-120b", "resp": "D"}
+{"k": "04c2a429538d768056b0ad33eded4f9b16c166e6757ec8b3e1143fd32e6bbf5b", "model": "openai/gpt-oss-120b", "resp": "D"}
+{"k": "c4288894afbc796faf2dbf0d410abf0f9182fa4bb52dde6b4efed6c808089bfd", "model": "openai/gpt-oss-120b", "resp": "D"}
+{"k": "ab5eb20cfb1d462bf0727c4f6f02e3481959726c63a44c80d1f92a70be2e8de5", "model": "openai/gpt-oss-120b", "resp": "C"}
+{"k": "038e914a0d711717e99244e3b5c717659b75373c4abac2e7192b7b4bb5ee5376", "model": "openai/gpt-oss-120b", "resp": "E"}
+{"k": "8616f3a0d3326dea7986df37d40577f8b87f836d59504c6e96c0f425c8294ca3", "model": "openai/gpt-oss-120b", "resp": "B"}
+{"k": "0593c0c77e64305609b392c6a569ae2765bd1f5e3e9ea66137a8dd158003cb99", "model": "openai/gpt-oss-120b", "resp": "C"}
+{"k": "9ee39b3bd3e70afdeb2d35e8f1c59da3adea6fef1c4465058474de81ba2972f6", "model": "openai/gpt-oss-120b", "resp": "E"}
+{"k": "7258a955afb421ba919159afbaafa3d2fbf6fa0120453c97afe2541757d8d69d", "model": "openai/gpt-oss-120b", "resp": "B"}
+{"k": "486442d81d4bb95eb8c3c0a527a78999917a5835a115dffc5063b0a8997da1ad", "model": "openai/gpt-oss-120b", "resp": "C"}
+{"k": "d508ce9b89103d8b6a539506206634a702d049e3da7aea6134bc351d79198093", "model": "openai/gpt-oss-120b", "resp": "C"}
+{"k": "59004cbde986e486ad637302b18d0a69964b5b77b4a7c99ff02527520f0a67a3", "model": "openai/gpt-oss-120b", "resp": "B"}
+{"k": "3771018c13083a812574588d41c42155d4dc8ddcfd8a8638d498f0d885822c37", "model": "openai/gpt-oss-120b", "resp": "D"}
+{"k": "0f1ab35e6ab797d82e6cdaab9c282edf8f67772b41d89e0927400503f7284310", "model": "openai/gpt-oss-120b", "resp": "B"}
+{"k": "9638011269ec0e5c0bde9abc0ef620bffb8f9c7704a1ae91f5ea174a766f0ecb", "model": "openai/gpt-oss-120b", "resp": "C"}
+{"k": "70bd527f3b2400fe4be703ce5a654a4f571f1c8658ed0fecfd93fffecf5a1f67", "model": "openai/gpt-oss-120b", "resp": "D"}
+{"k": "44eb3b808918acf43cd0afdc39ff8f93994ecadb6b0e572d087a746f78b71c45", "model": "openai/gpt-oss-120b", "resp": "C"}
+{"k": "0d7ec698162f215fb9e665c5eaa3b0dee9d86c4d4da09e0668c6d33dd7133fa1", "model": "openai/gpt-oss-120b", "resp": "C"}
+{"k": "8e3375c078e67c538764b0b0bd8c49ff060e08c40247d2d6b779d8694c20f82f", "model": "openai/gpt-oss-120b", "resp": "D"}
+{"k": "324de151674755907054b60e199a1e61ddedc12f485c0cd2ce6a6554c75c0b34", "model": "openai/gpt-oss-120b", "resp": "C"}
+{"k": "a6cf99e5f57512b6db1a8c03a315849e645da75cc126e13e1c9333d7a870c9a0", "model": "openai/gpt-oss-120b", "resp": "C"}
+{"k": "94d950781ae7126a4c8b85d46402d531ecd6b88bcd59ed70de023a7df3ab44dd", "model": "openai/gpt-oss-120b", "resp": "C"}
+{"k": "11cd04caf7ad423bdf3dfd90c8bc7471b62e124bfe02b78f9ef8bbc29f745d5b", "model": "openai/gpt-oss-120b", "resp": "D"}
+{"k": "6192ea16653f5126bf2547f4bec131529713d2d5ea50db5fd9fd8439184de0a4", "model": "openai/gpt-oss-120b", "resp": "A"}
+{"k": "12b679893d3229bdbd41544738d81387d63e226916dfc39c83a76d44788f96bb", "model": "openai/gpt-oss-120b", "resp": "D"}
+{"k": "e5c865e3478e61fbcfdb16f2cafb5870c3b0b0ddc7af50ab1994cda2feecc6a0", "model": "openai/gpt-oss-120b", "resp": "B"}
+{"k": "0bda7231be2243b07c73d14693daf4f6e876566322a0749dd260e4cdd71b93b7", "model": "openai/gpt-oss-120b", "resp": "E"}
+{"k": "4b95e72362e95e58c9e9fb2635b4398969b98481557f8373582a0ea28823a2f8", "model": "openai/gpt-oss-120b", "resp": "B"}
+{"k": "961073f16432f21861632704a8ead078d79850d3fe80b49bc973fcc7729f731d", "model": "openai/gpt-oss-120b", "resp": "D"}
+{"k": "e71272a00a7b35ccfa5d5de85421235535849a124c0ef7933b72248c7fc0b02f", "model": "openai/gpt-oss-120b", "resp": "E"}
+{"k": "c4860392dad752e5543c40db86047c9b13834b48166a9008f883bee5d7476dad", "model": "openai/gpt-oss-120b", "resp": "D"}
+{"k": "823325d42240dfdbd49c5395e14a4fc51f307f2d3a3d9fcb7cdf997a514a07d9", "model": "openai/gpt-oss-120b", "resp": "E"}
+{"k": "f7fc2d02eaa0a3ef668e5b836dbe329f439aea45ded1e6120b98c860bdeb7854", "model": "openai/gpt-oss-120b", "resp": "B"}
+{"k": "a910a1004f43d79dd95b23366030d2127d1611be4ba2474b79ff38515ddc3538", "model": "openai/gpt-oss-120b", "resp": "D"}
+{"k": "812f67b2fe717c1ad26485e10cb88004138e682f4533fb7d2720a08fb219e556", "model": "openai/gpt-oss-120b", "resp": "E"}
+{"k": "24dec92e4d90aab5fdbb060c22de93470863219d768baa9b9e0aff523085057a", "model": "openai/gpt-oss-120b", "resp": "A"}
+{"k": "01c4ce08b8b5c81f759b0623c65d8a5bf20dcbcf4886551e08b786e47731ebab", "model": "openai/gpt-oss-120b", "resp": "E"}
+{"k": "e9ed85bb44676d25a6786118a9384617ab1368013538d30d08882dd018a8f9c7", "model": "openai/gpt-oss-120b", "resp": "B"}
+{"k": "10614ae307b461917c50a05c1edd4afce083a423178c09789d5e9e9425cf5a58", "model": "openai/gpt-oss-120b", "resp": "E"}
+{"k": "5b234bb9f6e66c4123765b75dfa537efb6a148a8068e68cedd0b0d1a0409f0d4", "model": "openai/gpt-oss-120b", "resp": "B"}
+{"k": "f0c8919f38cfb4242f376c135d5e07a9360c3492b0d507dc5ae32fb17b8be1cb", "model": "openai/gpt-oss-120b", "resp": "E"}
+{"k": "be0c2ab1121c184b3f5d47e8fb2f88833f07ccf4cd01b913bfc64a1c94883db9", "model": "openai/gpt-oss-120b", "resp": "E"}
+{"k": "a1d90a926fd36dc5f3324170f24771b196e3d3dc127c7c46c2349c576b6a3e40", "model": "openai/gpt-oss-120b", "resp": "C"}
+{"k": "1845e8ce2f2bc06918ca52f769d5d098d94b24157b37830510fa3dc2b71fccdb", "model": "openai/gpt-oss-120b", "resp": "E"}
+{"k": "ea2621dd2635c7e2f80d5891ec6f6bf4c5a3cce6a47a644656e67fed38e5d6aa", "model": "openai/gpt-oss-120b", "resp": "B"}
+{"k": "d4920a5f784e647b67462a17a30a5d2bf478fef8f8501be4d3bf3805c6eccd10", "model": "openai/gpt-oss-120b", "resp": "C"}
+{"k": "203574d59bf96cbc95cadd98488916e9b4b16598f429f834a9569611d9fbfff0", "model": "openai/gpt-oss-120b", "resp": "D"}
+{"k": "b54ecb9178bdcce833219f95f5fa9381d636616810d5bd7b65eff16cf713cd85", "model": "openai/gpt-oss-120b", "resp": "A"}
+{"k": "d2bc4aaf3ebe65721eb60f838646a74b49d6e8df8c1cc09ed1b0f43c79a2fa7b", "model": "openai/gpt-oss-120b", "resp": "E"}
+{"k": "7e1281b5aaea3d5a833d59f61a2e569bce1ab02a6e00a4d0788bf238dddf8d82", "model": "openai/gpt-oss-120b", "resp": "E"}
+{"k": "daef7104f639f2d4627251d6b7692a7ec7c652130ad6bb921a3a574ae3213548", "model": "openai/gpt-oss-120b", "resp": "A"}
+{"k": "83c27bdd5833ce8ebdc0dff1f0ed627a63b2c01b1d1b0df03e787539c95e7ff8", "model": "openai/gpt-oss-120b", "resp": "A"}
+{"k": "2751ef903b491e1cdb020cfb5fc4b1f4233a231b25178e4b3a680e7c244b8306", "model": "openai/gpt-oss-120b", "resp": "E"}
+{"k": "c569ee15fee924dfb37b8ad178c4aca2683e4f103b9a6f6cc97524abf4afa77a", "model": "openai/gpt-oss-120b", "resp": "E"}
+{"k": "0619ef6835eefe9567fd1791e22217f158c028b160b15234250bd4d342b4e837", "model": "openai/gpt-oss-120b", "resp": "D"}
+{"k": "3e1f526e5692612917b74b7c7c91676e2b7150d6ee498315485b5d06f4ad2903", "model": "openai/gpt-oss-120b", "resp": "E"}
+{"k": "305d0d8cecf3eae29a12368b774db0f886b56ca54838354ea710f461d17d0ec4", "model": "openai/gpt-oss-120b", "resp": "A"}
+{"k": "a190ba3fca2c1e287fd6d35c9b28b55a4e0f57ecc4bf6f60b11928d8ca2e3759", "model": "openai/gpt-oss-120b", "resp": "E"}
+{"k": "717efe134c2d99a5224f5a451900eca1e69dbcdfe94dd0db3a2095d4eb14ff54", "model": "openai/gpt-oss-120b", "resp": "E"}
+{"k": "6e408aa64c94127b10b91eedb38ce00e7798e10a11d20d3f4b923ae3d3a1a087", "model": "openai/gpt-oss-120b", "resp": "D"}
+{"k": "b5eb48f6c1ccb45a910be716d51743f0399e807d73881d713844ea492fe24fc7", "model": "openai/gpt-oss-120b", "resp": "D"}
+{"k": "875adae5bb2db7302185983254cca55d68924088a92544a5958f03c784f40028", "model": "openai/gpt-oss-120b", "resp": "A"}
+{"k": "6bfe2a42a92f9964a20bff8a925f66fa89b2c742e6152a7511f7433dcc58c886", "model": "openai/gpt-oss-120b", "resp": "D"}
+{"k": "eac46054a0c59a7e4af785f113a15353e3545d9b3f9cae26dc96c686eaf4b7d9", "model": "openai/gpt-oss-120b", "resp": "D"}
+{"k": "6929aae851bbe76ca0137c4c872166b1412c5d6b34b9df56b3c5e501058e871b", "model": "openai/gpt-oss-120b", "resp": "E"}
+{"k": "32aa84b348c450cdfce6bce6b94c5ec1c2cc823541d1a4e0cba3d7fceddcb981", "model": "openai/gpt-oss-120b", "resp": "E"}
+{"k": "40fb7520750cfa6ecddc88b0949fe04fb2953483881a8ce30a33373c63bed70d", "model": "openai/gpt-oss-120b", "resp": "A"}
+{"k": "c486ecb59eb78e31f9b5366c86c905c63f4650cb4f494a48a8f364d8ab05bfe5", "model": "openai/gpt-oss-120b", "resp": "E"}
+{"k": "c41e70573c3335fa32f567e9a88f7ae2b606f93d14ed3115264f984919822e06", "model": "openai/gpt-oss-120b", "resp": "C"}
+{"k": "3f35616b0176474dbc6fc9ff3677987afbe276a3eca8ef19c5ad9e790d38ce99", "model": "openai/gpt-oss-120b", "resp": "B"}
+{"k": "164289323017891c740b0fdcb38ba62e2e26f9cd331a9773105e0bd365fc81b9", "model": "openai/gpt-oss-120b", "resp": "B"}
+{"k": "cb95027ca320e0968bd0066cc1b2a7fefcfc7a25a60c24a91dff6979714141ab", "model": "openai/gpt-oss-120b", "resp": "E"}
+{"k": "99e7ffbaf11f6e85a691de9412f5f10eace20ca716d48cde6e98db3884e06f1e", "model": "openai/gpt-oss-120b", "resp": "A"}
+{"k": "0f93338b8a20d8d67356eef85f0b7a8c39d8e49dd6aedff3364e05c82577d1c3", "model": "openai/gpt-oss-120b", "resp": "B"}
+{"k": "036410e104fbc120ae7ee853e818c4d0fd7d9876d2c8f80d4c362adfcf8cc6b3", "model": "openai/gpt-oss-120b", "resp": "A"}
+{"k": "9b1de4576c854a9f4890788fe7ecea8b750aa3f17bc89f6a07f149ef541aeb5d", "model": "openai/gpt-oss-120b", "resp": "E"}
+{"k": "57aee550cc23b41c754ce9d99aacecadfbed2765ae05582b439805649115682b", "model": "openai/gpt-oss-120b", "resp": "A"}
+{"k": "62ee163a7fc39b3a00abbfd2ccc79e074aeb392b963daf3743727641bf1b62ff", "model": "openai/gpt-oss-120b", "resp": "C"}
+{"k": "e8c7da883f8cd43442061e65e4ac9ebc6ed5aa23b36239f19fc107cdd5d937a8", "model": "openai/gpt-oss-120b", "resp": "E"}
+{"k": "12216c4e62b2c4ec93d3664e0c00fd83bcf75b7a1b82ad6e54a71f6f8f54b0bb", "model": "openai/gpt-oss-120b", "resp": "A"}
+{"k": "c764d51683ec1804b5c2a309554dd0160616731b5e35209ebc0bdf18d0f3797a", "model": "openai/gpt-oss-120b", "resp": "A"}
+{"k": "28abb9a294e5583fb990ffe20a003729686a64cb3f9db2455b3e99d65e2478f9", "model": "openai/gpt-oss-120b", "resp": "D"}
+{"k": "2c959f7a5847a98b66f8954138923a729e2040bc5e57f56b799bf0506106437a", "model": "openai/gpt-oss-120b", "resp": "A"}
+{"k": "513354df8f4c38dc3096a2f8420e3e798029a7d5d15755e6623b891b0bb92849", "model": "openai/gpt-oss-120b", "resp": "B"}
+{"k": "ad92592cadc8b831920fb6ea7ef0b56eda4331d695b9ea42a9fe37029e23a48c", "model": "openai/gpt-oss-120b", "resp": "E"}
+{"k": "422358cefe37e343332d44236714ea0867a5fc4fd18f53a15005b766724f2eb4", "model": "openai/gpt-oss-120b", "resp": "C"}
+{"k": "a8f0f9d8941a153f5d3630fd3a2572d122f5df63f4daffbf61957ebb2143536f", "model": "openai/gpt-oss-120b", "resp": "D"}
+{"k": "90cbe6c9990328b9d0932323416da6cc5df7155af75f8e2b66cd3b20a9aa5199", "model": "openai/gpt-oss-120b", "resp": "A"}
+{"k": "b8a04c8e31cb0c5ae4bb6941bbd6700edb6b91ab078b66f4360e728622b39870", "model": "openai/gpt-oss-120b", "resp": "C"}
+{"k": "d785e78befe6ceb73c02d5340434af18ba1fe6ac2384ac6dfd4f64eb135975ff", "model": "openai/gpt-oss-120b", "resp": "C"}
+{"k": "4c46dca66c15a6489d67103c74739cd1701adb12c4a6c294ce3bed00bc51abba", "model": "openai/gpt-oss-120b", "resp": "E"}
+{"k": "a53f38b567383cc9ba3bdfe315bc3366f2c8ea0c85b501f9e0f3ef426cbcb38a", "model": "openai/gpt-oss-120b", "resp": "A"}
+{"k": "2b670e55e93a9bdc4c77a58a2934776393f1bf9b7ab38f82e38652a7183b0eac", "model": "openai/gpt-oss-120b", "resp": "C"}
+{"k": "22c7d4a1dcfd70edf23fe77fb17eb35234c023b9c9c890fa63bc791532e60e20", "model": "openai/gpt-oss-120b", "resp": "C"}
+{"k": "4e9bf4467e265f2e60cdc1077fe0ab21e7b78dd4eb714bbbe0afe23388310ffb", "model": "openai/gpt-oss-120b", "resp": "B"}
+{"k": "6020d82225ab60608c5de988db467993186ee412ac868c7df769d022c99f9be9", "model": "openai/gpt-oss-120b", "resp": "C"}
+{"k": "4fc3120933b220cbf07317a88b5b8d528d1558c60c96e1475fc6630f9b13269e", "model": "openai/gpt-oss-120b", "resp": "A"}
+{"k": "9629d7d4a28f12df18d35650deaea1519da87bbbe6be7d7ae349f246fb666667", "model": "openai/gpt-oss-120b", "resp": "B"}
+{"k": "fe1774d9c32a1b36f601556a4f24b57c144f7c18f3cce62d8cd74243dc3a16d4", "model": "openai/gpt-oss-120b", "resp": "E"}
+{"k": "34764f49aee301a661ca07ab8f346a8dbe4f72bf08d42766ec15b8825e93d07d", "model": "openai/gpt-oss-120b", "resp": "B"}
+{"k": "4018481b1a5325945644d93ac8e76d42221bdeb7b328750dcd1729fbfe5cb5d3", "model": "openai/gpt-oss-120b", "resp": "A"}
+{"k": "3daa6f8ea60a762a892f7c2f0230338820615f9de2d4cabe3539c449a5f29026", "model": "openai/gpt-oss-120b", "resp": "E"}
+{"k": "c3d14a06c6495f544a3239cfcd7e837de427b07910d0fa7d29865f300c1463e9", "model": "openai/gpt-oss-120b", "resp": "D"}
+{"k": "8d1bcf117f1d2e6e199b80155ed8ea77033664d3c537a66341c4a6936c53e3ac", "model": "openai/gpt-oss-120b", "resp": "E"}
+{"k": "f96dced77b1f97c326d96888b4898bc1102d012dcd64bc3585e5039ffef2ff19", "model": "openai/gpt-oss-120b", "resp": "B"}
+{"k": "f47a4846bcb42270e284d60271eb9de13bd9983ea8b1a012f7d2df83739b373d", "model": "openai/gpt-oss-120b", "resp": "D"}
+{"k": "99f4c967dd54d0796d686e1cea77416fd585975b701502be54bc398319ec0b24", "model": "openai/gpt-oss-120b", "resp": "E"}
+{"k": "ee75fca9c7ae4a43da807a9b69055c424703671782f7b4649501e308aa5bfcad", "model": "openai/gpt-oss-120b", "resp": "A"}
+{"k": "66bc234f7ca175047c5047656262b330950605cad8024bc4079e8748ab60f27d", "model": "openai/gpt-oss-120b", "resp": "D"}
+{"k": "0b0b5840328edf22e23612cba452f74e88071a30741246cbb4290d5357e29fb6", "model": "openai/gpt-oss-120b", "resp": "B"}
+{"k": "80b6994430cf1023d2b34d34095d2a6052a86f302fcdbdc56011a8eb61bd7a79", "model": "openai/gpt-oss-120b", "resp": "D"}
+{"k": "6f2bda7a76d0ecf96fc74253af5d5a8e35798f171f800e7b7f03cdcad7fe7f1d", "model": "openai/gpt-oss-120b", "resp": "B"}
+{"k": "c6f182b1518c88dee64cfcce74a62f892f2e1e590b2991c6eb292388117cc4bc", "model": "openai/gpt-oss-120b", "resp": "B"}
+{"k": "1a9b9812b95ddd8f7be12bc91b037533a4d89a62057279ab125db5515acc39ea", "model": "openai/gpt-oss-120b", "resp": "D"}
+{"k": "80860e3cf8e4592145d92b5d7640976687adc58da1deecfbc3ff36a9b746885a", "model": "openai/gpt-oss-120b", "resp": "A"}
+{"k": "37fbf6057662c54af96b2d3352a05fb959818a841bfb98304a8a24b3e5ba004b", "model": "openai/gpt-oss-120b", "resp": "C"}
+{"k": "1882edc1d9a0aaeecc52bf30fabe66de881b32306ebb48960bbe43c00dc28b6a", "model": "openai/gpt-oss-120b", "resp": "B"}
+{"k": "e49098b17ccbcc354aeb18a9e44f7a33b5bac0862e42f7e26df46fbaaf1a60b6", "model": "openai/gpt-oss-120b", "resp": "D"}
+{"k": "45762e120a432b8a9bd3722a3271430ccd4b3c3ddef6878a04f96c4ef2e43c16", "model": "openai/gpt-oss-120b", "resp": "B"}
+{"k": "04a005196f9572c75f527e73b7619da44e2a346861849bda3e2b86b9fd43db8f", "model": "openai/gpt-oss-120b", "resp": "C"}
+{"k": "3397fd27fb3b46a4381c63760024e3a27a8ebe799b05def3a98df586bfea740f", "model": "openai/gpt-oss-120b", "resp": "C"}
+{"k": "69a022f1c99e556abbebd63e0df6b033ea7c5352b29641b30d67f470dc379d9a", "model": "openai/gpt-oss-120b", "resp": "B"}
+{"k": "5aca2782bf0032c1b3fb75473e842828cdcf801a7e1d3e387b8fd9adfcfa2c2a", "model": "openai/gpt-oss-120b", "resp": "D"}
+{"k": "3b03f6ca4c8bea743b8efd18a86a6c2a1194b58f8924887d23028189711135dd", "model": "openai/gpt-oss-120b", "resp": "A"}
+{"k": "4a94e450cf4c9bfbf3f07067b748b6a8aef769fe216bdd79626f90790fba677b", "model": "openai/gpt-oss-120b", "resp": "B"}
+{"k": "3de5390e3d2c24c84c2ed0da43d71cb2d392cffb24765f11f2f7ba27f3f7633c", "model": "openai/gpt-oss-120b", "resp": "A"}
+{"k": "81dced9e07b420ddced2e85ac96eb18d6874c683a79fb300779a96f2307c3d79", "model": "openai/gpt-oss-120b", "resp": "C"}
+{"k": "e6cf7026f8a2e65d5f64ed6d171c1c58bf9e83d0006aeafd99d65650b4e2a870", "model": "openai/gpt-oss-120b", "resp": "A"}
+{"k": "280646db87b15e3f6badef36314ce7c936554fc4b9b33323a9ff1eceea8c09c4", "model": "openai/gpt-oss-120b", "resp": "D"}
+{"k": "863d63e886cf673495eecaf0d2ea3090bdff784e5a299494558dd25115b9ce48", "model": "openai/gpt-oss-120b", "resp": "D"}
+{"k": "5ba6b105ee26b6043f465ee4a9191f41621af91b36a793b1e9bee776f5a710db", "model": "openai/gpt-oss-120b", "resp": "C"}
+{"k": "d00ba804390449847a7b0b0d42f4c97f0e37a63dda6f4c48668c8bcaa7ad3020", "model": "openai/gpt-oss-120b", "resp": "C"}
+{"k": "366aa4a12fca0b255da433e15a02590d0f23c61907752acf9d3ce20c76d00cec", "model": "openai/gpt-oss-120b", "resp": "A"}
+{"k": "252cd484594637d47514f942dded3e77ecd28135080e88d165869623e7cb429f", "model": "openai/gpt-oss-120b", "resp": "D"}
+{"k": "e88b52c6cd7b5e50c672c44a3043ab7b645aae5872aba2e1fc322a0ac596c2c1", "model": "openai/gpt-oss-120b", "resp": "C"}
+{"k": "08705d761ca6b109f9d34676bfe622d360fce76ad1607d7a2b09fe6413d60b65", "model": "openai/gpt-oss-120b", "resp": "D"}
+{"k": "4ccc30f88a4a1dee98b85da4c31c45fc9e8e7c519499c4a427e69835f9af9ef3", "model": "openai/gpt-oss-120b", "resp": "D"}
+{"k": "27dea4996e773e1516092c3030c014453e7b4712284ef195dfe12b950be954b2", "model": "openai/gpt-oss-120b", "resp": "C"}
+{"k": "fea43877f3a935d62850366c7c59ef79c6c881ff107f87c7ba37fa2024da0427", "model": "openai/gpt-oss-120b", "resp": "A"}
+{"k": "14e22b5199176c4ee9f21dd83091df7ee64f9af75879393d1289ed5cc0b2f7a8", "model": "openai/gpt-oss-120b", "resp": "D"}
+{"k": "2bdb1fcc5279493e4e1df57a9352c0ae066a198df40fc535d5859315b319f018", "model": "openai/gpt-oss-120b", "resp": "C"}
+{"k": "aeb33d5a998f8ee73dd53b5adb715532be2bbc4869b36f4e199fb3b8c002de5d", "model": "openai/gpt-oss-120b", "resp": "A"}
+{"k": "bfd54cfad1d5f2673bb9636352b02202f2519493a13a6c6cc0178e545d691071", "model": "openai/gpt-oss-120b", "resp": "D"}
+{"k": "b2d53f6471e5c07eaea46ac0a3a7d5971b481f7fe55460071f078b4661d4d7d4", "model": "openai/gpt-oss-120b", "resp": "A"}
+{"k": "bb9c57c84bfc791eaf974efa1a96c9c421509fec1b662240069021006248a47e", "model": "openai/gpt-oss-120b", "resp": "A"}
+{"k": "f291a60494ce33a9eef74329a24b47e26bce8572db94e886c879670913d8124a", "model": "openai/gpt-oss-120b", "resp": "A"}
+{"k": "90228b2061fcdf5541c561100ddbe245cc241aa8c0f39361e57a3280b830abce", "model": "openai/gpt-oss-120b", "resp": "A"}
+{"k": "c9389ba813e15725e5eda49f1c944a0aefaf19575b61ebacd7a008eed15efcff", "model": "openai/gpt-oss-120b", "resp": "A"}
+{"k": "e4645e0b0d4d1267f3b25b5dce3c78e0ec4e4e97fa32f3bea66a1290e700a5a5", "model": "openai/gpt-oss-120b", "resp": "A"}
+{"k": "eff0b04931ef874f49033b42223c73a6fbb5bf3511261c7a0a91de692db034de", "model": "openai/gpt-oss-120b", "resp": "C"}
+{"k": "8b79be5dfa641e724d56e15dc95942133fe06496b6d5a2e2749af56f846ad47d", "model": "openai/gpt-oss-120b", "resp": "C"}
+{"k": "09685b92865cd4c5e661eec49361a382f07867c0f1067189077b8a077409b73b", "model": "openai/gpt-oss-120b", "resp": "B"}
+{"k": "f2234258bbe0e67bc3858306c96e9a5118a06c7dca0d4ba6020a4e30a7e3c7d9", "model": "openai/gpt-oss-120b", "resp": "C"}
+{"k": "9bee3ca92f08d14ed577c119e3d567044fa979bc409d6ea9e49b7620f411b485", "model": "openai/gpt-oss-120b", "resp": "B"}
+{"k": "d84c543a2e33bbffc27d5b7b6e2f7ce6dc6133e84e91644498b7b52988bdb8a9", "model": "openai/gpt-oss-120b", "resp": "C"}
+{"k": "01715c7d8c4fd7a1640ee4253d840bcbf98311cf613f2f79b55ca211783bba46", "model": "openai/gpt-oss-120b", "resp": "A"}
+{"k": "684f10be342fcf72a25cbe2c969c4b3d22dcf05bf6f36053df2c09ff4b6287dd", "model": "openai/gpt-oss-120b", "resp": "A"}
+{"k": "c4cf2e39f9752632ec7f6a8099fe6509deafdf8d9fcf7e77b0d009536e59b7c1", "model": "openai/gpt-oss-120b", "resp": "B"}
+{"k": "f16bbf4ae09d958867b581fea41dac89b7b20b28bbd8c7720093a8a36ad12654", "model": "openai/gpt-oss-120b", "resp": "A"}
+{"k": "03c87163b5e08eea8222c9b101b7483c79e8b33de54a70b0a8e5007a098633fd", "model": "openai/gpt-oss-120b", "resp": "B"}
+{"k": "1901e3fdf91cb46daac7f8828debca5de91eecadf34e8c7a3717982f1bc6d1bb", "model": "openai/gpt-oss-120b", "resp": "B"}
+{"k": "3a8d2bea1417e125f1d5b536ed9f446f5ca046d6ee2df1c2628306e3ac541577", "model": "openai/gpt-oss-120b", "resp": "A"}
+{"k": "d6a4e0237a8ee2189e82d5a4e560aaa447fbd9f1178c4c14b9d72e024d0759ff", "model": "openai/gpt-oss-120b", "resp": "A"}
+{"k": "c19de3f1eb71760d048e35908d719e680caf0a5122ae6c694e877dd24499974a", "model": "openai/gpt-oss-120b", "resp": "D"}
+{"k": "4ef0ba351ea2c5b4ad2f78c64ddf702601cdbf9a14becc727e846fff901376d1", "model": "openai/gpt-oss-120b", "resp": "C"}
+{"k": "089c784312491f1341dcb9cca18a26234cc850f458e9ae85184dce13bb11d4cb", "model": "openai/gpt-oss-120b", "resp": "C"}
+{"k": "31fcb3290535fd575799b825128a343a202ab8e849c477d9db8d97c166bd034d", "model": "openai/gpt-oss-120b", "resp": "B"}
+{"k": "cf627ad6fe6acb246ce6ac3ae2620f1e1edcbc395101da368e46718e2bbfdfd4", "model": "openai/gpt-oss-120b", "resp": "A"}
+{"k": "dbf84c65e3cdceb2ca3268556e326a2933a978cdb5f9ecf6630836ed4c0595cb", "model": "openai/gpt-oss-120b", "resp": "B"}
+{"k": "494d6278ea0c59d0c67a74cd89332d25efb834d6878057f72e0c71556ada25f5", "model": "openai/gpt-oss-120b", "resp": "C"}
+{"k": "dc1681b68c117b7ec69f9cc1c08891fbbf7fa359ac7331fb7578c8b3470c6ca7", "model": "openai/gpt-oss-120b", "resp": "D"}
+{"k": "48b13e390ed5cd22f181538ed08cb8e422bd33f00fc9245f15f824d68bb2ed08", "model": "openai/gpt-oss-120b", "resp": "B"}
+{"k": "8258b88c756cb6361376804d799ef695c8939ce8cd954d1c711cbddc55e09548", "model": "openai/gpt-oss-120b", "resp": "B"}
+{"k": "edb31044572a1b7cde19c0ef21a19d6d99a8327bcefe07e45cf460c50d957669", "model": "openai/gpt-oss-120b", "resp": "C"}
+{"k": "fbe6c920763018d63ba3474acbd0ad4a44dd7197e84926d94fb6ce18bf1abbd4", "model": "openai/gpt-oss-120b", "resp": "B"}
+{"k": "7c1ebd757bb5f575b9bfe1190ac6d792b25fc48d4a919aa87339d8d00837ee99", "model": "openai/gpt-oss-120b", "resp": "C"}
+{"k": "10eb797452ded3033941eb7be326871a3d14a9b15c71713ce749237d99669955", "model": "openai/gpt-oss-120b", "resp": "D"}
+{"k": "2b287c6adad8243cdd9327e59fd8634ae8cd839da4403208121719a5c1264a9e", "model": "openai/gpt-oss-120b", "resp": "B"}
+{"k": "1374ba956595b158bf33bc7f3d1ada5d3059efe3515277509126db886867908f", "model": "openai/gpt-oss-120b", "resp": "B"}
+{"k": "a7a3845293cedd318b7a78d61f42fc64cfac7ee65497f2a49b83561de837dd9d", "model": "openai/gpt-oss-120b", "resp": "D"}
+{"k": "9ab1281e620c0bcd37db1a858e64ec89cc9fcc7bb570a41e838733f07d7687b4", "model": "openai/gpt-oss-120b", "resp": "C"}
+{"k": "b8ace3a60772fc088effb92433ac169bd6cbfd6953b2adacef91b8d3a553ac9a", "model": "openai/gpt-oss-120b", "resp": "C"}
+{"k": "495aa4596464f72fc47931064e81d9e11ac8681341ede6ceb216d385eb6129a7", "model": "openai/gpt-oss-120b", "resp": "C"}
+{"k": "5a5eb56a70185742455f242bdfe3439f91ebc9fc6d47c22dd0fb034f272ed552", "model": "openai/gpt-oss-120b", "resp": "D"}
+{"k": "28ba32a534f70b43c689ba5c5b45387d2966d2286a0476becba1e9bcf28982a9", "model": "openai/gpt-oss-120b", "resp": "C"}
+{"k": "4c974633595c0482590b9f92c196c2063ecd8122879d90a4c0b9d88107a0ab5b", "model": "openai/gpt-oss-120b", "resp": "C"}
+{"k": "2fbfe996b772acdccf47367ea0859b6a40b6beaed1398525c26cd4596e85e7c3", "model": "openai/gpt-oss-120b", "resp": "C"}
+{"k": "51c39f523e562c353cbd4326faaecf8669e7e6a08299d821db9dbf6068558abd", "model": "openai/gpt-oss-120b", "resp": "E"}
+{"k": "63b7666cdf2e02540b78d0ab823f2adf8b72e5ab02c745c7ba5702967e4db2d6", "model": "openai/gpt-oss-120b", "resp": "D"}
+{"k": "5029e3bea5af31b549de82846aba46ff38e74976560a019f47e7cce81c6fcd77", "model": "openai/gpt-oss-120b", "resp": "E"}
+{"k": "d8999ad02a442b522508d33eedb4dc09f64e706faf44367ab5a9308a6718857a", "model": "openai/gpt-oss-120b", "resp": "D"}
+{"k": "717b5d2ad2e574f2c8c684887698d60153530602c55b4fc3b498349460b96e0c", "model": "openai/gpt-oss-120b", "resp": "D"}
+{"k": "880267cc572879821056bb9b5abc5162a15b86f085ebf4d0a3ed2a8cc2a11c38", "model": "openai/gpt-oss-120b", "resp": "E"}
+{"k": "6ebe64f06e916e557d1c05375920b7f30dad3515b0bf0aee7f458f27e0301a6c", "model": "openai/gpt-oss-120b", "resp": "C"}
+{"k": "ad998cd5e555fee3ace31233a35821a0ad668cad6fadb47de8b4bad63a8cb996", "model": "openai/gpt-oss-120b", "resp": "B"}
+{"k": "7a8091c0ae41c2d3f82058e8b4551dbb8bd8f769f317df92b5314d13f936302f", "model": "openai/gpt-oss-120b", "resp": "C"}
+{"k": "755a693f1d862a23f49265312ff51094311ba32faa4af15fbf2e41405abb7b5a", "model": "openai/gpt-oss-120b", "resp": "D"}
+{"k": "89ff304cfe55770c7164802f319f1069be7ae5f943ccba2bda9436796ac83ead", "model": "openai/gpt-oss-120b", "resp": "E"}
+{"k": "786f08359753dcc23a9977333bcfa0d47521e611e6873af1dfe89fd913f5654d", "model": "openai/gpt-oss-120b", "resp": "C"}
+{"k": "fb592d4a2c83d15c5984f9e41faaa91ee209aa5bf380d1035c052450274d57fb", "model": "openai/gpt-oss-120b", "resp": "B"}
+{"k": "c71d1516b0a3e577a3a3beee6df365950a742aab11cc991b96eedabd39d30a66", "model": "openai/gpt-oss-120b", "resp": "D"}
+{"k": "821e5c019c51fca541d50c9265aace12f510a5922ae58d4655df886a9ca0301e", "model": "openai/gpt-oss-120b", "resp": "A"}
+{"k": "948af620795b7477730532bf39c5a46463887c5129f33b874f713b3dd43fe679", "model": "openai/gpt-oss-120b", "resp": "B"}
+{"k": "874647d045cd661bb7f4716770e79dd8db9e2e059deb18f6ce658483f04fb31b", "model": "openai/gpt-oss-120b", "resp": "C"}
+{"k": "0fcd1c1e9c15612100b910ab677bb290650f52d6ec8bbbc2f079810b2c7f15c4", "model": "openai/gpt-oss-120b", "resp": "B"}
+{"k": "d8dd43c08ea87dc8d668868d23d314a8be1a33aa941a22a95f35eb50b209658e", "model": "openai/gpt-oss-120b", "resp": "C"}
+{"k": "f91b9e4a1961c4bf088df54210285e46d3b15c7fc3f8c05d7a44a0c5e209463b", "model": "openai/gpt-oss-120b", "resp": "A"}
+{"k": "00859b2feff7883d28eadf5197d10072c03074556801b5238843c1a6db2de5aa", "model": "openai/gpt-oss-120b", "resp": "C"}
+{"k": "a02c4b4ea8509eb34ce402822aa4fa6d5fb4a2e1f15df9e5086911b22b547170", "model": "openai/gpt-oss-120b", "resp": "A"}
+{"k": "b6ff964c9fbc91b0980f98a45b689b588d9d37a1714ca9e9f8dbed7e02424710", "model": "openai/gpt-oss-120b", "resp": "C"}
+{"k": "7d3ab5fff2905a3cb9826bebc60d0dd15b3475332fa45eefea581dc2494e8ada", "model": "openai/gpt-oss-120b", "resp": "A"}
+{"k": "d81986213fce0f3cb5e958e999567dfecdf84b67570bfe0f1698dfe8feb6261f", "model": "openai/gpt-oss-120b", "resp": "E"}
+{"k": "62c90259c74115f08b39bb2036a18b8626589666c8148aece5e5ccef075e2734", "model": "openai/gpt-oss-120b", "resp": "C"}
+{"k": "91be0c6057c4c01a91aae304f21b932045a374ddd3ce056dfd83c14b65cca859", "model": "openai/gpt-oss-120b", "resp": "C"}
+{"k": "4ceb2a3aedeed4bc2d995c772f8c012f57bf2c1ecffa8f1fd02392aba7da82d1", "model": "openai/gpt-oss-120b", "resp": "A"}
+{"k": "3e4852b6247033f876acd0f3b569d49b75ed85d50beac102abf4f3314bdf479b", "model": "openai/gpt-oss-120b", "resp": "A"}
+{"k": "da3f05b392610b2b30c42c9a72b1b79591125780ee8c1e9c4b04f2738209a843", "model": "openai/gpt-oss-120b", "resp": "A"}
+{"k": "e216c409d2b6bb4a39a03d0c247fecbc141e63a54627f7c87766a9ef7192ccbc", "model": "openai/gpt-oss-120b", "resp": "E"}
+{"k": "0641b5c0bbc0f3fa877c499702f5c85f0ac16fdf43221b058da7f42e6a098ea9", "model": "openai/gpt-oss-120b", "resp": "B"}
+{"k": "49ef44403eb7090ae6daae1b1b90e7911bde6976d0e5c76a79120eeb01050dfd", "model": "openai/gpt-oss-120b", "resp": "B"}
+{"k": "7bdbb35872130ce73d2f6933cf341586f76791f5d1cb15b09f9eb36953e00be9", "model": "openai/gpt-oss-120b", "resp": "A"}
+{"k": "f10867d073a06ddeff1b6481d3d53cf26f6787a3d817dcb34f08e8ea87c3df6f", "model": "openai/gpt-oss-120b", "resp": "C"}
+{"k": "759843d103b97e4e551e8ef3c1f0778f7423d7dbd7b0e43b756ab03d8d5e96a8", "model": "openai/gpt-oss-120b", "resp": "B"}
+{"k": "6e4fa04c03484662aeb8b094564f04d1854b30e4f35f0c625f3510201bffc1db", "model": "openai/gpt-oss-120b", "resp": "C"}
+{"k": "bfb12121ab695c43b175e97f3b3b02e5c688cade0cab8e74dfe0617e14d7e570", "model": "openai/gpt-oss-120b", "resp": "C"}
+{"k": "c7d9745db5d1516971c5c579cb62368b46f7ac072c77c6a1de473cd3f6259688", "model": "openai/gpt-oss-120b", "resp": "E"}
+{"k": "47a4905933299e0fc9ca506d84f01ae5a57939ea7daa6746dfe56c448e4570d5", "model": "openai/gpt-oss-120b", "resp": "C"}
+{"k": "809907277e0bb7617eeed54302f30bdabc82ffa722b0520903797dd8ac05fa34", "model": "openai/gpt-oss-120b", "resp": "E"}
+{"k": "6221456735e5026a6f0b6c56b87f621499ff362b0c4247df97821fc55d0c9db0", "model": "openai/gpt-oss-120b", "resp": "D"}
+{"k": "3b83e27a9e877a4f40241ae9003c583208e473d417fc4f8fcc97ef52411a577c", "model": "openai/gpt-oss-120b", "resp": "C"}
+{"k": "2b82972bd4a6c8a422bd32c0eee9ce6e1c4c76c10af91a10e738ff87a7cc3de6", "model": "openai/gpt-oss-120b", "resp": "C"}
+{"k": "9ac4596194c1b28b4e7ea092cdba135f3d9ae7c327d3766d918980c2de706ae9", "model": "openai/gpt-oss-120b", "resp": "D"}
+{"k": "042475530445b5c1a8f8642577ec7fd3b9336a25aa8fa0ec26e489d5eb0fb82c", "model": "openai/gpt-oss-120b", "resp": "C"}
+{"k": "d42468da046187ced54286bc0d1046eb513ca61680c65625436bfcceddc68a05", "model": "openai/gpt-oss-120b", "resp": "A"}
+{"k": "e4ea8131df0081f43149161d1e24a87c36d59446a9f478229c9afc5891377669", "model": "openai/gpt-oss-120b", "resp": "A"}
+{"k": "69f18c3478a0b7b8ff4a61e399e0487a32f6705e4bd195df214325e9a502173a", "model": "openai/gpt-oss-120b", "resp": "C"}
+{"k": "6a5b1e1872cff4275aad9b6c2a2405edea9e9f58032ed97bffc4fdd40fe5fa70", "model": "openai/gpt-oss-120b", "resp": "A"}
+{"k": "afce5919cea6f846f44f609cfbc26ffa6bbd8cd79a8bf9ba46a00e032d2d8eba", "model": "openai/gpt-oss-120b", "resp": "D"}
+{"k": "7da7498e7d2faa658481af1674454b068828c40cf4feafb073bf759dd32158ab", "model": "openai/gpt-oss-120b", "resp": "C"}
+{"k": "9ac0bca65e34ffb5c0edd465bc162c9f951ae582a0f151bcc2b10621ac75498e", "model": "openai/gpt-oss-120b", "resp": "D"}
+{"k": "6bb7a7dc27045bc0f635d9acb6620f799b2ad7e0c33a2542c52a682457d58c5b", "model": "openai/gpt-oss-120b", "resp": "E"}
+{"k": "73806a633fd9fa9983acb128cdf7b8f512175b40953049ddb4e4df2b2430ef0a", "model": "openai/gpt-oss-120b", "resp": "D"}
+{"k": "85bcf3ff615ee6bd892a89c4ccf42785710349402b1016fb7e7ea32b170cc91e", "model": "openai/gpt-oss-120b", "resp": "A"}
+{"k": "2de0970e5b266c6a6ddf7f14c49683b0bf3eb4826a7cbcdf669f7f84f46d87d9", "model": "openai/gpt-oss-120b", "resp": "E"}
+{"k": "1ef39bccd5066c0a901315c6fecc94f37bfaa20ff6961a8adb078171026e6da4", "model": "openai/gpt-oss-120b", "resp": "D"}
+{"k": "f5f8d2710a0c727a6b92c80faded4d0566d7727015daad68d613637ede9bf5d2", "model": "openai/gpt-oss-120b", "resp": "D"}
+{"k": "8702e6fa3d5aaf55683e4b2efaf3dc8e7f74b5b09528bdd45203cc40e93fdf62", "model": "openai/gpt-oss-120b", "resp": "E"}
+{"k": "2683146f241b3b5bf4b3efa4f29aeef9acacfb4f58c5c86cf97f00fc458e90e9", "model": "openai/gpt-oss-120b", "resp": "D"}
+{"k": "8f8d99137b7019dec223384f2edf2567d4782cd35d217eb27e11e7fd96f7650c", "model": "openai/gpt-oss-120b", "resp": "C"}
+{"k": "d25b8f31a47d7e0a964d07189423777d0a467f55afa756a722e7e3aca9eff971", "model": "openai/gpt-oss-120b", "resp": "E"}
+{"k": "342cf13dc135fee57c31026df1d75c6bfea70217971617a76098f1c613957711", "model": "openai/gpt-oss-120b", "resp": "C"}
+{"k": "d12faaa4706440e1f05a73d84bc6bca9b76fb9b9a7b21ce93b88ca4a1f4ee25c", "model": "openai/gpt-oss-120b", "resp": "D"}
+{"k": "3ab27319c51d8c2aa7d386c52b8b6944366af9b34cfda7276a48a31c9d5e40c2", "model": "openai/gpt-oss-120b", "resp": "D"}

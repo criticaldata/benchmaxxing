@@ -1,0 +1,5 @@
+git rev-parse HEAD: 03fa7881c5b2ffd2db276319ffd6a393776a0e80
+git branch: exp/t1-1-mitigation-combined
+benchmaxxing.__file__: /data/PROJECTS/SEBASTIAN/benchmaxxing/benchmaxxing/__init__.py
+model: gemini-2.5-flash
+new_api_calls_this_run: 315

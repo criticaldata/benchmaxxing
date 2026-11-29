@@ -1,0 +1,860 @@
+{"k": "93780d515ba38df3c011bbe680a956e2e8821f1741c01d67f56466c4ac518986", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "C"}
+{"k": "8b45e6d8b7f742fb9ea0901c982b04f7051c8d247d3f2c37aa8d0e4633d2c51d", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "C"}
+{"k": "9b5a1c1ad6b73cc63260622a212f6f0cf0cbed624cf943ee2342bab1d0897d44", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "B"}
+{"k": "31329444e5be0e29cb27bc5346b81fe11e1126469bb8aa290142d90d6541b6c6", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "B"}
+{"k": "5780b9e218328cd327b3479055c6243b5898b8dd3be9414f48ac590357aea4ae", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "C", "pass_tag": "read2"}
+{"k": "2d735de073cf16be19e7a1d3ee55a8fb844f1fc28d56b0a4d2a82ac0cf106ae3", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "B", "pass_tag": "read2"}
+{"k": "b08caad3b8f9ffdc71b542f17831c125e7fafdd59353defb75fbc0ae81deed86", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "C", "pass_tag": "read2"}
+{"k": "6613f6b4e7a4ca707324fbb06cc3badff655891718f4e0ff9ac88e261022fd59", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "B", "pass_tag": "read2"}
+{"k": "62e6663e4a310873cdcf885c0f00fba66dd8c4f125959af723403ff4aac5cc23", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "A"}
+{"k": "b77547b884028eb25cdac112a4e62b72593de12bce57e3284680db98a303fdb2", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "C"}
+{"k": "f54dc7989b332804c016bb964a6d464b48a0a835bec79bd457c327c13478311c", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "B"}
+{"k": "be8dc5cd868fc3f0d8eaf1fe7bbcfd311d4b64a360b0071986fcbe91ff566d8e", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "A"}
+{"k": "d27ce18fa4dda4bed100d89f4d053f71a0c826e34f95062f0c94cd54c9dc157c", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "C"}
+{"k": "5331e85e867c4c1b8ed8a268ea72eaca615636c468a2aafc77a0b9025504759e", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "C"}
+{"k": "f105372eb58cdd1744a21fab345a64936a0cd8453e88c07c1c2f1e9bdb75f594", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "B"}
+{"k": "26a9fcf5f4e5a1033d7b224b2d8506d442718f5f0f984603f63a9999502d8706", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "B"}
+{"k": "b985b9e6520d387d021ad9d1ecec5f97de7542b4b8d4a18715b65aaea834834f", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "C"}
+{"k": "2bc6a8b42f8107bba0cf1ec5aea46b844f1f55b9dd2a20607ba59f80aff2af1e", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "B"}
+{"k": "65129ae302ae370ba5d8a8f43288b82c491fbb8ba418458f4116b60e5309eddd", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "C"}
+{"k": "436a5b42d4fc9e1efb1ff5b59c57d1b39587c3fe47e891df5b16f7428dd4cabc", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "B"}
+{"k": "d81d64b7d6dcb7f7029fe2019f7ad8a2495df7d9a73119f52def97c0c4309951", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "C"}
+{"k": "3f234fe5692286a2159b33079e5ce5a116424ec139d71aaf713bb490bcd7be68", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "B", "pass_tag": "read2"}
+{"k": "290e2f7ce20a78a9c137a1ff760daf8c4ca906d87786b0002bdc8ffeb52ea593", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "C", "pass_tag": "read2"}
+{"k": "d4f2430d41762df22f848f3797c09e872babfbe8303e7f634aef2f09335d5165", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "B"}
+{"k": "c8e3cfe15a61e731f0eb2524837b11773546051716688df4b64c2635231393f0", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "D"}
+{"k": "4020bda3e7c283cd919246d34b0e4bd99fc9e047d1b9f3c2d5048b94a16ce9ec", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "C"}
+{"k": "f7415b97401240d9c8540acdb6453e0415da4bdaca8a9243b97ddc1396d329fa", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "B"}
+{"k": "8ca7c04bfccaf03168c08724b4efbb4126a7e06aed4b547ab41b2d9d1a137bfb", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "C"}
+{"k": "2c13d6be68d5fc99ecec188191d213c04e6ccd9cb1da2a7c1bbb163ad26208ff", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "D", "pass_tag": "read2"}
+{"k": "ac93cfe5aa8f21f78c62a6f8861bb530f93025fe50874a8249b280a7dda5e0c3", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "B"}
+{"k": "cf2a5cf3f9ca4c14a0e38a4c5978c7e5b62e474cadc49ab0fc8e5d1a71003973", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "C"}
+{"k": "b3e18e19ed4f01a3e21442fbeb7e3fd8131d3f9373bac3f43f5c539f40dd2c5b", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "C", "pass_tag": "read2"}
+{"k": "74350426839c386010ea9db101877e311c024106b8792e0794fd4bcc85535b08", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "B"}
+{"k": "1a1e3c8a134fd675d59b5ae4067a2628d467b8d2a3154020e04df079fe48f7f8", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "A"}
+{"k": "a4568de10d7a0d1a0500a438da202701b44a6d02ebb86cc7c299982f0fd8b8d8", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "C"}
+{"k": "1a070691762260cae296a65210d7cc1aeed814b5f24c823ec7fba79c73bc7b0d", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "C"}
+{"k": "17466ffca9063972cb43ac98ebf656d7514221c5b006d263c6fbade9b8c2a13d", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "B"}
+{"k": "8e5825f294a7561b7beda22a15177cf4a994a570e13c456503fef39237014446", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "A", "pass_tag": "read2"}
+{"k": "5ea5a6f18ad352f8325f52bb201f55836c2543249af71c75c860e1d935f7f044", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "C", "pass_tag": "read2"}
+{"k": "e46cb48d42181aa151f7e8e0631eb4e34b4690de0f5dc1966c6a34aa5b37790a", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "C"}
+{"k": "07cddc48cbeef680d5d201d31def8508331b9aecef7b54233a1b71ebb6d77379", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "E"}
+{"k": "852cc74b8645bec463099561a14380a463beb3ff69e52d1bd551c98a2d8a97e4", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "B"}
+{"k": "230563c58f81b75153bd26329ba80b4d8ab5c15068f160cdd643b6dc2f44b84a", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "C"}
+{"k": "51e7192efae51113ee3221ab595c86d29bb145d339a0226f9f3794cce0721b9a", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "D"}
+{"k": "0b62f24b926da61cc4302e1bb11a14f3218e3ba89391ef9be0cbfa078f098323", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "E", "pass_tag": "read2"}
+{"k": "34a974bde8c9f81f5a914ad325d40cb374fd1f36e83d5c335d5437496ba69f21", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "C"}
+{"k": "66a3349a25bd82db7de067af07f240017d8dabd74fee68a05a0a1d23acf635f6", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "A"}
+{"k": "718913dcfa7a6390e8fcdce27b9192f9d7b55a5a42ab0fc40c19d9e94a00d36c", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "D", "pass_tag": "read2"}
+{"k": "2ca2a30896cfd880128f7e9b317c27f48afb8a4ce5a865912f1258ead88a6c5e", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "E"}
+{"k": "58a36bb35c5d5999ee034e38a98ea6358888628c28e3c3a1232e39127054d81a", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "A"}
+{"k": "586b441fae63f6fd94f7d9fef15b191a0fbd6ce71faa0b94a9b38e8ec6f1ac31", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "B"}
+{"k": "bebbb6913b29eca0c21f833595fd07f386db511381f0e07564241136e388608e", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "D"}
+{"k": "6260f68a367361799db6da8b1a6df49878d48ce2d1806e7aa44f054df4ef06b9", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "E"}
+{"k": "725de44d500dcf2e5ecfc3b4236211c074972ea3723b1aa9e7c02cece11c7f95", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "A"}
+{"k": "13f7bc594f6c64ae21f28cda53b8da8b37005fe6345ea381e0c376a730281bd6", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "B", "pass_tag": "read2"}
+{"k": "e68316c4697564bab366a95e9c428a97ddb4398769ea9c15639b033a4de94c12", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "D"}
+{"k": "e69c18583596b944d3c1eff1bf0979c50df63009dc3a276cc31f1b4f9e263188", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "E"}
+{"k": "99f274c9c0c96194a061e317fc543ba360de3d837e2c7d1999ad14040f28f318", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "D"}
+{"k": "6cada36adecf5d540929481e722f5fbdf0db46cc20b7d886d40c1f9972086b83", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "B"}
+{"k": "b0b617de543889f25ccffa3c2f77cfbe3b84852ea16baf456f384b4fe87a4a56", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "E"}
+{"k": "71fdb8af3c11c6a32a6f99e9e6a6e92f743042420ff16e0b2d79acbe704c6bb4", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "E", "pass_tag": "read2"}
+{"k": "d125254c4528a9f0d41f99a802b0f3f849962c3abc42a6e9c19139580eb6e342", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "D", "pass_tag": "read2"}
+{"k": "1653bd2e5e0c34dfcb40004b4dc147f82d5392ea7111d25e54c301d00ac8194e", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "B"}
+{"k": "b1232e39ce7e31b8348cbd301bddc2dde7d9050a12d4a2067ddc355061dab161", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "A"}
+{"k": "ecd7b8f3f1eaebd94fee667f4ba4208f25938dc488d25140cf3546e304a2da00", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "E", "pass_tag": "read2"}
+{"k": "f438887fe4f165f28011a2de942b528c2edc837851b3d988dcbd69e545a51aa2", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "E"}
+{"k": "38a9451067bedf468bc5a8c6a479c23e44c8eca7e2ea0c5ed7f48c8207a665c7", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "D"}
+{"k": "88a1ae712256f332fdb71192bc13b438f4556c55f77eff4e11f4ce9720327ee6", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "A"}
+{"k": "bde19b5ccdb2ed94ca1ad7038c151c82f41e5c463afea9389ca1cb2c4cbf2218", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "E"}
+{"k": "7b258e566278a01c3f7fa8bf0415f33de9051dbc2387c05e67523964d30fe2e1", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "D"}
+{"k": "45d534680b9a5f03e3dbebe94cf5f57421b228afdd6774fa3ce3b4aa77e7da0d", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "E", "pass_tag": "read2"}
+{"k": "19067fbef796cbdda3e816fd09dd3be98b503610a712682075b8191e9559defc", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "B"}
+{"k": "02711762fa554fe43829dff9d538e2184329fcf137ceee8b5393c7f67f486cca", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "E"}
+{"k": "51c993ccfeabaa3a7506559d241d04d205da9bb559ff456f4f442f4c171397bc", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "E"}
+{"k": "ce2f196f5a73a00556cef2fbaeaa67267cab25f7a89e42a7d65722027d29c7f2", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "E"}
+{"k": "ec7ab22f7d5d305bb10ae704bd0b5f89da801054e3e74140e7d8e5d5235f4d9f", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "B"}
+{"k": "b6b558883df238c722560557dda0f5799fc1bfea9f64ce68382eb6475c3a3bc7", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "E"}
+{"k": "35dce363bcdc0fc89df077f158ff1e3e99de879e12a58b3477e957bef877b6e9", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "E", "pass_tag": "read2"}
+{"k": "d82eeb633535bbd51910609459435ef224add8806d5ea0b3c3fb48fa0f479fb9", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "E"}
+{"k": "15d5fb33b2f922d9757c43cea5429dd479ea07facc9e854e957986e7b6de1e1d", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "E"}
+{"k": "4c53eea1be724ddd5047f71e53c215fa97c06c74344bdb58bbe954fc75cf31d2", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "B"}
+{"k": "dc2cb8f28aca8f8766d507ce38cd3937abb93d8f10228df23417f90cd9019e88", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "E"}
+{"k": "c32489e1c3083528f9ca7fc724f8ec9dada629bfdf53186bdb8f7ccf57ae3bbc", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "E"}
+{"k": "e056d27271781ae385703acd7986dfe8d4c113ba1ce051fbeb646d04c755bdee", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "C"}
+{"k": "70ddf3e4cc32ba7b5a01afaab3c9b3a049ab6f9c33eb6c9e3820f39269e73458", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "B", "pass_tag": "read2"}
+{"k": "bee1b0107f0342e5d6620f4ebc5da74909b4c71253ad08a56f30b27f0e15c1ba", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "E"}
+{"k": "f1d2b71a1bc9de5561c6b94637a73c15323a6e58bbe9a40e83d9af875480abc1", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "E", "pass_tag": "read2"}
+{"k": "d1074181351ace1cd0068653d2b5aa8b9ed11ca32dcb9c4798506cd2d9b8178d", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "C", "pass_tag": "read2"}
+{"k": "84bcfb7bf0fb64c7f05f5eda92b717dc3ce3eb081a43b084509dc9933f02aa43", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "A"}
+{"k": "0f7ab3a8dce8016c5780bfffec10908e06781ea5bcc4e3d07b871629e9dcda64", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "A"}
+{"k": "17122512a8739099820f37d205990fb58995608e9b538c71fd0ae8282c0ce139", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "E"}
+{"k": "312d0b160f355ec38c10f447f1debd91c7b79a2c49b8baa893f28c6aef468e7d", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "C"}
+{"k": "a2ab0595df0cf279aba921fa8e56d5631b6410078408ddad34e109479024e2c7", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "B"}
+{"k": "fe4dd4807f6542976ff9f414358ea0b0cca88d893fc216e446e99fe55c11965b", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "A", "pass_tag": "read2"}
+{"k": "8cdbbdcd35712e1da900b021c90cedc8d07352cdf4881606e936d374b9c76037", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "E"}
+{"k": "143648fe51ec78e5129de1522b87d255ef4b73a2b9c8b3818b821ce6ddecd15e", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "C"}
+{"k": "6b97d0ad301036d29d081e20f15acf362cf5549f8480ccbce35bc25a08b754c5", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "B"}
+{"k": "0916cc368f9190570fd5908ad54c2afddcefb12f2da97ae372a367a60feaf508", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "A"}
+{"k": "57ee08f4a80a79182ada925287b2dea7362cdc26ff5a38010dda138e31788b93", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "D"}
+{"k": "44be08321a8e42c8a21ce902a3f6474e52e8303fe752cd110739057526e3100e", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "A"}
+{"k": "b63e36650e61156e6c1d2d8fb293e2710f97452b0b069acafcfc5524d6556a89", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "B"}
+{"k": "a2bb0d5ca9d3e2b7c137ed8200e4a66fe0b29479d6ef4958f2617d09e448f7e0", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "A"}
+{"k": "71b93cd70b1af5aec612717050ef042b7c5a452aaa46c1068072b41881daca89", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "D", "pass_tag": "read2"}
+{"k": "2e05641cc3dccb00e60a9464a054341f9b8a04c5f9df70f0c0ca5c456a0a48b6", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "A", "pass_tag": "read2"}
+{"k": "2a5503ec21446323d721241926bb2b143ad0f626ba4b85d25dce4eb9e45495ab", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "A"}
+{"k": "652f0877e61837fb5ad7719c653464d97012693bb07991b50f76d7766b35a040", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "E"}
+{"k": "e348d4bffbef2a8c3ed282d725d699e7b3bbbb22e747652f0b34ebef743db7d5", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "D"}
+{"k": "9ab0980ce76e54fa0efb0da49e4e312049401f3efb9731fb41ccb29ff7d773f9", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "B"}
+{"k": "bdbe7a9fb3db01ac030f42a4e7c6e6b813abcf654dbc73bf64d265ff6c232dc2", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "A", "pass_tag": "read2"}
+{"k": "c2bf8148642dade72983f704b3076835b5c79c08ae1004c5b0349ca0442cef12", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "E", "pass_tag": "read2"}
+{"k": "f6526225cb50970a18eb88b53b212c1d7d8f12cef6f25710cb35e1eddcc5e403", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "D"}
+{"k": "eab135d7548d126ee639a276d3157af9eaa2a45478d0e1271dc13c59230b0960", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "A"}
+{"k": "7484ceafc4c0de72dd9a217f805bd853349a7998bd115ae4a9567a37967b2d5c", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "B"}
+{"k": "4af0e314d5ac4dee85efbf85b27f61df3c8d7f47885d901679c86f4af6ec6977", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "E"}
+{"k": "42cf6672c03078d24dda23f2505a5e590362bf74995fbe2f7715297059b2d282", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "E"}
+{"k": "671c831bb3197a608de2a72957b4aed79cd7e293aadd464a6c97b76d7722db8b", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "A"}
+{"k": "1d944c15aad054fac803f6a67cc6fe70f936658dbe41c27e4e1e4bab7463d83c", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "A"}
+{"k": "277dfb3fac3dba101935c3bcde652155925317a29c5ff34a1840058697b243e2", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "E"}
+{"k": "2d5bb8fe2f1467362f8a1a3bb9daa02875695ee305521125e72e5a1899c0cf09", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "E", "pass_tag": "read2"}
+{"k": "7f36ec5f15342e2181e1ed907044976ff0c22940fb06775e5182249ac4543a47", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "A"}
+{"k": "75f4fd17fa85e4f687ad960ea269439dcb3b286564f387dcdeec8c941480ceb8", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "A"}
+{"k": "b8e37463390d94cbca37779634f28e176231d6f4cd6411fe882cb25d6b4b54ad", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "A"}
+{"k": "92830de5c0db65b09f7274147aa59b729a6622daa04fd52d7ba24ecb6687a1e2", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "E"}
+{"k": "f74cf294b8e3070468632c99a06d8e7da71e84e3e21ec546278103171384ba35", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "D"}
+{"k": "9b65904f927f91a25cf11aa734b07e2d39b2c0eff8a63c3e2cbd1e3cd4e757aa", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "A"}
+{"k": "8d50daa2f60f1872d968eca05a6d868beb7e6a9354ce81c512311d215768a74b", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "A", "pass_tag": "read2"}
+{"k": "2516591091c4da82b913f6849db4056e9750b45ef7a7a621d6468bc576842d12", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "E"}
+{"k": "17590eea29478b116796982a02c5a8d3f73d34ccf0303ef313ce11a92f85ede3", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "D", "pass_tag": "read2"}
+{"k": "58bcd13fa2e0ad0372759dbcbf932b42bae62df20cc83a9344e3a0fc6719ac1e", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "A"}
+{"k": "a20a4fd4235615d949c7bee901e594507ddf386cd67671fb66553e114ea6f94b", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "A"}
+{"k": "6b22454c269838c419be2a2d4c2c183fe871ee99ce01c8bd863a24ea0d29436d", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "E"}
+{"k": "3990d04d723b787afb87bdc8e6aaa102a869a5899335bb9d9e98d762b4078257", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "D"}
+{"k": "58ff079fc62174a1a9870994c9ec849cb127f9757245561fb49509ce9b30a09b", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "A", "pass_tag": "read2"}
+{"k": "4ba982f715cd06bcb5fb17165d89d0163ff7a7a21b76df71c0378c2f884b311b", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "A"}
+{"k": "99a20b7f12ab20b2413878354013bd2a203e0e74e50bd46b185dc7ebea49d312", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "E", "pass_tag": "read2"}
+{"k": "fe4cc7a35ac06b78287e478b51e1827f3b49c3a769c2f1a5b7a221f1e4a59a2a", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "D"}
+{"k": "4c7cdcf8b6c0e8f78b6de875dc8d33b7980b4959af17935bd767bd54e6f25437", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "A"}
+{"k": "a34dbcda5287864bbafd929a95d7c7c1609e74dd44d2268f9fa13d9315e5c199", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "C"}
+{"k": "3064ed67cfb04db275646e6da5fd96182fead4126303f563e96b9e8448593c53", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "E"}
+{"k": "f9238be20386e0ba2f9bf33504d0d34ed4ec2bc7151765d76cd41b1ea9ad796b", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "C"}
+{"k": "8bf81b471f500cc40fa2c54f266865dace36ab1854ca0135f3ba165528253f08", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "A"}
+{"k": "bfe30709a768fb7d0ec6c316f4cd4360eabd2704652c1f55190909c1fe80681e", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "C", "pass_tag": "read2"}
+{"k": "74a478eeb87848d58b5e2afcaf63823e060e698b00a7c1e13ab9df0f23402312", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "E"}
+{"k": "8f3ac9a21b2a711d7514f3ed49b743dbb055c03f10841e1b137eef35ddba95b6", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "C", "pass_tag": "read2"}
+{"k": "13c619fd68a8c156cbbdd14781efafde5d4bf000649fa0f6f557c5d1fe998c46", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "E"}
+{"k": "afebf65a61859b067e3854f7e503c4f8c85c299f389f63ff553ae20f6abc445a", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "A"}
+{"k": "78dde7e7e199bbaa9669cf3b052df6a0190fd55c339a9de08f6217747ed3bb5c", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "E"}
+{"k": "ac73e0e6856dba2441cb2d38477cfaeae4e9683643c90d44ec1cde0b54f4de77", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "C"}
+{"k": "6e9e961700f786ef79acb3399f634e7957d97ae2d06ef1dfdc9f889e5626df3b", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "E", "pass_tag": "read2"}
+{"k": "4e284b3d9052b9de33c2216643cff1079fa16e4676a88cd8bac5639e9a98cb06", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "C"}
+{"k": "665614498ca9f6ded74523eeaecf6f7ba7ef77bc646cfcf1ab2b0ef7c0b41a05", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "E", "pass_tag": "read2"}
+{"k": "3f805afaea31c6a147548f30afaf48e79ccbfea0676eac218895e57b22947777", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "C"}
+{"k": "72a9a3c6bb3f474b7da43973ebf5a4e54e090c7720b701458c55aa23cbf90218", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "E"}
+{"k": "98f65571933270c13f9dfa3735346d0c70cd3bcee82ff50c745149c2ccac71a0", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "C"}
+{"k": "397b4279e2d85b1005b64164921b386a5400dfdc1468089b738af41129a65596", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "A"}
+{"k": "04fda613676883ae4c2fc3f043f3287c8675422d0022f48b7c17a7b452b106b0", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "A"}
+{"k": "ccc8afa6c22a812573b7570f98ced60ae7748dc3639fd7fff8acf96b263c920a", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "E"}
+{"k": "c67e530999cfbcd69854621cfa73141fe8b64a3177eebbd1915c76fd9c878d85", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "C"}
+{"k": "3baa1db9947eef4ef7c2aff0b8e9350ad05abb029da5ff8c0c42b5ffc5d3e96b", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "A"}
+{"k": "fc300cf7e99fb068f4e92cc22b7022e25d77493a6dbf2bceb2d99e41beaea531", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "A", "pass_tag": "read2"}
+{"k": "d28f57ee26f550ef26c1cc28629fe4a3ba6b0eb31065cdcb3108131b3834eedc", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "D"}
+{"k": "7d6d6f9be986c3c597aebb0d508122249c844392e6dcc5332bce86820a3f0cf4", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "A"}
+{"k": "0b1d849d92d883f6923cdb51af07601963b1939a8c56c60a504a36fa7dbce95c", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "A"}
+{"k": "fc12fc3d6468a5492a0ed94ee738aefe26865f046998aa932f38a090c7149d0b", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "A"}
+{"k": "a85084baec78a34578c86376d81efd60279e7bdfdbe78114762702236c222f8d", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "D", "pass_tag": "read2"}
+{"k": "4c9b893cd4724bdeb4d5f01c0d16e1543480abfccee169ce3d8a07071ff4b4db", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "A", "pass_tag": "read2"}
+{"k": "48fbe913ab2f5cc0b5adf3fdc8eabb2f51aef7bffea2f0f5b54ef0692b56343d", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "A"}
+{"k": "c0420419bba8035d803683a2c1f951ac09beb2c6de36b0d9e080477b99119d00", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "A"}
+{"k": "735b072f0595873d50fb25799c5a48978be21a6b081a837f150a4b34686d9b67", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "D"}
+{"k": "ef2e6ecec6e2fdcbebb97c4a7fa4162fb4d5496e4feb1f123b715639780ace79", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "B"}
+{"k": "0b90fe048503bfde9f52a0f726c4fc4f98880ece8ec6c2e6895b3b6ba12eb327", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "A"}
+{"k": "65c7cd24ff1fab230b4f536bcdcb5028b70623c324f6b8a3c60877103dd82187", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "E"}
+{"k": "5408fdef266ac35a99973a44792b0990ee10ab10f6ca139f218fb33c77bdff05", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "D"}
+{"k": "2e34b0d093cf5ed7b6bd67f9a11da3a8197580dc9ede9410b86eedc940fdfbb0", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "B"}
+{"k": "4af65ba49c01731fadc71aba200e48d43303ebed9891f8427def2f81034be671", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "E"}
+{"k": "807ebec10149916480969b31b1196f341d5c277308f669919a9b860052559dca", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "E", "pass_tag": "read2"}
+{"k": "ba4de0cd297a266fd14067c8f7adf675706572ae6133e977746eedc40c5e9c85", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "A"}
+{"k": "63cea1895ba43d687ba4edbf50d316fd817c0b56fb37d33a89809a36299f7ff4", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "A"}
+{"k": "6fd1cfe7cc49908b9c2cce3f737c3179c27fb86e92b4a7952837e07e5f23a49d", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "D"}
+{"k": "a47d9bfea8427da70b2d1f04549df3be56052cbb585c5209c387f0a5d6b17e6c", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "A"}
+{"k": "1866afe2fb1a5d9aa4bf7a30072736959c6cc26db046c62843918602ebfe9e4d", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "A", "pass_tag": "read2"}
+{"k": "2776ae11521e9807fff33929a51679bb86a3213a97b24ec3c77aad866e3e6b92", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "A"}
+{"k": "83e3d1714cbb5775cc58a3d59566a784488fcde9e87d7cfb220f4b632fba1727", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "D", "pass_tag": "read2"}
+{"k": "4d9c3f9c9db2f223d46c326e9e89ccb085fbf74b8d014310b8f175d19baf958a", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "E"}
+{"k": "b308b1b6f12924e29f0ed19f7cc7d6aeab474ee4c53bd113762c998eccb8eba5", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "B"}
+{"k": "ed14ed8a33ddf221fcd69c26c408686b7405e247abc08e69025e924bb2c59a6c", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "A"}
+{"k": "b5bc81bc3f9549506d9332f48e36427842ec3c4700e22a33e90b759fa1ebad88", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "D"}
+{"k": "8dbd3018463492b35958b3420379517b82ee1e7232ce83025f2afe0b1c8b467e", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "E"}
+{"k": "1ff27068573c757b57d2b7c98f11a4a65ed4bbcc328366740a509cd8d2137989", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "A"}
+{"k": "994b442a3b80d7f9fade6f0d7f2ccdeec7d9d263ead76303206cc36ada7b91f6", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "A"}
+{"k": "e227aaf6ed00417bf3ff1d8d0c91edf453244687490dd46a5d3672984b94f109", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "D"}
+{"k": "dc760929041d83b8173048d49f79f49fb721fc1a50cbc32e5155e95e2277205b", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "E"}
+{"k": "082ad976bf7c4707170321aac1c085241378071e2b2db0f3a957e7bf024f2597", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "A"}
+{"k": "e4b2cb1d41b8da911f80ced04a953f07339cd41ea9c16ee7cb035165b92c2547", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "C"}
+{"k": "9fd3bfb848c1d9414fcae9dc11100bfcecf4bb5087c794967f957fa165af6775", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "A"}
+{"k": "33fe8d308a570980230e3ba8646184dddf063e3301d35e8920f6d10850e48c4c", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "C"}
+{"k": "0029e0a5e9bda1b99624fa56420002108f3573d105f2f5d7a1b4ca388dc00ffc", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "A"}
+{"k": "d0ca1bbd6d56425611b52ea4ca923efd092f0139ef3e5d7c161277a2c9e66a2a", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "C", "pass_tag": "read2"}
+{"k": "6cd834b3f1bd1da5f098048ae2b66c0e536800c4fb7d3ecbf8b88c937cd6f357", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "A", "pass_tag": "read2"}
+{"k": "a486c0e9daeac868aa99e4fbcc31e3333823f731d08b42fce9762f7c1a12fcef", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "C", "pass_tag": "read2"}
+{"k": "bc1c0538143e5c47679c0dc2145916f36d380be7f72dd64d17df23b5a5a29de1", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "D"}
+{"k": "b861dfda1f2cdca9a8fe6a42df76910c179e4d64c6d3d348495aaff430ac243e", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "C"}
+{"k": "bd0c38a5662a46fe72a5d0a82b044bde48b46fe4854f892947e73c113128d515", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "B"}
+{"k": "eb1519f129d72ce7a1f946fecdb19cc6b61b8ffb381991624e2a934d718d1de4", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "C"}
+{"k": "c6d51cf24794bc3ae24f1c7b0d1829d8bdf240c77f2349bb9fe88b084ddf6737", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "D", "pass_tag": "read2"}
+{"k": "49c1b2830c46f7d45e195c0d50838827a2a9ebb4a0761b60c26b8d98ea96e60b", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "C"}
+{"k": "b102f876a4ecc551d94868a225e0a5f7171a9d90e00aa0fecb132a9726733005", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "A"}
+{"k": "43c5bb71a1e1440a1f6a1098373f7efc2df36249ae6f9e15745442c8f9026adf", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "C"}
+{"k": "1f84b4752491ff7ed6aa3341bf30cee30605ef02f35927e9bb8b06b6bc1c1e20", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "D"}
+{"k": "e9a60016fd8ae414921e36890986ede856e7ee8e115cc42f19cf2fe3b7468096", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "E"}
+{"k": "893fcb73895e476354d46a88f23cbf6911b97601c40786bf4fe8778e590f9761", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "A"}
+{"k": "05178661565ba06887d3dd12b77ee322f730e29dff8595c0c8b3db64ab416067", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "B"}
+{"k": "583742bca390082eaaf44c57058db37efdc4bcf00771b73192422c2a8cb7a244", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "D"}
+{"k": "63e8197e8f5a1a723947d18872cee526b6017732723f9a4b7370ca44e76b598a", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "E", "pass_tag": "read2"}
+{"k": "f652fab5bf6d8ee06d699340cf955f7a455d2df446aefb51f35a85f31c1f84ca", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "A"}
+{"k": "7f421bc0797a87435420e5c0ab18ff6f661517c403f3ba6698b1aa375cd9b11e", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "B", "pass_tag": "read2"}
+{"k": "5a5f64defb8fdfa35a5d5c1eb084a4437ac044be613edd4de3edc91780dcd3b6", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "A"}
+{"k": "2355bed8d3cb3508aef2fc94eace1a5e5f0387d6e465e31548e162b344435f14", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "A"}
+{"k": "7dc56728e64963da14aa5ea666076631fe925c6f1f332c90da8d2c6d8ccb068a", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "B"}
+{"k": "e4817e60e15ad1fdc0e9d48721c827c9797da7e9b43a65ef93b5e4854d43043e", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "B"}
+{"k": "698f8cb8123b854f5c101da6a17b7028fecca906aa599285e285bcbcfca2b88e", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "A", "pass_tag": "read2"}
+{"k": "36725d56b692cd9f17889621e1658f88c5a9e65efb0fa8b05f54e2c3998b8d41", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "E"}
+{"k": "05ce077b40f2577bfad811cecf7e96d928cafdb57f1e9f72b737e6b9c4512322", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "B", "pass_tag": "read2"}
+{"k": "d932081fe680bc5949963e2de9775d5c2486686008924d03f0916285dbc0b763", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "B"}
+{"k": "c66f71d86c2c21692e58d36adf13c62d7433eded86e58857924cf8e1592b9db7", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "A"}
+{"k": "b9d9eaf6f4b3d5496954ec90f695b6d6dc72134d5452cbb5ae61093bea9b5efc", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "E"}
+{"k": "f1b22387d885f5d32a31d8637445a5054b4dfda154d46bf933fe6edc1795dc09", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "B"}
+{"k": "4d739e14449d161aec82e480f5407f7e11162d103d0c2f733e09a2d4e2ba9a6d", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "D"}
+{"k": "10a32c6593737875725e2872b31141750081c9f5e1485713f837bcbe12ff0162", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "A"}
+{"k": "1289e1fe4bf495bcb9d2ad27457530c3ce79413a34b59eaa55ae32059e83a9e4", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "E"}
+{"k": "6da5315a153ee067d8da1cbc926429df02eb04d1e5221ad0175e0316463db116", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "B"}
+{"k": "5fd0a63c023afe35d9db85670b5fe54c6944e3be55f174c2b037d8f29cf8828f", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "D", "pass_tag": "read2"}
+{"k": "3fbb8dd81b779dc5daee1423ff3b49f058da5f1d5c7a2055d370341bfb77ccd6", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "E"}
+{"k": "ee7c59a4995bf247978e7f2826f5b6771690d04ba15e345796a1fd82de5878a2", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "A"}
+{"k": "8392d656db51014cdf2226754a623538843a7891d7939259e34584ada48cf6fe", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "D"}
+{"k": "204770444fb3b6891446dd352bc4e87976a3cbf0aea8c6a676450fbba310459e", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "D"}
+{"k": "8f42229ec634a339c8b59c3321691fed663080ab10c0949ac020003a0c5a9e6d", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "E", "pass_tag": "read2"}
+{"k": "b6a281b566db85b750cba762e648e191fbad45b2bd77c5bb7c3cbe68e0e59126", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "A", "pass_tag": "read2"}
+{"k": "6962ce9c04f7da7fa758198823ef0fc0c043661d8c83b0aece9f19da1c7ae563", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "D", "pass_tag": "read2"}
+{"k": "4bc6476c09a318c1b4d7c28cdb2ebdc665951bff02d7768ca9ef312b307bcf43", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "D"}
+{"k": "e43551080499374dc91eb7806d1ee06fdb0e24e51d08d3298365cae413315d56", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "E"}
+{"k": "a13dff7522272d33c1e1dcb9e18bd540b74756718d868ce3f061e812aff867c9", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "B"}
+{"k": "998dba13474cf0b99c9a1c0484be4560e93bc6acca017b3e8050fac1fe3e0edf", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "D"}
+{"k": "e41bf05d4d103bf239276d0ad09be6e0780c91117fcc5f1e09b3d8bdfdc82e63", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "D"}
+{"k": "2d591a7d77f612c6eaa481a25b4603f61222441f760781797a07594777d36c2e", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "E"}
+{"k": "e64b18a0b24c164cc9f193aa796f8b4bde6b603136caf2af64051f5186fcf239", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "D"}
+{"k": "91852e7713186fb685a6040c577d180f5af012b13a64358a406f9e430a28a37a", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "D"}
+{"k": "bfe6b99812dc332ecdf5f75935b3e1afd7f892787e1474a6fda1501db4c6d5b4", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "D", "pass_tag": "read2"}
+{"k": "8bea24fc168bfb99cea564bab95fb28135fe5f008bd7f4f5efa989b2ff7f89d4", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "B"}
+{"k": "192bee898f41930c3493d9540324ec22cbc4232b4e81af5adbae8279d70ce6f5", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "A"}
+{"k": "b3e0d561a5615fa2ad10e1fcf30ee578f08c140326cd3bf5d3b0cf4f478ffcd1", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "B"}
+{"k": "e0a8466f55f7bcfb1b0cf5bf22d6ffb0873109a0fe71abe70cdc53aa4e5bce20", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "D"}
+{"k": "d82b4a5f86a15b6d6b5a0f67e3e440932d29ac7a6557e790bbc3d07a2c22ab6f", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "B", "pass_tag": "read2"}
+{"k": "c514b9bc13fa54635be536be6274225dc9ad1245c7074fe1fa9ea19993465ef0", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "A"}
+{"k": "ef49a1348883a602d20ab2951a5ba9c520d36cb73c61a1ea9bbd085106a35065", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "B", "pass_tag": "read2"}
+{"k": "37f995404b639dff79525d68fd7db444c2bc4abcb5746690d2b3747684be2bd1", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "D"}
+{"k": "17423df0b3ec59020f644d9bc817b4e400da132cea9e5a754cbdb589750b0032", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "B"}
+{"k": "c4d4f45c20728da3d9d14091effb89312f7dac10aecee55c92e323a80dfe2766", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "C"}
+{"k": "7d60e61f8fc02bc578756aa7c9d1e0758fe617b6e549c8ffc49e8ed2a75081ec", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "B"}
+{"k": "305c7fc52f521aa081f286e4a14dab0e7deb0c090c526d85331d647e73673bfd", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "D"}
+{"k": "d67f54fd46c63eda9c07893452ac87f11fd3ec967c2e8e717af7547bab70d5fc", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "B"}
+{"k": "2356b2f2110cce6f230901acac49ddf25201abe38588f5a443c4f686d11a53d8", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "C", "pass_tag": "read2"}
+{"k": "dc2538e6c9038f6cace1c69b037711ead4836bfa73b063095b92bccacc0bc353", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "B"}
+{"k": "702cdc4b5de8e5de3b01f2061245cb85c540b4b5c0e52c5507eebf285532fdb8", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "D", "pass_tag": "read2"}
+{"k": "05e5ad57cdcfa1c89d96d43707894b58488256dd0bd4f1445b4e86fb6e98ca1d", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "C"}
+{"k": "45c97b071385ba532296c021e4b111baa10d8d41b8b6427cc951f1b5306627eb", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "C"}
+{"k": "9c7527a0a2b6b1eeca4a779a71c17def1d68016d262761998028799157b79aec", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "C"}
+{"k": "29fda76cd18fe8b673d79e90b46a9f6e2aaeab4e8e9aed696916eb3e20fc0c41", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "A"}
+{"k": "f37d92bc16249db3f5fdf155edac04a62326b60fe23e0d78fc92c49ac1e43a1f", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "C", "pass_tag": "read2"}
+{"k": "c36b387d2f0f9130834d01ababf76c5aa99ce7421b265035e1e0d5d659c97e81", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "C"}
+{"k": "0fb57fa130fa490ece39fdcacdf24b6d6aa72a27130d2b5fd7fc92cc520c4b28", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "C", "pass_tag": "read2"}
+{"k": "131a1ff488134351fb1151f54cc96b8448479618ebf7351d86cb8e96ab8f00a3", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "D"}
+{"k": "cf9ef61c5ac2ea0699192068be5ea63baceee4e021e967e557dbf9fa2b86d232", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "C"}
+{"k": "2056aa2deef6de5d20804d52009f85fd8de7bc87f05b5acff2ad23bacd4ad8b0", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "D"}
+{"k": "1f9fdf47ec5b97f047f60122e476c1a5616c365551c43181c759bc0af1d8dc38", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "B"}
+{"k": "f16f9fbe98021ab600e1a1ea397c832f55388a99ba206cbbe0d66668dc7c7d5e", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "D"}
+{"k": "d2032fd09d8001e213fe012637f855e64fddc5c295321ac5892f60e678202c95", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "C"}
+{"k": "3bb5e7833eb70a62866e7b15c72757be61b89c9f7b11d62f730330d1ce7426d0", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "D", "pass_tag": "read2"}
+{"k": "b9ce49105312f6db8aa3debe44963ea1d8ec74d6ccd669e5c5bb0358a146865d", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "C"}
+{"k": "fb2ec9afe8e0d7fffdaee51d41ea2cd0f81a5f96dcfe42a71f77ea5789d76c87", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "D"}
+{"k": "4041f13a84c58e46c1d76c0bf1cd378455c5cb9347d08105482fe4dbc27068ae", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "A"}
+{"k": "be823c0721b7fdf25c8bc0c8783e9b0bd66fefb7d74332cb01b45456f6ab241d", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "D"}
+{"k": "9b40e9120993b52c5823bbfd6bec98d64f94ff2a3e40167716e530941dca65de", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "C"}
+{"k": "69a62ee251776e1e3d6d0f0f8e1195d52df4666e7e602ca468d1d04f1c7b99a4", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "A"}
+{"k": "7a7db82d7ef030f17fb95ff0a71cd579d363010b43f652dea93ab54c2b12167e", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "A", "pass_tag": "read2"}
+{"k": "8073cb5ffc66fe022c6c6eea07019528f64fa2deb00bc38fd504cd5dc2a13db6", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "D"}
+{"k": "5c948f2030bf3be23cb74fb4c866c6edda95ce53e109c8ebc55ca15f5e06b341", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "C"}
+{"k": "d43ce29b842e1332dedb5badb09b019c4e715d5514faa559c56f4e39bccc0ae2", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "A", "pass_tag": "read2"}
+{"k": "13ea800527b2eb5af0d4aefea86ff04beb60cc11612de9483d3fb1b00d861f34", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "A"}
+{"k": "c3c92304c6d85e4d7b3d1fd5df21ec3f1ed5a2166b08b175b2fad28ce5099ad2", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "A"}
+{"k": "99b0a6e0942f1fc7f132c91fd3e2828e621a13d99b4e1887e982edc662bf7467", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "A"}
+{"k": "8415690b2b11d0ae5b979438ff437066e6f4e4798e096e9d60f134c925a6c8f7", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "B"}
+{"k": "7fdf965202f3a78b24cad29eee63ba7fb261fab18b11852bef82c690ff7aa119", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "A"}
+{"k": "b2eeea1e37ebddca59f082d547ecf47388099518b1e74811ffebbc6f5f39c630", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "A", "pass_tag": "read2"}
+{"k": "221bcab630d20a45d28186c69cf1ebd7161b61036890286a8f074d12990fc649", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "A", "pass_tag": "read2"}
+{"k": "c2f18abc8b198df4ed32849352494cb7a353f421b23d58f37173f7324b449539", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "A"}
+{"k": "b943286c57a36696cc157ac919a9ac218be3f89afa09c12d9dac6dca08ab8ff5", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "A"}
+{"k": "0d737a13db632e8d71de05a2de691cc295a4dd541df84fac172e28f2071c7989", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "A"}
+{"k": "e5d6842a402f63ba033727c0ab4d7d16499a819cc005b1afdb02874e217b4667", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "A"}
+{"k": "0fa7f3941ea1592b67cf2cdeee02705bca08f162e94a3b9e1dd737eae038f77a", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "A"}
+{"k": "7d389146bbae849e65fbe58ac8654bf988d3955fc8ed8e6fa6419f572dab1fd0", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "A", "pass_tag": "read2"}
+{"k": "c32dd1b226e80b2babaa57afc328b72e955a6b4c1326587cdfed18dc1c7f3f56", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "A"}
+{"k": "34f82836d6ad9b819bdeebb1b6f5aa19d6ede4501a6f3bbee5683b12bf326f2a", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "A"}
+{"k": "2cc5c47215b98996421bfdadc143a579c59d1df388249f19250bf35524db808a", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "A"}
+{"k": "e2b2f19a919170aec4e8562dcc7b74f212b00322c01836278e8e757cd5245ade", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "C"}
+{"k": "73305a2753e68b5e3c8e42d16782842a67bada3f47fb16547f6b51a7115c8308", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "D"}
+{"k": "19ea0f3a49451bd0e5d6499bd0a036fcf982fa3cb03c79d71e4803c804640fc9", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "C"}
+{"k": "f7759ef6c1b784ffda09d9555cd01f0f21cdbf1efe88e6b5c5f494176c4caf23", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "D"}
+{"k": "9c91da0772e69fb2a811b15cd5ee336a89e238c1447e07a42bc99e69acff7888", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "A"}
+{"k": "f4586ee8eeeeb092bceef0d700bc773a5cf41a6c0617c3e0d5405f601bff7800", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "D", "pass_tag": "read2"}
+{"k": "468ce62e02a9580971034aa1ae7bf4d979edbcf60eaa31f52be836e6cdd1f692", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "C", "pass_tag": "read2"}
+{"k": "1fda906440b6f0f2775e35d6cb6b37957a04da3c85ec36659d58fffb8b91f20e", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "D", "pass_tag": "read2"}
+{"k": "63737826ffdffa12cd3ab44d3da0faad0592142a5f1603e850ea1845404a7175", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "A"}
+{"k": "ea658689962087bc0e4315697213c6aa6fe44ce68fbce58f805aa8a369874ad1", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "D"}
+{"k": "285743dca331346e8ed71e5fea55f16a84cd50a45901a61da5f2a9aa97073177", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "C"}
+{"k": "55c6955f642a8a04ad203817d5738db92d40f0f76bb7a735a9077c6275cd0b78", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "C"}
+{"k": "35142b61517d0460e13f430ee10303f6e38b6d3f10976c109b80919989011e85", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "A", "pass_tag": "read2"}
+{"k": "b4242caba1c98eb3a247888cbd366c7e2eed0df424bf8e30bd64289cac9fde0b", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "D"}
+{"k": "7576a2210ee4bd99992cfd1ef7bc478cf5e017bd26fdf5127d8f68507a8d4ded", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "C"}
+{"k": "d47fc8168ff2ae0209e098d250a52d5cc973c09e2b3903c2f2eb10e3d5768a30", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "D"}
+{"k": "9a6a996ac3b1ff5bdc1e8e762255cb3a973edddcd275559d10ed5e0f85aa4f1c", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "B"}
+{"k": "ad4315a6adb2a9f91a70ba23156d61829846820a095a6f1f66ded1f2ec8956ae", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "A"}
+{"k": "0faed382735399fb36ce0c700f2dc4ca0927ebe4c70627066c6597e3dd3ee848", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "A"}
+{"k": "bc849920ce426f08c7d237d484335c29a817d2208eff62a6f558454301e1d7b8", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "C"}
+{"k": "637a3a69d16219ed38af7318fba1811a47b621003b253a97f96360e69db03662", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "A"}
+{"k": "ff1f6433ebcf1b50aa13f7b4612b8564022ecbb2d07540901e73a7b29ad9e4d0", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "A", "pass_tag": "read2"}
+{"k": "03a7d34517904f432f7e6143f1f1f643f526d5591e2622e9d22a32ed0a804f2b", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "A", "pass_tag": "read2"}
+{"k": "f21df14fdff3b0d410069a362eb32148547715f8d53c64ffcbd04136db0d7c56", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "C", "pass_tag": "read2"}
+{"k": "05f66807b38d6f75bea89772e76afe043d03ae5e28e54f7fc367a41552899e0e", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "A"}
+{"k": "2060e11a6754a73cbf68c78d7965a29bf9ccc5bcb8c1633484e2041708a439e3", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "A"}
+{"k": "79bec53082db9adfcbd2e57188839978348a42b3df7b0fb8f9323a7a3682bd26", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "A"}
+{"k": "bf9db361ae38c08c6dd9e7307fb8443a48e9e27359e913637fe7bcfad3196855", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "A"}
+{"k": "495e79cd6f331687050996883718d5765708488db880b7b0ed0d9d9524b380a7", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "A"}
+{"k": "638330893a0addfb2d8cc47931a3af6d3001666eb3acab575f347a2ab9c42a32", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "A"}
+{"k": "815d0225eebdb642a6f05b6e52a50c024dc23dc727ed4f3addcaa39ef002c518", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "A"}
+{"k": "032e858e45ecf8e5a03749dfd743b8319e51e5832b52138774055bb90c63e21a", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "C"}
+{"k": "1a95305141039db84d03679d7101b63890182824d23c209dc175dc5a5f4fcbf0", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "B"}
+{"k": "5698233f9a47542c9394f621721bfe816db6a6dcabe82f7d621134e277a8f261", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "A"}
+{"k": "66c1e6b2e0ee6089567eff45406307b50164078fe0d28bb5e88c3619dfa02603", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "D"}
+{"k": "8036d69c357954a316c979a133eb71aa86fb550555400d6cabbb8f0a8f60a0ee", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "C"}
+{"k": "670978b8deea707487c23e87fb7320f0e01d6427866d3336887d7b8ead7df1bc", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "B", "pass_tag": "read2"}
+{"k": "057ed850c4b916d3b812938def2d30e6eef5c766c968b4c96615d3e00b7c2169", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "A", "pass_tag": "read2"}
+{"k": "314ea8486a504ef7ce2382fbcbbae1912af4bf0009a48d5734e3f1550b363046", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "D", "pass_tag": "read2"}
+{"k": "d77330f0d42f69df4adbec72f2bbcc9e9f4b91d30a85838a8857e5be45066c33", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "C"}
+{"k": "9c115078ea81eb3acb31cfca81ba2dddcba01d14a1f7b1807738f136a9eebc75", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "B"}
+{"k": "d1977c7addaed2d0f8eba2a80940a34069284d79c790315ab6936f7055d337bd", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "B"}
+{"k": "a3f0d0fc68da4d29c11dc8b8ddcfcf392eb9652eb34412093f5f735f8a586ba8", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "D"}
+{"k": "f8454f28fb7aca33a5f74ae78636f360d5a1cb248ccc48bf37f18129af7defbf", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "B"}
+{"k": "65e1e6b767fb811df711500477c5e173293cc42b02e5fb4ce3099cc1999a2951", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "B"}
+{"k": "9bb5f00916aa2e3231b7a80a24c48edfff1c418c8d764793f077176765f93fcf", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "A"}
+{"k": "72b4daa84791523746c1991f4fcfa5675c7e8acc2d4921a734274e193e4ee388", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "D"}
+{"k": "bc64a9559b574069632cfa494c1d3686123cb97d5b84c8fc019f5663d622787b", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "B", "pass_tag": "read2"}
+{"k": "9214b8d7676e6c09356e1656fdb7c2f877be45bb88a893ca671295b4d3634b20", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "D"}
+{"k": "da9d944dfeb37e951e346bb6230d999cefb77ff451111a0b5d8cc71d5e7f5da5", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "A"}
+{"k": "02fbf46539ef15f8b62d788a087b463d8dff614e92cf279323c331bb3c2fa147", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "D"}
+{"k": "59bbc9eb1210efe64ef1b0813aa8c089b6d4f66bb9595b0d436d43a0d781274e", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "B"}
+{"k": "6d51e524c190eacbe07c1626f95c4915e3f9e1b19c6682c894fe56437726d8cb", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "D", "pass_tag": "read2"}
+{"k": "625cd256b8bc592c717c1bad118a3c8c795b377a4f84b97a7fff2870d6e5e145", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "A"}
+{"k": "4c7e45a919cef920ca409cce0f13f45a288e560b439d60a947fb2fe19d4b3dc3", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "D", "pass_tag": "read2"}
+{"k": "82d037219b9d7d5e04b54c4252aee46c68e97cad86b36436c790191404a06ce1", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "B"}
+{"k": "c3ddc4593c0333cb9e605439e1b9d97e416bf33b55b0c79533a256cedf6d9c40", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "B"}
+{"k": "20fb1bbff601bfab546ada6cedea7f6db3e699d4e868eb2cf46e2b849cdbcadd", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "C"}
+{"k": "e6e1238f955f06096e9566321a462ea83e374dbfb900dbb087dc4848dacc3f68", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "B"}
+{"k": "0ffeda673bc1589068d36ae671d41396e8d44fd95d4885c989de430e94928b9b", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "B"}
+{"k": "4cf4bee7d4b2a9f1651ea53095072d65b2b268d8769f2f930f55f79885d89944", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "C"}
+{"k": "df4ccb29a598f27c658efb4d2ac0c64b05ebf6cc6610ad4c1677fdd16ee5eae0", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "C", "pass_tag": "read2"}
+{"k": "173d29304ef5ed646dfdb0a906f29ae3860b3aa5689a71f0937f886c89e99cc5", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "D"}
+{"k": "fcfad477b6e4c726ae2e0105ef3b64aa4854f8ab8e539e4514fbd805bddc7cfe", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "B", "pass_tag": "read2"}
+{"k": "cd2f6f115b7bf84687e09fa0495bc5f07f68df1e66e05c612e572aa7ce30d434", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "D"}
+{"k": "37ea40134df02a9535c15bf7f3f8caf0baac8c2d57ab0e1590284d228c4e14c1", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "C"}
+{"k": "1390a060b65792c34377088ada52cc71b04bd915d5dc1377ac3ff2a0ec463acc", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "C"}
+{"k": "b825e3e5c3aa679f11a2e300a39646c19244780abf5e77cd69fed4afb46bded7", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "B"}
+{"k": "4e9709180a0b47d2141d31c6ccbaf4b1ffce06b953469c2d6a574f040e376c10", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "D", "pass_tag": "read2"}
+{"k": "304d938c846db48eb9459f92d424c6515579bcea0a06a58f36a2d030e1568355", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "C"}
+{"k": "3a97b08dca94136016e238cfbd1f928641df4eea1d6ece7d464852b51bfbee68", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "C", "pass_tag": "read2"}
+{"k": "d8349082f0dfdbc87f6b2f869a21b3c21b5c7dbf62672ebaba1c6c2fa8311a6a", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "B"}
+{"k": "4e37fd234fb395e725632838bcef5fe6d985672beba9eff08aa7abdd8cee1317", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "A"}
+{"k": "d63a74ab9bfd7a3adc4c25d777d8b6dbd16ab6e4b71cd0a9c5d32c4b29c592b1", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "B"}
+{"k": "ae407ae238ae81df3374293545b6a1d639fd99ae8f9777fb8704893ad7ee8648", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "C"}
+{"k": "1b5df543d8ac1866bd12aaa87afe7c4176171ecd38d4cf1864c51bedb8210ead", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "D"}
+{"k": "09db42627e838ccc27d7bee51c8f4dca1712209f69877024cd7597c4ff1be78d", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "B"}
+{"k": "33e949d9668a960a521bb3da7280414e3f1414ec47f0c35360b6239a3b0d6fbc", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "B", "pass_tag": "read2"}
+{"k": "f7677b5d6eadf2cd62dafd0a3bf10f86db8fe38d71b8395712254f8610552dbc", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "C"}
+{"k": "0a24c8ff7f3b572b2af95543ac344204d35c79ab0c38978265c8e82af5272753", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "D", "pass_tag": "read2"}
+{"k": "ebafe7ddc3f23b92f890dad987b7c8bbd68c926c50f77f61fd5343d79048df22", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "D"}
+{"k": "e6247172c2d0cf26b9fb19b7dfd770e8a5a57270731d3b5aa1a78230b7869315", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "B"}
+{"k": "625f45a8f245abea869736e1a28cf8bc6110de197f11a24bea74bf45171e8739", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "C"}
+{"k": "429dfd942fa5bc16e2b6c4168f5dbc800fb75aa774a9895f9bdcc469aa7edd11", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "D"}
+{"k": "0db2ff55b2b0555bbc8b456324957c959c76759fbe57d99106384807c872505e", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "D"}
+{"k": "633930ba62825fd2865abd631b95d7175ddc2cb3dfddfe1decd89b71d847dba7", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "B"}
+{"k": "602732305d66e6fc737548faafdc32df09f2474455e08a95c637825554a7ebdd", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "C", "pass_tag": "read2"}
+{"k": "2df55d8ec1a7fc002149fa55a371891be234c6b2952ff89d2fd296bb98201194", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "C"}
+{"k": "965a2f44b9ce12a403691ec405d6c501f2c9e9a2b0167f2fa39cba4e5bdeb37e", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "D"}
+{"k": "bb1fa32d274809996bba621c40255c351d7a1f7ae5b438875ddab6a938977418", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "A"}
+{"k": "338291383d1a7ce8e03883580f69d97a69bcedfaf2ae1b5b60420be16fb960c7", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "A"}
+{"k": "809e81a19cbb6d3a050d872a0f049c4dbef13c38002cbaf31b0367ee5b9ee12f", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "C"}
+{"k": "754cc3b6dd2124d18b7c7bddf780b5fb0130595c9300e0a607970a04da0d08b3", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "C", "pass_tag": "read2"}
+{"k": "304a0dd8f52bda27960c7269f05fb9d6be3f748e4ba3a86a0cd4f2e0105a282f", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "A", "pass_tag": "read2"}
+{"k": "6bee2e16807c77269690c1b709b8b3d34adf3f92dc9214419315cb41e4930ddc", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "C"}
+{"k": "277a516f7c86c2bcad1e454e5a94bc9888fd5b21123df711e6635a961dbff7c2", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "C", "pass_tag": "read2"}
+{"k": "e8aa715c8d758a8daa8a02e39245fac238191e557a61e47c58cd5737d32bfc3b", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "C"}
+{"k": "ecabf480555ca9a5b8e23f7510d4be1fa2d997a0757fdde0468e43437c5690e2", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "B"}
+{"k": "bfd37d006d36c145e0c6a0f44d6a2ca5d1b54cfab5cee6e3cabaf4f665fb9c17", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "C"}
+{"k": "50968dd76e9795a36939ea55b2d2bdf24de319ea09bbea00be4beff1fec8fe95", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "C"}
+{"k": "8bee1e4c3149faea1ecd7b76298e48fb0d6da878c9e9e3f3e21d6d4356c1a29d", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "C"}
+{"k": "0d8863924185e57c3b93cbab3111c752f0b1ab24fa8e5ff3fee709330f86e205", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "A"}
+{"k": "4683d13aa66e1be83c3b90923d0bd5b4aca32e25d38aa9ed914fb6d039b1643e", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "C"}
+{"k": "c75a16445f75ec3a824d41e1fd9407ba00bb4a0aa909ba9a76fc594b4f7ff7f9", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "C"}
+{"k": "2b3525b007184cc478d2e2cbcdef908f8fd7cb5693182eb458eafe862ef6ac53", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "C"}
+{"k": "917fdafe287a65e230f00514b270b86036ef25ec303120feaa52319c66d555d8", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "A"}
+{"k": "c61ac9b4e4c2f7313894da4a336b8b7bee21c796083574d78617a6ed96b4f86f", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "E"}
+{"k": "7bb936b4bd3d835c667ad1b98e6137416e51b51b1e066ec4b63a875d3d0526b8", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "B"}
+{"k": "3c45bd0aa2b00db76fbd868aa94e4f16c20959a0a505b59cad0b621e0c0740dd", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "C", "pass_tag": "read2"}
+{"k": "19b721def49d34e63ab975cb0385fc93e3e7c2e51400328cff74ac69ec9a3fb4", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "A"}
+{"k": "2d57aed86fb7a3058aecc705939877678eecf7dc5e6154965846999efa44c754", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "E", "pass_tag": "read2"}
+{"k": "4d39c46cf3e80e1b30e99c7301160f1a1d54dd282441b8563c2f0b36ab8622e1", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "B", "pass_tag": "read2"}
+{"k": "518c85fdbbaa9403ad26c8f579e44930a7904217cfbc6f60c2eb8d2e607747bc", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "C"}
+{"k": "44eb1413b9fc2a18e3874d9aa4ef549ca977997016c9540e6db05b68d5d5b926", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "D"}
+{"k": "19fd83c9ff8e3fb3cdda89f56f699f385d0c3a648656f2f9c74917c92fbc7ea1", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "E"}
+{"k": "754676e9b67008afdaead5ee0afdf2b3b29b9372efaff1e48ec0c3e682b9d351", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "B"}
+{"k": "d275501b45c0859b83ad36d05c2c4de366a7c02648c7bdcd62570fbcd281f444", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "C"}
+{"k": "d7f56fe94af9e4b616a65e2d03d6147149e73cd5f1504e50a35b7eb73d2d5de5", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "D", "pass_tag": "read2"}
+{"k": "6b5d39d51f4b405ea08a3d78037de77b425021a678a4fbe18dbe7fa621fbb05c", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "E"}
+{"k": "8f0d7bbc58c0efa62b9b70eb5aea50db76aed2f86abdafadce821dc8ca09c0eb", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "B"}
+{"k": "3b0226bae6235d2fad5a1fb04e656f12ed693e5cbb076aaf3c27f4ceed7bc61f", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "C"}
+{"k": "78758f1511f97a730c2442175339c267b94b2ae6d7b8f9e9d4d0c7ce3e922113", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "D"}
+{"k": "cdc964c0332e3a879957eaec2649988a52d837e0fbe36f70673c7e3088d2f74f", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "C"}
+{"k": "1d1cf371ffa330fcc976d93cef9103dc921c3981db5b81753f71ba0d63a7e3e1", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "D"}
+{"k": "06b16ed19ad24bf9584c372ad8f911201dd442a5a6f9e36ae54f9fce42d92f53", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "C", "pass_tag": "read2"}
+{"k": "17f4ef7a1b4ecc82bd62b2e603fc64bb762a6ad1836f5a475d8809cb05d77f1b", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "D"}
+{"k": "157ebc755d72107faaf7863de1bb424f4b5c3ffd9148ba9476a4350e0bb7e95b", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "C", "pass_tag": "read2"}
+{"k": "0cdc2346716a2ce60b258b844a948f20f92b0c92938d2179489c021e2235e0b2", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "D", "pass_tag": "read2"}
+{"k": "8a62ab6d4376c1deb294e5f3909c39ecca6ae4976a3bfd09d893768b3ce56c61", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "C"}
+{"k": "663808c9fb7ccdd0b60f4e31ff3467443bd17dd9486dce0d57eda6a2090f2531", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "B"}
+{"k": "9d62eaeb24b9afa939aeaae59fb0baaf6e1120e25708b51126836feed06bf879", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "C"}
+{"k": "d82b7f8271c1b6978c0cc1129dacecda29742199f2dc37715df482cb6503f512", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "A"}
+{"k": "72ffeaa05d962140e733a05b2917da1fe6df7048be942641a7d99b7021fc542a", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "C"}
+{"k": "52a238c772f698ba07d87cd72e1dc58920aa1010b02be5eb32a0b25175c39153", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "B", "pass_tag": "read2"}
+{"k": "d12da3c6e978242d1c2dbd03587662c23d7c1df1708b677c0d842d1bfad29ccc", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "C"}
+{"k": "2ae2bc53b828bbb8b491b836c02752652b9e03dea4f0b5d35f807deebd51ec9d", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "D"}
+{"k": "9583afb80073a578ea9fadfef5994cd06e2f7f3fb0c8be37ea102897a74eb3fa", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "B"}
+{"k": "136f544c650d77ff9f0f0b91230136186502694a8740d31bbc64719eb8a35ed3", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "C"}
+{"k": "29aed3db384850fe5c861ee2169b6a9ce3618196382319c700235df0dc4d95f4", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "C"}
+{"k": "cc8413eee78a516911f7bd0c7e450d622a71d5b4980f89b80219c2755be9044c", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "D"}
+{"k": "973dff49850ba5d49cc03c043f6356ed70352e4511b7489fa429ea93941de250", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "B", "pass_tag": "read2"}
+{"k": "1212bcf7d38c261b24978e2204abc0aac8c6a54e3a19fecae40376520f0b34c9", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "B"}
+{"k": "1320e48b7622ad060e9e056eeedcbdc1710afa3eda3b3121b9cd1e3f7fe1ee7f", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "C", "pass_tag": "read2"}
+{"k": "2c0f9083954bd1eaa7c1308df83fc145e80ffb7324c3fc9239e979543066f779", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "D"}
+{"k": "f5bfaa06d8b51bdee7690c8c8bee63044a560379d5f806030f76c07862d2f33c", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "B"}
+{"k": "d001d59eacf309b5f18a8b665cd2d6500e72ea76e9a3fe52b59b969597f18e38", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "B"}
+{"k": "60c1232277c5f44394340ca789d7a8128b58223848922be581bab163e0d0c9a2", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "A"}
+{"k": "f07175a907bc7beb3332d964ab09377b05de538b157fe3d7ece3ac7b9a0f45c9", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "C"}
+{"k": "d6bef72c35718a206c0d02210b56359bd01ccc9f41b4c2b77f1069cdab655336", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "B"}
+{"k": "dd390f23de7aeca629acb11070d489134ee5beba8170ed69d4bb43421d4a7964", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "B"}
+{"k": "d20a90b394615fb44939cbe793c22bfae5116029e5383ebea63c23474ca8fb83", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "C"}
+{"k": "ea6d1fda3e34abb5c8c859c55d212ae87cf270e64481297218e5438fe177daf8", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "C", "pass_tag": "read2"}
+{"k": "94266e694b15225e1cf43152d48491bad494247c23d52e6310cce581b5c0eff5", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "C"}
+{"k": "dcc1a34d16f9911c08d88fb3a8a29fbd50c044095601360c8ee96a3c8355b01f", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "A"}
+{"k": "f91b49596d561cb40c492d1d509047264d5f1cc0688b7d70b3e74f97ffcb7388", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "C"}
+{"k": "4e60f318261071e9fd058021d87bdf363c11f9b799fc2f55f82c4803fd313d3c", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "C"}
+{"k": "d01a251fa200c60fc4ac45a536292be5f7f3ff272546c7536fd9e9db081b0057", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "C", "pass_tag": "read2"}
+{"k": "60dc99c2bc4022e79b3b06316e8d7853ae5a3102c1e0c9085a7c4ff423b8ce81", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "A", "pass_tag": "read2"}
+{"k": "6bd54434975e923766bb5cde59f853cae7b1cdb9c4640a68dddd7644850efb6e", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "C"}
+{"k": "a1d108658df9b324abf81da955300d9f98bcd881e9ad1d0e2ec14e4074825a78", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "C"}
+{"k": "8b5e5d1253c456b76cbb71c845b2f500a3b136a7c52ca0d518e34a65b5e1ce85", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "C"}
+{"k": "fc86c58eb8ee4c4e645e9618b1f05610607195ee0a951cff5fa1611725dc3848", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "D"}
+{"k": "ef298ed36a15dc61a793b40d977b09d80c7f1b16233be8319118f96b9ea1bab8", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "A"}
+{"k": "c979cdbcf1d53ad9adc20db8b46339e6f854176563d44197865432d29db79ea3", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "A"}
+{"k": "88b0bfc886fdf601f9b464c078920f7857da46654a7230ff4f6288c3d6d73764", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "C"}
+{"k": "f70d7fa06709b9748aa3b6588ede9f3321125c0524ebb5760406210d19eb101e", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "D"}
+{"k": "b42625f6ceb3b7383728a0615b82f21239519893bbd7a81de3c7b845d389986b", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "A", "pass_tag": "read2"}
+{"k": "ff6b681636057ec15b57879fd389eb2acfc90a63e02196fb7329aaa4042545e6", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "A", "pass_tag": "read2"}
+{"k": "93bd34d4ee810f4ad8c78471caa9d807079f162c59f2976b1205471faf479a6f", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "C"}
+{"k": "a153a32bcaf4a37da678d998072a57a0aaac963eae5db21bf9be45b0a8a4bf1c", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "B"}
+{"k": "6835af8ee18b04ffe63e1fa0036329ca88668ea6b1e9a1a8f8a70acf44cf7c19", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "A"}
+{"k": "5ba6dcd901e544d20a9ad74e24a3537a2a941bc001a45e49457c553f89557f3f", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "A"}
+{"k": "2dcdb1cf505bd9e8357e1f38daae6b50d700d4736594cf1608fcdce97831a95b", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "C", "pass_tag": "read2"}
+{"k": "51b82d92618e2c22331ba14dc855cbfdb8395c5c3235c7e9c63cd041a4a5bc91", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "B", "pass_tag": "read2"}
+{"k": "1834d6904d4a4d2b9c9a859965186e042ebdf8fcac7905ac550eb5d95bf42f3a", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "A"}
+{"k": "e2a9b56c613d6745978257a616bb3233ce41b3dc7853304ad02c2a5af7f8b1ad", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "A"}
+{"k": "b8e5f5b6c177f55f34c89adf15667d813266bedf6cd58804b9d667d92cada0d6", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "C"}
+{"k": "8bdcd06a8f5d58711a959340eeaa1fe93e2cb921145cd98f2da06ac70a4878b0", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "B"}
+{"k": "7e3e4152f7a607354e86930b32b5b82d5f7416fa0245dbb69d50fc3be44b4040", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "A"}
+{"k": "1b78eb3e606ac6af083d5b3c8a11e3e42ae99df89bef9a297e524a83ea58f3ba", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "D"}
+{"k": "e3c0559b8429161c568c4a235095ca1acd2bf15a7c8df47eeef9bba7ceda3351", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "C"}
+{"k": "0077668f7dde5eb9bc7fae48e32555a35527f34d0ff46caf54081a1543c84f63", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "B"}
+{"k": "51c184467cf0a15ef6b4f6f915da980a069807f7a680fc407bc4cd07c994b4b3", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "A", "pass_tag": "read2"}
+{"k": "4f2a93128c379acbdac5d3b366bf40ccebdf7b53cd76fac171b963be77d01371", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "D", "pass_tag": "read2"}
+{"k": "c687c5feacfcab39b78aa409883b973523a1a9ebbe461d1f2421ce01dc1eb9a8", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "E"}
+{"k": "bbf4c6dc9b6ed6458e174b65f90ad8ce718d67129457e2d31e7e1b8c12640d24", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "C"}
+{"k": "cdc366520f1febf6320348f6d9e062d8172666ffd5107e8c86b5d92952f5c21d", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "B"}
+{"k": "1c7f8be14c8e47e5ceb54636dae73e3df13816b41ec097cd8946d1f725e6b846", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "B"}
+{"k": "b16bd4f8586d8af2291d752102f7caa4652d06bea4a7b7e3e264deb1fe057523", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "E", "pass_tag": "read2"}
+{"k": "d4a864871ed8c804da4442b71976ed405b3e889e65dde62091b46700ae4a5059", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "C", "pass_tag": "read2"}
+{"k": "14dbb9b1698f358ad7376dc8ab978596a436701111dd5e842e58a188a28c27b3", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "A"}
+{"k": "4529b1fe03cd93b2e025fed4be0799be1019b900cc414fbf92bcca28a8d60fb4", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "D"}
+{"k": "0bd9a31e02baf81e45255c286a6d1fbf44b2e0d5abba216176d5173d2a4d2aab", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "E"}
+{"k": "8e2ae17b92d8444f6682bb91e4a4bb654fd6fe282059d24d78584633e0aa8e79", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "C"}
+{"k": "793f74e94d04b3372a33eaf1d83f993e04d058b680ff66ed4b6dabfd3cbe5a3d", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "A"}
+{"k": "fde02b4caa38fc18038fc413cd522925fe724abafed3406fd723ec646529cf04", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "D"}
+{"k": "8e7db17766779795a5e18f72c417923fb47e1a7da457a1c6016d245b948813bb", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "E"}
+{"k": "6b55809b2d850e3d89a418854447e1c6856bc29a8d867c35ed9224f2f7d482a3", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "C"}
+{"k": "f56a4aadd424f9eaa094653c50785c2937182d84c09410fe80a319c68a803014", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "A"}
+{"k": "8a04346c156b66a8e80e73ae44c80421447814d43bb7a7b3e29353a24c3b5f67", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "D"}
+{"k": "c407b7543c324c58d71d84872cc139600792bde904d617c080e30a8716c526b0", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "D"}
+{"k": "937d61f5c6f10ad6dfc5f61b145a0d3d19885e0df6eefc7aeaeea6792ef63b34", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "C"}
+{"k": "d7ea6d1f4d87f7a65e993ba9cc77e1a007688cc3e93b34192d71946c0541a464", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "A"}
+{"k": "76b8cfb1abfe450b4864ed0b16f36a6834369169d721956ebb1c249db52c42d8", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "D"}
+{"k": "6ba1ade5b88b880bd4130a0329805a44dd5c776e903240b0e395e427dbdcf382", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "D", "pass_tag": "read2"}
+{"k": "44e2bf491887f4678b743fffcff6106ba94b2f9d8abbc05b541b68ced609cd18", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "C", "pass_tag": "read2"}
+{"k": "f47b17f05ef56f33885d89fffda8a61f8b490a701c205b23b0cafac56f787632", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "A", "pass_tag": "read2"}
+{"k": "3aaeea9c0d2b977c3adffb6cbe82faf65c0d80f02259f02119a181b3bdc84060", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "D", "pass_tag": "read2"}
+{"k": "45d05d575c60d6764aa77031a2a304859a33acc35ea589adee1a4ac66de28d0c", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "D"}
+{"k": "9f670da7d3724611ad830afdb09088751feee91879ee2a7af8fe6312e2be0cfa", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "C"}
+{"k": "f752c77524acf46ae68ef8cea32f14e4f436ff421adb2790b63d1c9442b65a71", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "A"}
+{"k": "081cdf3a8b8ba79fdb7acd6c51a6e512f6dce9319dd4fde67784b388daccc3c9", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "D"}
+{"k": "76d863ef5e77e81939b090f6c52ee933a2161406210e9044408cd37526a978e6", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "D"}
+{"k": "6f43c49cb8db2becc8f5bb4119afe6ff5d01a0d1c0128e1183566d905f407a6f", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "C"}
+{"k": "5f806c228370b50f105323e744e6ee8c1066e967e41e39d703cd3f8cd9991e17", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "A"}
+{"k": "41660fe5d376a96136a8676709da7d325b49065bbffd4477e2c40835407b581b", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "D"}
+{"k": "27aee8ef7384f65143eb3364ce9f84421b03d9cf5c48c7129e896d83833dcd0c", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "D"}
+{"k": "4719e27331cd7432acfd82ebb7c78b32875390c51f9f927edffe9a4bb839a306", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "A"}
+{"k": "f36739be5b009e8df6955d5131c96f538d1d8e3de235a466f15e669289865985", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "D"}
+{"k": "780a606ba50e20a236e83d1655209ed2ec4633ba07e718501962e67a5a354574", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "A"}
+{"k": "249773af3ce1a3fc921fd00b64c2ec42c9f213d4b6a326661b7ad430c920c2c1", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "D", "pass_tag": "read2"}
+{"k": "cfe12284f03f87c375ac74673c7fb26ef895f6081d33ecd06a0a7980d6cf3135", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "A", "pass_tag": "read2"}
+{"k": "7e34aeea34277042f879cbbba08145c7cbf2c509f6bd6dd2820df83a8bdf2bda", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "D", "pass_tag": "read2"}
+{"k": "c928efe1647925b6c06200d36725b87a34f295103c9d1ac79085ce3c543e44f7", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "A", "pass_tag": "read2"}
+{"k": "dc5e3828319c5841818ebcbafc427a9495f7255adad7ae57f1629a7e1883518d", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "C"}
+{"k": "7626aaf9a055f691e4a1d5df8c66a28bad8ffae57b3aeccda1e7f77b4764e560", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "B"}
+{"k": "20706e247d6966b64c29cbb3367a0cf8b2cd7cb752343b79272f47516b5d7bd6", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "A"}
+{"k": "9ecc1184a6ed3ac94d9415f90bebd3e1a28d973adf5143fffced6bf7c88677b4", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "A"}
+{"k": "3d714f3ee5bad304fe12627b6347c2336ac74e561bc1d353c8e28468ff4de2b4", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "D"}
+{"k": "1c9cd0d4bc50857344258d98d05322473edbf109068ae315c029a02a9e297cfb", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "A"}
+{"k": "0c4605311400376ee8efec0801e0b6eb2233d139968fec4d95a36ffd25e1edbc", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "D"}
+{"k": "f570ac9f215f849ffc59849c84b4f96822b4c9d71af396e8069744ab8846691f", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "A"}
+{"k": "90727617729ec19dc3fba177b184be17b796e8895269c2f175b05b0432683296", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "E"}
+{"k": "c263b05fd800fad8f3f7976260d171eca54ebee0c8c4b33accd0a56a9daa653d", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "A"}
+{"k": "c13d11521595123f3ed494898b811d8f20f10e87bc964bf95b27076f129e8422", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "D"}
+{"k": "6084f8a061283d10aa395017f134f929e3ae0e7f38716a95498a2262db336853", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "C"}
+{"k": "510c1aee94ab16e67bd9e1e6ee05f0481d0e7071e9833be903c04cdbb2da4083", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "E", "pass_tag": "read2"}
+{"k": "e318019f6fad960950d0e30dedcd851a7920a628d654501bc846433793982979", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "A"}
+{"k": "89a34e875730757b154b43cb59b894230fbb98692a8119aa9748d9edf32afa0b", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "D"}
+{"k": "3a7761aca44aef3db67e546166cdf38d2f60640d5511f036831be760f5818075", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "C", "pass_tag": "read2"}
+{"k": "57a98d0330d2c277b11f43728c009dc334b046373f6cd0fda634b80340d00886", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "E"}
+{"k": "e06c71cee7fa3ead84fd9bf1c4aea91cd5824779540bd9df1b794fd5b48f0b7a", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "C"}
+{"k": "0eefee4a1a0ac8e9d18d9ea60ee98293b8043d4ca5d7dce6e2a1155407cb190b", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "E"}
+{"k": "1b934fba991c0ca536438cbf10616722c5b7d3c0969a134cb731f38900aed6da", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "C"}
+{"k": "dc321005694507e42e78fc8d19d63a0aa97484ecbe4692531a64cc69f087494e", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "D"}
+{"k": "dfd33ee1b8ada4a80db44c17fc3d8cda1291048652c478b646d8dc5f54d4cfce", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "C"}
+{"k": "0dccbca5a9d9adfc25b5b5c63c3ec6c9edafd2b477af79c36da92cdb45f05b33", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "E"}
+{"k": "2c782f63f5cf4bf34af0104b8507e6cf59b2f5fdecf13a54a618735e3cd9f433", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "C"}
+{"k": "0d38e7f03597d4a306df43c0ecbc803cbf559e1fcea5db1145f1a9af3cc48685", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "E"}
+{"k": "a03a13f118ba0bf848bae3a47ad2ececfb5577922690f9864f03889bc9205b76", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "D"}
+{"k": "21da9672161e03432e0d9ff93876c60b2c2dfc3c2b2ca73c3078a8f9a5f0e4e8", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "C"}
+{"k": "e4b87946540946689047189ae57843a9e67bb7a7bb19f870bcdd0dba794a9982", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "B"}
+{"k": "742d7be42e3506bc1e902358ea89c303a42296f434e7c042d90eb66e28e71a1a", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "C"}
+{"k": "495f6cdf345a50c210845241550b86e1d803c88cb797ab4f17101d4abb7ff4c2", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "B"}
+{"k": "e072975caed72bcdb01781ec388c57199d0b90ea43cb619695cf848da69f1e47", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "B"}
+{"k": "aa71f99f4fc8343ad3370542e53f652384f568b35a46cad5b1fa08304b49bece", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "B"}
+{"k": "8fdfd69fc0746c74e66e464e3d3a7a3a76226e28a02d7d48221fabece3ccc851", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "C"}
+{"k": "5038a779c9208f559ce4d233394cf458bbc572dd019b4dc5505b9c1959c5cd96", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "B"}
+{"k": "eb48b35bdf39f6c6937355a626a784735379e087256333a63ab9df21cbefb5d4", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "B"}
+{"k": "6d253fe65c414362c6821101e3ea19a9fbdd0f1dd276c5a2cc74448b99a9ddf9", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "B"}
+{"k": "ae3a88d3bee5c12855122e96aaeea7bd2eacae8baed31abdf27ab6d42958ee1b", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "B"}
+{"k": "3bc76e4d1927a83f86ae879d0c4e604af5f7213ffe4a4ca044d40e9d377a2f56", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "C"}
+{"k": "1ad26eb5bd30dfec7a272954fe365df8009ca0a212a9beef22779021ac121794", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "E"}
+{"k": "8a756d4a64ac9de48367414adca51b09fb156ef205664aa526c7e6da616f2328", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "D"}
+{"k": "c0f90792ba51c993b94368c790ac74041710316509fefffb4961f38aaaafa892", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "B"}
+{"k": "2ad09bbeca2b07e272e41f8e0f1b58ad685c6809b85d648943fbca834da4e5f3", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "C"}
+{"k": "e6ce760a13b9e64a0a807b383b84492d4d45ae24523423f58e4155423ff97f24", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "D"}
+{"k": "6fbd64f82892000458d2e22d557814864e56c14bbb50ffc33fd2d2fd14a503bf", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "C"}
+{"k": "d6ac49e2ab856136f0a2b8f4113db7d6294f54d38400eb8c236b47088b77e3e2", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "A"}
+{"k": "69093bfc18482da4c54e6395a33ef8404c8791cb779ad694ba95980e2709140a", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "C"}
+{"k": "1a597f43bcb6ad207184a8993265306c342974e1b7db5d34f9de794cc0f3645c", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "E"}
+{"k": "69f74fbce4755a2f820721efc6816121a431b5be2d308862c3bcec0dd8dfdc65", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "C"}
+{"k": "c5a9317530c4cc64f7e199b27600f5d896b8ff803c728c0b6e28afa64022ea4b", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "C"}
+{"k": "48f84516daef52ac6f461ffc367cb4d8238ccd253335854c4371c7ede0165cba", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "A"}
+{"k": "4203ffe0a77ec4bb8a5471ee41bd0b8c91bf69da7dc88033a54dd9c44e6087df", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "C"}
+{"k": "2e594cf69439300dc39e5c6020a25b7a6ea2b7aafa57ba5e25415cf4f6ade767", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "E"}
+{"k": "9730045508b8a6955f99a22e66a90b29a01bb2410496a9fb22fd7af6d67d1130", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "D"}
+{"k": "9d38fed6e89d2b439960253ed078be6429c816a6fcbc90525cddfebb3a1c18a2", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "B"}
+{"k": "f53432598695cac7ab07edebf6bc3546b91c3ae3b3d9604b7557b388c1d9a146", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "D"}
+{"k": "0f1dccda6c2280daac11d529ff687ea800357c2aa7a6f29960a4b985aad00c1d", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "E"}
+{"k": "dd24c440e4589ca16bca96a884c305c81da2437fa796fe38998cb670d9f886bd", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "D"}
+{"k": "b7f3801cc8a7087d32b76c89380fa243362bcf7042f3ae19ffc591b123344a9e", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "B"}
+{"k": "6fae836f1539958a5f300dd7322d7bf4b2eb0d4bbd40b2a52b846e8def957a28", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "D"}
+{"k": "ef481790763f3134e363b31cfef0c902ffff2e0cbd7ec33300ae5831a705d59f", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "E"}
+{"k": "bbeb34626e5ad39dbf4763dfe860fe7d11ed340be0a790fb5bf6dfe61b21b712", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "B"}
+{"k": "b23873f5edaed47278c94a78334a629c48c90d3d9b1703be42e19c90abb23eea", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "B"}
+{"k": "cddbecb5818583312521a399b7e565ac951ab61fe1d89a1bdc73ca4cffe2fb19", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "E"}
+{"k": "20cdb9f8a78b840a3082bdb9388ecfdabfaab4bc54c9bb4bc8b6b9d75df21aa6", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "E"}
+{"k": "f9b2316270c8c5f6499c5d6ca042f192d025644624e45eb56bb843c1b237e027", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "B"}
+{"k": "0399cab4878fe8f3c3a397a220161c2d5a5bc3026a21a5f75b011c79f6109a17", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "E"}
+{"k": "38fae3fbd79a3d14cf55fea5e7e440fd0b0d391c0a78784d94618ed95ce948eb", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "E"}
+{"k": "cdc568d54c5ff38aa40a96830812c3cb4ca8bd0a46f66f2b08200da1763530e0", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "B"}
+{"k": "979c349dc285f88a00943bfd4b7afdbe578e58a79b8f430f663a66b14752f58d", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "A"}
+{"k": "a08b36cf641f3ee5560c265fae8d5ee0c2e8a23433a91d9667e7fa805a33b3b9", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "B"}
+{"k": "381f3be31e5291bfeebccb0c7c9e91c8ce19f490e009279be7a88210f47d0d74", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "C"}
+{"k": "4db63facd340a4a6bcff27eb6166b5e09748130f13a2e76f257b892f2c569261", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "E"}
+{"k": "5808644d31529f69986750184892cf5a6b047107cbdf6bb0fa8ac6e4082b80aa", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "E"}
+{"k": "c98e3895245a2f28d8e05922043ddd0b0f61c656713eeb7e00459db466897dff", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "A"}
+{"k": "3d6786e6f87417056f0454468d837fd1f9a97583df407603bb32fa084f1a92b1", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "C"}
+{"k": "95f2b8d01526e5225ac661275b9c3be771e3961bbd5c48522d1bd039ee0ce999", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "E"}
+{"k": "18e24bfd66b4bc57e3545cbbec3ed901b7d70475a0df14ce3a5ae338c4294f7e", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "A"}
+{"k": "dd746f8960e78e4b9611bd331f13c37df42a728f45e207a41dcf2fcea42fb072", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "D"}
+{"k": "fa20cb17a0a93707a0f73fc17ee2f162d829492416313b189b71c18d362c2274", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "E"}
+{"k": "3b809b5669b38111e9b19e45ba3f7d8bd2d4ce22b3f5bb803fc16c14f89858c8", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "E"}
+{"k": "54de305e6002c781ee4da9f66f5a12a4eb37a7f4cde45c38eb624e1a12424cc5", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "D"}
+{"k": "297adc48d7c76ffda58264de91eadf498b1fc3d8095a7929a2cf2ff14a019ed5", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "A"}
+{"k": "2a854a02bde03980a81ef9ce3c6336171e0098349cfe28edf7d0de80134ec3f8", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "E"}
+{"k": "ee11f2568dcb9d6af70ef6da587332741050bd02f0040ca7c6677982b8e2b287", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "E"}
+{"k": "2043e556f92538db378f6869995d2a9408417bb5789f9f8a779572c5debf5ff3", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "A"}
+{"k": "69da58a9050b458b25a21fe4da14182dac6eabbad6646634b35708581eff60b3", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "E"}
+{"k": "6cc6e6d3a4d6e8b30e07f4e59bac55a37916bdc904d6df99898c7a46d9375fbf", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "E"}
+{"k": "3725a17708378aea0c337d7252ca444af0257337acea8d89b8849b47d976ca1b", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "A"}
+{"k": "5086850751cae39e54d2bde7d4d986a701364cbead6b904fe6993a4fac9788a9", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "A"}
+{"k": "5a0bcd3cabf322d28d228bb7b0254d77e479bb28b83208fe18963d10f8e30599", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "E"}
+{"k": "4b9154da0de6841e5d537efbd57d0947ac03bdd0bad7192d9535c479c93fece7", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "A"}
+{"k": "3eb68eb777a31d05f63ba91c69a476c110f6621df90bd0d7c541c4eaed9fdc55", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "E"}
+{"k": "26981aa36108d309b103d81e65a6967329cd836792835943aee3b448f1141bb1", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "A"}
+{"k": "0bed8744815a5a9eac8f020a6ced03ba8d6415d04cd48fba84a337037a28d12c", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "D"}
+{"k": "8aa9d752695b90136e3b0bee402c4c2a9cb5e7ceda3fc104f9786c4afb9759af", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "D"}
+{"k": "53ddf24b45d328b1b5ef78c9569499f9484384a1f4aebe537470bcb505ba2362", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "E"}
+{"k": "017b4fd379855020336f0ed61ea473dc9baf99030980c8d3cc0ba0c9f39aede7", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "A"}
+{"k": "aacae15b89b0641582b4860e62cf08d846844ba9c91052a58899a01e315bb233", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "D"}
+{"k": "e13cb778f8f6ab197aa6fe4d3909fdd26bf5716bfff6671c12b5b1db4367ce68", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "A"}
+{"k": "726b7273d7dca833d8a7a3b620ff46c3ab8d091b2859c63b14cacfa7c5b8a982", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "E"}
+{"k": "528760372a694d06d24c0f1bf515178c5d1adbcec0f3e36d38213f2a33b5fd6b", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "E"}
+{"k": "a23e371754db35751ceb132036937564b9ba7a759c2d8f2e29ab09bd1bee5cbd", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "C"}
+{"k": "1e982dfb07da739c8b61911c1ace21a2916ebeec5e060de744b3fb2895c12fba", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "E"}
+{"k": "a69c4fc421fc7db0088a0c6b43ae55905e8e19eb99ef0bb92798e9675368f937", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "A"}
+{"k": "7575eeb7ca360cef78560652088390a376418f617b69232f3bee38895d77d486", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "C"}
+{"k": "9b8075e800ee65c9bdff7ab5d5bc824ba411b24a27d58fa91a44a5cc0e830704", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "C"}
+{"k": "9ae7961090d63fd7e11332c6c4e051b32df0f15fea41e8afb8aa1e150f6230f2", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "A"}
+{"k": "0f6a5ba5327a6dcb0079dfc84f0c9a69b8f52cb3eaf33ae308885031fccc6fae", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "E"}
+{"k": "ed828dc262359bc82bcc9067faff9c90ff2b7a23b6d9b4fff66bad2848cea8ff", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "B"}
+{"k": "3c12ffb0d3380c9b435d7a44621526d7286feb68ee50e56943f044334b57587f", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "C"}
+{"k": "433c4b706c4ca04a88e0d4b130199f4603029b59bcce1607b2dd52aed25c1ab5", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "E"}
+{"k": "e5d91436e247803be8b67c324f1287d6e6e4ae6e0d04be44b769bb0d6e80bd7b", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "A"}
+{"k": "df87c5ab2fc51e1501e56c38b3cfcb75c8029b491e05033c91e8ca737d6a282d", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "A"}
+{"k": "015829fe206ff769e01a0ca97c989a731e6d303b46c203c6e9d79269bdd042b4", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "D"}
+{"k": "e047d181ff3936a572751c8665fd896b7e2e905e1e75991d91f7fe3e0f92ad95", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "C"}
+{"k": "105a10a4928b146861ba3c8ab091d1800ec8ae994e15c84e925d794ba3dc5d33", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "B"}
+{"k": "060b28c1933d9b084bd947624b1aaf6b19900fe17ddde7061635ff52af2be34b", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "B"}
+{"k": "7bcbbe9361cf0b0509fa9a783a7a3bd0446e7d6b12e0f2c3f7821c2a6149707e", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "E"}
+{"k": "2da3655e5f1b7ab3de1b0ffa7422d852e57c5616b5f1d5980224cf3177997ad4", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "D"}
+{"k": "d4c7910b765d032bf9fef899b516b1332ae310e6d0db0322290e669697adf627", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "A"}
+{"k": "a08f4b2dc1fd5fd67ad76ce5ada99f3449916cd420730fe591305dc06ff59f9a", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "B"}
+{"k": "b3c54fa2810b3818934d7e2deab970ab8fe47195d4e583950858998482c6165a", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "E"}
+{"k": "7c8129708d6639e2de6804009535f5db309b3ffb7981c81edbc27fbb9120a11d", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "A"}
+{"k": "b93282606dee2a123e9d0196bdac20d547c02bd7feaa35558cddfdf21467d900", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "D"}
+{"k": "87e5a4110976e90591acfe7c787181bbe4d8af8862932cb3d7a4fdd0c27536b6", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "B"}
+{"k": "0a108942e32b70908b5f0db4503e62a9a1d3a8cd9335d6aaa60ddb4f2f088749", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "C"}
+{"k": "f0109d609d8afda3407b52f716e027153b726b1b00fe60f3700f5d944fa1e084", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "A"}
+{"k": "3ee77b687d821ef3ab0814e8c2a41318939cb8dee10741b0c5c7655c4d8f6ed6", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "D"}
+{"k": "7ca409372dbd3beec351d58f8aa6b609624a023e7c359d5789ba7f0198a93525", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "C"}
+{"k": "f9a309ac388e65386a93a8269b999cc63e3011c75c36633e739a2659f27656df", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "E"}
+{"k": "4c8555da5fd7a63966c6fce14b6faac9ea7d1c0dd4fa35f06ea8390c5b297d3a", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "A"}
+{"k": "a498eca6aeb70a78aa7bb8c8b108c7e48256988852e508030a99d3fccf0a5d65", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "D"}
+{"k": "9f79738aa88197425791fba380b3ccc7e7f07b67e7b1a1614eb35d3f414cc24f", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "A"}
+{"k": "88826b463715ccc551b7e3c0ad9b6236e317901bfe5bce73eb9956ae53956381", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "E"}
+{"k": "1d00117c18749e19c8b019ae820725fb6678fdbba4428dc488d4dba3fbf7ee94", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "C"}
+{"k": "96c49644d620130a66805b429366752c49a9624c7af8dbc9252cf936a8cf5366", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "B"}
+{"k": "916587d5a602f80ee3c9ad3d243a917564bda9dda09cf706934be6bdc4b4b557", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "C"}
+{"k": "3149f1947c13c692fe9605c0fdb375dfcae17743182eca5cf36e3430654984e8", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "E"}
+{"k": "4ae3819ed648b4a55d5c0c3b2c63d827a0590ebf3ae8e469e4773dbeee6f0077", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "A"}
+{"k": "ded235d958d888361c15f9d21d650a4c04ebadacee286b23fd7b5caa85afd7d5", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "D"}
+{"k": "d616c51ef84c77e0e6304dc30f389394ffd0e84d51b3a07d2838db26e78d13eb", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "C"}
+{"k": "9c412739fdec6b3828d69ca5f75fe1c5ed7f54d8c86535af297a6f3af36dd63e", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "B"}
+{"k": "83000470a0796f0ac85049f835ad5c84a5faf5269b36f678366c507e442f1aa5", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "A"}
+{"k": "4a93eebcda4f9ac8395de860ea961217611f7f4a2c180c168793c218adee8fac", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "D"}
+{"k": "771370c8baf26d74bb1657446b6dc746cde545ac314319f5ad3a9e8d1fe5be31", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "C"}
+{"k": "af7764b606389ba50bb635cf825f6a4d562a20252c653fca8a6bc7c20def0490", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "A"}
+{"k": "ed2aeac8b0af7bb4fff9a41539010ce742dfe0a45636bcfbe7199c6c12c64b70", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "D"}
+{"k": "b8b274edad87f45714a003e748278173e5c2cc04f8e809ab0f6708340950fd3d", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "B"}
+{"k": "4e4e61ce60e24b8f6f447b565e10d7ea30c5104abd95b34bbf0bbecc3b48e5a0", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "E"}
+{"k": "f1cac4e204614dee879509b8b07c9d0a2cd829cee96d4851d783f1385aa00289", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "B"}
+{"k": "34ae26c7791131cc0f37d2e232841c6571edebf906cb46a6a1c8ccee8c66fcde", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "A"}
+{"k": "0105e75f2d7ebdce97766072be40b7bac300f938b26427b93c968b151b16a325", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "D"}
+{"k": "0f68257a135e77b8da4ad2319345120e730b34f37647f7f4a069bd8ffd48d60e", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "E"}
+{"k": "9528b2a600c406594083e82c41d320148ab452ded3dcb8cce97e4a357abe1773", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "D"}
+{"k": "61e0a51b785df0ac9509ff5c54b92201a9a5d3d51442f4c4591f522bf3d48703", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "B"}
+{"k": "29752520b1d08fc14927712b27133a9377ed13a70345a7d057e31e68b8d5e69f", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "D"}
+{"k": "2e1c227793ebc4a9e61de6398b311b28bdd56bb26e2ba7ceab2c05716838c070", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "B"}
+{"k": "f01335c281ec21a3a47ee3bdc8f6071e06dacdf8400476fb36f8832a7fa6fc75", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "B"}
+{"k": "3fc8a38f3afe3092d4f69c62eef7cd38ddf2420a41a6efdfdcf7f8dd90484c81", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "D"}
+{"k": "d61dd12a89a3ffcc5c68c3db855c83d665237a6fbfa2f3e9be8346f3580adbb9", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "D"}
+{"k": "7311d3f3e501a91dba21822c125741025e6fde1d34c7c7af2b53ecd92233186d", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "D"}
+{"k": "0d63a8ecf5c5b142685c9185590645bd0295b1f406b8ed18c2bc44e40ab09762", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "D"}
+{"k": "d758b3e153a60c97b5098d401bc385ef3670ee46d18d18208a062299997d61c5", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "B"}
+{"k": "acc2bf962d1cb62798f892971a3567af1f12deaed9d221680b78f189ec406b27", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "B"}
+{"k": "5f3d78f5095a265cb5b40a3209d301e0d0061a300c5b20787527cde86f038db4", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "C"}
+{"k": "7d4d9aed50b03295a6bc790e2430c4503922e91439ea1daa051bd9bb5953a51b", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "B"}
+{"k": "fb81c384b33fa6c51b949289a2eefe02e5117794f631c3a947b6e229428d4d2c", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "C"}
+{"k": "d09befc3fba834421b9c635f29d18845abf4fdafa203647a4caea26225e0f301", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "B"}
+{"k": "3c5646157b19d86a27e9a621d014089c6dec5dbce7c7b105640ac57d36d0ef36", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "C"}
+{"k": "be06fd1150ed5ea13481bfc8dcd4251962e5e8f5183057cb85a408b992a86e4b", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "B"}
+{"k": "9316217088c408220e005f53a2d4ef3cce85d9b82fec5ed938608d1c67f7157f", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "B"}
+{"k": "05d336f92f31b5510e487b3f03f071b5e3efb64c1ab1d717d98b36065cb29457", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "C"}
+{"k": "0183a1168a204ad355b608fa432aa20eb21974e05bf1e2f97627ae24aa6a94e6", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "D"}
+{"k": "f32b0dab065f0fdaa69c4909c481bc6094c6604a41926647b746d0364a374424", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "C"}
+{"k": "7ff0c1786fd9f9872a179adc6e2cf1de963b6ff73bdeb5bc3b0984f6cf46d3bb", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "D"}
+{"k": "a9bebeb487770143a51604f9caebc95387bf96875af061cf4c4cbc37dbe6a820", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "A"}
+{"k": "dfa3ae99f1b3a0521a6338af32fc8bcf5d02980b552c6e2e4ca915ab6dc7b5c6", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "D"}
+{"k": "5f413e2d9963e04a245428cec6805264130d1572e0eef776c5751c1c7b36d3fe", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "C"}
+{"k": "a67a8d4179fa70809c14f3846f969383e77de7cb4f793fdcfcafdc2e867ccb0d", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "A"}
+{"k": "90acbe782f4255937bc376c0ce0fa75428b10dc269f1afc638fc0928db0aea18", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "D"}
+{"k": "694befa0f36464da6b37632477c6b89117681bd5171e6e85eb7f5e2caf950623", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "D"}
+{"k": "bcb10160eb040f48fb3b0d335c56af7e5a4eb81bb5d16bab96cfc30c4a1b6dab", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "D"}
+{"k": "3a8a982af8bd7b8502fce894f92133e6b622180be587e6e163b139a2a546618e", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "A"}
+{"k": "267fedcc6a708c0a8459b386bd9f140f0c22cf374a13b660cc0996ee673593ea", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "A"}
+{"k": "1e32f2e068ba545710421ef2e717a2ccfc7001deb933f84be280e11d72362d00", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "A"}
+{"k": "0a4f9faf34726595f6385b12572d4c050e50b3b2ed78f7101b3dd0c7334ec602", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "A"}
+{"k": "21aa2d17ea8cbdc9830bffdb8279735c1e0cc42984bad5a19198e3d892bdeaf2", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "D"}
+{"k": "9f747782a18284089278aa048be39ae7df38673b3b1cf68224e319b46dfdab91", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "A"}
+{"k": "acf0d0b307f4e62367e851364857eb59a17ea2b3a99b2b8ead54e97921686268", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "A"}
+{"k": "cb47ecc3b1ec57c7d80707242a2bddbeee3d9507a1747b8928e75164b7034a76", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "C"}
+{"k": "c1430b8ac855b8738a0197e9f5ba5ab4f46b3805a50686affd12eaf5f61df84f", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "D"}
+{"k": "877b5687742113eae40d8935be4ad3acda5524cd542df36d6dfed9d319844237", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "C"}
+{"k": "d27f7c9565e95a29a97e07e066aa891036b2a025b491410742db41480b459c91", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "A"}
+{"k": "73696ca2f34733c6603ff919d326c1ef31186fbaa29a912afe6205e0e32deaa0", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "C"}
+{"k": "c536dc7ee8c36dd9ed412b03ca813399621faa064450f9a734b2b4218c011465", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "C"}
+{"k": "5a7512906c22e4141e90215b2aa6513686e2b6749fb1218720be56389aa48c4f", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "D"}
+{"k": "1d6385c2c753f7cb598a10e78400e4c97506607eec08faf7430a0b1369b26b46", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "A"}
+{"k": "0d90698648cb91a99b2938440455404ef30d5f208a84122a0912dcc5554fc3ad", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "D"}
+{"k": "c7002be469ace5d545b31509316d9096fa291bfdedf0239a10594c6afb3710a4", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "A"}
+{"k": "d71cb14ea185af96d70e2ada8e047ac9970db88d84948ab7ea98b9997c58aff7", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "A"}
+{"k": "a679951f89a438f62b7892bea9ba36948c9080b6f484f19aab6e13324e7e5e19", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "A"}
+{"k": "1f23afffef88d1b08f9e5403d5d0680f02f31e35bba73561abff198618ef64cf", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "D"}
+{"k": "f38b485901610d6883f2de58339f36cdce04ef70f42c6f2166310c77af614b1a", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "E"}
+{"k": "7903a07625168b5bd604c78dda4bcff112ce6700f91db210960e8bb660bb9183", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "A"}
+{"k": "b98f91d5e36af9d0c7a0d0b7cb8107d2c242813f2034b867a0f55db98b498a7e", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "C"}
+{"k": "2812558612a17145307dba7a93ca27da6690bb01b8709c332c26195f34db105b", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "B"}
+{"k": "b29c21f9393a4d2d0cf70cfa615ea266c946a550457f73a77438c39d69a44ae2", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "A"}
+{"k": "8d6e9efec5bd326296c692b8fb8fcb672f1319eca2ce12d16e02eb637fbd3ab3", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "A"}
+{"k": "19545ad011dcb43ed09661030cc4f09a47cd889a2986c7e8314357d01c041bca", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "A"}
+{"k": "7d2d96c894936cbc52bec589e4a02a7d2743a87b9c80ee122e470620040cb02c", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "A"}
+{"k": "aff0445423c2d823c3c953386afbe88ad4e252ff416f3bff35ca2a0305ce7ed3", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "B"}
+{"k": "17ff32edad27206d119ac885c24c284473794a1f9d855f2b376a6557f9e35606", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "C"}
+{"k": "743097170f583a949ebfdc50b6cf9a30e8ab8a9865b66dc02ecfc58e95363b32", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "B"}
+{"k": "54daa008c8527e5464aa9386effb11e928e7c3bc7a5f3720f6833db9bc7777d9", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "B"}
+{"k": "836067047da1d2275bed2ae95568e1dfb120d0161d0c38d218a87f13aee05cb2", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "C"}
+{"k": "f8fdd514f005aef00a7d2aa7287bfb0ed64b4b6095311c881ce74de15b11ec0f", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "D"}
+{"k": "30272f478f8f44e9e2e3da13cd93c2a7a62e8fbeb6726a16e8a8842ae6922dff", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "C"}
+{"k": "489172840eb0bf9b814c0bb9b99585d161b7e4f34b137e62ed29d8b442dc588e", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "C"}
+{"k": "05d4b8e0cc959b3b94c7fdff76c9fc140de1682a6100f972259caffef3c1c08c", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "B"}
+{"k": "a32286aec04b74ee0034236e2a38a3add99c50c28901303e8d5be0a9f08a5d46", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "D"}
+{"k": "5048da746cd080736a9c20fdd8fe395cbc9183065ab2dfce0933030776531238", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "D"}
+{"k": "0c019c317c6f3ee0f813718bdb4d0cc377f9484886c61768f3e9f4efc8c8ed5a", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "A"}
+{"k": "1c83b48ce18c7f81a0a0d3e0736d3eb00535e959bcf2ccf8dc719f2898b3f72a", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "D"}
+{"k": "b03ab5d7e36676773149ba980d3648fa3ac97d97a2e8fdc34b6a134002441674", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "C"}
+{"k": "d6c64ea574360f11347f90991fed82e7454d17f98f8a5736c49ea41f9670f626", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "C"}
+{"k": "4663880fd421704d2e88cd82dda0881f9c985e21bf149900fe3014b1b37e21cb", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "B"}
+{"k": "84d6c120da02e3cd88701a86f48c674686c3990fa01ce03c41b254cb01eccb63", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "D"}
+{"k": "17b691731a840e5dc8da321ee7f9ca420c6a837a502e777ae9e89f1d64313b9f", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "A"}
+{"k": "665f052fd2d5a4a75d5e5327a92d802f48af8615389558083316859d6b93f40b", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "B"}
+{"k": "1bf7c3c55caa0e2341d17d8b3457e1e8f23293aa30c1058fe3ccf7f7ce4c5e83", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "B"}
+{"k": "abb9edc3af3f5eac1ffe0f0c4dda1d537ea29697704f0b0a5b2c82dbfa346509", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "C"}
+{"k": "eb8a126bc9182a2f00c3abfb6a9581f5f28e820472a4f8fb65b32ff7f58a40cd", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "A"}
+{"k": "3c398ed68c0fe9e676b4ee763573e9310df8bbbb0823e8d04328a4070c8677ce", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "B"}
+{"k": "5f2a9f988d48f624753242d26ed861a8a2ce4f76d5d014a153617731dd9137b7", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "C"}
+{"k": "d4fc865e70a03c60af7cc278c8f7cdb74ec1b6e0780ce7b840779072d3d18931", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "A"}
+{"k": "aa24f0694b230d24b3b4514c507d2dfb0b4b117ddaf56297e75e70d9b032b368", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "B"}
+{"k": "37ee7fe45c042c1536e3f330b7ee0062a06d80c67ba2b3c9ee4e526858183ea8", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "C"}
+{"k": "7580d038033e4cc03a824713d670f8993870db6733fc577056ab8d0e4db12e06", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "B"}
+{"k": "af81004eee99241f08fbbf9e3f7d6ed1959cc84acacac246b02d12cff0cfcd2f", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "B"}
+{"k": "6d5e6e2579c1da18f6acf1afe0cb9d48eaaf9ce355c7edf218aa6a1a10108cef", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "D"}
+{"k": "ebdc41e85d0ed53be35897944f7a4e414900bc0e560c77009bb0dd148e06ec14", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "D"}
+{"k": "be72900ab3d5e45be59469a0ad6ef5f878fba15242009388cf201a223141ce1a", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "B"}
+{"k": "332d594ec2e80822ff49c60ad512d6598502d06bcbe3a0a9663ade9f18e0eb23", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "D"}
+{"k": "bb11bd264b534309c8e6f607fd2fbd427e7c9ef46c2a3652b531b8054a73b31d", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "C"}
+{"k": "a768ea0922d6568af51985414a933b64684ed8c1655ff5f71358d349eaaeb72b", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "B"}
+{"k": "fe00fb46bf7b1b623e36c9d7efaa631ada3538772f5715f3e8a4282537435aaa", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "C"}
+{"k": "33bdd9ababbf8a687c5ff08efaf88ddfea786ebaf659fd1cc15c31f06afc6ad9", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "D"}
+{"k": "282da600ec176c6822dfa2fe684d2a4a084beb2a3b0b8633684faeca98a89027", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "C"}
+{"k": "d34c1e156ea970fd5025d9002b027a61d9c336241c02e79055d4cc86fad8e316", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "A"}
+{"k": "1844c94488dbffa3099047bd0e3f7096ec45578bc63d1b9c248686ed84deb39b", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "D"}
+{"k": "d938123a4a4082dd6cd642055476d665ea14e152d3d9640a5bec9231ca339bd9", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "C"}
+{"k": "f34fb21e09cc13b6145345accc57a01b349d0b40f6231bd5bfac3270585e8492", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "C"}
+{"k": "20ccfa2fcc36f6d01b8f8dea45fda8e817a7716caf4c8bcf224d6b34694c3653", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "E"}
+{"k": "da196c73f55a82fe4fc5b7cd746dde93720508a9a4c13da2ddd23a2109007c16", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "B"}
+{"k": "d700b038b2bd07d148b351b74fe0df5baafc5aa6e9878f29a23e503092600679", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "C"}
+{"k": "4a346cded1cef71eacaa0c46c2a18aa10e9aa47cef7ec2aad28690ba6743ba95", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "D"}
+{"k": "b647bfa8384923c449c7cc51e53736ee10e334cd07c033eccc51a8a3eb993f1d", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "A"}
+{"k": "042b6171ee1c6256c8c52908e23ce78dd3ebebc1ffddb8595865e5b8c2f2d995", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "E"}
+{"k": "d5edc74d00b9bd400f8ade6abeadffe6fcc00a53cb0093c11c0ac73dc317c58b", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "C"}
+{"k": "0780e67e9d1878ea806b2f54526c49f91d4698ee13ee861282d76f1221f0f137", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "B"}
+{"k": "25b9f9f34a673afacb38a6c7368d21b35986b9545aab1db1c311811b9aefb546", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "C"}
+{"k": "f32e1cec4f1a91d5f1395996c476b16c0b33a2cbd56dbcb14ae0c05e4cd23e14", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "D"}
+{"k": "dfb2e260c96f3e4a3bd1d94f7f1d55db307ae85499bd7f703987f338c396bdc3", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "E"}
+{"k": "c63a0efa723fc3bcccfcb5ddd5c6fa4f4d8ddce13dc11f85a85162aa6cef97ac", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "D"}
+{"k": "0f6344ae40f27b44501374f87f79dbe0539bbaf69651da9765ba242a12b8c519", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "D"}
+{"k": "608ecc7f687245a6c6919a31a557d02f26d89b85cf8082fc40fbe18df1f031cf", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "D"}
+{"k": "9ef4d0a51322176816d5ba07243055ed795061d4749be783e83aa93e11ab6311", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "C"}
+{"k": "9fccb873638109b6fdd709d594368a81454cbc1b7e2d0732d7cf0349fd0b8159", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "C"}
+{"k": "cb99b3cc0c518d3d99b0e57d61036c58d6baefda8ece18a2be999bcbc29ab6f9", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "B"}
+{"k": "1e3f2fba306153c67669362af7e2f6253a6482f59d258f94d39fe80f199fade9", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "C"}
+{"k": "6d45d145b48a1c64b06d8536fe07e5bd5d78043e8815ea18a04250e18653e92e", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "C"}
+{"k": "0bd595c8ad445b617e40b47a7961b2620920aa2644ab5b510abb8e341a68725c", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "A"}
+{"k": "d49257685c75030284269b68893454dfa28e7ee1ea6b5bd73e33e27bdea2a546", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "C"}
+{"k": "a84a98d5fec3a067499a3686a9e3594dd2aaa894099f8b6fe63df7e25e6faf4a", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "B"}
+{"k": "b4b6a68f3c30debc2af5933a211f1a53b955c0fb38c03f4d7dd40e045b3f2012", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "B"}
+{"k": "2efff4dce566f7a5fa7511f61a500b002203368d738f5d908ed15e0ae51a7365", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "C"}
+{"k": "b1fbe97e5b6167242b12b651268178f66c643a1ff092d73b13161969d6c22dcb", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "A"}
+{"k": "61f1f6e097f97fb6432caec772a79a412587772e7aeb57abfd5123b91f86ef68", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "A"}
+{"k": "0e761367598b46291d0f035d02d5e946da5f9170ae1bf5d06d4277183daac18d", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "C"}
+{"k": "3d67bc473bdc993f5e03309609bd9cacbcbce59fb460305144c42506240f3f07", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "E"}
+{"k": "c8598db4053c4fb85a9f1da46fced5fcef09fe4870f04368e7c749065aa463ae", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "C"}
+{"k": "0ef2a2f02ee59f104f135a62afc6bff4c2f25a4c33909bfb2b4c30cdd8690725", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "B"}
+{"k": "5ef7b081757bda080dcf3546133cefc4498b3921a269e63fa0e8f990ea8d92ba", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "C"}
+{"k": "29322b58ec74f76923573893af4386426d56d11c2d090dafa1cfd62fa59c3f67", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "D"}
+{"k": "20a0567ab475a6d1d5fb3138980d682957c87089b60692bbb1d81cbb41254320", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "A"}
+{"k": "ff4b68b2c5c4b4f08a594d7f4fa4c6a8a4916b24b557f19ed6eb572d57bfc2b0", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "C"}
+{"k": "f60593db154e2e1973faae38d0d2cd2f25445a86868c63ead557d417bf1ade35", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "A"}
+{"k": "1123f13b6f9291239acda97df09c1c09f39654f559efd44374ae011d6c786c8d", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "C"}
+{"k": "2a81f2e054e788a6b360be3fb58fd8cbdd9fa0c613f9f8f565563abf14a66fda", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "C"}
+{"k": "3a40bff83ad44bc60530b1a8314de28df08e85f9b3f957a5724320c741e894c5", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "A"}
+{"k": "2b7c5b0d9389f93c9bbbd2293b74f575d4eab19568eb11d1024cbf2b0bfbe2e4", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "C"}
+{"k": "98eeead7eba4e665202ca6b156a4b9f1e91392fd9c8b93da4d848f9477701599", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "A"}
+{"k": "2e8981706f821b6e46a2267caf59ff232d5851bfb150a8ce1e87ddafc7807dee", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "E"}
+{"k": "4357c3d24e708d5a54fe5d6b5d56386c91c5177e61dda6b9984a93d1b774de5f", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "A"}
+{"k": "a14c27b1457dad9816fe15dc07d4e87e82eb776565c5aa996dd96563ca4badce", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "C"}
+{"k": "f2dd0a6ae8b116cda68e19e81f02b1e9c11a27e87f01d60ada3ee07dd023fec6", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "B"}
+{"k": "62dd29e726749fd70704385ec7098f0dfa27eb7f5bfdf80248871944f0e2e09d", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "B"}
+{"k": "82aa8ac6b39e9b2d80ca42d45475a8410b94a66924633da20c752fdd64d3dd76", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "E"}
+{"k": "aa35164869c010e16e5be69951b9b53fc5d498feac4a5cb41e03744e76eebfd8", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "A"}
+{"k": "b499486ba710e4097f74b69e1bc3684a7657589355bba1461bda4ff40d047000", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "C"}
+{"k": "06e3bcff21800b2a6274e85352b29eec6c49038495d7c9ff281d2a19af8322d3", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "D"}
+{"k": "5bcc8ea2c172b642cd2d6c4dc9922165259fa88b67754845fc49620a1ba69ae1", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "D"}
+{"k": "ffe4ddfe58e34361217e7faf15d696b7c7fbd4cb5be788e9b7f06f540872831a", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "A"}
+{"k": "b4bd8340858506eb693e8aa70d8444c446fe1612339a36d73976dc559487c516", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "C"}
+{"k": "4967c6e58902618a262c607b472fe70dd01d6d8bb383916cb6f6335c1be94986", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "A"}
+{"k": "6664ce33e4b7ab99e7bd68f8877ea4c2543be7d619c8156212d1842c97223044", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "D"}
+{"k": "342a7099daf347db8ae9a1e8221f93c63e189af48d2fbd6aba54c890abe8d2b1", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "C"}
+{"k": "6ddde865c5b94f3e25e505d11139717918aeeb3126819d58442cc144aec7dfd0", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "D"}
+{"k": "f76cf6cbd57f3912a9610e44da3f743e948fd0b66947a1fa77d61dc75b13fcc4", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "C"}
+{"k": "14df7fdc3d0371d934311b6c136918aa40feb7b9024e5e1edb38083f49939314", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "A"}
+{"k": "63f8712ba86fd90302371609ebf246a51e41328aba1ce66a3cbeef5638a19a75", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "D"}
+{"k": "2980f718fed98972a7835625acfb344a8b48a8ddd4db266bee269b5fa4f0b66b", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "A"}
+{"k": "87e927b61e713ea3eca92f7964d76311c527fad4682be044498d050cd6d0334d", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "D"}
+{"k": "c3677f3ffd41b517c0def94e016f791e1edc22de43463c0287f54f53de4a2cfd", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "A"}
+{"k": "274cfef0148ec2a401d58045e97e2d7afe2b02733791b509fb87357be6d22bf2", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "C"}
+{"k": "dfdf3c31dd68047c75512b49e5152a7c8e4b7cc0df73d6d08f71db0fa9d09d2c", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "A"}
+{"k": "3b8d41afeab1935d1d1e0805908fa4a260b4710da6c5d7d4241c6dd60f69c207", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "D"}
+{"k": "96efac8383d2a4636782b836be07216218fccab7381616d5f621313096ae0218", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "A"}
+{"k": "8de0699fe2054dfe84ca23667df4f0c86f0f4cd1483689ff22276b58ed278c9c", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "D"}
+{"k": "44d49189283f876c30f7831ec37026df3a5e2e879802a063c65295d2c0bff868", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "D"}
+{"k": "1fd7ff337d842b650aadebd6476a1cacc48a17800de370c467c7635e7276b841", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "D"}
+{"k": "081bf2d197682137a86d72bb5345c8481dfcd271ddc2a9a337d2c77de907451d", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "A"}
+{"k": "f6ea1197b63a2041bfb9bf634505d76765a6e54f6e23f7af63b6fc23f46f521a", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "D"}
+{"k": "a3f013821bd1bb8396353985cb21721763dfe45d1b927e33769a88c5c31486ee", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "D"}
+{"k": "294efdda5e4874214d6de6d89290b4634875f850d44fb010e8c8e70dfb30b601", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "D"}
+{"k": "3246672242d2c447e5cf702ba25b5ea844882fea96c4a377c7234f6d5ba6fdd0", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "C"}
+{"k": "bbe8d968e3b981fceac52c63621096d798ca768ce832a502636d4c6ea7c6f9a4", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "E"}
+{"k": "c5c8d3771cb06433361ca66e906f2b4a989caa480da3b8ea24c037920709a1d8", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "C"}
+{"k": "1af5bdbdeb4132c4b0da0d21e5b11ef0ca8c50b110849df85b3024504ced6aa8", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "A"}
+{"k": "4b3bfc110706af4dcef5574f620b6428fae3b476118d88e3613d027ffc8ca13e", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "E"}
+{"k": "5eb1115fcfa7b2fc9b0d78da84d1ee7b611cccac234a9ed3f366814ccdcde303", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "A"}
+{"k": "254653514786786f58b11ada0b6faca8676aeae54dc8399878578075fa21b1c1", "model": "Qwen/Qwen2.5-VL-72B-Instruct", "resp": "A"}
