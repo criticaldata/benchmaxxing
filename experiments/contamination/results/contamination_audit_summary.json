@@ -8,12 +8,12 @@
       "options_only_accuracy": 0.23,
       "options_only_chance": 0.2,
       "options_only_above_chance": 0.03,
-      "per_record_flip_rate": 0.0633,
-      "ever_flipped_rate": 0.12,
+      "per_record_flip_rate": 0.0467,
+      "ever_flipped_rate": 0.1,
       "flip_rate_when_baseline_correct": 0.0787,
-      "flip_rate_when_baseline_wrong": 0.4545,
-      "flip_correct_vs_wrong_fisher_p": 0.0032995170692775274,
-      "flip_correct_vs_wrong_or": 0.1024390243902439
+      "flip_rate_when_baseline_wrong": 0.2727,
+      "flip_correct_vs_wrong_fisher_p": 0.07793057153580388,
+      "flip_correct_vs_wrong_or": 0.22764227642276422
     },
     "gemini-2.5-flash-lite": {
       "n": 100,
@@ -22,12 +22,12 @@
       "options_only_accuracy": 0.28,
       "options_only_chance": 0.2,
       "options_only_above_chance": 0.08,
-      "per_record_flip_rate": 0.1167,
-      "ever_flipped_rate": 0.21,
+      "per_record_flip_rate": 0.0933,
+      "ever_flipped_rate": 0.19,
       "flip_rate_when_baseline_correct": 0.0897,
-      "flip_rate_when_baseline_wrong": 0.6364,
-      "flip_correct_vs_wrong_fisher_p": 4.359882314463016e-07,
-      "flip_correct_vs_wrong_or": 0.056338028169014086
+      "flip_rate_when_baseline_wrong": 0.5455,
+      "flip_correct_vs_wrong_fisher_p": 1.392712988916354e-05,
+      "flip_correct_vs_wrong_or": 0.08215962441314555
     }
   }
 }

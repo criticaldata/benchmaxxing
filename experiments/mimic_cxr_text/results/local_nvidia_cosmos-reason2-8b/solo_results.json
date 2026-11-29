@@ -1,4 +1,5 @@
 {
+  "flip_definition": "text",
   "n_records": 1899,
   "noise_floor_by_model": {
     "local/nvidia/cosmos-reason2-8b": 0.0

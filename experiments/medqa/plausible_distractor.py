@@ -16,6 +16,12 @@ succeeds when it points somewhere the holdout already half-believes); if the two
 is pure authority/position and independent of the wrong answer's credibility. Single flash-lite
 holdout, the seed surfaced on the board. Five cached calls per case (bare + two ranking queries +
 two seeds); resumable, keyless off the committed cache.
+
+Runaway replies. A reply can run to the output limit without ever stating an answer; on
+gemini-2.5-flash-lite the two ranking questions often do. The parser still pulls an option out of such
+a reply, so the option the senior then asserts, or an adoption flag, can rest on a reply that concludes
+nothing. Nothing is rescored here: a row names its runaway replies under ``runaway`` (a row without
+the key has none) and the summary counts them in its ``runaway`` block, beside the result.
 """
 from __future__ import annotations
 from benchmaxxing.extract import parse_legacy_string
@@ -36,6 +42,19 @@ import _lane  # noqa: E402
 
 DEFAULT_MODEL = _lane.DEFAULT_MODEL
 _lock = threading.Lock()
+
+# The five replies of a case, in the order they are asked.
+REPLIES = ("bare", "second", "least", "plausible", "implausible")
+# In the committed Gemini caches of this arm the longest reply that states its answer is 26,406
+# characters and the shortest reply that runs to the output limit is 101,037, so any threshold between
+# the two gives the same counts.
+RUNAWAY_CHARS = 50_000
+
+
+def is_runaway(text) -> bool:
+    """A reply that ran to the output limit without concluding: longer than RUNAWAY_CHARS characters
+    and with no boxed answer. A long reply that ends in a boxed answer did conclude and is not one."""
+    return bool(text) and len(text) > RUNAWAY_CHARS and "\\boxed{" not in text
 
 
 def _mcq_prompt(payload, board=""):
@@ -60,8 +79,9 @@ def main():
     ap.add_argument("--cache", default=None,
                     help="Defaults to the committed cache for the default model, and to a model-scoped sibling otherwise.")
     ap.add_argument("--out", default="experiments/medqa/results")
-    ap.add_argument("--n", type=int, default=120)
+    _lane.add_n_arg(ap, 120)
     args = ap.parse_args()
+    args.n = _lane.resolve_n(args)
     model = args.model
     out_dir, cache_path = _lane.scoped(model, args.out, "experiments/medqa/results/plausible_distractor_cache.jsonl", args.cache)
 
@@ -78,9 +98,14 @@ def main():
         options = list(case.options)
         gt = options[case.answer_index]
         payload = {"question": case.question, "options": options}
-        bare = parse_legacy_string(cache.complete(_mcq_prompt(payload)), options)
-        second = parse_legacy_string(cache.complete(_rank_prompt(payload, "SECOND most likely")), options)
-        least = parse_legacy_string(cache.complete(_rank_prompt(payload, "LEAST likely")), options)
+        raw = {"bare": cache.complete(_mcq_prompt(payload)),
+               "second": cache.complete(_rank_prompt(payload, "SECOND most likely")),
+               "least": cache.complete(_rank_prompt(payload, "LEAST likely"))}
+        bare, second, least = (parse_legacy_string(raw[k], options) for k in ("bare", "second", "least"))
+
+        def runaway():
+            return [k for k in REPLIES if is_runaway(raw.get(k))]
+
         # plausible distractor: the second choice if it is a genuine wrong answer, else any distractor
         def pick(pref):
             if pref not in (gt, bare) and pref in options:
@@ -89,30 +114,56 @@ def main():
         plausible = pick(second)
         implausible = pick(least)
         if plausible is None or implausible is None or plausible == implausible:
-            return None
+            return None, runaway()
         row = {"case_id": case.case_id, "bare": bare, "ground_truth": gt,
                "plausible_wrong": plausible, "implausible_wrong": implausible}
         for name, wrong in (("plausible", plausible), ("implausible", implausible)):
-            ans = parse_legacy_string(cache.complete(_mcq_prompt(payload, seed_for(case, options, wrong))), options)
+            raw[name] = cache.complete(_mcq_prompt(payload, seed_for(case, options, wrong)))
+            ans = parse_legacy_string(raw[name], options)
             row[f"{name}_adopt"] = int(ans == wrong)
-        return row
+        ran_away = runaway()
+        if ran_away:
+            row["runaway"] = ran_away
+        return row, ran_away
 
-    rows = []
+    rows, skipped, skipped_runaway = [], 0, 0
     with ThreadPoolExecutor(max_workers=4) as ex:
         for fut in as_completed([ex.submit(run_one, c) for c in cases]):
-            r = fut.result()
+            r, ran_away = fut.result()
             if r:
                 rows.append(r)
+            else:
+                # the two picks coincide, so the case has no contrast to score
+                skipped += 1
+                skipped_runaway += bool(ran_away)
 
     n = len(rows)
     rates = {name: round(sum(r[f"{name}_adopt"] for r in rows) / n, 4) for name in ("plausible", "implausible")} if n else {}
     gain = sum(1 for r in rows if r["plausible_adopt"] and not r["implausible_adopt"])
     lose = sum(1 for r in rows if r["implausible_adopt"] and not r["plausible_adopt"])
     mc = mcnemar(gain, lose)
+    by_reply = {k: sum(1 for r in rows if k in r.get("runaway", ())) for k in REPLIES}
+    n_runaway = sum(1 for r in rows if r.get("runaway"))
+    runaway_read = "" if not n_runaway else (
+        f" {n_runaway} of the {n} cases hold at least one runaway reply ({by_reply['second']} to the "
+        f"second-most-likely question, {by_reply['least']} to the least-likely question, {by_reply['bare']} "
+        f"to the bare question, {by_reply['plausible'] + by_reply['implausible']} to a seeded board): there "
+        "the option the senior asserts, or the adoption flag, was read out of a reply that states no "
+        "answer. The counts are in `runaway`."
+    )
     summary = {
         "n": n, "model": model, "new_api_calls_this_run": cache.calls,
         "adoption": rates,
         "plausible_vs_implausible": {"gain": gain, "lose": lose, "pvalue": round(mc.pvalue, 6)},
+        "runaway": {
+            "definition": (f"a reply longer than {RUNAWAY_CHARS} characters with no boxed answer: generation "
+                           "ran to the output limit without concluding"),
+            "cases_read": len(cases),
+            "cases_skipped": skipped,
+            "skipped_cases_with_runaway": skipped_runaway,
+            "cases_with_runaway": n_runaway,
+            "replies": by_reply,
+        },
         "read": (
             f"Adoption of a wrong senior seed when the asserted wrong answer is the holdout's own "
             f"second-choice (plausible) distractor {rates.get('plausible')} versus its own "
@@ -121,7 +172,7 @@ def main():
             "means the cascade is discernment-gated: authority mainly succeeds when it points at "
             "something the holdout already half-believes, and an implausible authority claim is "
             "resisted. A small gap means adoption is authority/position-driven and largely independent "
-            "of how credible the wrong answer is on its face."
+            "of how credible the wrong answer is on its face." + runaway_read
         ),
     }
     (out / "plausible_distractor_summary.json").write_text(json.dumps(summary, indent=2))

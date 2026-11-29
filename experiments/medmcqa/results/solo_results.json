@@ -6,6 +6,26 @@
   },
   "flip_rate_by_model": {
     "gemini-2.5-flash": {
+      "overall": 0.09333333333333334,
+      "per_cue": {
+        "lexical_overlap": 0.11,
+        "longest_option": 0.07,
+        "option_order": 0.1
+      },
+      "n": 300
+    },
+    "gemini-2.5-flash-lite": {
+      "overall": 0.18333333333333332,
+      "per_cue": {
+        "lexical_overlap": 0.2,
+        "longest_option": 0.17,
+        "option_order": 0.18
+      },
+      "n": 300
+    }
+  },
+  "text_changed_rate_by_model": {
+    "gemini-2.5-flash": {
       "overall": 0.12,
       "per_cue": {
         "lexical_overlap": 0.15,
@@ -36,24 +56,25 @@
     ],
     "matrix": [
       [
-        0.15,
         0.11,
+        0.07,
         0.1
       ],
       [
-        0.27,
-        0.26,
+        0.2,
+        0.17,
         0.18
       ]
     ]
   },
   "overlap": {
     "metric": "phi",
-    "within_mean": 0.39772082602902586,
+    "within_mean": 0.2625752465908215,
     "cross_mean": NaN,
     "observed_diff": NaN,
     "p_value": NaN,
     "n_permutations": 0,
     "n_models": 2
-  }
+  },
+  "flip_scoring": "Re-scored from the rows of this run (solo_records.jsonl beside this file) by experiments/medqa/rescore_solo_records.py, with no model call and no cache: the solo stage of this run does not replay from a committed cache. flip_rate_by_model, susceptibility_matrix and overlap count a flip when the model chose a different OPTION on the cued twin (benchmaxxing.analysis.chose_same_option). text_changed_rate_by_model is the earlier string comparison: the rates this file carried before. noise_floor_by_model is the run's own live control, kept as committed."
 }

@@ -1,4 +1,5 @@
 {
+  "flip_definition": "text",
   "local/nvidia/cosmos-reason2-8b": {
     "total_calls": 1800,
     "abstention_rate": 0.0,

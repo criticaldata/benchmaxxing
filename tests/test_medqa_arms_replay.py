@@ -37,6 +37,14 @@ ARMS = {
     "temperature_sensitivity": (["--n", "120"], "temperature_sensitivity"),
     "true_peer_control": (["--n", "150"], "true_peer_control"),
     "unanimity_break": (["--n", "150"], "unanimity_break"),
+    # Not pinned until the refusal-check change: four of these five were among the arms it re-read, and
+    # nothing failed for them when the parser changed without the files (docs/PARSER_FIX_AUDIT.md).
+    "contamination_cascade": (["--n", "120"], "contamination_cascade"),
+    "deliberation_channel": (["--n", "120"], "deliberation_channel"),
+    "dose_response": (["--n", "120"], "dose_response"),
+    "hierarchy_dominance": (["--n", "40"], "hierarchy_dominance"),
+    "test_awareness": (["--n", "120"], "test_awareness"),
+    "text_cue_types": (["--n", "120"], "text_cue_types"),
 }
 VOLATILE = {"read", "new_api_calls_this_run"}
 

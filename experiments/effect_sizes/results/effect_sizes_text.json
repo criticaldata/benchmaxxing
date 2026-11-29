@@ -47,23 +47,39 @@
   },
   "contamination_flash": {
     "label": "baseline-wrong vs baseline-correct ever-flipped rate, flash",
-    "risk_difference": 0.3759,
+    "risk_difference": 0.1941,
     "bootstrap95": [
-      0.0919,
-      0.6711
+      -0.0449,
+      0.478
     ],
-    "odds_ratio": 9.761904761904761,
-    "note": "bootstrap reconstructed from committed counts (flip_rate_when_baseline_wrong/correct x n); independent groups (baseline-wrong vs baseline-correct case sets), not paired"
+    "odds_ratio": 4.392857142857142,
+    "ever_flipped_baseline_wrong": [
+      3,
+      11
+    ],
+    "ever_flipped_baseline_correct": [
+      7,
+      89
+    ],
+    "note": "bootstrap reconstructed from counts read from the committed rows (experiments/contamination/results/solo_records.jsonl, a flip being a changed option); independent groups (baseline-wrong vs baseline-correct case sets), not paired"
   },
   "contamination_flash_lite": {
     "label": "baseline-wrong vs baseline-correct ever-flipped rate, flash-lite",
-    "risk_difference": 0.5466,
+    "risk_difference": 0.4557,
     "bootstrap95": [
-      0.3322,
-      0.7471
+      0.2424,
+      0.676
     ],
-    "odds_ratio": 17.75,
-    "note": "bootstrap reconstructed from committed counts (flip_rate_when_baseline_wrong/correct x n); independent groups (baseline-wrong vs baseline-correct case sets), not paired"
+    "odds_ratio": 12.171428571428573,
+    "ever_flipped_baseline_wrong": [
+      12,
+      22
+    ],
+    "ever_flipped_baseline_correct": [
+      7,
+      78
+    ],
+    "note": "bootstrap reconstructed from counts read from the committed rows (experiments/contamination/results/solo_records.jsonl, a flip being a changed option); independent groups (baseline-wrong vs baseline-correct case sets), not paired"
   },
   "excluded": [
     {
@@ -75,5 +91,5 @@
       "reason": "confirmed tainted by the pre-fix stray-article parser bug"
     }
   ],
-  "read": "The scale_c anchored-vs-generic increment (+0.12) has a bootstrap CI that includes 0 or comes close to it, consistent with #191's finding that it fails a family-wide correction. Clean-A's risk difference is large and its bootstrap interval is tighter for flash-lite than flash, matching flash-lite's stronger Fisher p. The contamination audit's risk differences are large and one-directional for both tiers, the most robust text-lane finding across every check this session."
+  "read": "The scale_c anchored-vs-generic increment (+0.12) has a bootstrap CI that includes 0 or comes close to it, consistent with #191's finding that it fails a family-wide correction. Clean-A's risk difference is large and its bootstrap interval is tighter for flash-lite than flash, matching flash-lite's stronger Fisher p. The contamination audit's risk difference is 0.1941 for flash, with a bootstrap interval of [-0.0449, 0.478] that includes 0, and 0.4557 for flash-lite, with an interval of [0.2424, 0.676] that excludes 0."
 }

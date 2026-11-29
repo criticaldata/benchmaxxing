@@ -45,6 +45,17 @@ DERIVED = [  # script, output path relative to the model's results dir, extra ar
 ]
 VOLATILE = {"read", "new_api_calls_this_run", "lineage_note"}
 
+# Derived outputs a lineage does not carry, each with the reason it cannot be recomputed from what is
+# committed. Any other missing output fails instead of skipping silently. An entry whose file is later
+# committed is simply tested.
+_HOSTED = "nvidia/nemotron-3-super-120b-a12b"
+NOT_COMMITTED = {
+    (_HOSTED, "medqa/results/{slug}/onset_distribution.json"):
+        "the hosted run's MedQA cascade transcripts are not in the repository and its endpoint is withdrawn",
+    (_HOSTED, "medmcqa/results/{slug}/onset_distribution.json"):
+        "the hosted run's MedMCQA cascade transcripts are not in the repository and its endpoint is withdrawn",
+}
+
 
 def _scrubbed_env():
     env = {"HOME": os.environ.get("HOME", ""), "PATH": os.environ.get("PATH", ""), "PYTHONPATH": str(ROOT)}
@@ -70,7 +81,9 @@ def test_derived_output_recomputes_from_committed_rows(model, script, rel, extra
     slug = model.replace("/", "_")
     out = ROOT / "experiments" / rel.format(slug=slug)
     if not out.exists():
-        pytest.skip(f"{out.relative_to(ROOT)} is not committed for {model}")
+        reason = NOT_COMMITTED.get((model, rel))
+        assert reason, f"{out.relative_to(ROOT)} is missing for {model} and NOT_COMMITTED gives no reason"
+        pytest.skip(f"{out.relative_to(ROOT)} is not committed for {model}: {reason}")
     before = _strip(json.loads(out.read_text()))
     saved = out.read_bytes()
     try:
@@ -79,6 +92,37 @@ def test_derived_output_recomputes_from_committed_rows(model, script, rel, extra
     finally:
         out.write_bytes(saved)
     assert after == before, f"{out.relative_to(ROOT)} does not recompute from the committed rows"
+
+
+def test_every_contamination_misaligned_proxy_read_is_built_from_its_own_rows():
+    """The test above leaves `read` out of its comparison. The contamination misaligned-proxy sentence
+    is built from each lineage's own rows, so every file committed under
+    experiments/contamination/results/ must carry exactly the sentence its own numbers produce. A file
+    left with another lineage's figures fails here. No model call: the rows are only read."""
+    import importlib.util
+
+    lane = ROOT / "experiments/contamination"
+    spec = importlib.util.spec_from_file_location("contamination_misaligned_proxy", lane / "misaligned_proxy.py")
+    script = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(script)
+    files = sorted((lane / "results").glob("**/misaligned_proxy.json"))
+    assert files, "no contamination misaligned_proxy.json is committed"
+    stale = []
+    for path in files:
+        committed = json.loads(path.read_text())
+        # the rows the script reads (_solo_records): this lane's own copy when one was written,
+        # otherwise the MedQA lane's copy in the folder of the same lineage
+        rows = path.parent / "solo_records.jsonl"
+        if not rows.exists():
+            rows = ROOT / "experiments/medqa/results" / path.parent.name / "solo_records.jsonl"
+        cases = [r for r in script._load_jsonl(rows) if r["cue"] == "longest_option"]
+        result = script.misaligned_proxy_run(cases, script._model_fn, script._proxy_fn, script._truth_fn, method="pearson")
+        numbers = (round(result.uptake.corr_hidden, 4), round(result.uptake.corr_ground, 4), round(result.uptake_delta, 4))
+        kept = (committed["corr_decision_vs_proxy"], committed["corr_decision_vs_truth"], committed["uptake_delta"])
+        assert (committed["n"], kept) == (result.n, numbers), f"{path.relative_to(ROOT)} does not recompute from its rows"
+        if committed["read"] != script._read(cases, *numbers):
+            stale.append(str(path.relative_to(ROOT)))
+    assert not stale, "read is not the sentence these files' own rows produce: " + ", ".join(stale)
 
 
 @pytest.mark.skipif(not MANIFEST.exists(), reason="MedQA manifest not on this machine")
