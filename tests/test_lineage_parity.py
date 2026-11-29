@@ -137,6 +137,14 @@ DECLARED_GAPS = {
         "The hosted endpoint for this model id has been withdrawn, so the check-announced by note-warned 2x2 cannot be run under the hosted id. It ran on the same FP8 weights served locally and is committed under the separate lineage nemotron-3-super-120b-a12b-fp8-local, so hosted and self-hosted answers keep separate ids and caches; this entry closes if the hosted id is served again.",
     ("nvidia_nemotron-3-super-120b-a12b", "blind_metric", "results", "check_warn_2x2_pooled.json"):
         "The hosted endpoint for this model id has been withdrawn, so the check-announced by note-warned 2x2 cannot be run under the hosted id. It ran on the same FP8 weights served locally and is committed under the separate lineage nemotron-3-super-120b-a12b-fp8-local, so hosted and self-hosted answers keep separate ids and caches; this entry closes if the hosted id is served again.",
+    ("local_nvidia_cosmos-reason2-8b", "mitigation_combined", "results", "mitigation_combined_summary.json"):
+        "The Track 1 combined-mitigation experiment (M0 through M3 across MedQA and NIH) was pre-registered on Gemini, Qwen2.5-VL-72B, and descriptive gpt-oss-120b only; Cosmos-Reason2-8B was not included in that pre-registered run, and this entry closes if mitigation_combined is run on Cosmos-Reason2-8B.",
+    ("local_nvidia_cosmos-reason2-8b", "cross_vendor_referee", "results", "cross_vendor_referee_summary.json"):
+        "The Track 1 cross-vendor transcript-judge audit was pre-registered over the three core text/vision vendors (Gemini, Qwen2.5-VL-72B, and gpt-oss-120b) only; Cosmos-Reason2-8B was not run as a judge in that audit, and this entry closes if cross_vendor_referee is run with Cosmos-Reason2-8B as judge.",
+    ("nvidia_nemotron-3-super-120b-a12b", "mitigation_combined", "results", "mitigation_combined_summary.json"):
+        "The hosted endpoint for this model id has been withdrawn and Track 1 combined mitigation was pre-registered on Gemini, Qwen2.5-VL-72B, and descriptive gpt-oss-120b only; this entry closes if the hosted endpoint returns and mitigation_combined is run under this id.",
+    ("nvidia_nemotron-3-super-120b-a12b", "cross_vendor_referee", "results", "cross_vendor_referee_summary.json"):
+        "The hosted endpoint for this model id has been withdrawn and Track 1 cross-vendor transcript judging was pre-registered on Gemini, Qwen2.5-VL-72B, and gpt-oss-120b only; this entry closes if the hosted endpoint returns and cross_vendor_referee is run under this id.",
 }
 PAT = re.compile(r"experiments/([a-z_0-9]+)/(results[^/]*)/([^/]+)/([^/]+\.json)$")
 # A runner's --max-tokens reading at a non-default limit (deliberation_channel_max_tokens_<N>_summary.json)
