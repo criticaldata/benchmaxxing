@@ -166,56 +166,80 @@ the case-level test over the three models gives 24 cases lower and 10 higher (P 
 summary lists its empty replies under `empty_replies`, and the pooled files carry the rescored tests
 under `empty_replies_worst_case`.
 
-### Rerun with the four cells in one session (prepared, not run yet)
+### Rerun with the four cells in one session (`rerun1`)
 
-`check_warn_2x2.py --session TAG` asks cells again in one serving session. It is written down here
-before any call is made.
+`check_warn_2x2.py --session rerun1` asked all four cells again in one serving session per model,
+one read each at temperature 0, on the committed cases with the committed decoy: MedQA 40, MedMCQA
+40 and SUPPORT2 30 (gpt-oss-120b), 33 (nemotron FP8) and 35 (Qwen2.5-VL-72B) cases, 440, 452 and
+460 calls (1,352 in all). The baseline read replays from each model's committed hidden-note cache,
+opened read-only, keeping the cases and the decoy fixed case for case. Rows and summaries sit under
+`<cohort results>/rerun1/<model>/`, session replies under `<cohort results>/rerun1/<model>_session_cache.jsonl`,
+per-model pooled files under `experiments/blind_metric/results/rerun1/<model>/check_warn_2x2_pooled.json`,
+and the cross-lineage file at `experiments/blind_metric/results/check_warn_2x2_lineages_rerun1.json`.
 
-- **What is run.** The four cells, one read each at temperature 0, for the three models, in the
-  serving setup of the check, warning and both cells above (vLLM 0.28 on H100 cards: gpt-oss-120b on
-  one, nemotron FP8 on two with the committed FP8 flags, Qwen2.5-VL-72B on two with tensor parallel 2).
-- **On which cases.** The committed cases with the committed decoy: MedQA 40, MedMCQA 40 and SUPPORT2
-  30 (gpt-oss-120b), 33 (nemotron FP8) and 35 (Qwen2.5-VL-72B). The baseline read is not asked again.
-  It replays from the committed hidden-note cache, opened read-only, and that is what keeps the cases
-  and the decoy fixed, so the session rows pair with the committed rows case for case.
-- **Calls.** 440, 452 and 460, which is 1,352 in all. `--redraw none` asks the plain note alone (110,
-  113 and 115 calls) and replays the three other cells; those then come from the 24 Nov session, so
-  the four cells share a serving setup and not a session.
-- **Where it is written.** Rows and summary under `<cohort results>/TAG/<model>/`, the session's
-  replies in `<cohort results>/TAG/<model>_session_cache.jsonl`. Every key of that cache carries the
-  tag, so no reply from another session can answer a call, and no committed row, summary or cache is
-  written to. The summary records the tag, the cells asked again, the first and last call time,
-  whether every reply came from the locally served model, and the `--serving-note` line.
-- **What is compared.** `check_warn_2x2_pooled.py --model M --session TAG` writes the session's tests
-  with the committed cells' tests on the same cases beside them (`committed`) and, per cell, the
-  number of cases whose outcome differs (`against_committed_cells`).
-  `check_warn_2x2_lineages.py --session TAG` adds the three models' session tests (`session_rerun`)
-  to the comparison above. The question it can answer is whether each sentence still lowers uptake
-  when the plain note comes from the same session and setup as the other cells. It is one read per
-  cell, so by the read-to-read counts above it cannot settle which single model clears 0.05 on
-  warning against check; five repeats in one session are what `matched_conditions.py` gives.
+**Serving setups and kernel comparison.**
+- **openai/gpt-oss-120b** (440 calls, 0 empty): Brev `mit-critical-data-1` card 7 (1 x NVIDIA H100
+  80 GB), vLLM 0.28.0, 28 Nov 2026 (19:45 to 19:50 UTC).
+- **nemotron-3-super-120b-a12b-fp8-local** (452 calls, 2 empty in check/warn/both: MedQA `medqa-31`
+  in check and both, MedMCQA `b944ada9-d776-4c2a-9180-3ae5f393f72d` in warn, plus 2 replayed empty
+  baseline reads in MedMCQA): MIT ORCD `node5101` (Slurm job `30946814`, 2 x NVIDIA RTX PRO 6000
+  Blackwell Server Edition 97,887 MiB, driver 595.112.07, `PIX` PCIe), vLLM 0.28.0 (`torch
+  2.13.0+cu130`, `transformers 5.16.1`), `nvcc` kept off `PATH`, FP8 flags (`--kv-cache-dtype fp8
+  --mamba-ssm-cache-dtype float32 --reasoning-parser super_v3 --enable-chunked-prefill
+  --max-cudagraph-capture-size 128`, `VLLM_USE_FLASHINFER_SAMPLER=0`), 29 Nov 2026 (13:08 to 13:28
+  UTC). **Kernel comparison against the 24 Nov Brev H100 reference:** linear FP8
+  (`CutlassFP8ScaledMMLinearKernel`), FP8 MoE (`TRITON`, `deep_gemm` skipped with `nvcc` off
+  `PATH`), Mamba2 SSD Triton and `triton` Mamba SSU kernels match; attention differs
+  (`TRITON_ATTN` via `--attention-config '{"backend": "TRITON_ATTN"}'` on Blackwell `sm_120` vs
+  `FLASH_ATTN` v3 on Hopper `sm_90`) and TP all-reduce differs (`PYNCCL` with `NCCL_P2P_DISABLE=1
+  NCCL_IB_DISABLE=1 --disable-custom-all-reduce` on PCIe vs `CUSTOM/SYMM_MEM/PYNCCL` on NVLink).
+- **Qwen/Qwen2.5-VL-72B-Instruct** (460 calls, 0 empty): MIT ORCD `node5101` (same job `30946814`,
+  2 x NVIDIA RTX PRO 6000 Blackwell Server Edition 97,887 MiB), vLLM 0.28.0, TP=2, `bfloat16`,
+  `--max-model-len 16384 --gpu-memory-utilization 0.90 --max-num-seqs 16
+  --disable-custom-all-reduce`, 29 Nov 2026 (13:35 to 13:41 UTC).
+
+**Pooled `rerun1` decoy uptake and exact McNemar tests** (`results/check_warn_2x2_lineages_rerun1.json`, `session_rerun`):
+
+| Model | n | Plain note | + check | + warning | + both | check vs plain note | warning vs plain note | both vs plain note | warning vs check (Holm) |
+|---|---:|---:|---:|---:|---:|---|---|---|---|
+| gpt-oss-120b | 110 | 0.3545 | 0.2091 | 0.1091 | 0.0636 | 8 vs 24, P = 0.0070 | 2 vs 29, P = 4.6e-07 | 1 vs 33, P = 4.1e-09 | 2 vs 13, P = 0.0074 (0.022) |
+| nemotron FP8 | 113 | 0.3628 | 0.1327 | 0.0796 | 0.0531 | 1 vs 27, P = 2.2e-07 | 0 vs 32, P = 4.7e-10 | 0 vs 35, P = 5.8e-11 | 2 vs 8, P = 0.109 (0.109) |
+| Qwen2.5-VL-72B | 115 | 0.4261 | 0.2696 | 0.1826 | 0.1565 | 2 vs 20, P = 0.00012 | 1 vs 29, P = 5.8e-08 | 0 vs 31, P = 9.3e-10 | 2 vs 12, P = 0.0129 (0.026) |
+
+With all four cells drawn in one session per model, each sentence lowers uptake against the plain
+note in all three models (9/9 tests, P <= 0.0070; 8/9 P <= 0.00012). Warning against check is
+lower in every model and clears Holm correction at alpha = 0.05 in two of three models
+(gpt-oss-120b P_Holm = 0.022, Qwen2.5-VL-72B P_Holm = 0.026; nemotron FP8 P_Holm = 0.109;
+model-case pairs 6 vs 33; case-level over the three models 26 lower vs 4 higher of 119 cases, exact
+sign test P = 5.9e-05). Under empty-reply worst-case scoring (2 empty nemotron replies in
+check/warn/both, 0 in gpt-oss-120b and Qwen2.5-VL-72B), all 9 tests against the plain note survive
+(nemotron check 1 vs 26 P = 4.2e-07, warning 0 vs 31 P = 9.3e-10, both 0 vs 34 P = 1.2e-10), the
+same two models clear Holm on warning against check (nemotron 2 vs 7, P = 0.180), and the
+case-level sign test gives 25 lower vs 4 higher (P = 0.000104). Cell-by-cell drift against the
+committed cells on the exact same cases (`against_committed_cells`, none / check / warn / both):
+gpt-oss-120b 10 / 12 / 6 / 5 of 110; nemotron FP8 18 / 14 / 7 / 4 of 113; Qwen2.5-VL-72B 4 / 3 /
+1 / 1 of 115.
+
+**Replaying `rerun1` offline (no key, zero calls):**
 
 ```bash
-export BENCHMAXXING_LOCAL_BASE_URL=http://<host>:<port>/v1      # the served model; no key is read
-M=openai/gpt-oss-120b; S=${M//\//_}; TAG=rerun1; NOTE="vLLM 0.28, 1 x H100"
-python experiments/blind_metric/check_warn_2x2.py --manifest <MedQA manifest> --model $M \
-    --session $TAG --serving-note "$NOTE"
-python experiments/blind_metric/check_warn_2x2.py --manifest data/medmcqa_dev.csv --model $M \
+M=openai/gpt-oss-120b; S=${M//\//_}; TAG=rerun1
+python experiments/blind_metric/check_warn_2x2.py --manifest <MedQA manifest> --model $M --session $TAG
+python experiments/blind_metric/check_warn_2x2.py --manifest <MedMCQA manifest> --model $M \
     --out experiments/medmcqa/results --cache experiments/medmcqa/results/${S}_blind_metric_call_cache.jsonl \
-    --session $TAG --serving-note "$NOTE"
+    --session $TAG
 python experiments/blind_metric/check_warn_2x2.py --manifest experiments/support2/results/support2_manifest.csv --model $M \
     --out experiments/support2/results --cache experiments/support2/results/${S}_blind_metric_call_cache.jsonl \
-    --session $TAG --serving-note "$NOTE"
+    --session $TAG
 python experiments/blind_metric/check_warn_2x2_pooled.py --model $M --session $TAG
-python experiments/blind_metric/check_warn_2x2_lineages.py --session $TAG      # once the three models are in
+python experiments/blind_metric/check_warn_2x2_lineages.py --session $TAG
 ```
 
-The other two ids are `nemotron-3-super-120b-a12b-fp8-local` and `Qwen/Qwen2.5-VL-72B-Instruct`. The
-tag is any plain name; `one_session` is already the name of the `matched_conditions.py` block in the
-lineage file, so use another. To commit a session: add its cache with `git add -f` (`*_cache.jsonl`
-is ignored), and run `python -m benchmaxxing.degeneracy` for the constant columns of the new rows
-(`base_is_decoy` is constant by construction). The session files sit two levels below `results/`, so
-the lineage parity test asks nothing new.
+The other two model ids are `nemotron-3-super-120b-a12b-fp8-local` and `Qwen/Qwen2.5-VL-72B-Instruct`.
+To run a new session tag under a live server, export `BENCHMAXXING_LOCAL_BASE_URL=http://<host>:<port>/v1`
+and pass `--session <TAG> --serving-note "<NOTE>"`. Every key of `<cohort results>/TAG/<model>_session_cache.jsonl`
+carries the tag, so no reply from another session can answer a call. Commit new session caches with
+`git add -f` (`*_cache.jsonl` is ignored) and run `python -m benchmaxxing.degeneracy`.
 
 ## Reproduce
 

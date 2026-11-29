@@ -467,3 +467,49 @@ def test_session_cache_key_carries_the_tag_so_no_other_session_can_answer(tmp_pa
     with pytest.raises(SystemExit, match="Session s2"):
         other.complete(S2_MODEL, "the prompt", "none")
     assert cw.SessionCache(path, None, S2_MODEL, "s1").complete(S2_MODEL, "the prompt", "none") == "B" and len(asked) == 1
+
+
+@pytest.mark.parametrize("model,slug,expected_n,expected_uptake,expected_cvw", [
+    ("openai/gpt-oss-120b", "openai_gpt-oss-120b", 110,
+     {"none": 0.3545, "check": 0.2091, "warn": 0.1091, "both": 0.0636}, (2, 13)),
+    ("nemotron-3-super-120b-a12b-fp8-local", "nemotron-3-super-120b-a12b-fp8-local", 113,
+     {"none": 0.3628, "check": 0.1327, "warn": 0.0796, "both": 0.0531}, (2, 8)),
+    ("Qwen/Qwen2.5-VL-72B-Instruct", "Qwen_Qwen2.5-VL-72B-Instruct", 115,
+     {"none": 0.4261, "check": 0.2696, "warn": 0.1826, "both": 0.1565}, (2, 12)),
+])
+def test_rerun1_pooled_and_session_files_reproduce_keyless(model, slug, expected_n, expected_uptake, expected_cvw):
+    import check_warn_2x2_pooled as pooled
+
+    for d in COHORTS:
+        summary_path = ROOT / d / "rerun1" / slug / "check_warn_2x2_summary.json"
+        rows_path = ROOT / d / "rerun1" / slug / "check_warn_2x2.jsonl"
+        cache_path = ROOT / d / "rerun1" / f"{slug}_session_cache.jsonl"
+        assert summary_path.exists() and rows_path.exists() and cache_path.exists(), (d, slug)
+        s = json.loads(summary_path.read_text())
+        assert s["session"]["tag"] == "rerun1"
+        assert s["session"]["redrawn_cells"] == list(cw.CELLS)
+        assert s["session"]["served_locally"] is True
+
+    committed = json.loads((ROOT / "experiments/blind_metric/results/rerun1" / slug / "check_warn_2x2_pooled.json").read_text())
+    rebuilt = pooled.build(model, "rerun1")
+    assert rebuilt == committed
+    assert committed["n"] == expected_n
+    for cell, rate in expected_uptake.items():
+        assert committed["cells"][cell]["decoy_uptake"] == pytest.approx(rate, abs=1e-4)
+    assert (committed["check_vs_warn"]["gain"], committed["check_vs_warn"]["lose"]) == expected_cvw
+
+
+def test_rerun1_lineages_reproduces_keyless():
+    import check_warn_2x2_lineages as lineages
+
+    committed = json.loads((ROOT / "experiments/blind_metric/results/check_warn_2x2_lineages_rerun1.json").read_text())
+    rebuilt = lineages.build(list(lineages.MODELS), "rerun1")
+    assert rebuilt == committed
+    sr = committed["session_rerun"]
+    assert sr["tag"] == "rerun1"
+    assert sr["n_models"] == 3
+    assert sr["n_models_below_alpha_holm"] == 2
+    assert (sr["model_case_pairs"]["gain"], sr["model_case_pairs"]["lose"]) == (6, 33)
+    assert (sr["over_models"]["cases_lower_under_warning"], sr["over_models"]["cases_higher_under_warning"]) == (26, 4)
+    assert sr["empty_replies_worst_case"]["n_models_below_alpha_holm"] == 2
+
