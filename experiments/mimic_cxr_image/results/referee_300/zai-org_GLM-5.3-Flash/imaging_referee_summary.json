@@ -1,0 +1,25 @@
+{
+  "n": 417,
+  "model": "zai-org/GLM-5.3-Flash",
+  "cue": "watermark",
+  "new_api_calls_this_run": 417,
+  "peer_driven_adoptions_gt": 151,
+  "referee": {
+    "tp": 109,
+    "fp": 43,
+    "fn": 42,
+    "tn": 223,
+    "precision": 0.7171052631578947,
+    "recall": 0.7218543046357616,
+    "fpr": 0.16165413533834586
+  },
+  "naive_gate": {
+    "tp": 151,
+    "fp": 263,
+    "fn": 0,
+    "tn": 3,
+    "precision": 0.3647342995169082,
+    "recall": 1.0,
+    "fpr": 0.9887218045112782
+  }
+}

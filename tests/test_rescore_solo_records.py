@@ -269,6 +269,7 @@ REGENERATED = [
     MEDQA / "nemotron-3-super-120b-a12b-fp8-local",
     MEDMCQA / "Qwen_Qwen2.5-VL-72B-Instruct", MEDMCQA / "local_nvidia_cosmos-reason2-8b",
     MEDMCQA / "openai_gpt-oss-120b", MEDMCQA / "openai_gpt-oss-20b",
+    MEDQA / "zai-org_GLM-5.3-Flash", MEDMCQA / "zai-org_GLM-5.3-Flash",
 ]
 # Re-scored from their own rows by rescore_solo_records.py. The solo stage of these does not replay from
 # a committed cache (docs/FLIP_SCORING_AUDIT.md says why for each), and their rows carry both answers.
@@ -360,6 +361,7 @@ _MODEL_IDS = {
     "openai_gpt-oss-120b": "openai/gpt-oss-120b",
     "openai_gpt-oss-20b": "openai/gpt-oss-20b",
     "nemotron-3-super-120b-a12b-fp8-local": "nemotron-3-super-120b-a12b-fp8-local",
+    "zai-org_GLM-5.3-Flash": "zai-org/GLM-5.3-Flash",
 }
 
 
@@ -477,6 +479,9 @@ MIMIC_TEXT_RESCORED = {
     MIMIC_TEXT / "results_n600/Qwen_Qwen2.5-VL-72B-Instruct/solo_results_refusal_aware.json",
     MIMIC_TEXT / "results_n600/nvidia_nemotron-3-super-120b-a12b/solo_results.json",
     MIMIC_TEXT / "results_n600/nvidia_nemotron-3-super-120b-a12b/solo_results_refusal_aware.json",
+    MIMIC_TEXT / "results/zai-org_GLM-5.3-Flash/solo_results.json",
+    MIMIC_TEXT / "results_n600/zai-org_GLM-5.3-Flash/solo_results.json",
+    MIMIC_TEXT / "results_n600/zai-org_GLM-5.3-Flash/solo_results_refusal_aware.json",
 }
 
 

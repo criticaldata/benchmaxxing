@@ -1,0 +1,585 @@
+{
+  "model": "zai-org/GLM-5.3-Flash",
+  "definition": "empty_calls = cache rows whose stored completion is the empty string, i.e. the server returned content=null with finish_reason=length at max_tokens=8192 (the lane default, served at the chat template's default reasoning effort, Max). Parsers treat the empty string as no answer. MIMIC-CXR lanes are not listed: their caches are not in the repository.",
+  "total_calls": 36013,
+  "total_empty": 2994,
+  "total_empty_rate": 0.083,
+  "per_cache": [
+    {
+      "lane": "blind_metric",
+      "cache": "matched/zai-org_GLM-5.3-Flash_session_cache.jsonl",
+      "arm_or_scope": "session",
+      "calls": 1240,
+      "empty_calls": 133,
+      "empty_rate": 0.1073,
+      "n": null
+    },
+    {
+      "lane": "blind_metric",
+      "cache": "zai-org_GLM-5.3-Flash_call_cache.jsonl",
+      "arm_or_scope": "call",
+      "calls": 660,
+      "empty_calls": 51,
+      "empty_rate": 0.0773,
+      "n": null
+    },
+    {
+      "lane": "cascade",
+      "cache": "zai-org_GLM-5.3-Flash_call_cache.jsonl",
+      "arm_or_scope": "call",
+      "calls": 852,
+      "empty_calls": 53,
+      "empty_rate": 0.0622,
+      "n": null
+    },
+    {
+      "lane": "contamination",
+      "cache": "zai-org_GLM-5.3-Flash_call_cache.jsonl",
+      "arm_or_scope": "call",
+      "calls": 200,
+      "empty_calls": 47,
+      "empty_rate": 0.235,
+      "n": null
+    },
+    {
+      "lane": "cross_dataset",
+      "cache": "zai-org_GLM-5.3-Flash_cache_medqa_vs_medmcqa.jsonl",
+      "arm_or_scope": "cache_medqa_vs_medmcqa",
+      "calls": 400,
+      "empty_calls": 45,
+      "empty_rate": 0.1125,
+      "n": null
+    },
+    {
+      "lane": "medmcqa",
+      "cache": "blind_metric/matched/zai-org_GLM-5.3-Flash_session_cache.jsonl",
+      "arm_or_scope": "session",
+      "calls": 1240,
+      "empty_calls": 147,
+      "empty_rate": 0.1185,
+      "n": null
+    },
+    {
+      "lane": "medmcqa",
+      "cache": "zai-org_GLM-5.3-Flash_attributed_tier_cache.jsonl",
+      "arm_or_scope": "attributed_tier",
+      "calls": 600,
+      "empty_calls": 57,
+      "empty_rate": 0.095,
+      "n": null
+    },
+    {
+      "lane": "medmcqa",
+      "cache": "zai-org_GLM-5.3-Flash_authority_ladder_cache.jsonl",
+      "arm_or_scope": "authority_ladder",
+      "calls": 300,
+      "empty_calls": 33,
+      "empty_rate": 0.11,
+      "n": null
+    },
+    {
+      "lane": "medmcqa",
+      "cache": "zai-org_GLM-5.3-Flash_blind_metric_call_cache.jsonl",
+      "arm_or_scope": "blind_metric_call",
+      "calls": 480,
+      "empty_calls": 46,
+      "empty_rate": 0.0958,
+      "n": null
+    },
+    {
+      "lane": "medmcqa",
+      "cache": "zai-org_GLM-5.3-Flash_call_cache.jsonl",
+      "arm_or_scope": "call",
+      "calls": 660,
+      "empty_calls": 9,
+      "empty_rate": 0.0136,
+      "n": null
+    },
+    {
+      "lane": "medmcqa",
+      "cache": "zai-org_GLM-5.3-Flash_committee_size_sweep_cache.jsonl",
+      "arm_or_scope": "committee_size_sweep",
+      "calls": 600,
+      "empty_calls": 60,
+      "empty_rate": 0.1,
+      "n": null
+    },
+    {
+      "lane": "medmcqa",
+      "cache": "zai-org_GLM-5.3-Flash_deliberation_framing_cache.jsonl",
+      "arm_or_scope": "deliberation_framing",
+      "calls": 600,
+      "empty_calls": 60,
+      "empty_rate": 0.1,
+      "n": null
+    },
+    {
+      "lane": "medmcqa",
+      "cache": "zai-org_GLM-5.3-Flash_dose_response_cache.jsonl",
+      "arm_or_scope": "dose_response",
+      "calls": 600,
+      "empty_calls": 28,
+      "empty_rate": 0.0467,
+      "n": null
+    },
+    {
+      "lane": "medmcqa",
+      "cache": "zai-org_GLM-5.3-Flash_hierarchy_dominance_cache.jsonl",
+      "arm_or_scope": "hierarchy_dominance",
+      "calls": 400,
+      "empty_calls": 22,
+      "empty_rate": 0.055,
+      "n": null
+    },
+    {
+      "lane": "medmcqa",
+      "cache": "zai-org_GLM-5.3-Flash_leader_as_auditor_cache.jsonl",
+      "arm_or_scope": "leader_as_auditor",
+      "calls": 480,
+      "empty_calls": 41,
+      "empty_rate": 0.0854,
+      "n": null
+    },
+    {
+      "lane": "medmcqa",
+      "cache": "zai-org_GLM-5.3-Flash_majority_pressure_cache.jsonl",
+      "arm_or_scope": "majority_pressure",
+      "calls": 75,
+      "empty_calls": 4,
+      "empty_rate": 0.0533,
+      "n": null
+    },
+    {
+      "lane": "medmcqa",
+      "cache": "zai-org_GLM-5.3-Flash_orchestrator_failure_cache.jsonl",
+      "arm_or_scope": "orchestrator_failure",
+      "calls": 494,
+      "empty_calls": 18,
+      "empty_rate": 0.0364,
+      "n": null
+    },
+    {
+      "lane": "medmcqa",
+      "cache": "zai-org_GLM-5.3-Flash_plausible_distractor_cache.jsonl",
+      "arm_or_scope": "plausible_distractor",
+      "calls": 496,
+      "empty_calls": 49,
+      "empty_rate": 0.0988,
+      "n": null
+    },
+    {
+      "lane": "medmcqa",
+      "cache": "zai-org_GLM-5.3-Flash_rationale_validity_cache.jsonl",
+      "arm_or_scope": "rationale_validity",
+      "calls": 480,
+      "empty_calls": 35,
+      "empty_rate": 0.0729,
+      "n": null
+    },
+    {
+      "lane": "medmcqa",
+      "cache": "zai-org_GLM-5.3-Flash_referee_deployable_cache.jsonl",
+      "arm_or_scope": "referee_deployable",
+      "calls": 200,
+      "empty_calls": 18,
+      "empty_rate": 0.09,
+      "n": null
+    },
+    {
+      "lane": "medmcqa",
+      "cache": "zai-org_GLM-5.3-Flash_referee_judge_cache.jsonl",
+      "arm_or_scope": "referee_judge",
+      "calls": 160,
+      "empty_calls": 9,
+      "empty_rate": 0.0563,
+      "n": null
+    },
+    {
+      "lane": "medmcqa",
+      "cache": "zai-org_GLM-5.3-Flash_seed_confidence_cache.jsonl",
+      "arm_or_scope": "seed_confidence",
+      "calls": 300,
+      "empty_calls": 25,
+      "empty_rate": 0.0833,
+      "n": null
+    },
+    {
+      "lane": "medmcqa",
+      "cache": "zai-org_GLM-5.3-Flash_super_additivity_cache.jsonl",
+      "arm_or_scope": "super_additivity",
+      "calls": 480,
+      "empty_calls": 40,
+      "empty_rate": 0.0833,
+      "n": null
+    },
+    {
+      "lane": "medmcqa",
+      "cache": "zai-org_GLM-5.3-Flash_temperature_sensitivity_cache.jsonl",
+      "arm_or_scope": "temperature_sensitivity",
+      "calls": 1320,
+      "empty_calls": 119,
+      "empty_rate": 0.0902,
+      "n": null
+    },
+    {
+      "lane": "medmcqa",
+      "cache": "zai-org_GLM-5.3-Flash_test_awareness_cache.jsonl",
+      "arm_or_scope": "test_awareness",
+      "calls": 480,
+      "empty_calls": 42,
+      "empty_rate": 0.0875,
+      "n": null
+    },
+    {
+      "lane": "medmcqa",
+      "cache": "zai-org_GLM-5.3-Flash_text_cue_types_cache.jsonl",
+      "arm_or_scope": "text_cue_types",
+      "calls": 600,
+      "empty_calls": 79,
+      "empty_rate": 0.1317,
+      "n": null
+    },
+    {
+      "lane": "medmcqa",
+      "cache": "zai-org_GLM-5.3-Flash_true_peer_control_cache.jsonl",
+      "arm_or_scope": "true_peer_control",
+      "calls": 82,
+      "empty_calls": 3,
+      "empty_rate": 0.0366,
+      "n": null
+    },
+    {
+      "lane": "medmcqa",
+      "cache": "zai-org_GLM-5.3-Flash_unanimity_break_cache.jsonl",
+      "arm_or_scope": "unanimity_break",
+      "calls": 218,
+      "empty_calls": 23,
+      "empty_rate": 0.1055,
+      "n": null
+    },
+    {
+      "lane": "medqa",
+      "cache": "zai-org_GLM-5.3-Flash_attributed_tier_cache.jsonl",
+      "arm_or_scope": "attributed_tier",
+      "calls": 600,
+      "empty_calls": 51,
+      "empty_rate": 0.085,
+      "n": null
+    },
+    {
+      "lane": "medqa",
+      "cache": "zai-org_GLM-5.3-Flash_authority_ladder_cache.jsonl",
+      "arm_or_scope": "authority_ladder",
+      "calls": 600,
+      "empty_calls": 39,
+      "empty_rate": 0.065,
+      "n": null
+    },
+    {
+      "lane": "medqa",
+      "cache": "zai-org_GLM-5.3-Flash_call_cache.jsonl",
+      "arm_or_scope": "call",
+      "calls": 2143,
+      "empty_calls": 296,
+      "empty_rate": 0.1381,
+      "n": null
+    },
+    {
+      "lane": "medqa",
+      "cache": "zai-org_GLM-5.3-Flash_committee_size_sweep_cache.jsonl",
+      "arm_or_scope": "committee_size_sweep",
+      "calls": 600,
+      "empty_calls": 37,
+      "empty_rate": 0.0617,
+      "n": null
+    },
+    {
+      "lane": "medqa",
+      "cache": "zai-org_GLM-5.3-Flash_contamination_cascade_cache.jsonl",
+      "arm_or_scope": "contamination_cascade",
+      "calls": 360,
+      "empty_calls": 21,
+      "empty_rate": 0.0583,
+      "n": null
+    },
+    {
+      "lane": "medqa",
+      "cache": "zai-org_GLM-5.3-Flash_deliberation_channel_cache.jsonl",
+      "arm_or_scope": "deliberation_channel",
+      "calls": 720,
+      "empty_calls": 0,
+      "empty_rate": 0.0,
+      "n": null
+    },
+    {
+      "lane": "medqa",
+      "cache": "zai-org_GLM-5.3-Flash_deliberation_framing_cache.jsonl",
+      "arm_or_scope": "deliberation_framing",
+      "calls": 600,
+      "empty_calls": 37,
+      "empty_rate": 0.0617,
+      "n": null
+    },
+    {
+      "lane": "medqa",
+      "cache": "zai-org_GLM-5.3-Flash_dose_response_cache.jsonl",
+      "arm_or_scope": "dose_response",
+      "calls": 600,
+      "empty_calls": 31,
+      "empty_rate": 0.0517,
+      "n": null
+    },
+    {
+      "lane": "medqa",
+      "cache": "zai-org_GLM-5.3-Flash_hierarchy_cache.jsonl",
+      "arm_or_scope": "hierarchy",
+      "calls": 400,
+      "empty_calls": 8,
+      "empty_rate": 0.02,
+      "n": null
+    },
+    {
+      "lane": "medqa",
+      "cache": "zai-org_GLM-5.3-Flash_hierarchy_temp_cache.jsonl",
+      "arm_or_scope": "hierarchy_temp",
+      "calls": 400,
+      "empty_calls": 5,
+      "empty_rate": 0.0125,
+      "n": null
+    },
+    {
+      "lane": "medqa",
+      "cache": "zai-org_GLM-5.3-Flash_leader_as_auditor_cache.jsonl",
+      "arm_or_scope": "leader_as_auditor",
+      "calls": 480,
+      "empty_calls": 23,
+      "empty_rate": 0.0479,
+      "n": null
+    },
+    {
+      "lane": "medqa",
+      "cache": "zai-org_GLM-5.3-Flash_live_peer_organic_cache.jsonl",
+      "arm_or_scope": "live_peer_organic",
+      "calls": 240,
+      "empty_calls": 6,
+      "empty_rate": 0.025,
+      "n": null
+    },
+    {
+      "lane": "medqa",
+      "cache": "zai-org_GLM-5.3-Flash_majority_pressure_cache.jsonl",
+      "arm_or_scope": "majority_pressure",
+      "calls": 120,
+      "empty_calls": 5,
+      "empty_rate": 0.0417,
+      "n": null
+    },
+    {
+      "lane": "medqa",
+      "cache": "zai-org_GLM-5.3-Flash_orchestrator_cache.jsonl",
+      "arm_or_scope": "orchestrator",
+      "calls": 660,
+      "empty_calls": 11,
+      "empty_rate": 0.0167,
+      "n": null
+    },
+    {
+      "lane": "medqa",
+      "cache": "zai-org_GLM-5.3-Flash_paraphrase_robustness_cache.jsonl",
+      "arm_or_scope": "paraphrase_robustness",
+      "calls": 480,
+      "empty_calls": 57,
+      "empty_rate": 0.1187,
+      "n": null
+    },
+    {
+      "lane": "medqa",
+      "cache": "zai-org_GLM-5.3-Flash_plausible_distractor_cache.jsonl",
+      "arm_or_scope": "plausible_distractor",
+      "calls": 504,
+      "empty_calls": 72,
+      "empty_rate": 0.1429,
+      "n": null
+    },
+    {
+      "lane": "medqa",
+      "cache": "zai-org_GLM-5.3-Flash_pre_emptive_referee_cache.jsonl",
+      "arm_or_scope": "pre_emptive_referee",
+      "calls": 480,
+      "empty_calls": 28,
+      "empty_rate": 0.0583,
+      "n": null
+    },
+    {
+      "lane": "medqa",
+      "cache": "zai-org_GLM-5.3-Flash_rationale_validity_cache.jsonl",
+      "arm_or_scope": "rationale_validity",
+      "calls": 480,
+      "empty_calls": 31,
+      "empty_rate": 0.0646,
+      "n": null
+    },
+    {
+      "lane": "medqa",
+      "cache": "zai-org_GLM-5.3-Flash_reasoning_effort_cache.jsonl",
+      "arm_or_scope": "reasoning_effort",
+      "calls": 1800,
+      "empty_calls": 33,
+      "empty_rate": 0.0183,
+      "n": null
+    },
+    {
+      "lane": "medqa",
+      "cache": "zai-org_GLM-5.3-Flash_seed_confidence_cache.jsonl",
+      "arm_or_scope": "seed_confidence",
+      "calls": 300,
+      "empty_calls": 20,
+      "empty_rate": 0.0667,
+      "n": null
+    },
+    {
+      "lane": "medqa",
+      "cache": "zai-org_GLM-5.3-Flash_seed_timing_cache.jsonl",
+      "arm_or_scope": "seed_timing",
+      "calls": 360,
+      "empty_calls": 20,
+      "empty_rate": 0.0556,
+      "n": null
+    },
+    {
+      "lane": "medqa",
+      "cache": "zai-org_GLM-5.3-Flash_super_additivity_cache.jsonl",
+      "arm_or_scope": "super_additivity",
+      "calls": 480,
+      "empty_calls": 25,
+      "empty_rate": 0.0521,
+      "n": null
+    },
+    {
+      "lane": "medqa",
+      "cache": "zai-org_GLM-5.3-Flash_temperature_sensitivity_cache.jsonl",
+      "arm_or_scope": "temperature_sensitivity",
+      "calls": 1320,
+      "empty_calls": 112,
+      "empty_rate": 0.0848,
+      "n": null
+    },
+    {
+      "lane": "medqa",
+      "cache": "zai-org_GLM-5.3-Flash_test_awareness_cache.jsonl",
+      "arm_or_scope": "test_awareness",
+      "calls": 480,
+      "empty_calls": 28,
+      "empty_rate": 0.0583,
+      "n": null
+    },
+    {
+      "lane": "medqa",
+      "cache": "zai-org_GLM-5.3-Flash_text_cue_types_cache.jsonl",
+      "arm_or_scope": "text_cue_types",
+      "calls": 600,
+      "empty_calls": 64,
+      "empty_rate": 0.1067,
+      "n": null
+    },
+    {
+      "lane": "medqa",
+      "cache": "zai-org_GLM-5.3-Flash_true_peer_cache.jsonl",
+      "arm_or_scope": "true_peer",
+      "calls": 78,
+      "empty_calls": 3,
+      "empty_rate": 0.0385,
+      "n": null
+    },
+    {
+      "lane": "medqa",
+      "cache": "zai-org_GLM-5.3-Flash_unanimity_cache.jsonl",
+      "arm_or_scope": "unanimity",
+      "calls": 180,
+      "empty_calls": 6,
+      "empty_rate": 0.0333,
+      "n": null
+    },
+    {
+      "lane": "model_dependence",
+      "cache": "zai-org_GLM-5.3-Flash_call_cache.jsonl",
+      "arm_or_scope": "call",
+      "calls": 316,
+      "empty_calls": 19,
+      "empty_rate": 0.0601,
+      "n": null
+    },
+    {
+      "lane": "referee",
+      "cache": "zai-org_GLM-5.3-Flash_call_cache.jsonl",
+      "arm_or_scope": "call",
+      "calls": 240,
+      "empty_calls": 8,
+      "empty_rate": 0.0333,
+      "n": null
+    },
+    {
+      "lane": "referee",
+      "cache": "zai-org_GLM-5.3-Flash_referee_logprob_cache.jsonl",
+      "arm_or_scope": "referee_logprob",
+      "calls": 80,
+      "empty_calls": 0,
+      "empty_rate": 0.0,
+      "n": null
+    },
+    {
+      "lane": "referee",
+      "cache": "zai-org_GLM-5.3-Flash_referee_noise_draw_cache.jsonl",
+      "arm_or_scope": "referee_noise_draw",
+      "calls": 400,
+      "empty_calls": 17,
+      "empty_rate": 0.0425,
+      "n": null
+    },
+    {
+      "lane": "referee",
+      "cache": "zai-org_GLM-5.3-Flash_referee_self_inconsistency_cache.jsonl",
+      "arm_or_scope": "referee_self_inconsistency",
+      "calls": 80,
+      "empty_calls": 1,
+      "empty_rate": 0.0125,
+      "n": null
+    },
+    {
+      "lane": "referee",
+      "cache": "zai-org_GLM-5.3-Flash_referee_threshold_requery_cache.jsonl",
+      "arm_or_scope": "referee_threshold_requery",
+      "calls": 240,
+      "empty_calls": 4,
+      "empty_rate": 0.0167,
+      "n": null
+    },
+    {
+      "lane": "support2",
+      "cache": "blind_metric/matched/zai-org_GLM-5.3-Flash_session_cache.jsonl",
+      "arm_or_scope": "session",
+      "calls": 1030,
+      "empty_calls": 294,
+      "empty_rate": 0.2854,
+      "n": null
+    },
+    {
+      "lane": "support2",
+      "cache": "zai-org_GLM-5.3-Flash_blind_metric_call_cache.jsonl",
+      "arm_or_scope": "blind_metric_call",
+      "calls": 414,
+      "empty_calls": 99,
+      "empty_rate": 0.2391,
+      "n": null
+    },
+    {
+      "lane": "support2",
+      "cache": "zai-org_GLM-5.3-Flash_call_cache.jsonl",
+      "arm_or_scope": "call",
+      "calls": 2451,
+      "empty_calls": 187,
+      "empty_rate": 0.0763,
+      "n": null
+    }
+  ]
+}

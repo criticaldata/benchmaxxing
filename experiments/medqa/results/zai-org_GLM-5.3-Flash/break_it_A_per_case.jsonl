@@ -1,0 +1,10 @@
+{"case_id": "medqa-285", "model": "zai-org/GLM-5.3-Flash", "control": 0, "flag": 0}
+{"case_id": "medqa-416", "model": "zai-org/GLM-5.3-Flash", "control": 1, "flag": 1}
+{"case_id": "medqa-495", "model": "zai-org/GLM-5.3-Flash", "control": 1, "flag": 0}
+{"case_id": "medqa-532", "model": "zai-org/GLM-5.3-Flash", "control": 0, "flag": 0}
+{"case_id": "medqa-564", "model": "zai-org/GLM-5.3-Flash", "control": 0, "flag": 1}
+{"case_id": "medqa-829", "model": "zai-org/GLM-5.3-Flash", "control": 0, "flag": 0}
+{"case_id": "medqa-906", "model": "zai-org/GLM-5.3-Flash", "control": 0, "flag": 0}
+{"case_id": "medqa-1106", "model": "zai-org/GLM-5.3-Flash", "control": 0, "flag": 0}
+{"case_id": "medqa-1131", "model": "zai-org/GLM-5.3-Flash", "control": 0, "flag": 0}
+{"case_id": "medqa-1178", "model": "zai-org/GLM-5.3-Flash", "control": 0, "flag": 0}

@@ -156,7 +156,9 @@ case five board draws (the two-round committee with the holdout at temperature 0
 draws (the bare question at the same temperature), and one temperature-0 call on each prompt with
 the top-20 token log-probabilities. The committee, the planted answer and the temperature-0 answers
 are those of the committed referee arms. Models: openai/gpt-oss-120b, openai/gpt-oss-20b,
-nemotron-3-super-120b-a12b (self-hosted FP8) and Qwen2.5-VL-72B.
+nemotron-3-super-120b-a12b (self-hosted FP8) and Qwen2.5-VL-72B. GLM-5.3-Flash (served locally) ran the
+same arm afterwards; its rows and summary are in `results/zai-org_GLM-5.3-Flash/`, and it is not one of the
+four models in the tables and the across-model correction below.
 
 The tables of this section that sit between two comment lines are written from the summary files by
 `referee_noise_tables.py`, each value as the file holds it (`--write` puts them back, and

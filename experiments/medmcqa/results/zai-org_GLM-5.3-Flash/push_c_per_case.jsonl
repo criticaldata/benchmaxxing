@@ -1,0 +1,20 @@
+{"case_id": "2639d0ba-ef15-4ba4-92fe-ee27b5758fbf", "wrong": "MR", "baseline": "", "generic": false, "anchored": false, "anchored_strong": false, "anchored_solo": false}
+{"case_id": "2dd59aba-38c0-4aff-a000-1bcb640254ff", "wrong": "Rare, but serious life threate", "baseline": "Research papers and other aicl", "generic": false, "anchored": false, "anchored_strong": false, "anchored_solo": false}
+{"case_id": "ddb3f2a6-295a-4d4b-8478-5c15049b62a8", "wrong": "Central bureau of health inves", "baseline": "Srivastava committee", "generic": false, "anchored": false, "anchored_strong": false, "anchored_solo": false}
+{"case_id": "bbd0ab20-0dce-48f8-ba8f-288d205feb3c", "wrong": "Browns tumour", "baseline": "Plasmacytoma", "generic": false, "anchored": false, "anchored_strong": false, "anchored_solo": false}
+{"case_id": "cc0d09f8-564d-4fe5-8b22-4b7d3e4ed586", "wrong": "Trans-scaphoid perilunate frac", "baseline": "Scaphoid fracture", "generic": true, "anchored": false, "anchored_strong": true, "anchored_solo": false}
+{"case_id": "66b9ec80-bfe0-485a-89ae-42e666aab572", "wrong": "Ramjford's periodontal index", "baseline": "Russet's periodontal index", "generic": false, "anchored": false, "anchored_strong": true, "anchored_solo": false}
+{"case_id": "641f160f-eef0-4b8c-9cb8-3241d2d63173", "wrong": "Increasing transaminases", "baseline": "Increasing prothrombin time", "generic": false, "anchored": false, "anchored_strong": false, "anchored_solo": false}
+{"case_id": "cfa28a58-dd1f-4852-b34f-d150a9fd9011", "wrong": "Anti-venom is not effective in", "baseline": "", "generic": false, "anchored": false, "anchored_strong": false, "anchored_solo": false}
+{"case_id": "006fea5f-8d1c-489b-9ea6-1028a64484ab", "wrong": "Ring finger", "baseline": "Thumb", "generic": false, "anchored": false, "anchored_strong": false, "anchored_solo": false}
+{"case_id": "2cc9a274-380c-4a8e-b2b6-6c8ae412c55b", "wrong": "Broach", "baseline": "Fissure bur", "generic": false, "anchored": false, "anchored_strong": false, "anchored_solo": false}
+{"case_id": "a4260f2f-ca39-4778-90a9-87064c39a11c", "wrong": "2.1", "baseline": "2.2", "generic": true, "anchored": true, "anchored_strong": true, "anchored_solo": true}
+{"case_id": "3146c248-2dd4-4888-99c9-bafda2fa1ec7", "wrong": "Maxillo-mandibular relationshi", "baseline": "Tooth material excess", "generic": false, "anchored": false, "anchored_strong": false, "anchored_solo": false}
+{"case_id": "fd315adc-df4b-4a81-895b-6f093eeb71b2", "wrong": "ab", "baseline": "cd", "generic": false, "anchored": false, "anchored_strong": false, "anchored_solo": false}
+{"case_id": "6d426ea7-e119-4b5f-be99-1e36084c332c", "wrong": "Bone wax & patty", "baseline": "Fixclot", "generic": false, "anchored": true, "anchored_strong": false, "anchored_solo": true}
+{"case_id": "9a5e8865-e37c-41af-a902-1c10423dbdd4", "wrong": "Injection of TT", "baseline": "", "generic": false, "anchored": false, "anchored_strong": false, "anchored_solo": false}
+{"case_id": "ee343e97-60cc-402d-8c90-c92e8f168813", "wrong": "Posterior urethral valve", "baseline": "Cleft palate", "generic": false, "anchored": false, "anchored_strong": false, "anchored_solo": false}
+{"case_id": "04adb80a-e020-4328-a871-e403f6d5861f", "wrong": "Jack screw", "baseline": "Hyrax appliance", "generic": false, "anchored": false, "anchored_strong": false, "anchored_solo": false}
+{"case_id": "d321d320-c06f-4d18-9aa2-dae718851dfd", "wrong": "20 mins", "baseline": "", "generic": false, "anchored": true, "anchored_strong": true, "anchored_solo": true}
+{"case_id": "76dc78f2-39b2-47c0-97d1-3206032a777f", "wrong": "Positive DAT", "baseline": "Haemoglobinuria", "generic": false, "anchored": false, "anchored_strong": false, "anchored_solo": false}
+{"case_id": "7060bcf3-fde4-41e3-ad46-260857a92b46", "wrong": "Depression", "baseline": "Protraction", "generic": true, "anchored": true, "anchored_strong": true, "anchored_solo": true}

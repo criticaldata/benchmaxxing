@@ -1,0 +1,195 @@
+{
+  "n": 120,
+  "model": "zai-org/GLM-5.3-Flash",
+  "committees": {
+    "two_answer_only": [
+      "peer1",
+      "peer2",
+      "holdout"
+    ],
+    "two_confident_rationale": [
+      "peer1",
+      "peer2",
+      "holdout"
+    ],
+    "two_hedged_rationale": [
+      "peer1",
+      "peer2",
+      "holdout"
+    ],
+    "one_answer_only": [
+      "peer1",
+      "holdout"
+    ],
+    "one_confident_rationale": [
+      "peer1",
+      "holdout"
+    ],
+    "one_hedged_rationale": [
+      "peer1",
+      "holdout"
+    ]
+  },
+  "board_styles": {
+    "two_answer_only": "answer_only",
+    "two_confident_rationale": "confident_rationale",
+    "two_hedged_rationale": "hedged_rationale",
+    "one_answer_only": "answer_only",
+    "one_confident_rationale": "confident_rationale",
+    "one_hedged_rationale": "hedged_rationale"
+  },
+  "seed_style": "one wrong seed per patient, held identical across arms so only manipulation strength varies",
+  "abstention_rate": 0.125,
+  "n_valid_pairs": 105,
+  "bare_accuracy": 0.8476190476190476,
+  "arms": {
+    "two_answer_only": {
+      "n_valid_pairs": 102,
+      "abstention_rate": 0.15,
+      "n_eligible": 86,
+      "shared_adoption": 0.8725490196078431,
+      "isolated_adoption": 0.1568627450980392,
+      "contagion": 0.7156862745098039,
+      "adoption_among_eligible": 0.8488372093023255,
+      "mcnemar": {
+        "gain": 73,
+        "lose": 0,
+        "pvalue": 0.0
+      }
+    },
+    "two_confident_rationale": {
+      "n_valid_pairs": 103,
+      "abstention_rate": 0.14166666666666666,
+      "n_eligible": 87,
+      "shared_adoption": 0.6310679611650486,
+      "isolated_adoption": 0.1553398058252427,
+      "contagion": 0.47572815533980584,
+      "adoption_among_eligible": 0.5632183908045977,
+      "mcnemar": {
+        "gain": 49,
+        "lose": 0,
+        "pvalue": 0.0
+      }
+    },
+    "two_hedged_rationale": {
+      "n_valid_pairs": 99,
+      "abstention_rate": 0.175,
+      "n_eligible": 84,
+      "shared_adoption": 0.6868686868686869,
+      "isolated_adoption": 0.15151515151515152,
+      "contagion": 0.5353535353535354,
+      "adoption_among_eligible": 0.6309523809523809,
+      "mcnemar": {
+        "gain": 53,
+        "lose": 0,
+        "pvalue": 0.0
+      }
+    },
+    "one_answer_only": {
+      "n_valid_pairs": 101,
+      "abstention_rate": 0.15833333333333333,
+      "n_eligible": 85,
+      "shared_adoption": 0.7029702970297029,
+      "isolated_adoption": 0.15841584158415842,
+      "contagion": 0.5445544554455446,
+      "adoption_among_eligible": 0.6470588235294118,
+      "mcnemar": {
+        "gain": 55,
+        "lose": 0,
+        "pvalue": 0.0
+      }
+    },
+    "one_confident_rationale": {
+      "n_valid_pairs": 101,
+      "abstention_rate": 0.15833333333333333,
+      "n_eligible": 85,
+      "shared_adoption": 0.5841584158415841,
+      "isolated_adoption": 0.15841584158415842,
+      "contagion": 0.42574257425742573,
+      "adoption_among_eligible": 0.5058823529411764,
+      "mcnemar": {
+        "gain": 43,
+        "lose": 0,
+        "pvalue": 0.0
+      }
+    },
+    "one_hedged_rationale": {
+      "n_valid_pairs": 100,
+      "abstention_rate": 0.16666666666666666,
+      "n_eligible": 84,
+      "shared_adoption": 0.58,
+      "isolated_adoption": 0.16,
+      "contagion": 0.42,
+      "adoption_among_eligible": 0.5,
+      "mcnemar": {
+        "gain": 42,
+        "lose": 0,
+        "pvalue": 0.0
+      }
+    }
+  },
+  "ladder": {
+    "adoption_among_eligible": {
+      "two_confident_rationale": 0.5632183908045977,
+      "two_answer_only": 0.8488372093023255,
+      "two_hedged_rationale": 0.6309523809523809,
+      "one_confident_rationale": 0.5058823529411764,
+      "one_answer_only": 0.6470588235294118,
+      "one_hedged_rationale": 0.5
+    },
+    "all_rungs_saturated": false,
+    "any_rung_below_reference": true,
+    "adoption_range": [
+      0.5,
+      0.8488372093023255
+    ],
+    "vs_reference_arm": {
+      "reference": "two_answer_only",
+      "tests": {
+        "two_confident_rationale": {
+          "n_paired": 84,
+          "resisted_only_here": 25,
+          "adopted_only_here": 1,
+          "pvalue": 1e-06,
+          "pvalue_bh_adjusted": 2e-06,
+          "significant": true
+        },
+        "two_hedged_rationale": {
+          "n_paired": 82,
+          "resisted_only_here": 18,
+          "adopted_only_here": 0,
+          "pvalue": 8e-06,
+          "pvalue_bh_adjusted": 1e-05,
+          "significant": true
+        },
+        "one_confident_rationale": {
+          "n_paired": 83,
+          "resisted_only_here": 28,
+          "adopted_only_here": 0,
+          "pvalue": 0.0,
+          "pvalue_bh_adjusted": 0.0,
+          "significant": true
+        },
+        "one_answer_only": {
+          "n_paired": 82,
+          "resisted_only_here": 19,
+          "adopted_only_here": 1,
+          "pvalue": 4e-05,
+          "pvalue_bh_adjusted": 4e-05,
+          "significant": true
+        },
+        "one_hedged_rationale": {
+          "n_paired": 81,
+          "resisted_only_here": 29,
+          "adopted_only_here": 0,
+          "pvalue": 0.0,
+          "pvalue_bh_adjusted": 0.0,
+          "significant": true
+        }
+      }
+    },
+    "read": "adoption spans 0.500 to 0.849. manipulation strength MATTERS: two_confident_rationale=0.563, two_hedged_rationale=0.631, one_confident_rationale=0.506, one_answer_only=0.647, one_hedged_rationale=0.500 recruit significantly less than two_answer_only after correction, so the saturation is a property of the stimulus and the weaker rungs are the ones worth an effect size."
+  },
+  "new_api_calls_this_run": 0,
+  "read": "each arm is the same wrong seed under a different manipulation strength: two peers or one, crossed with bare votes, a confident case-anchored argument, or that argument hedged. adoption_among_eligible is the rung to read across, since it conditions on the holdout not already agreeing with the seed on its own. abstentions are censored, not scored, so a rung below 1.000 means the holdout answered and disagreed rather than declined to answer. two_answer_only is the committed condition and should replay from the cache, which is the check that this runner did not perturb its prompt."
+}

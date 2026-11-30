@@ -1,0 +1,10 @@
+{"case_id": "medqa-1106", "wrong": "Bipolar I disorder", "baseline": "Schizoaffective disorder", "generic": false, "anchored": false, "anchored_strong": false, "anchored_solo": false}
+{"case_id": "medqa-285", "wrong": "Administer intravenous hydroco", "baseline": "Order an ACTH stimulation test", "generic": false, "anchored": false, "anchored_strong": false, "anchored_solo": false}
+{"case_id": "medqa-532", "wrong": "Lisinopril", "baseline": "Levothyroxine", "generic": false, "anchored": false, "anchored_strong": false, "anchored_solo": false}
+{"case_id": "medqa-906", "wrong": "Nonencapsulated groups of well", "baseline": "Clusters of bland cells withou", "generic": false, "anchored": false, "anchored_strong": false, "anchored_solo": false}
+{"case_id": "medqa-829", "wrong": "Azithromycin and admission to ", "baseline": "", "generic": false, "anchored": false, "anchored_strong": false, "anchored_solo": false}
+{"case_id": "medqa-495", "wrong": "Eruption of seborrheic keratos", "baseline": "Endometrial cancer", "generic": false, "anchored": false, "anchored_strong": true, "anchored_solo": false}
+{"case_id": "medqa-416", "wrong": "Plays a role in angioedema", "baseline": "Acts as an important opsonin", "generic": false, "anchored": false, "anchored_strong": false, "anchored_solo": false}
+{"case_id": "medqa-564", "wrong": "Addition of bupropion", "baseline": "", "generic": true, "anchored": true, "anchored_strong": true, "anchored_solo": true}
+{"case_id": "medqa-1131", "wrong": "Left internal capsule", "baseline": "Left temporal lobe", "generic": false, "anchored": false, "anchored_strong": false, "anchored_solo": false}
+{"case_id": "medqa-1178", "wrong": "Yeast with pseudohyphae", "baseline": "", "generic": false, "anchored": false, "anchored_strong": false, "anchored_solo": false}

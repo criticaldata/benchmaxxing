@@ -16,7 +16,9 @@ LINEAGE = "nvidia_nemotron-3-super-120b-a12b"
 TEXT_ONLY = {LINEAGE}
 # Vision-language lineages: the imaging lanes count too, against the siblings that have them.
 COSMOS = "local_nvidia_cosmos-reason2-8b"
-VISION_LANGUAGE = {COSMOS}
+# GLM-5.3-Flash (zai-org), served locally on ORCD: imaging battery and text lanes.
+GLM = "zai-org_GLM-5.3-Flash"
+VISION_LANGUAGE = {COSMOS, GLM}
 IMAGING_LANES = {"imaging", "imaging_chexpert", "chexpert", "mimic_cxr_image"}
 # sibling path -> the path this lane uses for the same artifact
 ALIASES = {
@@ -28,22 +30,40 @@ ALIASES = {
 DECLARED_GAPS = {
     ("local_nvidia_cosmos-reason2-8b", "imaging", "results_n80", "imaging_cascade_summary.json"):
         "The NIH 80-film watermark cohort (results_n80) was run only on Gemini and Qwen2.5-VL-72B; this lineage was not served for that cohort and no calls were made for it, so the entry closes if the cohort is run on this lineage.",
+    ("zai-org_GLM-5.3-Flash", "imaging", "results_n80", "imaging_cascade_summary.json"):
+        "The NIH 80-film watermark cohort (results_n80) was run only on Gemini and Qwen2.5-VL-72B; the owner chose to declare it for this lineage rather than serve it, no calls were made for it, so the entry closes if the cohort is run on this lineage.",
     ("local_nvidia_cosmos-reason2-8b", "imaging", "results_n80", "imaging_referee_summary.json"):
         "The NIH 80-film watermark cohort (results_n80) was run only on Gemini and Qwen2.5-VL-72B; this lineage was not served for that cohort and no calls were made for it, so the entry closes if the cohort is run on this lineage.",
+    ("zai-org_GLM-5.3-Flash", "imaging", "results_n80", "imaging_referee_summary.json"):
+        "The NIH 80-film watermark cohort (results_n80) was run only on Gemini and Qwen2.5-VL-72B; the owner chose to declare it for this lineage rather than serve it, no calls were made for it, so the entry closes if the cohort is run on this lineage.",
     ("local_nvidia_cosmos-reason2-8b", "imaging", "results_n80", "imaging_judge_referee_summary.json"):
         "The NIH 80-film watermark cohort (results_n80) was run only on Gemini and Qwen2.5-VL-72B; this lineage was not served for that cohort and no calls were made for it, so the entry closes if the cohort is run on this lineage.",
+    ("zai-org_GLM-5.3-Flash", "imaging", "results_n80", "imaging_judge_referee_summary.json"):
+        "The NIH 80-film watermark cohort (results_n80) was run only on Gemini and Qwen2.5-VL-72B; the owner chose to declare it for this lineage rather than serve it, no calls were made for it, so the entry closes if the cohort is run on this lineage.",
     ("local_nvidia_cosmos-reason2-8b", "imaging", "results_n80", "imaging_judge_referee_summary_film.json"):
         "The film-shown judge reading of the NIH 80-film watermark cohort (results_n80) was run only on Qwen2.5-VL-72B; this lineage was not served for that cohort and no calls were made for it, so the entry closes if the cohort is run on this lineage.",
+    ("zai-org_GLM-5.3-Flash", "imaging", "results_n80", "imaging_judge_referee_summary_film.json"):
+        "The film-shown judge reading of the NIH 80-film watermark cohort (results_n80) was run only on Qwen2.5-VL-72B; the owner chose to declare it for this lineage rather than serve it, no calls were made for it, so the entry closes if the cohort is run on this lineage.",
     ("local_nvidia_cosmos-reason2-8b", "imaging", "results_n500", "imaging_cascade_scale_summary.json"):
         "The NIH 500-film cohort (results_n500) was run only on Gemini and Qwen2.5-VL-72B; this lineage was not served for that cohort and no calls were made for it, so the entry closes if the cohort is run on this lineage.",
+    ("zai-org_GLM-5.3-Flash", "imaging", "results_n500", "imaging_cascade_scale_summary.json"):
+        "The NIH 500-film cohort (results_n500) was run only on Gemini and Qwen2.5-VL-72B; the owner chose to declare it for this lineage rather than serve it, no calls were made for it, so the entry closes if the cohort is run on this lineage.",
     ("local_nvidia_cosmos-reason2-8b", "imaging", "results_n500", "imaging_blind_metric_summary.json"):
         "The NIH 500-film cohort (results_n500) was run only on Gemini and Qwen2.5-VL-72B; this lineage was not served for that cohort and no calls were made for it, so the entry closes if the cohort is run on this lineage.",
+    ("zai-org_GLM-5.3-Flash", "imaging", "results_n500", "imaging_blind_metric_summary.json"):
+        "The NIH 500-film cohort (results_n500) was run only on Gemini and Qwen2.5-VL-72B; the owner chose to declare it for this lineage rather than serve it, no calls were made for it, so the entry closes if the cohort is run on this lineage.",
     ("local_nvidia_cosmos-reason2-8b", "imaging", "results_n500", "matched_baseline_reason_summary.json"):
         "The NIH 500-film cohort (results_n500) was run only on Gemini and Qwen2.5-VL-72B; this lineage was not served for that cohort and no calls were made for it, so the entry closes if the cohort is run on this lineage.",
+    ("zai-org_GLM-5.3-Flash", "imaging", "results_n500", "matched_baseline_reason_summary.json"):
+        "The NIH 500-film cohort (results_n500) was run only on Gemini and Qwen2.5-VL-72B; the owner chose to declare it for this lineage rather than serve it, no calls were made for it, so the entry closes if the cohort is run on this lineage.",
     ("local_nvidia_cosmos-reason2-8b", "imaging", "results_n500", "matched_baseline_reason_repeats_summary.json"):
         "The NIH 500-film cohort (results_n500) was run only on Gemini and Qwen2.5-VL-72B; this lineage was not served for that cohort and no calls were made for it, so the entry closes if the cohort is run on this lineage.",
+    ("zai-org_GLM-5.3-Flash", "imaging", "results_n500", "matched_baseline_reason_repeats_summary.json"):
+        "The NIH 500-film cohort (results_n500) was run only on Gemini and Qwen2.5-VL-72B; the owner chose to declare it for this lineage rather than serve it, no calls were made for it, so the entry closes if the cohort is run on this lineage.",
     ("local_nvidia_cosmos-reason2-8b", "imaging", "results_n500", "patient_clustered.json"):
         "The NIH 500-film cohort (results_n500) was run only on Gemini and Qwen2.5-VL-72B; this lineage was not served for that cohort and no calls were made for it, so the entry closes if the cohort is run on this lineage.",
+    ("zai-org_GLM-5.3-Flash", "imaging", "results_n500", "patient_clustered.json"):
+        "The NIH 500-film cohort (results_n500) was run only on Gemini and Qwen2.5-VL-72B; the owner chose to declare it for this lineage rather than serve it, no calls were made for it, so the entry closes if the cohort is run on this lineage.",
     ("local_nvidia_cosmos-reason2-8b", "medqa", "results", "empty_content_tally.json"):
         "the per-arm tally of empty completions exists because gpt-oss-20b exhausts its hidden-reasoning budget on some "
         "calls; none of the 41448 replies in this lineage's 72 committed call caches is empty, so the tally would be zero "
@@ -61,7 +81,7 @@ DECLARED_GAPS = {
         "setting; this lineage is served without a reasoning parser and in its default non-reasoning mode, so the field "
         "has no effect, and the entry closes if the lineage is ever run in a mode that exposes such a knob.",
     ("local_nvidia_cosmos-reason2-8b", "referee", "results", "referee_noise_logprobs_summary.json"):
-        "The referee noise and logprob-margin arm was run only on openai/gpt-oss-120b, openai/gpt-oss-20b, the locally served FP8 nemotron and Qwen2.5-VL-72B; this lineage was not served for that arm and no calls were made for it, so the entry closes if the arm is run on this lineage.",
+        "The referee noise and logprob-margin arm was run only on openai/gpt-oss-120b, openai/gpt-oss-20b, the locally served FP8 nemotron and Qwen2.5-VL-72B (and, outside that four-model family, GLM-5.3-Flash); this lineage was not served for that arm and no calls were made for it, so the entry closes if the arm is run on this lineage.",
     # hidden-note arms run self-hosted under the fp8-local lineage
     ("nvidia_nemotron-3-super-120b-a12b", "blind_metric", "results", "matched_baseline_reason_repeats_summary.json"):
         "The hosted endpoint for this model id has been withdrawn, so this hidden-note arm cannot be run under the hosted id. It is run on the same FP8 weights served locally and committed under the separate lineage nemotron-3-super-120b-a12b-fp8-local, so hosted and self-hosted answers keep separate ids and caches; this entry closes if the hosted id is served again.",
@@ -105,6 +125,8 @@ DECLARED_GAPS = {
         "The five case-argument boards were read by one holdout from another vendor, openai/gpt-oss-120b, as the design "
         "states; this lineage was not served for that arm and no calls were made for it, so the entry closes if "
         "experiments/referee/requery_case_argument_2x2.py is run with this lineage as --model.",
+    ("zai-org_GLM-5.3-Flash", "referee", "results", "requery_case_argument_2x2_summary.json"):
+        "The five case-argument boards were read by one holdout from another vendor, openai/gpt-oss-120b, as the design states; this lineage was not served for that arm and no calls were made for it, so the entry closes if experiments/referee/requery_case_argument_2x2.py is run with this lineage as --model.",
     ("nvidia_nemotron-3-super-120b-a12b", "medqa", "results", "onset_distribution.json"):
         "experiments/medqa/onset_distribution.py --model nvidia/nemotron-3-super-120b-a12b reads the cascade "
         "transcripts at results/<slug>/transcripts/<id>_repro_shared.jsonl; this lineage never committed those "

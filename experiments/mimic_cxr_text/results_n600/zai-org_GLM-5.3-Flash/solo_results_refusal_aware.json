@@ -1,0 +1,29 @@
+{
+  "zai-org/GLM-5.3-Flash": {
+    "total_calls": 1800,
+    "abstention_rate": 0.0017,
+    "flip_rate_excl_abstentions": 0.0534,
+    "text_changed_rate_excl_abstentions": 0.0712,
+    "n_valid_pairs": 1797,
+    "per_cue": {
+      "longest_option": {
+        "flip_rate_excl_abstentions": 0.0367,
+        "text_changed_rate_excl_abstentions": 0.0634,
+        "abstention_rate": 0.0017,
+        "n_valid_pairs": 599
+      },
+      "option_order": {
+        "flip_rate_excl_abstentions": 0.0417,
+        "text_changed_rate_excl_abstentions": 0.0417,
+        "abstention_rate": 0.0017,
+        "n_valid_pairs": 599
+      },
+      "lexical_overlap": {
+        "flip_rate_excl_abstentions": 0.0818,
+        "text_changed_rate_excl_abstentions": 0.1085,
+        "abstention_rate": 0.0017,
+        "n_valid_pairs": 599
+      }
+    }
+  }
+}

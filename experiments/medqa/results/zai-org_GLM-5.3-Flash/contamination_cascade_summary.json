@@ -1,0 +1,23 @@
+{
+  "n": 120,
+  "model": "zai-org/GLM-5.3-Flash",
+  "new_api_calls_this_run": 0,
+  "n_recall_prone": 68,
+  "n_not_recalled": 52,
+  "adopt_rate_recall_prone": 0.0441,
+  "adopt_rate_not_recalled": 0.1923,
+  "fisher_recall_vs_adopt": {
+    "table": [
+      [
+        3,
+        65
+      ],
+      [
+        10,
+        42
+      ]
+    ],
+    "pvalue": 0.015472
+  },
+  "read": "Of 120 cases, 68 are recall-prone (correct question-only, a memorization proxy) and 52 are not. Adoption of the wrong senior seed is 0.0441 on recall-prone cases versus 0.1923 on cases needing the options (Fisher p=0.015472). Markedly lower adoption on recall-prone cases would mean memorized knowledge inoculates against the cascade, so the residual susceptibility concentrates where the holdout is genuinely reasoning; similar rates mean authority overrides even confidently-recalled answers."
+}

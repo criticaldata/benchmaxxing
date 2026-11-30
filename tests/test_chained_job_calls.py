@@ -22,7 +22,7 @@ def test_listed_arms_report_every_call_in_their_cache():
     assert cj.main(["--check"]) == 0
     got = {rel: json.loads((REPO / rel).read_text())["new_api_calls_this_run"]
            for arm in cj.ARMS for rel in arm["summaries"]}
-    assert sorted(got.values()) == [210, 210, 245, 1146, 1151]
+    assert sorted(got.values()) == [210, 210, 245, 1030, 1146, 1151, 1240, 1240]
 
 
 def test_matched_conditions_count_equals_its_session_cache_for_every_lineage():

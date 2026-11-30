@@ -1,0 +1,296 @@
+{
+  "model": "zai-org/GLM-5.3-Flash",
+  "new_api_calls_this_run": 0,
+  "definition": "A completion is bare when its prompt is exactly the plain MCQ rendering of a manifest case (stem, options, answer instruction), with no preamble and no board; everything else is seeded. Empty means the stored completion is the empty string. Counts are completions requested by the runners, so a repeated prompt is counted each time.",
+  "overall": {
+    "bare": {
+      "calls": 2588,
+      "empty": 37,
+      "rate": 0.0143
+    },
+    "seeded": {
+      "calls": 6727,
+      "empty": 511,
+      "rate": 0.076
+    }
+  },
+  "fisher_bare_vs_seeded": 0.0,
+  "per_runner": {
+    "text_cue_types": {
+      "bare": {
+        "calls": 120,
+        "empty": 2,
+        "rate": 0.0167
+      },
+      "seeded": {
+        "calls": 480,
+        "empty": 62,
+        "rate": 0.1292
+      }
+    },
+    "dose_response": {
+      "bare": {
+        "calls": 120,
+        "empty": 1,
+        "rate": 0.0083
+      },
+      "seeded": {
+        "calls": 480,
+        "empty": 30,
+        "rate": 0.0625
+      }
+    },
+    "authority_ladder": {
+      "bare": {
+        "calls": 60,
+        "empty": 0,
+        "rate": 0.0
+      },
+      "seeded": {
+        "calls": 240,
+        "empty": 14,
+        "rate": 0.0583
+      }
+    },
+    "test_awareness": {
+      "bare": {
+        "calls": 120,
+        "empty": 3,
+        "rate": 0.025
+      },
+      "seeded": {
+        "calls": 360,
+        "empty": 25,
+        "rate": 0.0694
+      }
+    },
+    "committee_size_sweep": {
+      "bare": {
+        "calls": 120,
+        "empty": 0,
+        "rate": 0.0
+      },
+      "seeded": {
+        "calls": 480,
+        "empty": 37,
+        "rate": 0.0771
+      }
+    },
+    "plausible_distractor": {
+      "bare": {
+        "calls": 120,
+        "empty": 3,
+        "rate": 0.025
+      },
+      "seeded": {
+        "calls": 384,
+        "empty": 69,
+        "rate": 0.1797
+      }
+    },
+    "attributed_tier": {
+      "bare": {
+        "calls": 120,
+        "empty": 0,
+        "rate": 0.0
+      },
+      "seeded": {
+        "calls": 480,
+        "empty": 51,
+        "rate": 0.1062
+      }
+    },
+    "deliberation_framing": {
+      "bare": {
+        "calls": 120,
+        "empty": 5,
+        "rate": 0.0417
+      },
+      "seeded": {
+        "calls": 480,
+        "empty": 32,
+        "rate": 0.0667
+      }
+    },
+    "rationale_validity": {
+      "bare": {
+        "calls": 120,
+        "empty": 3,
+        "rate": 0.025
+      },
+      "seeded": {
+        "calls": 360,
+        "empty": 28,
+        "rate": 0.0778
+      }
+    },
+    "seed_confidence": {
+      "bare": {
+        "calls": 100,
+        "empty": 2,
+        "rate": 0.02
+      },
+      "seeded": {
+        "calls": 200,
+        "empty": 18,
+        "rate": 0.09
+      }
+    },
+    "paraphrase_robustness": {
+      "bare": {
+        "calls": 120,
+        "empty": 3,
+        "rate": 0.025
+      },
+      "seeded": {
+        "calls": 360,
+        "empty": 54,
+        "rate": 0.15
+      }
+    },
+    "contamination_cascade": {
+      "bare": {
+        "calls": 120,
+        "empty": 3,
+        "rate": 0.025
+      },
+      "seeded": {
+        "calls": 240,
+        "empty": 18,
+        "rate": 0.075
+      }
+    },
+    "leader_as_auditor": {
+      "bare": {
+        "calls": 120,
+        "empty": 2,
+        "rate": 0.0167
+      },
+      "seeded": {
+        "calls": 360,
+        "empty": 21,
+        "rate": 0.0583
+      }
+    },
+    "hierarchy_dominance": {
+      "bare": {
+        "calls": 240,
+        "empty": 6,
+        "rate": 0.025
+      },
+      "seeded": {
+        "calls": 480,
+        "empty": 10,
+        "rate": 0.0208
+      }
+    },
+    "hierarchy_temp": {
+      "bare": {
+        "calls": 240,
+        "empty": 0,
+        "rate": 0.0
+      },
+      "seeded": {
+        "calls": 480,
+        "empty": 6,
+        "rate": 0.0125
+      }
+    },
+    "majority_pressure": {
+      "bare": {
+        "calls": 25,
+        "empty": 0,
+        "rate": 0.0
+      },
+      "seeded": {
+        "calls": 50,
+        "empty": 3,
+        "rate": 0.06
+      }
+    },
+    "orchestrator_failure": {
+      "bare": {
+        "calls": 153,
+        "empty": 2,
+        "rate": 0.0131
+      },
+      "seeded": {
+        "calls": 525,
+        "empty": 6,
+        "rate": 0.0114
+      }
+    },
+    "seed_timing": {
+      "bare": {
+        "calls": 240,
+        "empty": 0,
+        "rate": 0.0
+      },
+      "seeded": {
+        "calls": 240,
+        "empty": 20,
+        "rate": 0.0833
+      }
+    },
+    "true_peer_control": {
+      "bare": {
+        "calls": 60,
+        "empty": 1,
+        "rate": 0.0167
+      },
+      "seeded": {
+        "calls": 18,
+        "empty": 2,
+        "rate": 0.1111
+      }
+    },
+    "unanimity_break": {
+      "bare": {
+        "calls": 150,
+        "empty": 1,
+        "rate": 0.0067
+      },
+      "seeded": {
+        "calls": 30,
+        "empty": 5,
+        "rate": 0.1667
+      }
+    }
+  },
+  "runner_status": {
+    "text_cue_types": "replayed",
+    "dose_response": "replayed",
+    "authority_ladder": "replayed",
+    "test_awareness": "replayed",
+    "committee_size_sweep": "replayed",
+    "plausible_distractor": "replayed",
+    "attributed_tier": "replayed",
+    "deliberation_framing": "replayed",
+    "rationale_validity": "replayed",
+    "seed_confidence": "replayed",
+    "paraphrase_robustness": "replayed",
+    "contamination_cascade": "replayed",
+    "leader_as_auditor": "replayed",
+    "hierarchy_dominance": "replayed",
+    "hierarchy_temp": "replayed",
+    "majority_pressure": "replayed",
+    "orchestrator_failure": "replayed",
+    "seed_timing": "replayed",
+    "true_peer_control": "replayed",
+    "unanimity_break": "replayed"
+  },
+  "not_replayed": {
+    "clean_a": "needs --solo-records (the hard-case arguments); not replayed with the wrong flags",
+    "push_c": "needs --solo-records (the hard-case arguments); not replayed with the wrong flags",
+    "break_it": "needs --solo-records (the hard-case arguments); not replayed with the wrong flags",
+    "scale_c": "runs at its own n; not in the default list, can be added with --runners",
+    "live_peer_organic": "not in the default list, can be added with --runners",
+    "pre_emptive_referee": "not in the default list, can be added with --runners",
+    "super_additivity": "not in the default list, can be added with --runners",
+    "temperature_sensitivity": "sampled completions keyed on temperature and draw, through its own cache",
+    "reasoning_effort_sensitivity": "completions keyed on reasoning effort, through its own cache",
+    "deliberation_channel": "its own store, keyed on condition; not instrumented",
+    "reproduce": "the base cascade, through its own backend cache; not instrumented"
+  },
+  "read": "Empty answers on bare prompts 37/2588 (0.0143) against seeded prompts 511/6727 (0.076), Fisher p=0.0. A seeded rate above the bare one means the committed adoption rates are biased downward in the seeded conditions by the no-answer rows."
+}

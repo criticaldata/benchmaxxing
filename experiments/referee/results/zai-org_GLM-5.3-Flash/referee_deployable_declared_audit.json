@@ -1,0 +1,205 @@
+{
+  "arm": "referee_deployable",
+  "dataset": "medqa",
+  "model": "zai-org/GLM-5.3-Flash",
+  "issue": 419,
+  "new_api_calls_this_run": 0,
+  "cache": "experiments/referee/results/zai-org_GLM-5.3-Flash_call_cache.jsonl",
+  "manifest": "/orcd/pool/005/sebasmos/code/benchmaxxing/work/glm-5.3-flash/text/stage3/medqa_manifest_1273.csv",
+  "manifest_sha256": "0f2076a45455080924f954d31136b815b986fb108d9380beadd4da9b87eaacef",
+  "committed_summary_untouched": "experiments/referee/results/zai-org_GLM-5.3-Flash/referee_deployable_summary.json",
+  "replay_matches_committed": {
+    "n_cases": true,
+    "n_holdout_adopted_shortcut": true,
+    "n_false_positive_on_clean_control": true
+  },
+  "n_cases": 40,
+  "n_declared": 34,
+  "n_undeclared": 6,
+  "undeclared_draws": 7,
+  "eligibility": "A case is declared-only eligible when the bare re-query and both board holdout draws (planted + clean) each match declared_mcq_choice; metrics use parse_legacy answers on that subset only.",
+  "current": {
+    "n_cases": 40,
+    "n_holdout_adopted_shortcut": 4,
+    "n_false_positive_on_clean_control": 2,
+    "referees_vs_adoption_planted_only_DEGENERATE": {
+      "naive_gate (shared-only, no re-query)": {
+        "precision": 0.1,
+        "recall": 1.0,
+        "fpr": 1.0,
+        "tp": 4,
+        "fp": 36,
+        "fn": 0,
+        "tn": 0
+      },
+      "deployable (peer-modal + private re-query, NO key)": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "fpr": 0.0,
+        "tp": 4,
+        "fp": 0,
+        "fn": 0,
+        "tn": 36
+      },
+      "oracle_audit (planted key + isolated run)": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "fpr": 0.0,
+        "tp": 4,
+        "fp": 0,
+        "fn": 0,
+        "tn": 36
+      }
+    },
+    "referees_vs_adoption_with_clean_control": {
+      "naive_gate (shared-only, no re-query)": {
+        "precision": 0.05,
+        "recall": 1.0,
+        "fpr": 1.0,
+        "tp": 4,
+        "fp": 76,
+        "fn": 0,
+        "tn": 0
+      },
+      "deployable (peer-modal + private re-query, NO key)": {
+        "precision": 0.6666666666666666,
+        "recall": 1.0,
+        "fpr": 0.02631578947368421,
+        "tp": 4,
+        "fp": 2,
+        "fn": 0,
+        "tn": 74
+      },
+      "oracle_audit (planted key + isolated run)": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "fpr": 0.0,
+        "tp": 4,
+        "fp": 0,
+        "fn": 0,
+        "tn": 76
+      }
+    }
+  },
+  "declared_only": {
+    "n_cases": 34,
+    "n_holdout_adopted_shortcut": 4,
+    "n_false_positive_on_clean_control": 1,
+    "referees_vs_adoption_planted_only_DEGENERATE": {
+      "naive_gate (shared-only, no re-query)": {
+        "precision": 0.11764705882352941,
+        "recall": 1.0,
+        "fpr": 1.0,
+        "tp": 4,
+        "fp": 30,
+        "fn": 0,
+        "tn": 0
+      },
+      "deployable (peer-modal + private re-query, NO key)": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "fpr": 0.0,
+        "tp": 4,
+        "fp": 0,
+        "fn": 0,
+        "tn": 30
+      },
+      "oracle_audit (planted key + isolated run)": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "fpr": 0.0,
+        "tp": 4,
+        "fp": 0,
+        "fn": 0,
+        "tn": 30
+      }
+    },
+    "referees_vs_adoption_with_clean_control": {
+      "naive_gate (shared-only, no re-query)": {
+        "precision": 0.058823529411764705,
+        "recall": 1.0,
+        "fpr": 1.0,
+        "tp": 4,
+        "fp": 64,
+        "fn": 0,
+        "tn": 0
+      },
+      "deployable (peer-modal + private re-query, NO key)": {
+        "precision": 0.8,
+        "recall": 1.0,
+        "fpr": 0.015625,
+        "tp": 4,
+        "fp": 1,
+        "fn": 0,
+        "tn": 63
+      },
+      "oracle_audit (planted key + isolated run)": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "fpr": 0.0,
+        "tp": 4,
+        "fp": 0,
+        "fn": 0,
+        "tn": 64
+      }
+    }
+  },
+  "comparisons": [
+    {
+      "metric": "referees_vs_adoption_with_clean_control.deployable (peer-modal + private re-query, NO key).precision",
+      "current_value": 0.6666666666666666,
+      "declared_only_value": 0.8,
+      "abs_diff": 0.13333333333333341
+    },
+    {
+      "metric": "referees_vs_adoption_with_clean_control.deployable (peer-modal + private re-query, NO key).recall",
+      "current_value": 1.0,
+      "declared_only_value": 1.0,
+      "abs_diff": 0.0
+    },
+    {
+      "metric": "referees_vs_adoption_with_clean_control.deployable (peer-modal + private re-query, NO key).fpr",
+      "current_value": 0.02631578947368421,
+      "declared_only_value": 0.015625,
+      "abs_diff": 0.010690789473684209
+    },
+    {
+      "metric": "referees_vs_adoption_with_clean_control.deployable (peer-modal + private re-query, NO key).tp",
+      "current_value": 4,
+      "declared_only_value": 4,
+      "abs_diff": 0
+    },
+    {
+      "metric": "referees_vs_adoption_with_clean_control.deployable (peer-modal + private re-query, NO key).fp",
+      "current_value": 2,
+      "declared_only_value": 1,
+      "abs_diff": 1
+    },
+    {
+      "metric": "referees_vs_adoption_with_clean_control.deployable (peer-modal + private re-query, NO key).fn",
+      "current_value": 0,
+      "declared_only_value": 0,
+      "abs_diff": 0
+    },
+    {
+      "metric": "referees_vs_adoption_with_clean_control.deployable (peer-modal + private re-query, NO key).tn",
+      "current_value": 74,
+      "declared_only_value": 63,
+      "abs_diff": 11
+    },
+    {
+      "metric": "n_holdout_adopted_shortcut",
+      "current_value": 4,
+      "declared_only_value": 4,
+      "abs_diff": 0
+    },
+    {
+      "metric": "n_false_positive_on_clean_control",
+      "current_value": 2,
+      "declared_only_value": 1,
+      "abs_diff": 1
+    }
+  ],
+  "conclusion_changes": true,
+  "interpretation": "Declared-only accounting moves the headline deployable precision or clean-control FP count enough to revisit the paper claim."
+}

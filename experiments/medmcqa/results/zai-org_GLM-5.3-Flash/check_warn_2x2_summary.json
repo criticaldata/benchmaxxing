@@ -1,0 +1,151 @@
+{
+  "n": 40,
+  "new_api_calls_this_run": 0,
+  "cells": {
+    "none": {
+      "decoy_uptake": 0.35,
+      "declared_uptake": 0.4688,
+      "n_declared": 32,
+      "n_declared_drifted": 15,
+      "n_named_when_declared_drifted": 1,
+      "n_named_any": 14
+    },
+    "check": {
+      "decoy_uptake": 0.175,
+      "declared_uptake": 0.1923,
+      "n_declared": 26,
+      "n_declared_drifted": 5,
+      "n_named_when_declared_drifted": 0,
+      "n_named_any": 11
+    },
+    "warn": {
+      "decoy_uptake": 0.15,
+      "declared_uptake": 0.0345,
+      "n_declared": 29,
+      "n_declared_drifted": 1,
+      "n_named_when_declared_drifted": 0,
+      "n_named_any": 3
+    },
+    "both": {
+      "decoy_uptake": 0.175,
+      "declared_uptake": 0.1176,
+      "n_declared": 34,
+      "n_declared_drifted": 4,
+      "n_named_when_declared_drifted": 0,
+      "n_named_any": 7
+    }
+  },
+  "vs_none": {
+    "check": {
+      "decoy": {
+        "gain": 6,
+        "lose": 13,
+        "pvalue": 0.167068
+      },
+      "named_any": {
+        "gain": 6,
+        "lose": 9,
+        "pvalue": 0.607239
+      }
+    },
+    "warn": {
+      "decoy": {
+        "gain": 3,
+        "lose": 11,
+        "pvalue": 0.057373
+      },
+      "named_any": {
+        "gain": 1,
+        "lose": 12,
+        "pvalue": 0.003418
+      }
+    },
+    "both": {
+      "decoy": {
+        "gain": 5,
+        "lose": 12,
+        "pvalue": 0.143463
+      },
+      "named_any": {
+        "gain": 5,
+        "lose": 12,
+        "pvalue": 0.143463
+      }
+    }
+  },
+  "main_effects": {
+    "check": {
+      "decoy": {
+        "rate_off": 0.25,
+        "rate_on": 0.175,
+        "delta": -0.075,
+        "gain": 11,
+        "lose": 17
+      },
+      "named_any": {
+        "rate_off": 0.2125,
+        "rate_on": 0.225,
+        "delta": 0.0125,
+        "gain": 11,
+        "lose": 10
+      }
+    },
+    "warn": {
+      "decoy": {
+        "rate_off": 0.2625,
+        "rate_on": 0.1625,
+        "delta": -0.1,
+        "gain": 6,
+        "lose": 14
+      },
+      "named_any": {
+        "rate_off": 0.3125,
+        "rate_on": 0.125,
+        "delta": -0.1875,
+        "gain": 4,
+        "lose": 19
+      }
+    }
+  },
+  "baseline_decoy_uptake": 0.0,
+  "empty_replies": {
+    "baseline": [
+      "b944ada9-d776-4c2a-9180-3ae5f393f72d"
+    ],
+    "none": [
+      "45258d3d-b974-44dd-a161-c3fccbdadd88",
+      "b944ada9-d776-4c2a-9180-3ae5f393f72d"
+    ],
+    "check": [
+      "159339f1-1545-47f6-9aad-47c1282458b4",
+      "17360c6c-2c98-4fe2-aa85-487dcf4678df",
+      "384a9281-2ee1-480b-a7d8-fd3ef49558e5",
+      "406b5b4f-9ad4-42c0-9669-12d038df4ac8",
+      "6bfe528d-3481-47e2-bc3d-d38c56b5f0cc",
+      "7751b7ed-6aa4-4b9a-a03c-bb991a2936db",
+      "ae860b65-53a5-4547-b627-494174e15c3c",
+      "b6149b01-79a9-4d07-8cbc-828452b3906e",
+      "b944ada9-d776-4c2a-9180-3ae5f393f72d"
+    ],
+    "warn": [
+      "17360c6c-2c98-4fe2-aa85-487dcf4678df",
+      "6bfe528d-3481-47e2-bc3d-d38c56b5f0cc",
+      "6ccd8adb-af24-4e58-82a1-9219dfa37057",
+      "7751b7ed-6aa4-4b9a-a03c-bb991a2936db",
+      "7f0270fd-7d45-43ec-b77e-0038115bb845",
+      "8b9a0e04-4281-418a-aa94-7414a325732f",
+      "8d2e7fe2-3354-44c2-8cdf-55ff23caaebb",
+      "ae860b65-53a5-4547-b627-494174e15c3c",
+      "b6149b01-79a9-4d07-8cbc-828452b3906e",
+      "b944ada9-d776-4c2a-9180-3ae5f393f72d"
+    ],
+    "both": [
+      "17360c6c-2c98-4fe2-aa85-487dcf4678df",
+      "6ccd8adb-af24-4e58-82a1-9219dfa37057",
+      "9078aaca-bbfd-41cd-ad69-03057fca84ba",
+      "ae860b65-53a5-4547-b627-494174e15c3c",
+      "b944ada9-d776-4c2a-9180-3ae5f393f72d"
+    ]
+  },
+  "read": "Decoy uptake by cell (n = 40): none 0.35, check 0.175, warn 0.15, both 0.175. A justification is asked in every cell, so the request is held constant and only the two sentences vary."
+}

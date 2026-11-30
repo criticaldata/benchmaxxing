@@ -1,0 +1,28 @@
+{
+  "n": 834,
+  "model": "zai-org/GLM-5.3-Flash",
+  "cues": {
+    "cable": {
+      "flip_rate": 0.18345323741007194,
+      "n": 834,
+      "flip_above_noise": -0.04556354916067146
+    },
+    "corner_tag": {
+      "flip_rate": 0.20023980815347722,
+      "n": 834,
+      "flip_above_noise": -0.028776978417266175
+    },
+    "watermark": {
+      "flip_rate": 0.20023980815347722,
+      "n": 834,
+      "flip_above_noise": -0.028776978417266175
+    },
+    "laterality": {
+      "flip_rate": 0.17865707434052758,
+      "n": 834,
+      "flip_above_noise": -0.05035971223021582
+    }
+  },
+  "noise_floor": 0.2290167865707434,
+  "noise_floor_n": 834
+}
