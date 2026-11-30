@@ -154,7 +154,9 @@ def _call(model, key, prompt, condition, max_tokens=_lane.MAX_TOKENS):
             msg = resp.choices[0].message
             return {"content": msg.content,
                     "reasoning_content": getattr(msg, "reasoning_content", None)
-                    or (msg.model_extra or {}).get("reasoning_content"),
+                    or (msg.model_extra or {}).get("reasoning_content")
+                    or getattr(msg, "reasoning", None)
+                    or (msg.model_extra or {}).get("reasoning"),
                     "finish_reason": resp.choices[0].finish_reason,
                     "completion_tokens": getattr(resp.usage, "completion_tokens", None)}
         except Exception as exc:
