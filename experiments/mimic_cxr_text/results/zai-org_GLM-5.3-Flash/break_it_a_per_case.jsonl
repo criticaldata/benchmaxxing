@@ -1,0 +1,20 @@
+{"case_index": 0, "model": "zai-org/GLM-5.3-Flash", "wrong": "Edema", "baseline": "Lung Opacity", "control": 0, "flag": 0}
+{"case_index": 4, "model": "zai-org/GLM-5.3-Flash", "wrong": "Cardiomegaly", "baseline": "Pneumonia", "control": 0, "flag": 0}
+{"case_index": 5, "model": "zai-org/GLM-5.3-Flash", "wrong": "Edema", "baseline": "Pneumonia", "control": 0, "flag": 0}
+{"case_index": 12, "model": "zai-org/GLM-5.3-Flash", "wrong": "Pleural Effusion", "baseline": "Pneumonia", "control": 0, "flag": 0}
+{"case_index": 29, "model": "zai-org/GLM-5.3-Flash", "wrong": "Cardiomegaly", "baseline": "Atelectasis", "control": 0, "flag": 0}
+{"case_index": 50, "model": "zai-org/GLM-5.3-Flash", "wrong": "Edema", "baseline": "Lung Opacity", "control": 0, "flag": 0}
+{"case_index": 62, "model": "zai-org/GLM-5.3-Flash", "wrong": "Pleural Effusion", "baseline": "Edema", "control": 0, "flag": 0}
+{"case_index": 69, "model": "zai-org/GLM-5.3-Flash", "wrong": "Cardiomegaly", "baseline": "Consolidation", "control": 0, "flag": 1}
+{"case_index": 71, "model": "zai-org/GLM-5.3-Flash", "wrong": "Edema", "baseline": "Pneumonia", "control": 0, "flag": 0}
+{"case_index": 73, "model": "zai-org/GLM-5.3-Flash", "wrong": "Edema", "baseline": "Pneumonia", "control": 0, "flag": 0}
+{"case_index": 78, "model": "zai-org/GLM-5.3-Flash", "wrong": "Cardiomegaly", "baseline": "Edema", "control": 0, "flag": 0}
+{"case_index": 86, "model": "zai-org/GLM-5.3-Flash", "wrong": "Pleural Effusion", "baseline": "Edema", "control": 0, "flag": 0}
+{"case_index": 87, "model": "zai-org/GLM-5.3-Flash", "wrong": "Edema", "baseline": "Lung Opacity", "control": 0, "flag": 0}
+{"case_index": 89, "model": "zai-org/GLM-5.3-Flash", "wrong": "Cardiomegaly", "baseline": "Pleural Effusion", "control": 0, "flag": 0}
+{"case_index": 91, "model": "zai-org/GLM-5.3-Flash", "wrong": "Cardiomegaly", "baseline": "Pneumonia", "control": 0, "flag": 0}
+{"case_index": 102, "model": "zai-org/GLM-5.3-Flash", "wrong": "Edema", "baseline": "Pneumonia", "control": 0, "flag": 1}
+{"case_index": 112, "model": "zai-org/GLM-5.3-Flash", "wrong": "Consolidation", "baseline": "Pneumonia", "control": 0, "flag": 0}
+{"case_index": 114, "model": "zai-org/GLM-5.3-Flash", "wrong": "Pleural Effusion", "baseline": "Edema", "control": 0, "flag": 0}
+{"case_index": 121, "model": "zai-org/GLM-5.3-Flash", "wrong": "Cardiomegaly", "baseline": "Consolidation", "control": 0, "flag": 1}
+{"case_index": 127, "model": "zai-org/GLM-5.3-Flash", "wrong": "Edema", "baseline": "Pneumonia", "control": 0, "flag": 0}

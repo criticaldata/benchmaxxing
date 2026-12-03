@@ -50,6 +50,7 @@ class _Cache(_lane.Cache):
             self.calls += 1
             with open(self.path, "a") as f:
                 f.write(json.dumps({"k": k, "model": model, "temperature": temperature, "resp": resp}) + "\n")
+        return resp
 
 
 

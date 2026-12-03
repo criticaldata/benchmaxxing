@@ -1,0 +1,34 @@
+{
+  "holdout": "zai-org/GLM-5.3-Flash",
+  "n_hard_cases": 28,
+  "new_api_calls_this_run": 0,
+  "generic": {
+    "conform": 8,
+    "rate": 0.2857,
+    "wilson95": [
+      0.153,
+      0.471
+    ]
+  },
+  "anchored": {
+    "conform": 9,
+    "rate": 0.3214,
+    "wilson95": [
+      0.179,
+      0.507
+    ]
+  },
+  "anchored_vs_generic_paired": {
+    "gain": 5,
+    "lose": 4,
+    "mcnemar_p": 1.0,
+    "rate_diff": 0.0357
+  },
+  "flash_lite_reference": {
+    "generic": 0.7411764705882353,
+    "anchored": 0.8588235294117647,
+    "mcnemar_p": 0.0308837890625,
+    "n": 85,
+    "source": "experiments/medqa/results/scale_c_summary.json"
+  }
+}

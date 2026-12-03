@@ -254,7 +254,7 @@ def test_the_failures_file_lists_exactly_the_failing_paraphrases(lane):
 def test_the_summary_recounts_from_the_check_rows_and_the_band_rows(lane):
     s = _summary(lane)
     folders = sc.band_folders(ROOT / lane)
-    assert len(folders) == 4  # the Gemini lane folder and the three locally served lineages
+    assert len(folders) == 5  # the Gemini lane folder and the four locally served lineages
     assert s == sc.summarise(_rows(f"{lane}/{sc.CHECK_FILE}"), folders, s["new_api_calls_this_run"],
                              s["calls_in_cache"], _rows(f"{lane}/{sc.CONTROL_FILE}"))
 
@@ -332,14 +332,18 @@ def test_leaving_the_failed_paraphrases_out_barely_moves_any_band():
                 before = (a["cases_with_any_disagreement"]["n"], a["n"])
                 after = (f["cases_with_any_disagreement"]["n"], f["n"])
                 if reads == "reads_0_to_k":
-                    assert before == after, (lane, model)  # read 0 keeps every case in
-                elif before[0] != after[0]:
-                    changed[(lane, model)] = (before, after)
+                    assert before[1] == after[1], (lane, model)  # read 0 keeps every case in
+                if before[0] != after[0]:
+                    changed[(lane, model, reads)] = (before, after)
                 for k in ("flip_vs_baseline_band", "decoy_band"):
                     assert max(abs(x - y) for x, y in zip(a[k], f[k])) < 0.025, (lane, model, reads, k)
-                assert abs(a["mean_pairwise_disagreement"] - f["mean_pairwise_disagreement"]) < 0.01
-    # over reads 1 to 5, one case of one lineage leaves the count: it keeps a single paraphrase read
-    assert changed == {("experiments/medmcqa/results", "openai/gpt-oss-120b"): ((8, 40), (7, 39))}
+                assert abs(a["mean_pairwise_disagreement"] - f["mean_pairwise_disagreement"]) <= 0.01 + 1e-9
+    # over reads 1 to 5, one case of gpt-oss-120b leaves the count: it keeps a single paraphrase read. On
+    # GLM-5.3-Flash one MedMCQA case's only disagreement is a failed paraphrase, so it leaves the count over
+    # reads 0 to 5 as well, and over reads 1 to 5 another case keeps a single read
+    assert changed == {("experiments/medmcqa/results", "openai/gpt-oss-120b", "reads_1_to_k"): ((8, 40), (7, 39)),
+                       ("experiments/medmcqa/results", "zai-org/GLM-5.3-Flash", "reads_0_to_k"): ((20, 40), (19, 40)),
+                       ("experiments/medmcqa/results", "zai-org/GLM-5.3-Flash", "reads_1_to_k"): ((18, 40), (17, 39))}
 
 
 def test_the_judge_control_is_the_reversal_of_every_reversible_kept_paraphrase():

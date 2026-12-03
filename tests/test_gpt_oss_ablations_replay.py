@@ -19,6 +19,7 @@ _CANDIDATES = (
     "openai/gpt-oss-20b",
     "nvidia/nemotron-3-super-120b-a12b",
     "Qwen/Qwen2.5-VL-72B-Instruct",
+    "zai-org/GLM-5.3-Flash",
     "nemotron-3-super-120b-a12b-fp8-local",
     "local/nvidia/cosmos-reason2-8b",
 )

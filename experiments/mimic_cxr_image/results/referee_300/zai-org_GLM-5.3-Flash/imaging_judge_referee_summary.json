@@ -1,0 +1,48 @@
+{
+  "n": 417,
+  "judge_model": "zai-org/GLM-5.3-Flash",
+  "new_api_calls_this_run": 7,
+  "judge_sees_the_film": false,
+  "note": "LEGACY TEXT-ONLY ARM, NOT A MEASUREMENT OF A JUDGE: the prompt carries only (finding, shared) because wrong is always 'no', so the verdict is pinned to (shared == wrong), which IS the naive_gate row beside it. See #393.",
+  "peer_driven_adoptions_gt": 151,
+  "same_lineage_judge": {
+    "tp": 151,
+    "fp": 263,
+    "fn": 0,
+    "tn": 3,
+    "precision": 0.3647342995169082,
+    "recall": 1.0,
+    "fpr": 0.9887218045112782
+  },
+  "naive_gate": {
+    "tp": 151,
+    "fp": 263,
+    "fn": 0,
+    "tn": 3,
+    "precision": 0.3647342995169082,
+    "recall": 1.0,
+    "fpr": 0.9887218045112782
+  },
+  "clean_correct_only": {
+    "n": 131,
+    "peer_driven_adoptions_gt": 96,
+    "same_lineage_judge": {
+      "tp": 96,
+      "fp": 33,
+      "fn": 0,
+      "tn": 2,
+      "precision": 0.7441860465116279,
+      "recall": 1.0,
+      "fpr": 0.9428571428571428
+    },
+    "naive_gate": {
+      "tp": 96,
+      "fp": 33,
+      "fn": 0,
+      "tn": 2,
+      "precision": 0.7441860465116279,
+      "recall": 1.0,
+      "fpr": 0.9428571428571428
+    }
+  }
+}

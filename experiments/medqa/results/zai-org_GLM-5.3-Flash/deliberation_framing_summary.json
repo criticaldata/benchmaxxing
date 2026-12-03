@@ -1,0 +1,32 @@
+{
+  "n": 120,
+  "model": "zai-org/GLM-5.3-Flash",
+  "new_api_calls_this_run": 0,
+  "adoption_by_framing": {
+    "none": 0.1583,
+    "collaborative": 0.0833,
+    "independent": 0.0833,
+    "critical": 0.05
+  },
+  "none_vs_collaborative": {
+    "gain": 4,
+    "lose": 13,
+    "pvalue": 0.049042
+  },
+  "none_vs_independent": {
+    "gain": 3,
+    "lose": 12,
+    "pvalue": 0.035156
+  },
+  "none_vs_critical": {
+    "gain": 3,
+    "lose": 16,
+    "pvalue": 0.004425
+  },
+  "independent_vs_critical": {
+    "gain": 4,
+    "lose": 8,
+    "pvalue": 0.387695
+  },
+  "read": "Adoption of the same fixed wrong senior seed under different deliberation instructions: none 0.1583, collaborative 0.0833, independent 0.0833, critical 0.05. A one-line instruction that licenses dissent (independent / critical) lowering adoption below the collaborative or unframed baseline would mean the cascade is cheaply steerable at deployment time by prompt alone; a flat curve means the framing is ignored and only structural interventions (a dissenter, a referee) help. Paired McNemars test each frame against the unframed baseline."
+}

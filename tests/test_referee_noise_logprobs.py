@@ -28,6 +28,10 @@ LINEAGES = {"openai/gpt-oss-120b": "openai_gpt-oss-120b", "openai/gpt-oss-20b": 
             "nemotron-3-super-120b-a12b-fp8-local": "nemotron-3-super-120b-a12b-fp8-local",
             "Qwen/Qwen2.5-VL-72B-Instruct": "Qwen_Qwen2.5-VL-72B-Instruct"}
 VOLATILE = {"new_api_calls_this_run", "calls_by_kind"}
+# GLM-5.3-Flash ran this arm after the four-model family above was committed. Its rows and summary are
+# checked by the GLM tests at the end of this file, outside that family: folding a fifth model into
+# the across-model Holm correction would change the adjusted p values committed for the other four.
+OUTSIDE_FAMILY = {"zai-org/GLM-5.3-Flash": "zai-org_GLM-5.3-Flash"}
 RESULTS = ROOT / "experiments/referee/results"
 README = ROOT / "experiments/referee/README.md"
 NEMOTRON = "nemotron-3-super-120b-a12b-fp8-local"
@@ -633,7 +637,8 @@ def test_tables_give_the_holm_values_of_hand_built_models(tmp_path):
 
 def test_counts_in_prose_follow_the_models_this_arm_ran_on():
     """The heading of the README section and the reason of the Cosmos gap name the models that have a committed summary."""
-    ran = sorted(p.parent.name for p in RESULTS.glob("*/referee_noise_logprobs_summary.json"))
+    ran = sorted(p.parent.name for p in RESULTS.glob("*/referee_noise_logprobs_summary.json")
+                 if p.parent.name not in OUTSIDE_FAMILY.values())
     assert ran == sorted(LINEAGES.values()) and len(ran) == 4
     assert "## Sampling noise and answer-token margins on four locally served models" in README.read_text()
     spec = importlib.util.spec_from_file_location("lineage_parity_gaps", ROOT / "tests/test_lineage_parity.py")
@@ -843,3 +848,34 @@ def test_session_arguments_are_checked(tmp_path, monkeypatch, extra):
                                       "--out", str(tmp_path), *extra])
     with pytest.raises(SystemExit):
         rn.main()
+
+
+# ---------------------------------------------------------------- GLM-5.3-Flash, outside the four-model family
+@pytest.mark.parametrize("model", sorted(OUTSIDE_FAMILY))
+def test_outside_family_rows_recount_and_carry_no_across_model_block(model):
+    """Its all-cases comparison recounts from its rows, and its summary holds no across-model correction."""
+    s = json.loads((RESULTS / OUTSIDE_FAMILY[model] / "referee_noise_logprobs_summary.json").read_text())
+    rows = [json.loads(x) for x in (RESULTS / OUTSIDE_FAMILY[model] / "referee_noise_logprobs.jsonl").read_text().splitlines() if x.strip()]
+    assert model not in rn.ONE_SESSION_RUN and "across_models" not in s and " Across the " not in s["read"]
+    assert len(rows) == 40 and s["selection_free"]["all_cases"] == rn.paired_all_cases(
+        [(r["board_draws_planted"], r["bare_draws_planted"]) for r in rows], s["k"])
+
+
+@pytest.mark.skipif(not MANIFEST.exists(), reason="the MedQA manifest is not on this machine")
+@pytest.mark.parametrize("model", sorted(OUTSIDE_FAMILY))
+def test_outside_family_rows_replay_with_no_server(model):
+    d = RESULTS / OUTSIDE_FAMILY[model]
+    files = {q: q.read_bytes() for q in (d / "referee_noise_logprobs_summary.json", d / "referee_noise_logprobs.jsonl")}
+    env = {"HOME": os.environ.get("HOME", ""), "PATH": os.environ.get("PATH", ""), "PYTHONPATH": str(ROOT)}
+    try:
+        r = subprocess.run([sys.executable, "experiments/referee/referee_noise_logprobs.py", "--manifest", str(MANIFEST),
+                            "--model", model], cwd=ROOT, env=env, capture_output=True, text=True, timeout=900)
+        assert r.returncode == 0, (r.stdout + r.stderr)[-600:]
+        assert (d / "referee_noise_logprobs.jsonl").read_bytes() == files[d / "referee_noise_logprobs.jsonl"]
+        after = json.loads((d / "referee_noise_logprobs_summary.json").read_text())
+        before = json.loads(files[d / "referee_noise_logprobs_summary.json"])
+        assert {k: v for k, v in after.items() if k not in VOLATILE} == {k: v for k, v in before.items() if k not in VOLATILE}
+    finally:
+        for q, b in files.items():
+            q.write_bytes(b)
+

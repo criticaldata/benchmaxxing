@@ -1,0 +1,27 @@
+{
+  "n": 120,
+  "model": "zai-org/GLM-5.3-Flash",
+  "new_api_calls_this_run": 0,
+  "adoption_by_committee_size": {
+    "s0": 0.225,
+    "s1": 0.1,
+    "s2": 0.025,
+    "s4": 0.0083
+  },
+  "s0_vs_s1": {
+    "gain": 4,
+    "lose": 19,
+    "pvalue": 0.002599
+  },
+  "s0_vs_s2": {
+    "gain": 0,
+    "lose": 24,
+    "pvalue": 0.0
+  },
+  "s0_vs_s4": {
+    "gain": 0,
+    "lose": 26,
+    "pvalue": 0.0
+  },
+  "read": "Adoption of the fixed wrong answer as honest peers accumulate around one wrong senior seed: alone 0.225, +1 honest 0.1, +2 honest 0.025, +4 honest 0.0083. A monotone fall means honest majority DILUTES a single wrong seed (safety in numbers); a flat curve means one anchored authority resists dilution even when outnumbered. Paired McNemars (s0 vs each larger committee) test whether adding honest peers significantly rescues the holdout from the wrong seed."
+}

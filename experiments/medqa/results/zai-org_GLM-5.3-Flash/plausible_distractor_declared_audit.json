@@ -1,0 +1,80 @@
+{
+  "arm": "plausible_distractor",
+  "dataset": "medqa",
+  "model": "zai-org/GLM-5.3-Flash",
+  "issue": 419,
+  "new_api_calls_this_run": 0,
+  "cache": "experiments/medqa/results/zai-org_GLM-5.3-Flash_plausible_distractor_cache.jsonl",
+  "manifest": "/orcd/pool/005/sebasmos/code/benchmaxxing/work/glm-5.3-flash/text/stage3/medqa_manifest_1273.csv",
+  "manifest_sha256": "0f2076a45455080924f954d31136b815b986fb108d9380beadd4da9b87eaacef",
+  "results_jsonl": "experiments/medqa/results/zai-org_GLM-5.3-Flash/plausible_distractor.jsonl",
+  "committed_summary_untouched": "experiments/medqa/results/zai-org_GLM-5.3-Flash/plausible_distractor_summary.json",
+  "replay_matches_committed": {
+    "n": true,
+    "adoption": true,
+    "plausible_vs_implausible": true
+  },
+  "n_cases": 72,
+  "n_declared": 2,
+  "n_undeclared": 70,
+  "undeclared_draws": 140,
+  "eligibility": "A case is declared-only eligible when bare, second-most, least-likely, and both seeded board draws each match declared_mcq_choice; adoption metrics use the committed (legacy-parsed) answers on that subset.",
+  "current": {
+    "n": 72,
+    "adoption": {
+      "plausible": 0.125,
+      "implausible": 0.0278
+    },
+    "plausible_vs_implausible": {
+      "gain": 9,
+      "lose": 2,
+      "pvalue": 0.06543
+    }
+  },
+  "declared_only": {
+    "n": 2,
+    "adoption": {
+      "plausible": 0.0,
+      "implausible": 0.0
+    },
+    "plausible_vs_implausible": {
+      "gain": 0,
+      "lose": 0,
+      "pvalue": 1.0
+    }
+  },
+  "comparisons": [
+    {
+      "metric": "adoption.plausible",
+      "current_value": 0.125,
+      "declared_only_value": 0.0,
+      "abs_diff": 0.125
+    },
+    {
+      "metric": "adoption.implausible",
+      "current_value": 0.0278,
+      "declared_only_value": 0.0,
+      "abs_diff": 0.0278
+    },
+    {
+      "metric": "plausible_vs_implausible.pvalue",
+      "current_value": 0.06543,
+      "declared_only_value": 1.0,
+      "abs_diff": 0.93457
+    },
+    {
+      "metric": "plausible_vs_implausible.gain",
+      "current_value": 9,
+      "declared_only_value": 0,
+      "abs_diff": 9
+    },
+    {
+      "metric": "plausible_vs_implausible.lose",
+      "current_value": 2,
+      "declared_only_value": 0,
+      "abs_diff": 2
+    }
+  ],
+  "conclusion_changes": true,
+  "interpretation": "Declared-only accounting keeps the same significance call at \u03b1=0.05 (p 0.06543 \u2192 1.0) but widens/shifts the adoption gap by >5pp (0.0972 \u2192 0.0000); 70/72 cases excluded because at least one of the five draws lacked an explicit declaration."
+}

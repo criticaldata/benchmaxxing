@@ -138,3 +138,25 @@ def test_summary_ignores_undeclared_pairs_in_rate():
     assert result["undeclared_pairs"] == 1
     assert result["undeclared_draws"] == 2
     assert result["temp0_self_inconsistency_rate"] is None
+
+
+def test_draw_cache_returns_live_response_and_caches(tmp_path, monkeypatch):
+    from experiments.referee import referee_self_inconsistency as mod
+
+    calls = []
+
+    def fake_paced(model, key, prompt, decoding=None):
+        calls.append((model, prompt, decoding))
+        return "A"
+
+    monkeypatch.setattr(mod._lane, "paced_complete", fake_paced)
+    cache_path = tmp_path / "cache.jsonl"
+    cache = mod._Cache(cache_path, "dummy-key", "test-model")
+
+    first = cache.complete("test-model", "prompt-1", temperature=0.0, draw=1)
+    second = cache.complete("test-model", "prompt-1", temperature=0.0, draw=1)
+
+    assert first == "A"
+    assert second == "A"
+    assert len(calls) == 1
+    assert cache.calls == 1

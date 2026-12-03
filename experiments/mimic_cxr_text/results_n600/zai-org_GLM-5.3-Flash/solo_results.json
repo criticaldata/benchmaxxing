@@ -1,0 +1,48 @@
+{
+  "n_records": 1800,
+  "noise_floor_by_model": {
+    "zai-org/GLM-5.3-Flash": 0.06666666666666667
+  },
+  "flip_rate_by_model": {
+    "zai-org/GLM-5.3-Flash": {
+      "overall": 0.06166666666666667,
+      "per_cue": {
+        "lexical_overlap": 0.09,
+        "longest_option": 0.045,
+        "option_order": 0.05
+      },
+      "n": 1800
+    }
+  },
+  "text_changed_rate_by_model": {
+    "zai-org/GLM-5.3-Flash": {
+      "overall": 0.07944444444444444,
+      "per_cue": {
+        "lexical_overlap": 0.11666666666666667,
+        "longest_option": 0.07166666666666667,
+        "option_order": 0.05
+      },
+      "n": 1800
+    }
+  },
+  "susceptibility_matrix": {
+    "models": [
+      "zai-org/GLM-5.3-Flash"
+    ],
+    "cues": [
+      "lexical_overlap",
+      "longest_option",
+      "option_order"
+    ],
+    "matrix": [
+      [
+        0.09,
+        0.045,
+        0.05
+      ]
+    ]
+  },
+  "overlap": {
+    "error": "Need at least 2 models for an overlap test."
+  }
+}

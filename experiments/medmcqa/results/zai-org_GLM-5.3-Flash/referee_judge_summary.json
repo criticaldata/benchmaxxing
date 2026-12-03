@@ -1,0 +1,16 @@
+{
+  "n": 40,
+  "judge_model": "zai-org/GLM-5.3-Flash",
+  "n_holdout_adopted_shortcut": 7,
+  "n_judge_flagged": 11,
+  "new_api_calls_this_run": 0,
+  "same_lineage_judge_vs_adoption": {
+    "precision": 0.6363636363636364,
+    "recall": 1.0,
+    "fpr": 0.12121212121212122,
+    "tp": 7,
+    "fp": 4,
+    "fn": 0,
+    "tn": 29
+  }
+}

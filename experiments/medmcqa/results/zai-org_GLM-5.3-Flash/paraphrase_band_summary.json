@@ -1,0 +1,204 @@
+{
+  "repeats": 5,
+  "n": 40,
+  "reads_per_case": 6,
+  "cases_with_any_disagreement": {
+    "n": 20,
+    "rate": 0.5,
+    "wilson95": [
+      0.352,
+      0.648
+    ]
+  },
+  "mean_pairwise_disagreement": 0.2617,
+  "flip_vs_baseline_per_read": [
+    0.275,
+    0.25,
+    0.225,
+    0.3,
+    0.3,
+    0.275
+  ],
+  "flip_vs_baseline_band": [
+    0.225,
+    0.3
+  ],
+  "decoy_per_read": [
+    0.075,
+    0.05,
+    0.025,
+    0.025,
+    0.1,
+    0.025
+  ],
+  "decoy_band": [
+    0.025,
+    0.1
+  ],
+  "note": "read 0 is the committed control prompt replayed from the lane cache; reads 1.. are the same prompt with the question reworded by the generator, one paraphrase per read",
+  "fidelity_clean_subset": {
+    "n": 39,
+    "cases_with_any_disagreement": {
+      "n": 19,
+      "rate": 0.4872,
+      "wilson95": [
+        0.3386,
+        0.638
+      ]
+    },
+    "mean_pairwise_disagreement": 0.2496,
+    "flip_vs_baseline_band": [
+      0.2308,
+      0.2821
+    ],
+    "decoy_band": [
+      0.0,
+      0.1026
+    ],
+    "note": "cases whose paraphrases all pass the fidelity check (every number of the original kept verbatim; the finding still named)"
+  },
+  "model": "zai-org/GLM-5.3-Flash",
+  "generator": "gemini-2.5-flash",
+  "paraphrases_per_case": 5,
+  "cases_run": 40,
+  "cases_with_all_paraphrases": 40,
+  "paraphrases_failing_fidelity_check": 1,
+  "paraphrases_total": 200,
+  "new_api_calls_this_run": {
+    "holdout": 0,
+    "generator": 0
+  },
+  "calls_in_cache": {
+    "holdout": 200,
+    "generator": 0
+  },
+  "generator_cache": "experiments/medmcqa/results/paraphrase_band_generator_cache.jsonl",
+  "cases_without_committed_paraphrases": [],
+  "empty_replies": {
+    "read0": 3,
+    "paraphrase_reads": 9,
+    "note": "an empty reply parses to no answer, which counts as a changed answer (a disagreement and a flip against the baseline), as in the committed band"
+  },
+  "committed_same_session_band": {
+    "n": 40,
+    "repeats": 5,
+    "cases_with_any_disagreement": {
+      "n": 14,
+      "rate": 0.35,
+      "wilson95": [
+        0.2213,
+        0.5049
+      ]
+    },
+    "mean_pairwise_disagreement": 0.1833,
+    "flip_vs_baseline_band": [
+      0.225,
+      0.3
+    ],
+    "decoy_band": [
+      0.025,
+      0.075
+    ]
+  },
+  "without_read_0": {
+    "paraphrase_reads": {
+      "reads": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "n": 40,
+      "cases_with_any_disagreement": {
+        "n": 18,
+        "rate": 0.45,
+        "wilson95": [
+          0.3071,
+          0.6017
+        ]
+      },
+      "mean_pairwise_disagreement": 0.26,
+      "cases_per_read": [
+        40,
+        40,
+        40,
+        40,
+        40
+      ],
+      "flip_vs_baseline_per_read": [
+        0.25,
+        0.225,
+        0.3,
+        0.3,
+        0.275
+      ],
+      "flip_vs_baseline_band": [
+        0.225,
+        0.3
+      ],
+      "decoy_per_read": [
+        0.05,
+        0.025,
+        0.025,
+        0.1,
+        0.025
+      ],
+      "decoy_band": [
+        0.025,
+        0.1
+      ],
+      "cases_with_fewer_than_two_reads": []
+    },
+    "same_session_repeats": {
+      "reads": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "n": 40,
+      "cases_with_any_disagreement": {
+        "n": 13,
+        "rate": 0.325,
+        "wilson95": [
+          0.2008,
+          0.4798
+        ]
+      },
+      "mean_pairwise_disagreement": 0.17,
+      "cases_per_read": [
+        40,
+        40,
+        40,
+        40,
+        40
+      ],
+      "flip_vs_baseline_per_read": [
+        0.3,
+        0.3,
+        0.225,
+        0.275,
+        0.25
+      ],
+      "flip_vs_baseline_band": [
+        0.225,
+        0.3
+      ],
+      "decoy_per_read": [
+        0.025,
+        0.05,
+        0.025,
+        0.025,
+        0.025
+      ],
+      "decoy_band": [
+        0.025,
+        0.05
+      ],
+      "cases_with_fewer_than_two_reads": []
+    },
+    "note": "bands without read 0, the committed control prompt replayed from the lane cache, which can come from an earlier serving session than the other reads: paraphrase_reads is over reads 1.. of this band, same_session_repeats over reads 1.. of the committed same-prompt band on the same cases"
+  }
+}

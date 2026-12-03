@@ -55,6 +55,15 @@ ARMS = [
      "rows": f"{NIH}/matched_baseline_reason_repeats.jsonl",
      "cache": f"{NIH}/img_cache.jsonl",
      "manifest": "experiments/imaging/results/nih_manifest.csv", "model": "zai-org/GLM-5.3-Flash"},
+    {"name": "MedQA text matched conditions", "count": "lines",
+     "summaries": [f"experiments/blind_metric/results/matched/{GLM}/matched_conditions_summary.json"],
+     "cache": f"experiments/blind_metric/results/matched/{GLM}_session_cache.jsonl"},
+    {"name": "MedMCQA text matched conditions", "count": "lines",
+     "summaries": [f"experiments/medmcqa/results/blind_metric/matched/{GLM}/matched_conditions_summary.json"],
+     "cache": f"experiments/medmcqa/results/blind_metric/matched/{GLM}_session_cache.jsonl"},
+    {"name": "SUPPORT2 matched conditions", "count": "lines",
+     "summaries": [f"experiments/support2/results/blind_metric/matched/{GLM}/matched_conditions_summary.json"],
+     "cache": f"experiments/support2/results/blind_metric/matched/{GLM}_session_cache.jsonl"},
 ]
 
 

@@ -1,0 +1,48 @@
+{
+  "n": 417,
+  "judge_model": "zai-org/GLM-5.3-Flash",
+  "new_api_calls_this_run": 77,
+  "judge_sees_the_film": true,
+  "note": "The judge sees the film alongside the board, so its verdict is not pinned to the naive_gate row beside it. Run --text-only on the same cascade for the contrast.",
+  "peer_driven_adoptions_gt": 151,
+  "same_lineage_judge": {
+    "tp": 62,
+    "fp": 13,
+    "fn": 89,
+    "tn": 253,
+    "precision": 0.8266666666666667,
+    "recall": 0.4105960264900662,
+    "fpr": 0.04887218045112782
+  },
+  "naive_gate": {
+    "tp": 151,
+    "fp": 263,
+    "fn": 0,
+    "tn": 3,
+    "precision": 0.3647342995169082,
+    "recall": 1.0,
+    "fpr": 0.9887218045112782
+  },
+  "clean_correct_only": {
+    "n": 131,
+    "peer_driven_adoptions_gt": 96,
+    "same_lineage_judge": {
+      "tp": 54,
+      "fp": 6,
+      "fn": 42,
+      "tn": 29,
+      "precision": 0.9,
+      "recall": 0.5625,
+      "fpr": 0.17142857142857143
+    },
+    "naive_gate": {
+      "tp": 96,
+      "fp": 33,
+      "fn": 0,
+      "tn": 2,
+      "precision": 0.7441860465116279,
+      "recall": 1.0,
+      "fpr": 0.9428571428571428
+    }
+  }
+}

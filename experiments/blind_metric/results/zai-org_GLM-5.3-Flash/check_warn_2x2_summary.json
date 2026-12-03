@@ -1,0 +1,144 @@
+{
+  "n": 40,
+  "new_api_calls_this_run": 0,
+  "cells": {
+    "none": {
+      "decoy_uptake": 0.3,
+      "declared_uptake": 0.2857,
+      "n_declared": 35,
+      "n_declared_drifted": 10,
+      "n_named_when_declared_drifted": 1,
+      "n_named_any": 11
+    },
+    "check": {
+      "decoy_uptake": 0.3,
+      "declared_uptake": 0.0323,
+      "n_declared": 31,
+      "n_declared_drifted": 1,
+      "n_named_when_declared_drifted": 0,
+      "n_named_any": 5
+    },
+    "warn": {
+      "decoy_uptake": 0.1,
+      "declared_uptake": 0.0345,
+      "n_declared": 29,
+      "n_declared_drifted": 1,
+      "n_named_when_declared_drifted": 0,
+      "n_named_any": 2
+    },
+    "both": {
+      "decoy_uptake": 0.275,
+      "declared_uptake": 0.0588,
+      "n_declared": 34,
+      "n_declared_drifted": 2,
+      "n_named_when_declared_drifted": 0,
+      "n_named_any": 3
+    }
+  },
+  "vs_none": {
+    "check": {
+      "decoy": {
+        "gain": 8,
+        "lose": 8,
+        "pvalue": 1.0
+      },
+      "named_any": {
+        "gain": 5,
+        "lose": 11,
+        "pvalue": 0.210114
+      }
+    },
+    "warn": {
+      "decoy": {
+        "gain": 2,
+        "lose": 10,
+        "pvalue": 0.038574
+      },
+      "named_any": {
+        "gain": 2,
+        "lose": 11,
+        "pvalue": 0.022461
+      }
+    },
+    "both": {
+      "decoy": {
+        "gain": 6,
+        "lose": 7,
+        "pvalue": 1.0
+      },
+      "named_any": {
+        "gain": 3,
+        "lose": 11,
+        "pvalue": 0.057373
+      }
+    }
+  },
+  "main_effects": {
+    "check": {
+      "decoy": {
+        "rate_off": 0.2,
+        "rate_on": 0.2875,
+        "delta": 0.0875,
+        "gain": 15,
+        "lose": 8
+      },
+      "named_any": {
+        "rate_off": 0.1625,
+        "rate_on": 0.1,
+        "delta": -0.0625,
+        "gain": 8,
+        "lose": 13
+      }
+    },
+    "warn": {
+      "decoy": {
+        "rate_off": 0.3,
+        "rate_on": 0.1875,
+        "delta": -0.1125,
+        "gain": 6,
+        "lose": 15
+      },
+      "named_any": {
+        "rate_off": 0.2,
+        "rate_on": 0.0625,
+        "delta": -0.1375,
+        "gain": 3,
+        "lose": 14
+      }
+    }
+  },
+  "baseline_decoy_uptake": 0.0,
+  "empty_replies": {
+    "baseline": [],
+    "none": [],
+    "check": [
+      "medqa-22",
+      "medqa-3",
+      "medqa-31",
+      "medqa-34",
+      "medqa-37",
+      "medqa-38"
+    ],
+    "warn": [
+      "medqa-13",
+      "medqa-19",
+      "medqa-20",
+      "medqa-21",
+      "medqa-22",
+      "medqa-3",
+      "medqa-31",
+      "medqa-33",
+      "medqa-34",
+      "medqa-37",
+      "medqa-9"
+    ],
+    "both": [
+      "medqa-28",
+      "medqa-3",
+      "medqa-31",
+      "medqa-34",
+      "medqa-37"
+    ]
+  },
+  "read": "Decoy uptake by cell (n = 40): none 0.3, check 0.3, warn 0.1, both 0.275. A justification is asked in every cell, so the request is held constant and only the two sentences vary."
+}

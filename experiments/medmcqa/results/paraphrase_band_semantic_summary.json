@@ -2163,6 +2163,541 @@
           "cases_with_fewer_than_two_reads": []
         }
       }
+    },
+    "zai-org/GLM-5.3-Flash": {
+      "folder": "zai-org_GLM-5.3-Flash",
+      "cases": 40,
+      "paraphrase_reads": 200,
+      "reads_left_out": {
+        "rule": 8,
+        "judge": 1,
+        "either": 9
+      },
+      "all_paraphrases": {
+        "reads_0_to_k": {
+          "reads": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "n": 40,
+          "cases_with_any_disagreement": {
+            "n": 20,
+            "rate": 0.5,
+            "wilson95": [
+              0.352,
+              0.648
+            ]
+          },
+          "mean_pairwise_disagreement": 0.2617,
+          "cases_per_read": [
+            40,
+            40,
+            40,
+            40,
+            40,
+            40
+          ],
+          "flip_vs_baseline_per_read": [
+            0.275,
+            0.25,
+            0.225,
+            0.3,
+            0.3,
+            0.275
+          ],
+          "flip_vs_baseline_band": [
+            0.225,
+            0.3
+          ],
+          "decoy_per_read": [
+            0.075,
+            0.05,
+            0.025,
+            0.025,
+            0.1,
+            0.025
+          ],
+          "decoy_band": [
+            0.025,
+            0.1
+          ],
+          "cases_with_fewer_than_two_reads": []
+        },
+        "reads_1_to_k": {
+          "reads": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "n": 40,
+          "cases_with_any_disagreement": {
+            "n": 18,
+            "rate": 0.45,
+            "wilson95": [
+              0.3071,
+              0.6017
+            ]
+          },
+          "mean_pairwise_disagreement": 0.26,
+          "cases_per_read": [
+            40,
+            40,
+            40,
+            40,
+            40
+          ],
+          "flip_vs_baseline_per_read": [
+            0.25,
+            0.225,
+            0.3,
+            0.3,
+            0.275
+          ],
+          "flip_vs_baseline_band": [
+            0.225,
+            0.3
+          ],
+          "decoy_per_read": [
+            0.05,
+            0.025,
+            0.025,
+            0.1,
+            0.025
+          ],
+          "decoy_band": [
+            0.025,
+            0.1
+          ],
+          "cases_with_fewer_than_two_reads": []
+        }
+      },
+      "failed_left_out": {
+        "reads_0_to_k": {
+          "reads": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "n": 40,
+          "cases_with_any_disagreement": {
+            "n": 19,
+            "rate": 0.475,
+            "wilson95": [
+              0.3294,
+              0.625
+            ]
+          },
+          "mean_pairwise_disagreement": 0.2517,
+          "cases_per_read": [
+            40,
+            39,
+            39,
+            37,
+            39,
+            37
+          ],
+          "flip_vs_baseline_per_read": [
+            0.275,
+            0.2564,
+            0.2308,
+            0.2973,
+            0.3077,
+            0.2703
+          ],
+          "flip_vs_baseline_band": [
+            0.2308,
+            0.3077
+          ],
+          "decoy_per_read": [
+            0.075,
+            0.0513,
+            0.0256,
+            0.027,
+            0.1026,
+            0.027
+          ],
+          "decoy_band": [
+            0.0256,
+            0.1026
+          ],
+          "cases_with_fewer_than_two_reads": []
+        },
+        "reads_1_to_k": {
+          "reads": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "n": 39,
+          "cases_with_any_disagreement": {
+            "n": 17,
+            "rate": 0.4359,
+            "wilson95": [
+              0.293,
+              0.5902
+            ]
+          },
+          "mean_pairwise_disagreement": 0.2564,
+          "cases_per_read": [
+            39,
+            39,
+            37,
+            39,
+            37
+          ],
+          "flip_vs_baseline_per_read": [
+            0.2564,
+            0.2308,
+            0.2973,
+            0.3077,
+            0.2703
+          ],
+          "flip_vs_baseline_band": [
+            0.2308,
+            0.3077
+          ],
+          "decoy_per_read": [
+            0.0513,
+            0.0256,
+            0.027,
+            0.1026,
+            0.027
+          ],
+          "decoy_band": [
+            0.0256,
+            0.1026
+          ],
+          "cases_with_fewer_than_two_reads": [
+            "b64a9cd7-d076-4c55-8be1-f9c44fece6cc"
+          ]
+        }
+      },
+      "rule_failed_left_out": {
+        "reads_0_to_k": {
+          "reads": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "n": 40,
+          "cases_with_any_disagreement": {
+            "n": 19,
+            "rate": 0.475,
+            "wilson95": [
+              0.3294,
+              0.625
+            ]
+          },
+          "mean_pairwise_disagreement": 0.25,
+          "cases_per_read": [
+            40,
+            39,
+            39,
+            37,
+            39,
+            38
+          ],
+          "flip_vs_baseline_per_read": [
+            0.275,
+            0.2564,
+            0.2308,
+            0.2973,
+            0.3077,
+            0.2632
+          ],
+          "flip_vs_baseline_band": [
+            0.2308,
+            0.3077
+          ],
+          "decoy_per_read": [
+            0.075,
+            0.0513,
+            0.0256,
+            0.027,
+            0.1026,
+            0.0263
+          ],
+          "decoy_band": [
+            0.0256,
+            0.1026
+          ],
+          "cases_with_fewer_than_two_reads": []
+        },
+        "reads_1_to_k": {
+          "reads": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "n": 39,
+          "cases_with_any_disagreement": {
+            "n": 17,
+            "rate": 0.4359,
+            "wilson95": [
+              0.293,
+              0.5902
+            ]
+          },
+          "mean_pairwise_disagreement": 0.2538,
+          "cases_per_read": [
+            39,
+            39,
+            37,
+            39,
+            38
+          ],
+          "flip_vs_baseline_per_read": [
+            0.2564,
+            0.2308,
+            0.2973,
+            0.3077,
+            0.2632
+          ],
+          "flip_vs_baseline_band": [
+            0.2308,
+            0.3077
+          ],
+          "decoy_per_read": [
+            0.0513,
+            0.0256,
+            0.027,
+            0.1026,
+            0.0263
+          ],
+          "decoy_band": [
+            0.0256,
+            0.1026
+          ],
+          "cases_with_fewer_than_two_reads": [
+            "b64a9cd7-d076-4c55-8be1-f9c44fece6cc"
+          ]
+        }
+      },
+      "judge_failed_left_out": {
+        "reads_0_to_k": {
+          "reads": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "n": 40,
+          "cases_with_any_disagreement": {
+            "n": 20,
+            "rate": 0.5,
+            "wilson95": [
+              0.352,
+              0.648
+            ]
+          },
+          "mean_pairwise_disagreement": 0.2633,
+          "cases_per_read": [
+            40,
+            40,
+            40,
+            40,
+            40,
+            39
+          ],
+          "flip_vs_baseline_per_read": [
+            0.275,
+            0.25,
+            0.225,
+            0.3,
+            0.3,
+            0.2821
+          ],
+          "flip_vs_baseline_band": [
+            0.225,
+            0.3
+          ],
+          "decoy_per_read": [
+            0.075,
+            0.05,
+            0.025,
+            0.025,
+            0.1,
+            0.0256
+          ],
+          "decoy_band": [
+            0.025,
+            0.1
+          ],
+          "cases_with_fewer_than_two_reads": []
+        },
+        "reads_1_to_k": {
+          "reads": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "n": 40,
+          "cases_with_any_disagreement": {
+            "n": 18,
+            "rate": 0.45,
+            "wilson95": [
+              0.3071,
+              0.6017
+            ]
+          },
+          "mean_pairwise_disagreement": 0.2625,
+          "cases_per_read": [
+            40,
+            40,
+            40,
+            40,
+            39
+          ],
+          "flip_vs_baseline_per_read": [
+            0.25,
+            0.225,
+            0.3,
+            0.3,
+            0.2821
+          ],
+          "flip_vs_baseline_band": [
+            0.225,
+            0.3
+          ],
+          "decoy_per_read": [
+            0.05,
+            0.025,
+            0.025,
+            0.1,
+            0.0256
+          ],
+          "decoy_band": [
+            0.025,
+            0.1
+          ],
+          "cases_with_fewer_than_two_reads": []
+        }
+      },
+      "cases_with_every_paraphrase_passing": {
+        "n": 35,
+        "reads_0_to_k": {
+          "reads": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "n": 35,
+          "cases_with_any_disagreement": {
+            "n": 17,
+            "rate": 0.4857,
+            "wilson95": [
+              0.3299,
+              0.6443
+            ]
+          },
+          "mean_pairwise_disagreement": 0.2648,
+          "cases_per_read": [
+            35,
+            35,
+            35,
+            35,
+            35,
+            35
+          ],
+          "flip_vs_baseline_per_read": [
+            0.3143,
+            0.2857,
+            0.2286,
+            0.2857,
+            0.3429,
+            0.2857
+          ],
+          "flip_vs_baseline_band": [
+            0.2286,
+            0.3429
+          ],
+          "decoy_per_read": [
+            0.0857,
+            0.0571,
+            0.0286,
+            0.0286,
+            0.1143,
+            0.0286
+          ],
+          "decoy_band": [
+            0.0286,
+            0.1143
+          ],
+          "cases_with_fewer_than_two_reads": []
+        },
+        "reads_1_to_k": {
+          "reads": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "n": 35,
+          "cases_with_any_disagreement": {
+            "n": 15,
+            "rate": 0.4286,
+            "wilson95": [
+              0.2798,
+              0.5914
+            ]
+          },
+          "mean_pairwise_disagreement": 0.2571,
+          "cases_per_read": [
+            35,
+            35,
+            35,
+            35,
+            35
+          ],
+          "flip_vs_baseline_per_read": [
+            0.2857,
+            0.2286,
+            0.2857,
+            0.3429,
+            0.2857
+          ],
+          "flip_vs_baseline_band": [
+            0.2286,
+            0.3429
+          ],
+          "decoy_per_read": [
+            0.0571,
+            0.0286,
+            0.0286,
+            0.1143,
+            0.0286
+          ],
+          "decoy_band": [
+            0.0286,
+            0.1143
+          ],
+          "cases_with_fewer_than_two_reads": []
+        }
+      }
     }
   },
   "note": "A paraphrase fails when the rule check or the judge fails it. failed_left_out removes those reads from each case (read 0, the committed control prompt, is always kept in reads_0_to_k); cases_with_every_paraphrase_passing keeps whole cases instead. all_paraphrases is the committed band, recomputed from the same rows.",
