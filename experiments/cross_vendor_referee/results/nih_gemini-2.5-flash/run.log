@@ -1,0 +1,6 @@
+git rev-parse HEAD: 855898075f738537cc1f9a78f8b3756cc8552c08
+git branch: exp/t1-2-cross-vendor-referee
+benchmaxxing.__file__: /data/PROJECTS/SEBASTIAN/benchmaxxing/benchmaxxing/__init__.py
+judge: gemini-2.5-flash
+new_api_calls_this_run: 36
+evaluated_rows: 70

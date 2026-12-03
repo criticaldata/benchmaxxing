@@ -90,6 +90,11 @@ cohort, first counted as a cache miss, replays on every committed field with `--
    caches (`break_it_d`, `deliberation_framing`, `referee_call_cache`) are not on ORCD, and nemotron and
    Qwen have no MIMIC-CXR text cache there. No `results_n600` cache exists on ORCD, so no n=600 file
    replays, and the abstention-aware n=600 file for Qwen cannot be produced without model calls.
+   *(Addendum, 28 Nov 2026: four ORCD solo caches were subsequently located and replayed keyless
+   under option-identity flip scoring in `87a17f2` (`openai/gpt-oss-120b` n=600, `openai/gpt-oss-20b`
+   n=600, `Qwen/Qwen2.5-VL-72B-Instruct` n=633/n=600 including a new abstention-aware n=600 file,
+   and `nvidia/nemotron-3-super-120b-a12b` n=600). The remaining eight non-ORCD solo files stay
+   explicitly marked `"flip_definition": "text"`; see `experiments/mimic_cxr_text/RESULTS.md`.)*
 6. **MIMIC-CXR image:** the manifests' JPGs were not found under the ORCD roots probed
    (`lceli_shared/data/mimic-cxr-images` and four others), so 11 of the 12 image arms are not assessed
    at this depth; the runs that started covered fewer cases than committed and are not counted as findings.

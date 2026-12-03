@@ -1,0 +1,4 @@
+[start_utc] 2026-11-28T21:26:56Z
+[cmd] /home/sebasmos/miniconda3/bin/python3 -B experiments/cross_vendor_referee/cross_vendor_referee.py --sources-config experiments/cross_vendor_referee/results/sources_text_core9.json --judges gemini-2.5-flash-lite --no-auto-control
+[cross_vendor_referee] git_head=498472ca7334a0a0db92cf380ce87e70578beec7 benchmaxxing_file=/tmp/benchmaxxing-gemini-run/benchmaxxing/__init__.py auto_control=False replay_only=False
+[end_utc] 2026-11-28T21:28:08Z rc=0 elapsed_s=72.8

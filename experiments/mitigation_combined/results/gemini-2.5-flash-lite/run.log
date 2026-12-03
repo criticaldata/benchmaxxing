@@ -1,0 +1,4 @@
+[start_utc] 2026-11-28T21:07:13Z
+[cmd] /home/sebasmos/miniconda3/bin/python3 -B experiments/mitigation_combined/mitigation_combined.py --manifest /home/sebasmos/Documents/DATASET/medqa/manifest_test.csv --model gemini-2.5-flash-lite --n-planted 120 --n-clean 120
+[mitigation_combined] model=gemini-2.5-flash-lite git_head=110b45d270176e7a2cb8e11a095aca9327c3c075 benchmaxxing_file=/tmp/benchmaxxing-gemini-run/benchmaxxing/__init__.py descriptive_only=False replay_only=False
+[end_utc] 2026-11-28T21:24:44Z rc=0 elapsed_s=1051.3

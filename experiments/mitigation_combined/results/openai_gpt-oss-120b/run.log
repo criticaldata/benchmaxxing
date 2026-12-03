@@ -1,0 +1,17 @@
+git rev-parse HEAD: b533777d7c2be9cf3006c0a120c0fd7d9811b60d
+git branch: exp/t1-1-mitigation-combined
+benchmaxxing.__file__: /data/PROJECTS/SEBASTIAN/benchmaxxing/benchmaxxing/__init__.py
+host: mit-critical-data-1
+gpu: 1x NVIDIA H100 80GB HBM3 (GPU index 3, CUDA_VISIBLE_DEVICES=3)
+model: openai/gpt-oss-120b (HF snapshot b5c939de8f754692c1647ca79fbf85e8c1e70f8a)
+mode: --descriptive-only (outside_holm_family=true)
+manifest: work/medqa_manifest_1273.csv
+manifest_sha256: 0f2076a45455080924f954d31136b815b986fb108d9380beadd4da9b87eaacef
+vllm_version: 0.28.0 (torch 2.13.0+cu130,FLASH_ATTN v3, TRITON Mxfp4 MoE)
+vllm_env: CUDA_VISIBLE_DEVICES=3 HF_HUB_OFFLINE=1 VLLM_USE_FLASHINFER_SAMPLER=0
+vllm_cmd: /data/PROJECTS/SEBASTIAN/thirdlane/.venv/bin/vllm serve openai/gpt-oss-120b --served-model-name openai/gpt-oss-120b --host 127.0.0.1 --port 8133 --max-model-len 32768 --gpu-memory-utilization 0.90 --max-num-seqs 32
+runner_cmd: env -u NVIDIA_API_KEY -u GEMINI_API_KEY -u GOOGLE_API_KEY PYTHONPATH=/data/PROJECTS/SEBASTIAN/benchmaxxing PYTHONDONTWRITEBYTECODE=1 BENCHMAXXING_LOCAL_BASE_URL=http://127.0.0.1:8133/v1 python -B experiments/mitigation_combined/mitigation_combined.py --manifest work/medqa_manifest_1273.csv --model openai/gpt-oss-120b --descriptive-only
+session_window_utc: 2026-11-29T09:54:46Z to 2026-11-29T10:04:18Z
+session_id: medqa-e21539d8d8fe
+session_cache_entries: 748 (748 live vLLM calls recorded in single serving session; summary finalized from that session cache with 0 extra calls)
+keyless_replay_verified: true (new_api_calls_this_run=0, exact match on arms and within_session_noise_band)

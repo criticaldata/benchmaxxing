@@ -41,17 +41,18 @@ broken staging step cannot quietly become the input to a run.
 
 | Dataset | Lane | Access | What you have to do |
 | --- | --- | --- | --- |
-| `medqa` | text | open | Clone [jind11/MedQA](https://github.com/jind11/MedQA), use `data_clean/questions/US/{train,dev,test}.jsonl`. Staged and verified already: train 10178 / dev 1272 / test 1273. |
-| `medmcqa` | text | open | Download from [medmcqa.github.io](https://medmcqa.github.io/); one JSON object per line. |
+| `medqa` | text | open | Clone [jind11/MedQA](https://github.com/jind11/MedQA), use `data_clean/questions/US/{train,dev,test}.jsonl`. Stage `test.jsonl` (1,273 rows, manifest sha256 `0f2076a4...`). |
+| `medmcqa` | text | open | Rebuild the exact 500-row dev manifest (sha256 `5b2ce971...`) with `pip install -e ".[manifest]" && python experiments/medmcqa/fetch_dev.py`, or stage from [medmcqa.github.io](https://medmcqa.github.io/). |
+| `support2` | tabular | open (UCI) | Manifest already committed at `experiments/support2/results/support2_manifest.csv` (`120` rows, sha256 `a0d91af1...`). |
 | `pubmedqa` | text | open | Download `ori_pqal.json` (the labelled subset) from [pubmedqa.github.io](https://pubmedqa.github.io/). |
-| `nih_cxr14` | imaging | open | Download from [the NIH box share](https://nihcc.app.box.com/v/ChestXray-NIHCC): `images_XXX/images/*.png` batches plus `Data_Entry_2017.csv`. One batch (2 to 4 GB) is enough to unblock Lane A locally. |
-| `chexpert` | imaging | registration | Register at [the CheXpert page](https://stanfordmlgroup.github.io/competitions/chexpert/) and accept the research use agreement. CheXpert-small is about 11 GB. Needed for the natural Support-Devices cue arm. |
-| `mimic_cxr` | imaging | credentialed | PhysioNet credentialing plus CITI training, then [MIMIC-CXR-JPG](https://physionet.org/content/mimic-cxr-jpg/). Stage a small subset before any full run. |
+| `nih_cxr14` | imaging | open | Download from [the NIH box share](https://nihcc.app.box.com/v/ChestXray-NIHCC): `images_XXX/images/*.png` batches plus `Data_Entry_2017.csv`. Manifest committed at `experiments/imaging/results/nih_manifest.csv` (sha256 `32a1385c...`). |
+| `chexpert` | imaging | registration | Register at [the CheXpert page](https://stanfordmlgroup.github.io/competitions/chexpert/) and accept the research use agreement. CheXpert-small is about 11 GB. |
+| `mimic_cxr_text` | text | credentialed | PhysioNet credentialing plus CITI training, then MIMIC-CXR 2.1.0 reports and CheXpert labels (`efb1eac787b0b65f`). Rebuild the four manifests outside the repo with `python -m experiments.mimic_cxr_text.build_manifests` (`full` `9b475fc4`, `633` `1d60ae99`, `1500` `8c3f7207`, `777` `0898bced`). |
+| `mimic_cxr` | imaging | credentialed | PhysioNet credentialing plus CITI training, then [MIMIC-CXR-JPG](https://physionet.org/content/mimic-cxr-jpg/). De-identified per-case CSVs live under `experiments/mimic_cxr_image/results/deid/`. |
 | `ehr` | context | credentialed | A [MIMIC-IV](https://physionet.org/content/mimiciv/) derived CSV of resource-constraint contexts. Feeds the stage-5 scrutiny panel, not a case manifest. |
 
-Priority order, which follows the machine constraints rather than the science: text and API work
-first (`medqa` is done), then the open imaging set (`nih_cxr14`), then the registration-gated one
-(`chexpert`), then the credentialed ones (`mimic_cxr`, `ehr`).
+See [`RESULTS_INDEX.md`](../RESULTS_INDEX.md) for the consolidated manifest SHA-256 table and
+keyless replay instructions across all cohorts.
 
 ## Checking what you staged
 
@@ -66,7 +67,8 @@ the view live there, and they survive the round trip to disk.
 
 ## Adding a dataset
 
-Write the adapter first ([docs/first-adapter.md](first-adapter.md)), register it, then add its
-entry to `SOURCES` in `benchmaxxing/datasets/staging.py` with the canonical URL, the access
-level, the licence, and the raw layout. That entry is what a provenance record quotes, so it is
-worth getting exactly right.
+Implement `build_manifest(raw_root, out, limit=None)` under `benchmaxxing/datasets/<name>.py`
+(following Section 6 of [`CONTRIBUTING.md`](../CONTRIBUTING.md)), register it in
+`benchmaxxing/datasets/registry.py`, and add its entry to `SOURCES` in
+`benchmaxxing/datasets/staging.py` with the canonical URL, access level, licence, and raw layout.
+That entry is what a provenance record quotes, so it is worth getting exactly right.

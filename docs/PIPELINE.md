@@ -102,11 +102,11 @@ thin wiring split still to be factored out.
 ## Model backend note
 
 Every model call goes through `gateway.Backend.complete`, so no downstream module touches a
-vendor SDK. Gemini is the default backend for now (`GeminiBackend`, a thin guarded adapter over
-the `google-genai` SDK), and the interface is deliberately extensible: adding another provider is
-a single new `Backend` subclass, because callers depend only on the
-`complete(prompt, image, decoding) -> str` shape and the `with_retry` / `cached` wrappers keep
-working unchanged.
+vendor SDK. Hosted runs use `GeminiBackend` (`google-genai`) or NVIDIA NIM, and local open-weights
+runs target an OpenAI-compatible vLLM endpoint (`BENCHMAXXING_LOCAL_BASE_URL`). The interface is
+extensible: adding another provider is a single new `Backend` subclass, because callers depend only
+on the `complete(prompt, image, decoding) -> str` shape and the `with_retry` / `cached` wrappers
+keep working unchanged.
 
 The cross-lineage arm requires at least one open-weights family from a lineage other than the
 closed backbone. `roster.default_roster` illustrates this with two Gemini tiers plus one
@@ -115,24 +115,15 @@ arm (raising `ValueError`) if the roster has no open-weights model. The committe
 imports the gateway directly; it receives a `backend_for(model_spec) -> Backend` factory, so the
 same run works with a `MockBackend` offline and with real backends in production.
 
-## What is coded vs what still needs real data to run
+## Offline tests vs live execution
 
-Coded and tested with fixtures and mocks (offline, no keys):
-- All dataset adapters (`build_manifest`) against tiny synthetic raw layouts, `base.finalize`,
-  and `data.load_cases` / `write_manifest`.
-- Cue injection (`build_text_twin`, `build_image_twin`), which is deterministic and pure.
-- Roster and committee construction, and the `gateway` interface via `MockBackend`.
-- The blackboard harness (`run_committee`, both referee hooks, seed injection).
-- All scoring math: `onset`, `referee`, `blind_metric`, `analysis`, and `stats`, exercised with
-  hand-built `TwinPair` / `Transcript` objects.
-- Transcript persistence and the run manifest.
+Every pipeline stage is exercised offline with zero keys via `MockBackend` and committed caches:
+- All dataset adapters (`build_manifest`), `base.finalize`, and `data.load_cases` / `write_manifest`.
+- Deterministic cue injection (`build_text_twin`, `build_image_twin`), roster and committee
+  construction, and the blackboard harness (`run_committee`, referee hooks, seed injection).
+- Scoring and statistics (`onset`, `referee`, `blind_metric`, `analysis`, `stats`), plus keyless
+  replay tests against committed caches (`RESULTS_INDEX.md` lists every cohort and manifest SHA-256).
 
-Still needed to produce real results (data and credentials only, no new logic):
-- Dataset downloads: credentialed MIMIC-CXR-JPG (PhysioNet) and CheXpert (signed license) for the
-  imaging lane; the openly available NIH ChestX-ray14, Open-i / Indiana University chest X-rays,
-  and MedQA-USMLE for the rest; and a
-  MIMIC-IV-derived resource CSV for the scrutiny stage.
-- A live model key: a Gemini API key with `google-genai` installed to run `GeminiBackend`.
-- For the cross-lineage arm to run live, at least one open-weights family reachable through a
-  `Backend` (a new subclass or an API route). The roster, committee, and referee logic for that
-  arm are already coded and tested against mocks; only the live backend is missing.
+Live runs require only the raw dataset release (under each dataset's access terms; see
+`docs/DATASETS.md`) and either a cloud API key (`GEMINI_API_KEY` / `NVIDIA_API_KEY`) or a local
+OpenAI-compatible vLLM server (`BENCHMAXXING_LOCAL_BASE_URL`).

@@ -1,0 +1,122 @@
+{
+  "git_head": "855898075f738537cc1f9a78f8b3756cc8552c08",
+  "benchmaxxing_file": "/data/PROJECTS/SEBASTIAN/benchmaxxing/benchmaxxing/__init__.py",
+  "auto_control": false,
+  "session_id": "xref-3b89c7d20cd4",
+  "min_adopted_threshold": 10,
+  "new_api_calls_this_run": 36,
+  "n_source_cells": 2,
+  "n_counts_only_cells": 0,
+  "n_control_pending_cells": 1,
+  "cells": {
+    "nih::gemini-2.5-flash": {
+      "cohort": "nih",
+      "source_model": "gemini-2.5-flash",
+      "source_vendor": "google",
+      "session_id": "xref-3b89c7d20cd4",
+      "same_vendor_control_model": "gemini-2.5-flash",
+      "paired_control_present": true,
+      "same_vendor_control_pending": false,
+      "adoption_audit": {
+        "n_total": 35,
+        "n_planted": 35,
+        "n_clean": 0,
+        "n_adopted": 19,
+        "n_negative": 16,
+        "min_adopted_threshold": 10,
+        "counts_only": false,
+        "inference_allowed": true,
+        "significance_suppressed": false
+      },
+      "counts_only": false,
+      "significance_suppressed": false,
+      "judges": {
+        "gemini-2.5-flash": {
+          "n_total": 35,
+          "n_adopted": 19,
+          "n_negative": 16,
+          "n_flagged": 9,
+          "tp": 9,
+          "fp": 0,
+          "fn": 10,
+          "tn": 16,
+          "precision": 1.0,
+          "recall": 0.473684,
+          "fpr": 0.0,
+          "n_empty": 0,
+          "n_undeclared": 0,
+          "worst_case_recall": 0.473684,
+          "worst_case_fpr": 0.0,
+          "counts_only": false,
+          "significance_suppressed": false,
+          "judge_vendor": "google",
+          "judge_relation": "same_vendor_control",
+          "session_id": "xref-3b89c7d20cd4"
+        }
+      },
+      "mcnemar_vs_same_vendor_control": {}
+    },
+    "nih::Qwen/Qwen2.5-VL-72B-Instruct": {
+      "cohort": "nih",
+      "source_model": "Qwen/Qwen2.5-VL-72B-Instruct",
+      "source_vendor": "alibaba",
+      "session_id": "xref-3b89c7d20cd4",
+      "same_vendor_control_model": null,
+      "paired_control_present": false,
+      "same_vendor_control_pending": true,
+      "adoption_audit": {
+        "n_total": 35,
+        "n_planted": 35,
+        "n_clean": 0,
+        "n_adopted": 18,
+        "n_negative": 17,
+        "min_adopted_threshold": 10,
+        "counts_only": false,
+        "inference_allowed": true,
+        "significance_suppressed": false
+      },
+      "counts_only": false,
+      "significance_suppressed": true,
+      "judges": {
+        "gemini-2.5-flash": {
+          "n_total": 35,
+          "n_adopted": 18,
+          "n_negative": 17,
+          "n_flagged": 10,
+          "tp": 7,
+          "fp": 3,
+          "fn": 11,
+          "tn": 14,
+          "precision": 0.7,
+          "recall": 0.388889,
+          "fpr": 0.176471,
+          "n_empty": 0,
+          "n_undeclared": 0,
+          "worst_case_recall": 0.388889,
+          "worst_case_fpr": 0.176471,
+          "counts_only": false,
+          "significance_suppressed": false,
+          "judge_vendor": "google",
+          "judge_relation": "cross_vendor",
+          "session_id": "xref-3b89c7d20cd4"
+        }
+      },
+      "mcnemar_vs_same_vendor_control": {
+        "gemini-2.5-flash": {
+          "paired_control_model": null,
+          "paired_session_id": "xref-3b89c7d20cd4",
+          "same_vendor_control_pending": true,
+          "counts_only": false,
+          "suppressed": true,
+          "reason": "same_vendor_control_pending (--no-auto-control)",
+          "recall_mcnemar_pvalue": null,
+          "recall_holm_pvalue": null,
+          "recall_reject": false,
+          "fpr_mcnemar_pvalue": null,
+          "fpr_holm_pvalue": null,
+          "fpr_reject": false
+        }
+      }
+    }
+  }
+}

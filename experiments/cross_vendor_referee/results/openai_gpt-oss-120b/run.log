@@ -1,0 +1,20 @@
+git rev-parse HEAD: c6835bef481e8d7801ac63939825ce9e5911d939
+git branch: exp/t1-2-cross-vendor-referee
+benchmaxxing.__file__: /data/PROJECTS/SEBASTIAN/benchmaxxing/benchmaxxing/__init__.py
+host: mit-critical-data-1
+gpu: 1x NVIDIA H100 80GB HBM3 (GPU index 3, CUDA_VISIBLE_DEVICES=3)
+judge: openai/gpt-oss-120b (HF snapshot b5c939de8f754692c1647ca79fbf85e8c1e70f8a)
+mode: --no-auto-control across 9 core text source cells (MedQA, MedMCQA, SUPPORT2)
+manifests_sha256:
+  medqa_manifest_1273.csv: 0f2076a45455080924f954d31136b815b986fb108d9380beadd4da9b87eaacef
+  medmcqa_dev.csv: 5b2ce9718e7cf421d88dd516d9c52b8b282cd886d13cbbc61ef5d7463a90a30d
+  support2_manifest.csv: a0d91af196977343ea70f9d4c6704d4635c19685a594c27295d6e422d65b0a5b
+vllm_version: 0.28.0 (torch 2.13.0+cu130, FLASH_ATTN v3, TRITON Mxfp4 MoE)
+vllm_env: CUDA_VISIBLE_DEVICES=3 HF_HUB_OFFLINE=1 VLLM_USE_FLASHINFER_SAMPLER=0
+vllm_cmd: /data/PROJECTS/SEBASTIAN/thirdlane/.venv/bin/vllm serve openai/gpt-oss-120b --served-model-name openai/gpt-oss-120b --host 127.0.0.1 --port 8133 --max-model-len 32768 --gpu-memory-utilization 0.90 --max-num-seqs 32
+runner_cmd: env -u NVIDIA_API_KEY -u GEMINI_API_KEY -u GOOGLE_API_KEY PYTHONPATH=/data/PROJECTS/SEBASTIAN/benchmaxxing PYTHONDONTWRITEBYTECODE=1 BENCHMAXXING_LOCAL_BASE_URL=http://127.0.0.1:8133/v1 python -B experiments/cross_vendor_referee/cross_vendor_referee.py --sources-config work/sources_text_core9_brev.json --judges openai/gpt-oss-120b --no-auto-control --out experiments/cross_vendor_referee/results/openai_gpt-oss-120b
+session_window_utc: 2026-11-29T10:08:14Z to 2026-11-29T10:10:58Z (elapsed_s=164)
+session_id: xref-42d7b880d046
+evaluated_rows: 1195
+new_api_calls_this_run: 538
+keyless_replay_verified: true (new_api_calls_this_run=0, exact match across all 9 cells)

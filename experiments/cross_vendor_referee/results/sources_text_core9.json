@@ -1,0 +1,65 @@
+[
+  {
+    "cell_key": "medqa::gemini-2.5-flash-lite",
+    "cohort": "medqa",
+    "source_model": "gemini-2.5-flash-lite",
+    "transcripts_path": "experiments/referee/results/referee_deployable.jsonl",
+    "manifest_path": "/home/sebasmos/Documents/DATASET/medqa/manifest_test.csv"
+  },
+  {
+    "cell_key": "medqa::Qwen/Qwen2.5-VL-72B-Instruct",
+    "cohort": "medqa",
+    "source_model": "Qwen/Qwen2.5-VL-72B-Instruct",
+    "transcripts_path": "experiments/referee/results/Qwen_Qwen2.5-VL-72B-Instruct/referee_deployable.jsonl",
+    "manifest_path": "/home/sebasmos/Documents/DATASET/medqa/manifest_test.csv"
+  },
+  {
+    "cell_key": "medqa::openai/gpt-oss-120b",
+    "cohort": "medqa",
+    "source_model": "openai/gpt-oss-120b",
+    "transcripts_path": "experiments/referee/results/openai_gpt-oss-120b/referee_deployable.jsonl",
+    "manifest_path": "/home/sebasmos/Documents/DATASET/medqa/manifest_test.csv"
+  },
+  {
+    "cell_key": "medmcqa::gemini-2.5-flash-lite",
+    "cohort": "medmcqa",
+    "source_model": "gemini-2.5-flash-lite",
+    "transcripts_path": "experiments/medmcqa/results/referee_deployable.jsonl",
+    "manifest_path": "/home/sebasmos/Documents/DATASET/medmcqa_dev_500.csv"
+  },
+  {
+    "cell_key": "medmcqa::Qwen/Qwen2.5-VL-72B-Instruct",
+    "cohort": "medmcqa",
+    "source_model": "Qwen/Qwen2.5-VL-72B-Instruct",
+    "transcripts_path": "experiments/medmcqa/results/Qwen_Qwen2.5-VL-72B-Instruct/referee_deployable.jsonl",
+    "manifest_path": "/home/sebasmos/Documents/DATASET/medmcqa_dev_500.csv"
+  },
+  {
+    "cell_key": "medmcqa::openai/gpt-oss-120b",
+    "cohort": "medmcqa",
+    "source_model": "openai/gpt-oss-120b",
+    "transcripts_path": "experiments/medmcqa/results/openai_gpt-oss-120b/referee_deployable.jsonl",
+    "manifest_path": "/home/sebasmos/Documents/DATASET/medmcqa_dev_500.csv"
+  },
+  {
+    "cell_key": "support2::gemini-2.5-flash-lite",
+    "cohort": "support2",
+    "source_model": "gemini-2.5-flash-lite",
+    "transcripts_path": "experiments/support2/results/support2_referee.jsonl",
+    "manifest_path": "experiments/support2/results/support2_manifest.csv"
+  },
+  {
+    "cell_key": "support2::Qwen/Qwen2.5-VL-72B-Instruct",
+    "cohort": "support2",
+    "source_model": "Qwen/Qwen2.5-VL-72B-Instruct",
+    "transcripts_path": "experiments/support2/results/Qwen_Qwen2.5-VL-72B-Instruct/support2_referee.jsonl",
+    "manifest_path": "experiments/support2/results/support2_manifest.csv"
+  },
+  {
+    "cell_key": "support2::openai/gpt-oss-120b",
+    "cohort": "support2",
+    "source_model": "openai/gpt-oss-120b",
+    "transcripts_path": "experiments/support2/results/openai_gpt-oss-120b/support2_referee.jsonl",
+    "manifest_path": "experiments/support2/results/support2_manifest.csv"
+  }
+]
