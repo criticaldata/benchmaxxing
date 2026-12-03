@@ -25,7 +25,7 @@ REPO_ROOT = Path(__file__).resolve().parents[1]
 
 # subject_id and study_id as MIMIC-CXR issues them: 8 digits each.
 MIMIC_CASE_ID = re.compile(r"mimic-cxr-text-\d{8}-\d{8}")
-# p10000032 / s50414267 as they appear in MIMIC directory layout.
+# Synthetic example of directory layout (p10000000 / s50000000; verified absent from MIMIC-CXR 2.0.0).
 MIMIC_DIR_ID = re.compile(r"\bp1\d{7}\b|\bs5\d{7}\b")
 
 # The adapter and its tests must name the id shape to parse and to test it; that is code, not data.
@@ -35,24 +35,20 @@ ALLOWED = {
     "tests/test_no_credentialed_identifiers.py",
     "experiments/mimic_cxr_image/.gitignore",
     "experiments/mimic_cxr_image/results/deid/README.md",
-    # Synthetic fixtures, not real cases. Verified against the pre-migration solo file: neither
-    # 10000032-50000001 nor 10009999-50000009 appears among the 600 real ids.
+    # Synthetic fixtures outside MIMIC-CXR's real subject (10xxxxxx-19xxxxxx) and study
+    # (50xxxxxx-59xxxxxx) ranges (99000001-95000001 and 99000009-95000009).
     "tests/test_mimic_cxr_text_adapter.py",
-    # Same: the index-map tests must name the id shape they rank. 10000000-50000000 and
-    # 10000001-50000001 were checked against the full 633-id pre-migration union, not just the
-    # 600-row solo sample, and appear in neither.
+    # Same: the index-map tests use 99000000+i / 95000000+i, outside real MIMIC-CXR id ranges.
     "tests/test_mimic_cxr_text_case_index.py",
 }
 
-# Every id-shaped string in the ALLOWED files above. Each was checked against the full 633-id
-# pre-migration union (not just the 600-row solo sample) and appears in none of it. Listed
-# explicitly so the history scan can subtract them: a blob-level scan cannot tell which file a
-# blob belongs to, so path-based allowlisting does not reach it.
+# Every synthetic id-shaped fixture string in the ALLOWED test files above (99xxxxxx / 95xxxxxx
+# ranges outside MIMIC-CXR metadata). Listed explicitly so a blob-level history scan can subtract
+# them without path-based allowlisting.
 SYNTHETIC_FIXTURE_IDS = {
-    "mimic-cxr-text-10000000-50000000",
-    "mimic-cxr-text-10000001-50000001",
-    "mimic-cxr-text-10000032-50000001",
-    "mimic-cxr-text-10009999-50000009",
+    "mimic-cxr-text-99000000-95000000",
+    "mimic-cxr-text-99000001-95000001",
+    "mimic-cxr-text-99000009-95000009",
 }
 
 

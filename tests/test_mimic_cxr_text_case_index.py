@@ -55,7 +55,7 @@ def _rows(name: str) -> list[dict]:
 
 
 def _full_manifest() -> list[_Case]:
-    return [_Case(f"mimic-cxr-text-{10000000 + i}-{50000000 + i}") for i in range(INDEX_SPACE_SIZE)]
+    return [_Case(f"mimic-cxr-text-{99000000 + i}-{95000000 + i}") for i in range(INDEX_SPACE_SIZE)]
 
 
 @pytest.mark.parametrize("name", KEYED_FILES)
@@ -99,11 +99,11 @@ def test_hard_cases_still_works_on_pre_migration_rows(tmp_path):
     """A local un-migrated solo file joins on case_id, so an existing run does not break."""
     records = tmp_path / "solo_old.jsonl"
     records.write_text(
-        '{"case_id": "mimic-cxr-text-10000000-50000000", "clean_correct": false}\n'
-        '{"case_id": "mimic-cxr-text-10000001-50000001", "clean_correct": true}\n'
+        '{"case_id": "mimic-cxr-text-99000000-95000000", "clean_correct": false}\n'
+        '{"case_id": "mimic-cxr-text-99000001-95000001", "clean_correct": true}\n'
     )
     picked = hard_cases(_full_manifest(), records)
-    assert [c.case_id for c in picked] == ["mimic-cxr-text-10000000-50000000"]
+    assert [c.case_id for c in picked] == ["mimic-cxr-text-99000000-95000000"]
 
 
 def test_a_partial_manifest_is_an_error_not_a_different_cohort():
