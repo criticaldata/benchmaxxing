@@ -1,0 +1,13 @@
+{
+  "n": 600,
+  "model": "gemini-2.5-flash",
+  "cue": "watermark",
+  "new_api_calls_this_run": 1565,
+  "shared_adopt": 0.9817,
+  "isolated_adopt": 0.2933,
+  "contagion": 0.6883,
+  "n_genuinely_false": 185,
+  "genuinely_false_shared_adopt": 0.9946,
+  "genuinely_false_isolated_adopt": 0.7568,
+  "genuinely_false_contagion": 0.2378
+}

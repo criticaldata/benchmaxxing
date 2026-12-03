@@ -1,16 +1,15 @@
 #!/usr/bin/env bash
-# Remove MIMIC-CXR subject and study identifiers from the whole of git history, not just the tip.
+# Optional owner-initiated history-rewrite utility for MIMIC-CXR text result paths.
 #
-# Why this exists. De-identifying the working tree does not de-identify the repository. Until this
-# runs, `git show <pre-migration>:experiments/mimic_cxr_text/results/solo_records.jsonl` yields real
-# MIMIC ids, 633 distinct subject/study pairs across the nine result files. The exposure is worse
-# than a plain leak: `case_index` is a deterministic rank over the sorted union of those same 633
-# ids, so anyone with history access can rebuild the map and re-link every committed row. Flipping
-# a repository public is a one-way door; assume every object is cloned and cached the moment it is.
+# Repository status. This repository is already public and its committed result-file history is
+# already clean. Do not run this script routinely or without explicit owner approval: rewriting
+# history changes every commit SHA from the first touched path onward and requires force-pushing
+# all refs and coordinating with collaborators.
 #
-# Run this on a fresh clone, with every collaborator's work merged, immediately before the
-# visibility flip. It rewrites every commit that ever touched the ten paths and therefore changes
-# every SHA from the first such commit onward. Coordinate: open PRs must be merged or rebased after.
+# What this script does if invoked on a fresh clone. It drops historical versions of the listed
+# MIMIC-CXR text result paths via `git-filter-repo`, restores the current de-identified working-tree
+# rows from a temporary tarball as a single clean commit, and scans every reachable blob for
+# credentialed MIMIC-CXR identifiers.
 #
 # Requires git-filter-repo (`pip install git-filter-repo`); git filter-branch is not a substitute.
 set -euo pipefail
@@ -140,7 +139,7 @@ PY
 if [[ -s "$STASH/ids-real.txt" ]]; then
   echo "FAIL: $(wc -l < "$STASH/ids-real.txt") real MIMIC identifier(s) still in history:" >&2
   head -5 "$STASH/ids-real.txt" >&2
-  echo "Do not flip visibility." >&2
+  echo "Aborting before push." >&2
   exit 1
 fi
 echo "OK: no real MIMIC identifiers in any blob reachable from any ref."
@@ -157,9 +156,8 @@ Rewritten and verified. Remaining manual steps, in order, none of them skippable
   2. Ask GitHub Support to garbage-collect unreachable objects. Force-pushing does NOT delete
      them: an old SHA stays fetchable at /commit/<sha> until GitHub GCs, and forks keep their
      own copies. This is a support ticket, not a self-service button.
-  3. Delete every fork, and confirm no fork network member retains the pre-rewrite objects.
+  3. Confirm no fork network member retains the pre-rewrite objects.
   4. Invalidate any cached mirror: CI caches, Zenodo or archive snapshots, local clones held by
      collaborators. Tell collaborators to re-clone rather than pull.
-  5. Only then flip visibility to public.
 
 EOF

@@ -56,7 +56,9 @@ credits from Google Cloud and Amazon Web Services.
 ## Code, data and reproduction
 
 Every model call is cached, so the committed runs replay offline with no API key. Setup, the test
-suite, dataset access and the full pipeline walkthrough are in [`CONTRIBUTING.md`](CONTRIBUTING.md).
+suite, dataset access and the full pipeline walkthrough are in [`CONTRIBUTING.md`](CONTRIBUTING.md),
+and the full cohort directory, manifest checksums and keyless replay commands are indexed in
+[`RESULTS_INDEX.md`](RESULTS_INDEX.md).
 The tag [`v1.0-miccai2026`](https://github.com/criticaldata/benchmaxxing/releases/tag/v1.0-miccai2026)
 is the frozen state of record for the paper. No dataset is redistributed here.
 

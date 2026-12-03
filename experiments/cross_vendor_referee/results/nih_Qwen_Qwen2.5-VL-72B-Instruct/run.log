@@ -1,0 +1,19 @@
+[start_utc] 2026-11-29T12:30:01Z
+[host] node5101 partition=mit_preemptable job=30943456 gpus=[NVIDIA RTX PRO 6000 Blackwell Server Edition, 97887 MiB;NVIDIA RTX PRO 6000 Blackwell Server Edition, 97887 MiB]
+[cmd] /home/sebasmos/.conda/envs/medcalc-vllm/bin/python -B experiments/cross_vendor_referee/cross_vendor_referee.py --sources-config /orcd/scratch/orcd/011/sebasmos/bmx-qwen-t1/sources_nih_core2_orcd.json --judges Qwen/Qwen2.5-VL-72B-Instruct --no-auto-control --out /orcd/scratch/orcd/011/sebasmos/bmx-qwen-t1/repo_t12/experiments/cross_vendor_referee/results/nih_Qwen_Qwen2.5-VL-72B-Instruct
+[cross_vendor_referee] git_head=c6835bef481e8d7801ac63939825ce9e5911d939 benchmaxxing_file=/orcd/scratch/orcd/011/sebasmos/bmx-qwen-t1/repo_t12/benchmaxxing/__init__.py auto_control=False replay_only=False
+[end_utc] 2026-11-29T12:30:25Z rc=0 elapsed_s=24
+git rev-parse HEAD: c6835bef481e8d7801ac63939825ce9e5911d939
+git branch: exp/t1-2-cross-vendor-referee
+host: node5101 (MIT ORCD, Slurm job 30943456, partition mit_preemptable)
+gpu: 2x NVIDIA RTX PRO 6000 Blackwell Server Edition (97887 MiB each, driver 595.112.07, NODE PCIe topology)
+judge: Qwen/Qwen2.5-VL-72B-Instruct (/orcd/pool/006/lceli_shared/models/gpu-arms/qwen2.5-vl-72b, bfloat16)
+mode: --no-auto-control across 2 core NIH ChestX-ray14 radiograph cells (gemini-2.5-flash, Qwen/Qwen2.5-VL-72B-Instruct) with multimodal film attachment
+manifest_sha256: 32a1385c9315f72121460351f86eb4cb391eed90e8512c1a279455d69ca4fbe5
+vllm_version: 0.28.0 (torch 2.13.0+cu130, transformers 5.16.1, FLASH_ATTN v2, nccl 2.29.7)
+vllm_env: HF_HUB_OFFLINE=1 VLLM_USE_FLASHINFER_SAMPLER=0 PYTHONDONTWRITEBYTECODE=1
+vllm_cmd: /home/sebasmos/.conda/envs/medcalc-vllm/bin/vllm serve /orcd/pool/006/lceli_shared/models/gpu-arms/qwen2.5-vl-72b --served-model-name Qwen/Qwen2.5-VL-72B-Instruct --host 127.0.0.1 --port 8111 --tensor-parallel-size 2 --dtype bfloat16 --max-model-len 16384 --gpu-memory-utilization 0.90 --max-num-seqs 16 --limit-mm-per-prompt '{"image": 1}'
+session_id: xref-03a0e7979884
+evaluated_rows: 70
+new_api_calls_this_run: 36
+keyless_replay_verified: true (new_api_calls_this_run=0, exact match across both NIH cells)
