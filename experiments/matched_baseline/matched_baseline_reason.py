@@ -133,7 +133,7 @@ class _Cache:
         # model sees the identical prompt, only the cache entry differs.
         tail = f"\x00{salt}" if salt else ""
         if pil is None:
-            return hashlib.sha256(f"{self.model}\x00{prompt}{tail}".encode()).hexdigest()
+            return _lane.text_cache_key(self.model, prompt, tail)
         return f"{self.model}:" + hashlib.sha256(_img_bytes(pil) + b"\x00" + prompt.encode()
                                                  + tail.encode()).hexdigest()
 

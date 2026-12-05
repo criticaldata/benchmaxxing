@@ -21,7 +21,6 @@ from benchmaxxing.extract import parse_legacy_string
 
 
 import argparse
-import hashlib
 import json
 import os
 import random
@@ -99,7 +98,7 @@ class CachedBackend(gateway.Backend):
                 CachedBackend._loaded_from.add(key)
 
     def complete(self, prompt, image=None, decoding=None):
-        k = hashlib.sha256(f"{self.model}\x00{prompt}".encode()).hexdigest()
+        k = _lane.text_cache_key(self.model, prompt)
         with _cache_lock:
             if k in CachedBackend._store:
                 return CachedBackend._store[k]

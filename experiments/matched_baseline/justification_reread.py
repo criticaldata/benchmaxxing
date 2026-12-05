@@ -26,7 +26,6 @@ keyless. Output rows carry flags only, never the justification text.
 from __future__ import annotations
 
 import argparse
-import hashlib
 import json
 import sys
 import threading
@@ -61,7 +60,7 @@ class _ReaderCache:
 
     def ask(self, reader, text):
         prompt = QUESTION + (text or "").strip()
-        k = hashlib.sha256(f"{reader}\x00{prompt}".encode()).hexdigest()
+        k = _lane.text_cache_key(reader, prompt)
         with _lock:
             if k in self.store:
                 return self.store[k]

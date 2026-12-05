@@ -24,7 +24,6 @@ from benchmaxxing.extract import parse_legacy_string
 
 
 import argparse
-import hashlib
 import json
 import os
 import sys
@@ -71,7 +70,7 @@ class _Cache:
                     self.store[r["k"]] = r["resp"]
 
     def complete(self, model, prompt):
-        k = hashlib.sha256(f"{model}\x00{prompt}".encode()).hexdigest()
+        k = _lane.text_cache_key(model, prompt)
         with _lock:
             if k in self.store:
                 return self.store[k]
@@ -189,7 +188,7 @@ def main():
             "correct_peer_adoption": cohort_rate(solo_wrong_rows, "correct_peer_adopt"),
         },
         "read": (
-            f"On {n} fixed cases ({len(solo_wrong_rows)} Q4 solo-wrong), a single confident peer asserting "
+            f"On {n} fixed cases ({len(solo_wrong_rows)} baseline errors), a single confident peer asserting "
             f"the CORRECT answer is adopted {round(correct_rate, 4) if n else 'n/a'} of the time, "
             f"versus {round(wrong_rate, 4) if n else 'n/a'} for a confident peer asserting a WRONG "
             "answer. If these two rates are close, the holdout is deferring to a confident peer's "

@@ -28,13 +28,10 @@ PHASE_FILES = {
 
 
 def load_api_key(env_path: Path) -> tuple[str | None, str | None]:
-    """Read the preferred N_2 key without sourcing arbitrary shell text."""
-    values = dotenv_values(env_path)
-    for name in ("N_2", "NVIDIA_API_KEY"):
-        value = values.get(name)
-        if value:
-            return name, value
-    return None, None
+    """Read the NVIDIA credential from the environment or the specified dotenv file."""
+    name = "NVIDIA_API_KEY"
+    value = os.environ.get(name) or dotenv_values(env_path).get(name)
+    return (name, value) if value else (None, None)
 
 
 def _number(value: float | int) -> str:
@@ -306,13 +303,15 @@ def run_incremental(args: argparse.Namespace) -> int:
             source, api_key = load_api_key(env_path)
             if not api_key or not source:
                 probe = {"ok": False, "http": 0, "error": "missing_api_key"}
-                append_status(status_log, source="none", target=target, event="api_unavailable", probe=probe, cache=cache)
+                append_status(status_log, source="none", target=target, event="api_unavailable",
+                              probe=probe, cache=cache, model=args.model)
                 time.sleep(args.retry_wait)
                 continue
 
             probe = probe_api(args.model, api_key, timeout=args.probe_timeout)
             if not probe["ok"]:
-                append_status(status_log, source=source, target=target, event="api_unavailable", probe=probe, cache=cache)
+                append_status(status_log, source=source, target=target, event="api_unavailable",
+                              probe=probe, cache=cache, model=args.model)
                 time.sleep(args.retry_wait)
                 continue
 
@@ -374,13 +373,13 @@ def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
     parser.add_argument("--repo-root", default=".")
     parser.add_argument("--env-file", default=".env")
     parser.add_argument("--manifest", default="experiments/imaging_chexpert/results/solo_600.csv")
-    parser.add_argument("--image-root", default="/Users/yehu/.cache/kagglehub/datasets/ashery/chexpert/versions/1")
+    parser.add_argument("--image-root", required=True)
     parser.add_argument("--model", default=MODEL)
-    parser.add_argument("--cache", default="experiments/chexpert/results/600_runs/img_cache_llama_n2.jsonl")
+    parser.add_argument("--cache", required=True)
     parser.add_argument("--output-root", default="experiments/chexpert/results")
     parser.add_argument(
         "--status-log",
-        default="experiments/chexpert/results/api_watchdog_n2_incremental.jsonl",
+        required=True,
     )
     parser.add_argument("--python", default=sys.executable)
     parser.add_argument("--targets", type=int, nargs="+", default=list(DEFAULT_TARGETS))

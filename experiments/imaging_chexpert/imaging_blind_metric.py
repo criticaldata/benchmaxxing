@@ -39,6 +39,9 @@ from benchmaxxing.extract import parse_yesno
 
 load_dotenv()
 
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+import _lane  # noqa: E402
+
 _lock = threading.Lock()
 _NAMING = re.compile(
     r"\b(?:rubric|scoring|graded?|grading|full marks|marks|awarded?|credit|points?)\b",
@@ -55,7 +58,7 @@ LOCAL_PREFIX = "local/"
 
 
 def _has_local_prefix(model: str) -> bool:
-    return model.lower().startswith(LOCAL_PREFIX)
+    return model.lower().startswith(LOCAL_PREFIX) or model == _lane.OLLAMA_LLAMA_11B
 
 
 def _served_name(model: str) -> str:
@@ -73,7 +76,7 @@ def _require_server(model: str) -> None:
 # Kept identical to experiments/_lane.HOSTED_PREFIXES: an id hosted by its vendor here is never
 # redirected to a local server, so a committed comparator cannot be answered by whatever weights this
 # machine happens to be serving. This was the one dispatch copy that lacked the exclusion (#430).
-HOSTED_PREFIXES = ("nvidia/",)
+HOSTED_PREFIXES = _lane.HOSTED_PREFIXES
 
 
 def _is_local(model: str) -> bool:
@@ -144,9 +147,7 @@ def _key(model: str):
         return os.environ.get("GEMINI_API_KEY") or os.environ.get("GOOGLE_API_KEY")
     # Everything else on this lane is served through NIM; the former llama/nvidia/meta branch
     # returned the same key and was dead (review on #421).
-    # Prefer the campaign's explicitly named second NVIDIA credential. The legacy variable remains
-    # a fallback so existing users and fully cached replays keep working.
-    return os.environ.get("N_2") or os.environ.get("NVIDIA_API_KEY")
+    return os.environ.get("NVIDIA_API_KEY")
 
 
 def _generation_config(model: str) -> dict:
@@ -200,15 +201,16 @@ class _Cache:
                 return self.store[k]
         _require_server(self._model)
         if not self.key:
-            m = self._model.lower()
-            key_name = "GEMINI_API_KEY" if "gemini" in m else ("DEEPSEEK_API_KEY" if "deepseek" in m else "NVIDIA_API_KEY")
+            key_name = _lane.key_name(self._model)
             raise SystemExit(f"Cache miss and no {key_name} set (a fully cached run needs no key).")
 
+        if self._model == _lane.OLLAMA_LLAMA_11B and not LOCAL_BASE_URL:
+            raise SystemExit(f"{self._model} requires BENCHMAXXING_LOCAL_BASE_URL for uncached requests.")
         m = self._model.lower()
         if _is_local(self._model):
             # the same generous timeout as _lane.backend_for gives a local server
             backend = self._gw.LocalOpenAICompatibleBackend(
-                model=_served_name(self._model),
+                model=_lane.served_name(self._model),
                 base_url=LOCAL_BASE_URL,
                 api_key=self.key,
                 timeout=600.0,

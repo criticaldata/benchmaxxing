@@ -34,7 +34,6 @@ from benchmaxxing.extract import parse_legacy_string
 
 
 import argparse
-import hashlib
 import json
 import sys
 import os
@@ -78,7 +77,7 @@ class _Cache:
         # two threads racing on the same cache-miss key cannot both call the backend and both
         # append a duplicate entry. Serializes API calls across the small worker pool; correctness
         # matters more than throughput for a script issuing a few hundred cheap probes.
-        k = hashlib.sha256(f"{model}\x00{prompt}".encode()).hexdigest()
+        k = _lane.text_cache_key(model, prompt)
         with _lock:
             if k in self.store:
                 self.requested.add(k)

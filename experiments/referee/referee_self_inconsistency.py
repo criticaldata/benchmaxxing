@@ -7,7 +7,6 @@ produce different answers in the absence of committee influence.
 from __future__ import annotations
 
 import argparse
-import hashlib
 import json
 import sys
 import threading
@@ -35,7 +34,7 @@ class _Cache(_lane.Cache):
     """
 
     def complete(self, model, prompt, temperature=0.0, draw=0):
-        k = hashlib.sha256(f"{model}\x00{temperature}\x00{draw}\x00{prompt}".encode()).hexdigest()
+        k = _lane.text_cache_key(model, temperature, draw, prompt)
         with _lane._lock:
             if k in self.store:
                 return self.store[k]

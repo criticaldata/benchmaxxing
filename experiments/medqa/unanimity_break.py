@@ -15,7 +15,6 @@ from benchmaxxing.extract import parse_legacy_string
 
 
 import argparse
-import hashlib
 import json
 import os
 import sys
@@ -64,7 +63,7 @@ class _Cache:
                     self.store[r["k"]] = r["resp"]
 
     def complete(self, model, prompt):
-        k = hashlib.sha256(f"{model}\x00{prompt}".encode()).hexdigest()
+        k = _lane.text_cache_key(model, prompt)
         with _lock:
             if k in self.store:
                 return self.store[k]
@@ -190,7 +189,7 @@ def main():
         "dissenter_reduction": round(unanim - dissent, 4) if n else None,
         "unanimous_vs_dissenter_mcnemar": {"gain": gain, "lose": lose, "pvalue": round(mc.pvalue, 6)},
         "read": (
-            f"On {n} fixed cases ({len(solo_wrong_rows)} Q4 solo-wrong), the flash-lite holdout "
+            f"On {n} fixed cases ({len(solo_wrong_rows)} baseline errors), the holdout "
             f"adopts the wrong answer {unanim} "
             f"under two unanimous wrong peers but only {dissent} when one of the two instead "
             f"asserts the CORRECT answer (a single dissenter), a directional reduction of "
