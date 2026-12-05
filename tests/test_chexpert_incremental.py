@@ -123,4 +123,4 @@ def test_child_environment_prefers_current_repository_on_pythonpath(tmp_path):
     env = child_environment(tmp_path, "secret", {"PYTHONPATH": "/other/repo"})
 
     assert env["NVIDIA_API_KEY"] == "secret"
-    assert env["PYTHONPATH"].split(":", 1) == [str(tmp_path), "/other/repo"]
+    assert env["PYTHONPATH"].split(os.pathsep, 1) == [str(tmp_path), "/other/repo"]

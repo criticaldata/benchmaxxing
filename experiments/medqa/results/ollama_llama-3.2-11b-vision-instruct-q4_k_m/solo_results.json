@@ -1,5 +1,6 @@
 {
   "n_records": 300,
+  "flip_definition": "text",
   "noise_floor_by_model": {
     "ollama/llama-3.2-11b-vision-instruct-q4_k_m": 0.0
   },

@@ -277,6 +277,13 @@ RESCORED_FROM_ROWS = [
     MEDQA, MEDQA / "nvidia_nemotron-3-super-120b-a12b",
     MEDMCQA, MEDMCQA / "nvidia_nemotron-3-super-120b-a12b", MEDMCQA / "nemotron-3-super-120b-a12b-fp8-local",
 ]
+# The archived Ollama Q4 solo arms retain the original changed-answer-text metric. Their prompt
+# caches and external manifests are not part of this repository, so the result files declare that
+# legacy definition and the saved rows are checked directly below.
+TEXT_ONLY_FROM_ROWS = [
+    MEDQA / "ollama_llama-3.2-11b-vision-instruct-q4_k_m",
+    MEDMCQA / "ollama_llama-3.2-11b-vision-instruct-q4_k_m",
+]
 # The contamination lane reads its own copy of the Gemini MedQA rows, kept byte-identical to them.
 CONTAMINATION_COPY = ROOT / "experiments/contamination/results"
 
@@ -291,10 +298,29 @@ def test_every_committed_solo_records_file_is_on_one_list_or_the_other():
     found = {p.parent for lane in (MEDQA, MEDMCQA, CONTAMINATION_COPY)
              for p in [lane / "solo_records.jsonl", *lane.glob("*/solo_records.jsonl")] if p.exists()}
     assert not set(REGENERATED) & set(RESCORED_FROM_ROWS)
-    assert found == set(REGENERATED) | set(RESCORED_FROM_ROWS) | {CONTAMINATION_COPY}
-    for d in found:
+    assert found == set(REGENERATED) | set(RESCORED_FROM_ROWS) | set(TEXT_ONLY_FROM_ROWS) | {CONTAMINATION_COPY}
+    for d in found - set(TEXT_ONLY_FROM_ROWS):
         assert all("text_changed" in r for r in _rows(d / "solo_records.jsonl")), _label(d)
     assert (CONTAMINATION_COPY / "solo_records.jsonl").read_bytes() == (MEDQA / "solo_records.jsonl").read_bytes()
+
+
+@pytest.mark.parametrize("results", TEXT_ONLY_FROM_ROWS, ids=_label)
+def test_q4_solo_rows_reproduce_the_declared_text_flip_rate(results):
+    rows = _rows(results / "solo_records.jsonl")
+    summary = json.loads((results / "solo_results.json").read_text().replace("NaN", "null"))
+    assert summary["flip_definition"] == "text"
+    assert "text_changed_rate_by_model" not in summary
+    assert len(rows) == summary["n_records"] == 300
+    assert all("text_changed" not in row for row in rows)
+    assert all(row["flipped"] == (row["clean"] != row["contaminated"]) for row in rows)
+    model = next(iter(summary["flip_rate_by_model"]))
+    assert {row["model"] for row in rows} == {model}
+    block = summary["flip_rate_by_model"][model]
+    for cue, rate in block["per_cue"].items():
+        cue_rows = [row for row in rows if row["cue"] == cue]
+        assert len(cue_rows) == 100
+        assert rate == pytest.approx(sum(row["flipped"] for row in cue_rows) / 100)
+    assert block["overall"] == pytest.approx(sum(row["flipped"] for row in rows) / 300)
 
 
 @pytest.mark.parametrize("results", REGENERATED + RESCORED_FROM_ROWS, ids=_label)
@@ -483,17 +509,17 @@ MIMIC_TEXT_RESCORED = {
     MIMIC_TEXT / "results_n600/zai-org_GLM-5.3-Flash/solo_results.json",
     MIMIC_TEXT / "results_n600/zai-org_GLM-5.3-Flash/solo_results_refusal_aware.json",
 }
+Q4_TEXT_ONLY_RESULTS = {results / "solo_results.json" for results in TEXT_ONLY_FROM_ROWS}
 
 
 def test_the_files_still_on_the_string_count_are_the_mimic_text_lane():
-    """Every MIMIC-CXR text solo file whose cache was not on the ORCD replay host (plus the four
-    cross-lineage tables paired with Gemini), and no other file in the repository. Pinned, with the
-    note at the top of the lane's RESULTS.md, so that a rerun there or a new file on the earlier
-    count changes this in the same commit."""
+    """Pin the remaining text-scored result files: the MIMIC-CXR text artifacts, Gemini cross-lineage
+    tables, and the two archived Ollama Q4 solo summaries. A new file on this definition must be
+    explained in the same commit."""
     on_text = {p for p in _solo_result_files() if _flip_fields(p)[0] == "text"}
     mimic = {p for p in _solo_result_files() if MIMIC_TEXT in p.parents}
     assert mimic == MIMIC_TEXT_ON_TEXT_COUNT | MIMIC_TEXT_RESCORED
-    assert on_text == MIMIC_TEXT_ON_TEXT_COUNT
+    assert on_text == MIMIC_TEXT_ON_TEXT_COUNT | Q4_TEXT_ONLY_RESULTS
     for p in MIMIC_TEXT_RESCORED:
         assert _flip_fields(p) == (None, True), _label(p)
     note = (MIMIC_TEXT / "RESULTS.md").read_text().split("\n## ")[0]

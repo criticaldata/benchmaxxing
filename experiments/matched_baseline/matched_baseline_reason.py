@@ -131,9 +131,13 @@ class _Cache:
     def _k(self, prompt, pil, salt=""):
         # A salted key is how a repeat of the SAME prompt becomes a separate, replayable call: the
         # model sees the identical prompt, only the cache entry differs.
-        tail = f"\x00{salt}" if salt else ""
         if pil is None:
-            return _lane.text_cache_key(self.model, prompt, tail)
+            # Preserve the original ``model\0prompt`` preimage when there is no salt, and append
+            # exactly one separator before a salt. Passing an empty or pre-delimited tail here
+            # changes every archived key and makes offline replays miss the committed cache.
+            fields = (prompt, salt) if salt else (prompt,)
+            return _lane.text_cache_key(self.model, *fields)
+        tail = f"\x00{salt}" if salt else ""
         return f"{self.model}:" + hashlib.sha256(_img_bytes(pil) + b"\x00" + prompt.encode()
                                                  + tail.encode()).hexdigest()
 
