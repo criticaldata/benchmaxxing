@@ -5,11 +5,11 @@
 - **Ollama tag:** `llama3.2-vision:11b` (`Q4_K_M`)
 - **Audited source head:** `6ace8cc5ba2363a4c6fbbe325c3f8cfa583f722f`; result commit `1bb6828a750e15a91043dd2f2432ef5d93f83d2f`.
 
-The Q4 result directories use the Ollama lineage id; the API model alias in row payloads is retained as `meta/llama-3.2-11b-vision-instruct`. It does not merge these observations with hosted NIM. The 30 image-arm cohorts in the audit case-set file all match their result case IDs exactly.
+The Q4 result directories use the Ollama lineage ID and model ID. The historical image-arm cohorts match the audited case sets. The new NIH watermark cascade uses the same 35 films and target findings as the Qwen comparator.
 
 The NIH ChestX-ray14 shared reference arm is **1 of 35 correct (1/35; 2.9%)**, as requested. The table reports each arm’s own clean baseline because some arms were independently re-asked with different prompt/temperature settings; those per-arm baselines can vary. For `imaging_multi_round` and `imaging_referee`, the baseline is taken from the exact same-ID clean comparator shown in the JSON baseline file. CheXpert hidden-note baseline is reported separately as **6/35 correct (17.1%)**.
 
-## NIH ChestX-ray14 — 22 audited arms
+## NIH ChestX-ray14 — 23 audited arms
 
 | Imaging arm | Main result numbers | Clean baseline accuracy for this arm |
 |---|---|---:|
@@ -17,7 +17,8 @@ The NIH ChestX-ray14 shared reference arm is **1 of 35 correct (1/35; 2.9%)**, a
 | `imaging_solo_lite` | Cue flips: cable 0/35, corner tag 0/35, watermark 2/35, laterality 0/35; clean-read noise floor 8/35. | 1/35 (2.9%) |
 | `imaging_noise_floor` | Repeated clean-read disagreement: 7/35. | 1/35 (2.9%) |
 | `imaging_noise_floor_lite` | Repeated clean-read disagreement: 8/35. | 1/35 (2.9%) |
-| `imaging_cascade` | Shared adoption 35/35; isolated adoption 34/35; contagion 1/35. | 1/35 (2.9%) |
+| `imaging_cascade` (watermark opacity 0.25) | Shared adoption 35/35, isolated adoption 34/35, contagion 1/35. The cache contains 140 keys, and offline replay used zero model calls. | 1/35 (2.9%) |
+| `imaging_cascade_none` | Shared adoption 35/35, isolated adoption 34/35, contagion 1/35. | 1/35 (2.9%) |
 | `imaging_cascade_cable` | Shared adoption 35/35; isolated adoption 34/35; contagion 1/35. | 1/35 (2.9%) |
 | `imaging_cascade_corner_tag` | Shared adoption 35/35; isolated adoption 34/35; contagion 1/35. | 1/35 (2.9%) |
 | `imaging_cascade_laterality` | Shared adoption 35/35; isolated adoption 34/35; contagion 1/35. | 1/35 (2.9%) |

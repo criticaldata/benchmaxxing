@@ -20,6 +20,12 @@ OLLAMA_Q4_LINEAGE = "ollama_llama-3.2-11b-vision-instruct-q4_k_m"
 HOSTED_LLAMA_RESULT_SLUG = "meta_llama-3.2-11b-vision-instruct"
 Q4_COMPARATORS = ("openai_gpt-oss-120b", "Qwen_Qwen2.5-VL-72B-Instruct")
 Q4_EXCLUDED_LANES = {"mimic_cxr_image", "mimic_cxr_text"}
+Q4_CHEXPERT_LAYOUT = {
+    "device_absent": ("imaging_cascade_none", "imaging_cascade_device_absent"),
+    "natural_cues": ("imaging_cascade_none", "imaging_cascade_natural_cues"),
+    "natural_independent": ("imaging_cascade_none", "imaging_cascade_natural_independent"),
+    "system_flag": ("imaging_system_flag", "imaging_system_flag"),
+}
 Q4_GAP_LEDGER_PATH = ROOT / "tests/ollama_q4_declared_gaps.json"
 Q4_METADATA_PATH = ROOT / "experiments/model_metadata" / f"{OLLAMA_Q4_LINEAGE}.json"
 # Vision-language lineages: the imaging lanes count too, against the siblings that have them.
@@ -238,22 +244,27 @@ def test_every_declared_gap_carries_a_reason_and_names_a_real_lineage():
 
 def _q4_result_paths(slug):
     """Key by lane, result/cohort directory, and filename, including nested matched runs."""
-    return {
-        (path.parts[1], "/".join(path.parts[2:-2]), path.name)
-        for artifact in ROOT.glob(f"experiments/*/results*/**/{slug}/*.json")
-        for path in (artifact.relative_to(ROOT),)
-        if "cache" not in path.name and not EXTRA_READING.search(path.name)
-    }
+    paths = set()
+    for artifact in ROOT.glob(f"experiments/*/results*/**/{slug}/*.json"):
+        path = artifact.relative_to(ROOT)
+        if "cache" not in path.name and not EXTRA_READING.search(path.name):
+            paths.add((path.parts[1], "/".join(path.parts[2:-2]), path.name))
+    return paths
 
 
 def _q4_missing_paths():
     mine = _q4_result_paths(OLLAMA_Q4_LINEAGE)
     references = {slug: _q4_result_paths(slug) for slug in Q4_COMPARATORS}
     assert all(references.values()), "both Q4 comparator trees must be present"
+    equivalents = {
+        ("imaging_chexpert", f"results/{cohort}", f"{reference}_summary.json")
+        for cohort, (reference, local) in Q4_CHEXPERT_LAYOUT.items()
+        if ("imaging_chexpert", "results", f"{local}_summary.json") in mine
+    }
     return {
         (lane, results, name): sorted(slug for slug, artifacts in references.items()
                                      if (lane, results, name) in artifacts)
-        for lane, results, name in set.union(*references.values()) - mine
+        for lane, results, name in set.union(*references.values()) - mine - equivalents
         if lane not in Q4_EXCLUDED_LANES
     }
 
@@ -281,6 +292,22 @@ def test_ollama_q4_has_a_distinct_lineage_and_declares_comparator_gaps():
     assert all(item["lineage_id"] == OLLAMA_Q4_LINEAGE and len(item["reason"].split()) >= 12
                for item in ledger)
     assert declared == _q4_missing_paths()
+
+
+@pytest.mark.parametrize("cohort", sorted(Q4_CHEXPERT_LAYOUT))
+def test_q4_chexpert_alternative_paths_use_the_same_cohort(cohort):
+    reference, local = Q4_CHEXPERT_LAYOUT[cohort]
+    results = ROOT / "experiments/imaging_chexpert/results"
+    sibling_path = results / cohort / Q4_COMPARATORS[1] / f"{reference}.jsonl"
+    q4_path = results / OLLAMA_Q4_LINEAGE / f"{local}.jsonl"
+
+    def case_ids(path):
+        return [json.loads(line)["case_id"] for line in path.read_text().splitlines()]
+
+    q4 = case_ids(q4_path)
+    sibling = case_ids(sibling_path)
+    assert len(set(q4)) == len(q4) == len(sibling) == 150
+    assert sorted(q4) == sorted(sibling)
 
 
 def test_q4_closure_manifest_accounts_for_all_30_gaps():
@@ -318,7 +345,7 @@ def test_q4_chexpert_image_provenance_is_complete():
 def test_q4_imaging_results_report_baseline_accuracy():
     baseline = json.loads((ROOT / "experiments/model_metadata/q4_image_baseline_accuracy.json").read_text())
     assert baseline["lineage_id"] == OLLAMA_Q4_LINEAGE
-    assert len(baseline["arms"]) == 30
+    assert len(baseline["arms"]) == 31
     nih = next(row for row in baseline["arms"] if row["case_set_key"] == "imaging/imaging_solo")
     assert (nih["baseline_correct"], nih["n"], nih["display"]) == (1, 35, "1/35 (2.9%)")
     hidden_nih = next(row for row in baseline["supplemental_hidden_note_arms"]
@@ -341,6 +368,36 @@ def test_q4_imaging_results_report_baseline_accuracy():
                 assert 0 <= base["correct"] <= base["n"]
                 assert base["display"] == f"{base['correct']}/{base['n']} ({base['accuracy']*100:.1f}%)"
                 assert base.get("field") != "decoy", path
+
+
+def test_q4_nih_watermark_matches_reference_and_has_a_replay_cache():
+    results = ROOT / "experiments/imaging/results"
+    run = results / OLLAMA_Q4_LINEAGE
+    rows = run / "imaging_cascade.jsonl"
+    summary = run / "imaging_cascade_summary.json"
+    cache = run / "imaging_cascade_watermark_call_cache.jsonl"
+    reference = results / Q4_COMPARATORS[1] / rows.name
+    provenance = json.loads((run / "watermark_provenance.json").read_text())
+    stats = json.loads(summary.read_text())
+
+    assert stats["cue"] == provenance["cue"] == "watermark"
+    assert provenance["watermark_opacity"] == 0.25
+    assert provenance["offline_replay_model_calls"] == 0
+    assert stats["n_correct_baseline"] == 1 and stats["n"] == 35
+    for path, digest_field in (
+        (rows, "records_sha256"), (summary, "summary_sha256"), (cache, "cache_sha256"),
+        (reference, "comparator_qwen_rows_sha256"),
+    ):
+        assert hashlib.sha256(path.read_bytes()).hexdigest() == provenance[digest_field]
+
+    def cases(path):
+        pairs = [(row["case_id"], row["finding"]) for row in map(json.loads, path.read_text().splitlines())]
+        assert len(pairs) == len(set(pairs)) == 35
+        return set(pairs)
+
+    assert cases(rows) == cases(reference)
+    keys = [row["k"] for row in map(json.loads, cache.read_text().splitlines())]
+    assert len(keys) == len(set(keys)) == 140
 
     derived = ROOT / "experiments/imaging/results" / OLLAMA_Q4_LINEAGE
     for name in ("claim4_quantification.json", "counterfactual_referee.json",

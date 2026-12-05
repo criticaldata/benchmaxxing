@@ -71,9 +71,7 @@ synthetic decoy/rubric prompt, not clinical diagnostic accuracy.
 
 ## ⚙️ Execution safety
 
-The hosted 11B image runs were configured with `N_2` as the preferred NVIDIA credential,
-one worker, a 20-second minimum gap between requests, and the same gap between gateway
-retries. Every successful response is appended to the model-scoped cache before the next
+The hosted 11B image run used one worker and paced requests and retries with a 20-second minimum gap. The shared runners now read NVIDIA credentials through `NVIDIA_API_KEY`. Every successful response is appended to the model-scoped cache before the next
 case is attempted; a timeout or authorization error is not counted as a completed case.
 
 ## 📊 Gemini comparison
@@ -107,8 +105,7 @@ and four 150-case arms (`device_absent`, `natural_cues`, `natural_independent`, 
 Each Llama 11B arm uses the same case IDs as its Qwen counterpart. The three `cue=none` cascades and
 the `system_flag` control have a known cache-key defect: `clean` and `iso` reuse the same prompt/image
 key, so those rows are not independent reads. Their shared-adoption rates are descriptive only; do
-not interpret `shared_adopt - iso_adopt` as causal contagion. The exact findings and data-acquisition
-status are recorded in the [experiment handoff](./pr416_nvidia_11b_handoff.md).
+not interpret `shared_adopt - iso_adopt` as causal contagion. The [experiment handoff](./pr416_nvidia_11b_handoff.md) documents offline verification and the inputs needed for replay.
 
 ## 🔗 Reproducibility artifacts
 

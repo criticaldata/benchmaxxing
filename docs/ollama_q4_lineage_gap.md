@@ -2,9 +2,9 @@
 
 Lineage: ollama_llama-3.2-11b-vision-instruct-q4_k_m. Hosted NIM lineage: meta_llama-3.2-11b-vision-instruct.
 
-The 30 previously declared Q4 path gaps are closed by model-scoped analyses, manifests, provenance, and explicit aliases generated from audited Q4 rows and read-only caches. The gap ledger is empty. Generation made no model/API calls.
+The [historical closure manifest](../experiments/model_metadata/q4_gap_closure_manifest.json) records 30 artifact paths supplied from the archived Q4 runs. The [current parity ledger](../tests/ollama_q4_declared_gaps.json) records **49 missing artifacts** against the union of the current GPT-OSS-120B and Qwen2.5-VL reference trees. This check includes nested matched runs and later cohorts. Each entry identifies its reference and what is needed to produce the Q4 counterpart.
 
-NIH reports include baseline accuracy: **1 of 35 correct (2.9%)** for the shared cohort. Q4 has watermark opacity levels 0.15, 0.30, and 0.45. Where one level is needed for a sibling comparison, reports use 0.30, the closest saved value to the standard 0.25, and label the 0.05 difference as an approximate match. The full sweep is also reported. MIMIC-CXR remains excluded. The 30 artifact paths are closed; the closure manifest preserves their original gap reasons and output hashes. CheXpert byte provenance is complete for all 244 images across the `natural_cues` and `natural_independent` cohorts. SHA-256 was computed from the exact image members in the local `data/chexpert/CheXpert-v1.0-small.zip`; all 150 previously committed hashes matched the archive bytes. The dataset archive itself remains local and is not committed.
+The reference NIH baseline is **1 of 35 correct (2.9%)**. The [35-film watermark cascade](ollama_q4_imaging_results.md#nih-chestx-ray14--23-audited-arms) ran at opacity 0.25. The no-cue control and the separate opacity sweep at 0.15, 0.30, and 0.45 each retain their own results. CheXpert byte provenance covers all 244 distinct films across the natural cue cohorts. MIMIC-CXR is outside PR #416.
 
 SUPPORT2 status was checked from five committed summaries and result files; original per-arm timestamps were not in the imported audit. The positional report gives a pooled descriptive fit because optional statsmodels is absent; it makes no mixed-effects inference.
 

@@ -90,7 +90,8 @@
       "baseline_field": "clean_correct",
       "case_ids_sha256": "61070c6a14c516ca0e9eaf4cff7c675220fdec1dcf9e2f93e2643e5cb92099eb",
       "case_set_ids_sha256": "61070c6a14c516ca0e9eaf4cff7c675220fdec1dcf9e2f93e2643e5cb92099eb",
-      "case_ids_match": true
+      "case_ids_match": true,
+      "cue": "none"
     },
     {
       "lineage_id": "ollama_llama-3.2-11b-vision-instruct-q4_k_m",
@@ -530,6 +531,24 @@
       "case_ids_sha256": "26d24e52dd439cebda144c637ca99bc75907f6deb646fcfee2ace034bb6091d8",
       "case_set_ids_sha256": "26d24e52dd439cebda144c637ca99bc75907f6deb646fcfee2ace034bb6091d8",
       "case_ids_match": true
+    },
+    {
+      "lineage_id": "ollama_llama-3.2-11b-vision-instruct-q4_k_m",
+      "dataset": "NIH ChestX-ray14",
+      "arm": "imaging_cascade",
+      "case_set_key": "imaging/imaging_cascade",
+      "n": 35,
+      "baseline_correct": 1,
+      "baseline_accuracy": 0.02857142857142857,
+      "baseline_percent": 2.9,
+      "display": "1/35 (2.9%)",
+      "result_file": "experiments/imaging/results/ollama_llama-3.2-11b-vision-instruct-q4_k_m/imaging_cascade.jsonl",
+      "baseline_source_file": "experiments/imaging/results/ollama_llama-3.2-11b-vision-instruct-q4_k_m/imaging_cascade.jsonl",
+      "baseline_field": "clean_correct",
+      "case_ids_sha256": "61070c6a14c516ca0e9eaf4cff7c675220fdec1dcf9e2f93e2643e5cb92099eb",
+      "case_set_ids_sha256": "61070c6a14c516ca0e9eaf4cff7c675220fdec1dcf9e2f93e2643e5cb92099eb",
+      "case_ids_match": true,
+      "cue": "watermark"
     }
   ],
   "supplemental_hidden_note_arms": [
