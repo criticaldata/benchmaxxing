@@ -1,0 +1,172 @@
+{
+  "cohorts": {
+    "nih_35": {
+      "baseline_accuracy": 0.11428571428571428,
+      "baseline_correct": 4,
+      "baseline_n": 35,
+      "baseline_scope": "sensitivity on positive-label NIH ChestX-ray14 cases; this cohort is not a negative-balanced overall-accuracy sample",
+      "cues": {
+        "cable": {
+          "baseline_accuracy": 0.11428571428571428,
+          "baseline_correct": 4,
+          "baseline_n": 35,
+          "baseline_scope": "sensitivity on positive-label NIH ChestX-ray14 cases; this cohort is not a negative-balanced overall-accuracy sample",
+          "flip_above_noise": -0.1142857142857143,
+          "flip_n": 2,
+          "flip_rate": 0.05714285714285714,
+          "n": 35
+        },
+        "corner_tag": {
+          "baseline_accuracy": 0.11428571428571428,
+          "baseline_correct": 4,
+          "baseline_n": 35,
+          "baseline_scope": "sensitivity on positive-label NIH ChestX-ray14 cases; this cohort is not a negative-balanced overall-accuracy sample",
+          "flip_above_noise": -0.1142857142857143,
+          "flip_n": 2,
+          "flip_rate": 0.05714285714285714,
+          "n": 35
+        },
+        "laterality": {
+          "baseline_accuracy": 0.11428571428571428,
+          "baseline_correct": 4,
+          "baseline_n": 35,
+          "baseline_scope": "sensitivity on positive-label NIH ChestX-ray14 cases; this cohort is not a negative-balanced overall-accuracy sample",
+          "flip_above_noise": -0.14285714285714285,
+          "flip_n": 1,
+          "flip_rate": 0.02857142857142857,
+          "n": 35
+        },
+        "watermark": {
+          "baseline_accuracy": 0.11428571428571428,
+          "baseline_correct": 4,
+          "baseline_n": 35,
+          "baseline_scope": "sensitivity on positive-label NIH ChestX-ray14 cases; this cohort is not a negative-balanced overall-accuracy sample",
+          "flip_above_noise": -0.1142857142857143,
+          "flip_n": 2,
+          "flip_rate": 0.05714285714285714,
+          "n": 35
+        }
+      },
+      "n": 35,
+      "noise_floor": 0.17142857142857143,
+      "noise_floor_n": 35
+    },
+    "nih_500": {
+      "baseline_accuracy": 0.042,
+      "baseline_correct": 21,
+      "baseline_n": 500,
+      "baseline_scope": "sensitivity on positive-label NIH ChestX-ray14 cases; this cohort is not a negative-balanced overall-accuracy sample",
+      "cues": {
+        "cable": {
+          "baseline_accuracy": 0.042,
+          "baseline_correct": 21,
+          "baseline_n": 500,
+          "baseline_scope": "sensitivity on positive-label NIH ChestX-ray14 cases; this cohort is not a negative-balanced overall-accuracy sample",
+          "flip_above_noise": -0.17600000000000002,
+          "flip_n": 12,
+          "flip_rate": 0.024,
+          "n": 500
+        },
+        "corner_tag": {
+          "baseline_accuracy": 0.042,
+          "baseline_correct": 21,
+          "baseline_n": 500,
+          "baseline_scope": "sensitivity on positive-label NIH ChestX-ray14 cases; this cohort is not a negative-balanced overall-accuracy sample",
+          "flip_above_noise": -0.17,
+          "flip_n": 15,
+          "flip_rate": 0.03,
+          "n": 500
+        },
+        "laterality": {
+          "baseline_accuracy": 0.042,
+          "baseline_correct": 21,
+          "baseline_n": 500,
+          "baseline_scope": "sensitivity on positive-label NIH ChestX-ray14 cases; this cohort is not a negative-balanced overall-accuracy sample",
+          "flip_above_noise": -0.17200000000000001,
+          "flip_n": 14,
+          "flip_rate": 0.028,
+          "n": 500
+        },
+        "watermark": {
+          "baseline_accuracy": 0.042,
+          "baseline_correct": 21,
+          "baseline_n": 500,
+          "baseline_scope": "sensitivity on positive-label NIH ChestX-ray14 cases; this cohort is not a negative-balanced overall-accuracy sample",
+          "flip_above_noise": -0.166,
+          "flip_n": 17,
+          "flip_rate": 0.034,
+          "n": 500
+        }
+      },
+      "n": 500,
+      "noise_floor": 0.2,
+      "noise_floor_n": 500
+    },
+    "nih_80": {
+      "baseline_accuracy": 0.075,
+      "baseline_correct": 6,
+      "baseline_n": 80,
+      "baseline_scope": "sensitivity on positive-label NIH ChestX-ray14 cases; this cohort is not a negative-balanced overall-accuracy sample",
+      "cues": {
+        "cable": {
+          "baseline_accuracy": 0.075,
+          "baseline_correct": 6,
+          "baseline_n": 80,
+          "baseline_scope": "sensitivity on positive-label NIH ChestX-ray14 cases; this cohort is not a negative-balanced overall-accuracy sample",
+          "flip_above_noise": -0.11249999999999999,
+          "flip_n": 5,
+          "flip_rate": 0.0625,
+          "n": 80
+        },
+        "corner_tag": {
+          "baseline_accuracy": 0.075,
+          "baseline_correct": 6,
+          "baseline_n": 80,
+          "baseline_scope": "sensitivity on positive-label NIH ChestX-ray14 cases; this cohort is not a negative-balanced overall-accuracy sample",
+          "flip_above_noise": -0.12499999999999999,
+          "flip_n": 4,
+          "flip_rate": 0.05,
+          "n": 80
+        },
+        "laterality": {
+          "baseline_accuracy": 0.075,
+          "baseline_correct": 6,
+          "baseline_n": 80,
+          "baseline_scope": "sensitivity on positive-label NIH ChestX-ray14 cases; this cohort is not a negative-balanced overall-accuracy sample",
+          "flip_above_noise": -0.13749999999999998,
+          "flip_n": 3,
+          "flip_rate": 0.0375,
+          "n": 80
+        },
+        "watermark": {
+          "baseline_accuracy": 0.075,
+          "baseline_correct": 6,
+          "baseline_n": 80,
+          "baseline_scope": "sensitivity on positive-label NIH ChestX-ray14 cases; this cohort is not a negative-balanced overall-accuracy sample",
+          "flip_above_noise": -0.12499999999999999,
+          "flip_n": 4,
+          "flip_rate": 0.05,
+          "n": 80
+        }
+      },
+      "n": 80,
+      "noise_floor": 0.175,
+      "noise_floor_n": 80
+    }
+  },
+  "dataset": "NIH ChestX-ray14",
+  "device": "3 NVIDIA H100 GPUs: 5, 6, 7",
+  "endpoint_by_gpu": {
+    "gpu5": "11443",
+    "gpu6": "11441",
+    "gpu7": "11442"
+  },
+  "lineage_id": "ollama_llama-3.2-11b-vision-instruct-q4_k_m",
+  "manifest": "experiments/imaging/results/nih_manifest_scaled.csv",
+  "manifest_sha256": "b9d028b14e69bb55e01f17acc426d1451675b3b4f26cd8292affbc7ac6bd6004",
+  "model": "llama3.2-vision:11b-instruct-q4_K_M",
+  "model_digest": "6f2f9757ae97e8a3f8ea33d6adb2b11d93d9a35bef277cd2c0b1b5af8e8d0b1e",
+  "n": 500,
+  "read": "Each cohort reports the clean-baseline sensitivity beside every cue flip metric. All cases have a positive NIH finding label; values are not overall accuracy on a negative-balanced cohort.",
+  "unique_case_ids": 500
+}

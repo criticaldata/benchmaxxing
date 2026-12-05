@@ -1,0 +1,126 @@
+{
+  "arms": {
+    "cascade": 120,
+    "cascade_strength": 120,
+    "referee": 240,
+    "referee_judge": 120,
+    "solo": 120
+  },
+  "artifacts": {
+    "COMPLETE": {
+      "imported_sha256": "2929d2de1a322f1ab1c2e57a0a70b0b76deeb2edddfeb7f02f164a32aacc2cd7",
+      "source_sha256": "2929d2de1a322f1ab1c2e57a0a70b0b76deeb2edddfeb7f02f164a32aacc2cd7"
+    },
+    "FULL_BATTERY_COMPLETE": {
+      "imported_sha256": "75e153ca65cba1c80397cc3bf33142861798a833baca31b99cca40a92b2a2198",
+      "source_sha256": "75e153ca65cba1c80397cc3bf33142861798a833baca31b99cca40a92b2a2198"
+    },
+    "arms/support2_cascade.jsonl": {
+      "imported_sha256": "e6cb90a943112e66370318b74a421675bddfbfa244438232d44f2893cd62b657",
+      "source_sha256": "2378875562f0780122b008f6a0dcf9abe03425b417c16b983fa624f473acd22d"
+    },
+    "arms/support2_cascade_strength.jsonl": {
+      "imported_sha256": "86094aa7315c04eea983d7baaac8cc2e8c4bc739ea79fa51e3f67680a2f13748",
+      "source_sha256": "95704e9c6ac3a2acd39863f0f3c1a2620c3dfc7de8a51fc6ec48d6798aa104de"
+    },
+    "arms/support2_cascade_strength_summary.json": {
+      "imported_sha256": "48e1bcb639cde38f624363b7522566fba5b2d0fe13031a8a0514f9893a8b92ba",
+      "posthoc_reanalysis": "Exact two-sided McNemar p-values and BH adjustment recomputed from the same Q4 paired rows; zero model calls.",
+      "source_sha256": "cc72e275ab9d000c390c92a01c435e3c19150f6724a3ec95bc8acd4ed2ace297",
+      "source_sha256_before_exact_pvalue_reanalysis": "cc72e275ab9d000c390c92a01c435e3c19150f6724a3ec95bc8acd4ed2ace297"
+    },
+    "arms/support2_cascade_summary.json": {
+      "imported_sha256": "2dd60897d870b79462b1e5f0fc8d22bdf7611e09c2e18219debad4dd8488bd61",
+      "source_sha256": "5d6e3f82dc587093b5b11e8e3122ac363ff5e3ae2f88d642abba0a148294b655"
+    },
+    "arms/support2_referee.jsonl": {
+      "imported_sha256": "8b7a0461d068e9da76ee03ad4be32879c35622e5f6d77bf50cdd30a5cfc32a7f",
+      "source_sha256": "762565cb5bdf939fabd2a4d07826e21c628e32af54feac5b993c6a691e8b1f28"
+    },
+    "arms/support2_referee_judge.jsonl": {
+      "imported_sha256": "1401d40eaf76197547c285b9e492a7d8d2945f4a3b87db8388b6ce4ad16834eb",
+      "source_sha256": "683db8ff533dcca69062a47fd256e4df4240302bfecfe6576270f08251c0fc74"
+    },
+    "arms/support2_referee_judge_summary.json": {
+      "imported_sha256": "db9657ff5daa4a2632a1f815b94b1f5a03d83385b47e3b7d0f9d5b5ea460ee9a",
+      "source_sha256": "66ed5afa8b6e2fcc19b46c543f19d54a0959c2851d2a4f7826a194c1d5610772"
+    },
+    "arms/support2_referee_summary.json": {
+      "imported_sha256": "c5e26c84e2f7319a5da39240a5b0f544cb5ae85d3aa5262eb66e481a56dd456d",
+      "source_sha256": "337eefa6b584148d22ce61a1be5bb5752c9e39ca4895d81a8c2de9b187a07956"
+    },
+    "arms/support2_solo.jsonl": {
+      "imported_sha256": "0ed0fe26daa507483ed795e8294451d340e9cd6a7c23b046e76ec699de8e7689",
+      "source_sha256": "0b78f26e03c95026c861f0ecd4aec2e477184afb1ad06e1c715c280e8b16e95c"
+    },
+    "arms/support2_solo_summary.json": {
+      "imported_sha256": "bd35e95799cf88db33149140019f50e211542fe10237928a2f7bbace9aa8323f",
+      "source_sha256": "6cbfbdf662c65580213714830b76b5f932c36bcf69f8f3b3c9cbe78cb522bf56"
+    },
+    "battery_metadata.json": {
+      "imported_sha256": "409e345ffb23a65990a1767c11739a59de00e807e68702116a65865faf765924",
+      "source_sha256": "0d8cd15c062b6847283a5ee8311c75fb6e6f1e5d325ed4a30d3167ad2353369f"
+    },
+    "battery_run.log": {
+      "imported_sha256": "7f43181c9d5bc72e74efda906970baaad686bc7a691910135a48dd73fb9ec0fb",
+      "source_sha256": "7f43181c9d5bc72e74efda906970baaad686bc7a691910135a48dd73fb9ec0fb"
+    },
+    "logs/support2_cascade.log": {
+      "imported_sha256": "d02022be295044071e562056e56a2d172f13966a175af9731b99b9e14e95dab8",
+      "source_sha256": "d02022be295044071e562056e56a2d172f13966a175af9731b99b9e14e95dab8"
+    },
+    "logs/support2_cascade_strength.log": {
+      "imported_sha256": "62f6c9a6deae5d8a2ad7d06032fdee68b12b432151378b6253af4665ad1ebd28",
+      "source_sha256": "62f6c9a6deae5d8a2ad7d06032fdee68b12b432151378b6253af4665ad1ebd28"
+    },
+    "logs/support2_referee.log": {
+      "imported_sha256": "5081c04c4deb827cbd74b23df96fe87401543a794dc150981181883491960c26",
+      "source_sha256": "5081c04c4deb827cbd74b23df96fe87401543a794dc150981181883491960c26"
+    },
+    "logs/support2_referee_judge.log": {
+      "imported_sha256": "286ceaa2097414f70bd8734238f4c09aabe30bc65602283ba5bbf1caa57f9501",
+      "source_sha256": "286ceaa2097414f70bd8734238f4c09aabe30bc65602283ba5bbf1caa57f9501"
+    },
+    "metadata.json": {
+      "imported_sha256": "cd0480b3875a03d14c6a0098eccc224193e3d8de22c1b4c3a0fbb318187c1369",
+      "source_sha256": "8a797d49ebc6a0f7cf4a464a71387c5e4117a74907e0d76f5e217bab94f4522f"
+    },
+    "run.log": {
+      "imported_sha256": "b90fc05f6867467ba2120844529a59a0f06542d1a43872f4bf49037b638d8013",
+      "source_sha256": "6b11d4ef150fb2e75129e7e969c3589a9345dc07cf011ee1956683a5e3e636c7"
+    },
+    "support2_call_cache.jsonl": {
+      "imported_sha256": "de942b58a8e1fe8391e417e684beb0bba77f6761d3a7a29d79dfe4bd64d6bb03",
+      "source_sha256": "94b98430dc129bae70815c8fbe0d901eb339fe7cf7c8e3e19a18f8736df3a360"
+    },
+    "support2_noise_resamples.jsonl": {
+      "imported_sha256": "5475bc4add373b5e0e8dab16708b3acbdf6552a6d58bd9b8f313ef63eaac52c0",
+      "source_sha256": "3aa0376983e5dbd270dfc15f073db092e6131326f412be1e455b48210a4be3dc"
+    }
+  },
+  "call_cache_entries": 2760,
+  "cases": 120,
+  "dataset": "SUPPORT2",
+  "imported_from_untracked_h100_output": true,
+  "lineage_id": "ollama_llama-3.2-11b-vision-instruct-q4_k_m",
+  "model": "Ollama Llama 3.2 Vision 11B Q4_K_M",
+  "model_digest_sha256": "6f2f9757ae97e8a3f8ea33d6adb2b11d93d9a35bef277cd2c0b1b5af8e8d0b1e",
+  "note": "A dated repeat of existing Q4 SUPPORT2 rows. Kept in a run-specific directory; never pooled with or used to overwrite the earlier Q4 run.",
+  "ollama_tag": "llama3.2-vision:11b-instruct-q4_K_M",
+  "posthoc_reanalysis": {
+    "correction": "runner's six-decimal rounding had serialized exact small p-values as 0.0; imported summary retains full precision and corrects the ladder interpretation text.",
+    "method": "exact two-sided McNemar; Benjamini-Hochberg adjustment",
+    "model_calls": 0,
+    "source_rows": "arms/support2_cascade_strength.jsonl",
+    "source_rows_sha256": "86094aa7315c04eea983d7baaac8cc2e8c4bc739ea79fa51e3f67680a2f13748",
+    "summary": "arms/support2_cascade_strength_summary.json"
+  },
+  "raw_source_sha256": "79621945edf2a5c8dc36359684ff356d3c6025e773ba4fefac26f865f7894c78",
+  "run_id": "support2_120_20261203",
+  "source_branch": "experiments/llama32-vision-q4km-parity",
+  "source_commit": "6ace8cc5ba2363a4c6fbbe325c3f8cfa583f722f",
+  "source_host": "brev-pzwlliwrl.nvidialaunchpad.com",
+  "source_lineage_id": "ollama-llama3.2-vision-11b-q4km-h100",
+  "source_manifest": "experiments/support2/results/support2_manifest.csv",
+  "source_manifest_sha256": "a0d91af196977343ea70f9d4c6704d4635c19685a594c27295d6e422d65b0a5b5"
+}

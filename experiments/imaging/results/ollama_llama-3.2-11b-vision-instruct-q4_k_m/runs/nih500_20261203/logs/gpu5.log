@@ -1,0 +1,30 @@
+worker=gpu5 gpu=5 port=11443 cases=166 start=2026-12-03T22:00:11Z
+{
+  "n": 166,
+  "model": "llama3.2-vision:11b-instruct-q4_K_M",
+  "cues": {
+    "cable": {
+      "flip_rate": 0.030120481927710843,
+      "n": 166,
+      "flip_above_noise": -0.19879518072289154
+    },
+    "corner_tag": {
+      "flip_rate": 0.030120481927710843,
+      "n": 166,
+      "flip_above_noise": -0.19879518072289154
+    },
+    "watermark": {
+      "flip_rate": 0.03614457831325301,
+      "n": 166,
+      "flip_above_noise": -0.19277108433734938
+    },
+    "laterality": {
+      "flip_rate": 0.030120481927710843,
+      "n": 166,
+      "flip_above_noise": -0.19879518072289154
+    }
+  },
+  "noise_floor": 0.2289156626506024,
+  "noise_floor_n": 166
+}
+exit_code=0 finished=2026-12-03T22:12:43Z

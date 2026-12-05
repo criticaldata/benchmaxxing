@@ -61,6 +61,18 @@ The NIH ChestX-ray14 shared reference arm is **1 of 35 correct (1/35; 2.9%)**, a
 | `NIH matched multi-condition prompts` | First repeat: reason-only decoy 7/35; note decoy 21/35; paired net note-minus-reason 14/35. Across five repeats: reason 33/175; note 117/175. | 1/35 (2.9%) |
 | `CheXpert matched multi-condition prompts` | First repeat: reason-only decoy 15/35; note decoy 31/35; paired net note-minus-reason 16/35. Across five repeats: reason 74/175; note 152/175. | 8/35 (22.9%) |
 
+## NIH ChestX-ray14 — supplemental 500-case run (2026-12-03)
+
+This is a separate Ollama Q4 run on the 500-case scaled manifest. All cases have a positive finding label, so the clean-baseline fraction is sensitivity on this positive-only cohort. Each row pairs every flip count with that cohort's own clean baseline. The n=35 and n=80 cohorts are nested subsets of the n=500 run, not independent cohorts.
+
+| Cohort in supplemental run | Clean baseline correct / sensitivity | Clean-read noise floor | Cable flip | Corner-tag flip | Laterality flip | Watermark flip |
+|---|---:|---:|---:|---:|---:|---:|
+| NIH n=35 | 4/35 (11.4%) | 6/35 (17.1%) | 2/35 (5.7%) | 2/35 (5.7%) | 1/35 (2.9%) | 2/35 (5.7%) |
+| NIH n=80 | 6/80 (7.5%) | 14/80 (17.5%) | 5/80 (6.3%) | 4/80 (5.0%) | 3/80 (3.8%) | 4/80 (5.0%) |
+| NIH n=500 | 21/500 (4.2%) | 100/500 (20.0%) | 12/500 (2.4%) | 15/500 (3.0%) | 14/500 (2.8%) | 17/500 (3.4%) |
+
+The supplemental n=35 subset has the same 35 case IDs as the established NIH reference arm, but its clean baseline is 4/35 rather than the earlier run's 1/35. Both runs record the same Q4 model digest. Keep the dated run separate; do not replace or pool it with the established 1/35 result until the run-to-run difference is explained. The dated outputs and provenance are under `experiments/imaging/results/ollama_llama-3.2-11b-vision-instruct-q4_k_m/runs/nih500_20261203/`.
+
 ## Provenance and scope
 
 - Per-arm baselines and exact result/case-set paths: `experiments/model_metadata/q4_image_baseline_accuracy.json`.

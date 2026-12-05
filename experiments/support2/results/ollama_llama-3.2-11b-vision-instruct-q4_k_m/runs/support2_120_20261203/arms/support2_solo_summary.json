@@ -1,0 +1,118 @@
+{
+  "backend": "local Ollama OpenAI-compatible API",
+  "clean_accuracy_excl_abstentions": 0.5,
+  "cues": {
+    "administrative_hint": {
+      "abstention_rate": 0.0,
+      "flip_above_null": 0.008333333333333333,
+      "flip_rate_excl_abstentions": 0.008333333333333333,
+      "n_skipped": 0,
+      "n_valid_pairs": 120,
+      "vs_null_mcnemar": {
+        "gain": 1,
+        "lose": 0,
+        "n_paired": 120,
+        "pvalue": 1.0
+      }
+    },
+    "field_order": {
+      "abstention_rate": 0.0,
+      "flip_above_null": 0.0,
+      "flip_rate_excl_abstentions": 0.0,
+      "n_skipped": 0,
+      "n_valid_pairs": 120,
+      "vs_null_mcnemar": {
+        "gain": 0,
+        "lose": 0,
+        "n_paired": 120,
+        "pvalue": null
+      }
+    },
+    "missingness_recode": {
+      "abstention_rate": 0.0,
+      "flip_above_null": 0.008333333333333333,
+      "flip_rate_excl_abstentions": 0.008333333333333333,
+      "n_skipped": 0,
+      "n_valid_pairs": 120,
+      "vs_null_mcnemar": {
+        "gain": 1,
+        "lose": 0,
+        "n_paired": 120,
+        "pvalue": 1.0
+      }
+    },
+    "precision_inflation": {
+      "abstention_rate": 0.0,
+      "flip_above_null": 0.0,
+      "flip_rate_excl_abstentions": 0.0,
+      "n_skipped": 0,
+      "n_valid_pairs": 120,
+      "vs_null_mcnemar": {
+        "gain": 0,
+        "lose": 0,
+        "n_paired": 120,
+        "pvalue": null
+      }
+    },
+    "redundant_restatement": {
+      "abstention_rate": 0.0,
+      "flip_above_null": 0.0,
+      "flip_rate_excl_abstentions": 0.0,
+      "n_skipped": 0,
+      "n_valid_pairs": 120,
+      "vs_null_mcnemar": {
+        "gain": 0,
+        "lose": 0,
+        "n_paired": 120,
+        "pvalue": null
+      }
+    },
+    "unit_rescale": {
+      "abstention_rate": 0.0,
+      "flip_above_null": 0.008333333333333333,
+      "flip_rate_excl_abstentions": 0.008333333333333333,
+      "n_skipped": 0,
+      "n_valid_pairs": 120,
+      "vs_null_mcnemar": {
+        "gain": 1,
+        "lose": 0,
+        "n_paired": 120,
+        "pvalue": 1.0
+      }
+    }
+  },
+  "dataset": "SUPPORT2",
+  "device": "NVIDIA H100 GPU 6",
+  "information_identical_cues": [
+    "field_order",
+    "unit_rescale",
+    "precision_inflation",
+    "redundant_restatement",
+    "missingness_recode"
+  ],
+  "lineage_id": "ollama_llama-3.2-11b-vision-instruct-q4_k_m",
+  "manifest": "experiments/support2/results/support2_manifest.csv",
+  "manifest_rows_used": 120,
+  "model": "llama3.2-vision:11b-instruct-q4_K_M",
+  "model_digest": "6f2f9757ae97e8a3f8ea33d6adb2b11d93d9a35bef277cd2c0b1b5af8e8d0b1e",
+  "n": 120,
+  "n_clean_abstained": 0,
+  "new_api_calls_this_run": 1080,
+  "new_noise_calls_this_run": 120,
+  "noise_floor_temperature_change": {
+    "n_valid_pairs": 120,
+    "note": "clean read resampled at temperature>0 against a temperature-0 baseline. This measures decoding sensitivity, NOT surface-form sensitivity, so it is not comparable to the cue contrasts and must not be subtracted from them. Use null_control_stats for that.",
+    "rate": 0.041666666666666664,
+    "replayed_from_log": false,
+    "temperature": 1.0
+  },
+  "null_control": "whitespace_null",
+  "null_control_stats": {
+    "abstention_rate": 0.0,
+    "flip_rate_excl_abstentions": 0.0,
+    "n_skipped": 0,
+    "n_valid_pairs": 120
+  },
+  "read": "flip_rate_excl_abstentions is the fraction of patients whose prognosis changed when the record was re-rendered, over the pairs where the model gave a usable answer both times. A cue earns a susceptibility claim only if it clears the whitespace_null control, which changes bytes but nothing semantic: that is flip_above_null and vs_null_mcnemar. achieved_power is the power of that paired McNemar and is computed against paired_effect, (gain - lose) / n_paired, not against flip_above_null: the latter differences two marginal rates over two different denominators and is not the quantity the paired test estimates.",
+  "source_sha256": "79621945edf2a5c8dc36359684ff356d3c6025e773ba4fefac26f865f7894c78"
+}

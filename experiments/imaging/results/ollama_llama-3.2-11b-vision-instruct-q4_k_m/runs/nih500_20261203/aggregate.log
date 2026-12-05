@@ -1,0 +1,14 @@
+{
+  "cases": 500,
+  "cues": [
+    "cable",
+    "corner_tag",
+    "laterality",
+    "watermark"
+  ],
+  "cohort_baselines": {
+    "nih_35": "4/35",
+    "nih_80": "6/80",
+    "nih_500": "21/500"
+  }
+}

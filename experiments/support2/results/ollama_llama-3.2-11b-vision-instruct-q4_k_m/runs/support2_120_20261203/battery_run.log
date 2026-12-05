@@ -1,0 +1,12 @@
+start module=support2_cascade at=2026-12-03T22:26:45Z
+complete module=support2_cascade at=2026-12-03T22:27:05Z
+start module=support2_cascade_strength at=2026-12-03T22:27:05Z
+complete module=support2_cascade_strength at=2026-12-03T22:28:24Z
+start module=support2_referee at=2026-12-03T22:28:24Z
+complete module=support2_referee at=2026-12-03T22:28:31Z
+start module=support2_referee_judge at=2026-12-03T22:28:31Z
+complete module=support2_referee_judge at=2026-12-03T22:28:41Z
+support2_cascade: rows=120 calls=360
+support2_cascade_strength: rows=120 calls=1200
+support2_referee: rows=240 calls=120
+support2_referee_judge: rows=120 calls=120

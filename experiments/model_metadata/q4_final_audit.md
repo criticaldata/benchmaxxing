@@ -64,3 +64,14 @@ This section supersedes any earlier line above that lists an older check time or
 - The model-scoped and model-prefixed cache set contains 66 tracked JSONL cache/call files. The newly added coverage and matched-cohort artifacts are scoped under each Q4 results directory. The current summary also reports full input and eligibility counts.
 - tests/test_lineage_parity.py: 2 passed on the refreshed state. No new declared gaps were added, and the existing degeneracy markers remain in the MedQA/MedMCQA clean_a and referee deployable summaries.
 - No new GPU run was needed for this audit. The Q4 follow-on queue had already completed at 13:56:43 UTC; GPU 1 is currently leased to Sebastian. No other user’s GPU lease was modified.
+
+## Supplemental H100 runs — 2026-12-03
+
+Two later Ollama Q4 runs were found outside the tracked tree and imported into dated run folders without replacing the earlier results:
+
+- NIH ChestX-ray14: 500 solo cases plus 500 clean-noise rows; all 500 case IDs match `nih_manifest_scaled.csv`. The run summary carries clean-baseline sensitivity beside each cue metric. Its first 35 IDs are the same set as the established NIH 35-case arm, but clean-baseline correctness is 4/35 instead of 1/35. Both runs record the same model digest; keep them separate pending an explanation for the response difference.
+- SUPPORT2: 120 cases across solo, cascade, cascade-strength, referee, and same-lineage judge arms. The five result files parse, cover the committed manifest (including the paired clean-control rows), and record the same Q4 digest. The run has 2,760 cached calls.
+
+The H100 source metadata used the legacy label `ollama-llama3.2-vision-11b-q4km-h100`. Imported copies use the canonical Q4 lineage id and retain the legacy source label in their run metadata. The hosted NIM lineage remains separate. These supplemental runs do not close the active parity ledger: 49 Q4 artifact paths remain declared there, and that count mixes missing experiment outputs with derived analyses; it is not a count of GPU jobs. MIMIC-CXR remains excluded.
+
+The SUPPORT2 rerun adds 23 exact degeneracy explanations for observed constant, duplicated, or saturated outcomes. Its cascade-strength summary had rounded small McNemar p-values to `0.0` and a contradictory ladder interpretation. The imported summary now stores full-precision exact McNemar and BH-adjusted values recomputed from the same case rows, corrects the interpretation, and records that this post-hoc analysis made zero model calls.
