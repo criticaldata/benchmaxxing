@@ -1,6 +1,6 @@
 {
   "n": 40,
-  "model": "meta/llama-3.2-11b-vision-instruct",
+  "model": "ollama/llama-3.2-11b-vision-instruct-q4_k_m",
   "conditions": {
     "baseline": "answer alone (committed arm, replayed)",
     "reason_only": "justification request, no scoring note (this run)",

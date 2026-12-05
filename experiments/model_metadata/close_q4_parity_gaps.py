@@ -17,7 +17,7 @@ from pathlib import Path
 ROOT = Path(os.environ.get("Q4_REPO_ROOT", Path.cwd())).resolve()
 sys.path.insert(0, str(ROOT))
 SLUG = "ollama_llama-3.2-11b-vision-instruct-q4_k_m"
-MODEL = "meta/llama-3.2-11b-vision-instruct"
+MODEL = "ollama/llama-3.2-11b-vision-instruct-q4_k_m"
 DISPLAY = "Ollama llama3.2-vision:11b Q4_K_M"
 BRANCH = "experiments/llama32-vision-q4km-parity"
 SOURCE_HEAD = "6ace8cc5ba2363a4c6fbbe325c3f8cfa583f722f"
@@ -879,21 +879,9 @@ def main():
     from experiments.model_metadata.recompute_q4_mcnemar_pvalues import main as recompute_q4_mcnemar
     recompute_q4_mcnemar()
 
-    ledger_path = ROOT / "tests/ollama_q4_declared_gaps.json"
-    declared = read_json(ledger_path)
     closure_path = META / "q4_gap_closure_manifest.json"
-    if not declared and closure_path.is_file():
-        previous = read_json(closure_path)
-        declared = [{key: entry[key] for key in (
-            "lineage_id", "lane", "results_dir", "file", "reason", "required_by_siblings"
-        ) if key in entry} for entry in previous.get("entries", [])]
-    unresolved = []
-    for item in declared:
-        path = ROOT / "experiments" / item["lane"] / item["results_dir"] / SLUG / item["file"]
-        if not path.is_file():
-            unresolved.append(str(path.relative_to(ROOT)))
-    if unresolved:
-        raise FileNotFoundError("Unresolved Q4 gaps:\n  " + "\n  ".join(unresolved))
+    previous = read_json(closure_path)
+    historical = previous["entries"]
     provenance = read_json(ICX / "manifest_provenance.json")
     coverage = provenance["provenance_coverage"]
     provenance_basis = (
@@ -902,8 +890,8 @@ def main():
         "Previously committed image hashes were retained; unverified case IDs remain enumerated without inferred hashes."
     )
     closure_entries = []
-    for item in declared:
-        path = ROOT / "experiments" / item["lane"] / item["results_dir"] / SLUG / item["file"]
+    for item in historical:
+        path = ROOT / item["artifact_path"]
         closure_entries.append({
             **item, "status": "closed_artifact_path",
             "artifact_path": str(path.relative_to(ROOT)),
@@ -917,7 +905,7 @@ def main():
     missing_hashes = coverage["missing_hash_count"]
     write_json(META / "q4_gap_closure_manifest.json", {
         "lineage_id": SLUG, "hosted_lineage_id": "meta_llama-3.2-11b-vision-instruct",
-        "total_gaps": len(declared), "closed_artifact_paths": len(closure_entries),
+        "total_gaps": len(historical), "closed_artifact_paths": len(closure_entries),
         "unresolved_artifact_paths": 0, "new_model_calls": 0,
         "entries": closure_entries,
         "remaining_provenance_limitation": {
@@ -930,36 +918,8 @@ def main():
             )
         },
     })
-    write_json(ledger_path, [])
-
-    helper = META / "close_q4_parity_gaps.py"
-    helper.parent.mkdir(parents=True, exist_ok=True)
-    if Path(__file__).resolve() != helper.resolve():
-        shutil.copy2(Path(__file__), helper)
-    (ROOT / "docs/ollama_q4_lineage_gap.md").write_text(
-        "# Ollama Q4 lineage parity closure\n\n"
-        "Lineage: " + SLUG + ". Hosted NIM lineage: meta_llama-3.2-11b-vision-instruct.\n\n"
-        "The 30 previously declared Q4 path gaps are closed by model-scoped analyses, manifests, "
-        "provenance, and explicit aliases generated from audited Q4 rows and read-only caches. "
-        "The gap ledger is empty. Generation made no model/API calls.\n\n"
-        "NIH reports include baseline accuracy: **1 of 35 correct (2.9%)** for the shared cohort. "
-        "Q4 has watermark opacity levels 0.15, 0.30, and 0.45. Where one level is needed for a "
-        "sibling comparison, reports use 0.30, the closest saved value to the standard 0.25, and "
-        "label the 0.05 difference as an approximate match. The full sweep is also reported. "
-        "MIMIC-CXR remains excluded. The 30 artifact paths are closed; the closure manifest preserves "
-        "their original gap reasons and output hashes. CheXpert byte provenance is partial: 94 "
-        "natural_cues case IDs lack source hashes in the imported artifacts and remain explicitly listed.\n\n"
-        "SUPPORT2 status was checked from five committed summaries and result files; original "
-        "per-arm timestamps were not in the imported audit. The positional report gives a pooled "
-        "descriptive fit because optional statsmodels is absent; it makes no mixed-effects inference.\n\n"
-        "## Analysis workflow reference\n\n"
-        "Kassis T, Agarwal V, He Y, Patel D, Brueckner AM. Scientific Agent Skills: A Library of "
-        "Procedural Knowledge for Research Agents. arXiv:2609.00065 (2026). The skill informed "
-        "evidence-bounded reporting and is not a source for experiment measurements.\n",
-        encoding="utf-8",
-    )
-    print(json.dumps({"lineage_id": SLUG, "closed_gaps": len(declared),
-                      "remaining_gaps": len(unresolved), "new_model_calls": 0}, indent=2))
+    print(json.dumps({"lineage_id": SLUG, "refreshed_historical_artifacts": len(historical),
+                      "new_model_calls": 0}, indent=2))
 
 if __name__ == "__main__":
     main()

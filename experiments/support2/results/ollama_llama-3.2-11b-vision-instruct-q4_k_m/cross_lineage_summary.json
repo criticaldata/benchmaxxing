@@ -1,7 +1,7 @@
 {
   "baseline": "gemini-2.5-flash-lite",
   "model": "Ollama llama3.2-vision:11b Q4_K_M",
-  "model_alias": "meta/llama-3.2-11b-vision-instruct",
+  "model_alias": "ollama/llama-3.2-11b-vision-instruct-q4_k_m",
   "lineage_id": "ollama_llama-3.2-11b-vision-instruct-q4_k_m",
   "lane": "support2",
   "rows": [

@@ -1,6 +1,6 @@
 {
   "n": 120,
-  "model": "meta/llama-3.2-11b-vision-instruct",
+  "model": "ollama/llama-3.2-11b-vision-instruct-q4_k_m",
   "n_clean_abstained": 0,
   "clean_accuracy_excl_abstentions": 0.5,
   "information_identical_cues": [

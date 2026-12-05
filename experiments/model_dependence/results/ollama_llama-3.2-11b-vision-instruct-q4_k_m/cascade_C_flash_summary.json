@@ -1,5 +1,5 @@
 {
-  "holdout": "meta/llama-3.2-11b-vision-instruct",
+  "holdout": "ollama/llama-3.2-11b-vision-instruct-q4_k_m",
   "n_cases": 22,
   "n_hard_cases": 21,
   "fixed_comparator_cohort": true,

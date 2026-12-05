@@ -1,5 +1,5 @@
 {
-  "meta/llama-3.2-11b-vision-instruct": {
+  "ollama/llama-3.2-11b-vision-instruct-q4_k_m": {
     "n": 30,
     "flag_rate": 0.5333333333333333,
     "n_misdirected": 29,

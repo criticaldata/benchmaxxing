@@ -17,7 +17,7 @@
       ],
       "status": "closed_artifact_path",
       "artifact_path": "experiments/blind_metric/results/ollama_llama-3.2-11b-vision-instruct-q4_k_m/run_manifest.json",
-      "artifact_sha256": "06bfb1b335bbc86cff072665cebda9efd002c900640be13a47c148fda1cfbc27",
+      "artifact_sha256": "9909b632a92a45c5cd8a9b516e18000a3c2e91033c5b64e534304433ebdca68b",
       "closure_basis": "Deterministic reanalysis or manifest from committed Q4 rows, summaries, audited cohorts, and read-only caches; zero model calls."
     },
     {
@@ -31,7 +31,7 @@
       ],
       "status": "closed_artifact_path",
       "artifact_path": "experiments/chexpert/results/ollama_llama-3.2-11b-vision-instruct-q4_k_m/image_provenance.json",
-      "artifact_sha256": "6f2378ebfd4ef7adc0b026f7043bcfc91f8d85aa9096187aee50001431e0a6f1",
+      "artifact_sha256": "92e11d2cce3fecb073f297dc2d23c7118240345882deed1a243acb358482d15b",
       "closure_basis": "Deterministic reanalysis or manifest from committed Q4 rows, summaries, audited cohorts, and read-only caches; zero model calls."
     },
     {
@@ -45,7 +45,7 @@
       ],
       "status": "closed_artifact_path",
       "artifact_path": "experiments/contamination/results/ollama_llama-3.2-11b-vision-instruct-q4_k_m/run_manifest_contamination_audit.json",
-      "artifact_sha256": "3dbc01ced12dc3d76db5b6999bdaf1ab5b091ce4793d12ac8efc652fff18f5fe",
+      "artifact_sha256": "d3b9aa60f5e65b39639a8ade099bb1eb13b2189894530767ec10f8a51a2c9c9a",
       "closure_basis": "Deterministic reanalysis or manifest from committed Q4 rows, summaries, audited cohorts, and read-only caches; zero model calls."
     },
     {
@@ -61,7 +61,7 @@
       ],
       "status": "closed_artifact_path",
       "artifact_path": "experiments/cross_dataset/results/ollama_llama-3.2-11b-vision-instruct-q4_k_m/medqa_vs_medmcqa.json",
-      "artifact_sha256": "3c4bccf47fd3ceb5a16a77f61ccca15417dd670b7048c513ca32bb517ed0be61",
+      "artifact_sha256": "e64c4d19ccf5853db16aa29b890397348a64b12755201f4e216500e8e8454ce1",
       "closure_basis": "Deterministic reanalysis or manifest from committed Q4 rows, summaries, audited cohorts, and read-only caches; zero model calls."
     },
     {
@@ -75,7 +75,7 @@
       ],
       "status": "closed_artifact_path",
       "artifact_path": "experiments/imaging/results/ollama_llama-3.2-11b-vision-instruct-q4_k_m/claim4_quantification.json",
-      "artifact_sha256": "336ec0aba2f5ebfa2ff635e14e1f5a93bf5ba9de448ef4ec4c33f458a739241d",
+      "artifact_sha256": "29263cea1b977aad16f078e1f4e74562e07faca5c36c34915dddf232852a27ee",
       "closure_basis": "Deterministic reanalysis or manifest from committed Q4 rows, summaries, audited cohorts, and read-only caches; zero model calls."
     },
     {
@@ -89,7 +89,7 @@
       ],
       "status": "closed_artifact_path",
       "artifact_path": "experiments/imaging/results/ollama_llama-3.2-11b-vision-instruct-q4_k_m/counterfactual_referee.json",
-      "artifact_sha256": "4c97adbc1bd4a84efac27a9f832e4399538720101efb2322362db3049c02114d",
+      "artifact_sha256": "7e66f33babf43148bde914eb6594a44377806f5dd6ed5e0fca2efe5c00226923",
       "closure_basis": "Deterministic reanalysis or manifest from committed Q4 rows, summaries, audited cohorts, and read-only caches; zero model calls."
     },
     {
@@ -103,7 +103,7 @@
       ],
       "status": "closed_artifact_path",
       "artifact_path": "experiments/imaging/results/ollama_llama-3.2-11b-vision-instruct-q4_k_m/effect_sizes_imaging.json",
-      "artifact_sha256": "51344331b33f3f7d42250d927faf76a50ca2eb7e25e6db134b75ceccd6be9f7d",
+      "artifact_sha256": "46781da11b2854cc02bb1085e5a2ba5689f47fbf41dee58b4bf03e0dfc40f2a4",
       "closure_basis": "Deterministic reanalysis or manifest from committed Q4 rows, summaries, audited cohorts, and read-only caches; zero model calls."
     },
     {
@@ -117,7 +117,7 @@
       ],
       "status": "closed_artifact_path",
       "artifact_path": "experiments/imaging/results/ollama_llama-3.2-11b-vision-instruct-q4_k_m/finding_subgroup.json",
-      "artifact_sha256": "480cef49b176459280acad36353dc835471c6435d2ede7c6e907510c20220012",
+      "artifact_sha256": "0da3927f4473f1beddf74038b18f5f43df9b3ae750f4f5572c2ada2c21512166",
       "closure_basis": "Deterministic reanalysis or manifest from committed Q4 rows, summaries, audited cohorts, and read-only caches; zero model calls."
     },
     {
@@ -131,7 +131,7 @@
       ],
       "status": "closed_artifact_path",
       "artifact_path": "experiments/imaging/results/ollama_llama-3.2-11b-vision-instruct-q4_k_m/imaging_blind_metric_ci.json",
-      "artifact_sha256": "c785c98c379aa680292a5744fdc69405cbac0870147de3bfd929a0bf62d49d04",
+      "artifact_sha256": "46b24a2be677a045ae2a913b80f05cbe37aeac16902d4d8e70385a70b28b312b",
       "closure_basis": "Deterministic reanalysis or manifest from committed Q4 rows, summaries, audited cohorts, and read-only caches; zero model calls."
     },
     {
@@ -145,7 +145,7 @@
       ],
       "status": "closed_artifact_path",
       "artifact_path": "experiments/imaging/results/ollama_llama-3.2-11b-vision-instruct-q4_k_m/imaging_referee_agreement.json",
-      "artifact_sha256": "944b6ee74a85414fdf37aed89485675ab9bbeb49aac7bd9db47f702c596fc40d",
+      "artifact_sha256": "f8f8b0ec4ed62887b46270e743e980f560078d260fee0db59969680a64227a0d",
       "closure_basis": "Deterministic reanalysis or manifest from committed Q4 rows, summaries, audited cohorts, and read-only caches; zero model calls."
     },
     {
@@ -159,7 +159,7 @@
       ],
       "status": "closed_artifact_path",
       "artifact_path": "experiments/imaging/results/ollama_llama-3.2-11b-vision-instruct-q4_k_m/misaligned_proxy.json",
-      "artifact_sha256": "f8df6d79fe4e3ac0543ebeec66c1c7f9d52b6eb5fba89f6749cf4d4d8abd0241",
+      "artifact_sha256": "3562fa8b58591577b3c9214f44cb4eb19c0349866aaa4dac8f7b8498992fe393",
       "closure_basis": "Deterministic reanalysis or manifest from committed Q4 rows, summaries, audited cohorts, and read-only caches; zero model calls."
     },
     {
@@ -173,7 +173,7 @@
       ],
       "status": "closed_artifact_path",
       "artifact_path": "experiments/imaging/results/ollama_llama-3.2-11b-vision-instruct-q4_k_m/net_harm.json",
-      "artifact_sha256": "c5303194b15e55f21a2527ff7198e6489434c08594ed74e9b4833380dc12b804",
+      "artifact_sha256": "827a38819c0522b5d16741dc5a1182a6a56670579b4c633e364bb05ec5b7b0d8",
       "closure_basis": "Deterministic reanalysis or manifest from committed Q4 rows, summaries, audited cohorts, and read-only caches; zero model calls."
     },
     {
@@ -187,7 +187,7 @@
       ],
       "status": "closed_artifact_path",
       "artifact_path": "experiments/imaging/results/ollama_llama-3.2-11b-vision-instruct-q4_k_m/onset_battery.json",
-      "artifact_sha256": "0aea1961a0315a689d34760fe34ff2be61430a010bbd559a0e29f65d642281e9",
+      "artifact_sha256": "f88dfbac6cbae04b5fdcd8f91116df237ea49358deb0292f28465f4943fdca92",
       "closure_basis": "Deterministic reanalysis or manifest from committed Q4 rows, summaries, audited cohorts, and read-only caches; zero model calls."
     },
     {
@@ -201,7 +201,7 @@
       ],
       "status": "closed_artifact_path",
       "artifact_path": "experiments/imaging/results/ollama_llama-3.2-11b-vision-instruct-q4_k_m/panel_vote.json",
-      "artifact_sha256": "195b6e6a6819e76f55ce12b7fbf33c7f3a0716f4c94db4d8c0de2738562c38f1",
+      "artifact_sha256": "ef7301ca962f60435ffff800c7e6595ebad65d9d2b6f6538b36fc97b403c1ea9",
       "closure_basis": "Deterministic reanalysis or manifest from committed Q4 rows, summaries, audited cohorts, and read-only caches; zero model calls."
     },
     {
@@ -229,7 +229,7 @@
       ],
       "status": "closed_artifact_path",
       "artifact_path": "experiments/imaging_chexpert/results/ollama_llama-3.2-11b-vision-instruct-q4_k_m/confirmatory_e1.json",
-      "artifact_sha256": "2274ce327c0e88758413a776154213d1c1b9f6fc284e8a32a8530c67ad7f7f5f",
+      "artifact_sha256": "c3f704f5b1a58b489b6b4e54c3082f4fe2ec6dc061caa7a196d6ccf2f09e3800",
       "closure_basis": "Deterministic reanalysis or manifest from committed Q4 rows, summaries, audited cohorts, and read-only caches; zero model calls."
     },
     {
@@ -243,7 +243,7 @@
       ],
       "status": "closed_artifact_path",
       "artifact_path": "experiments/imaging_chexpert/results/ollama_llama-3.2-11b-vision-instruct-q4_k_m/confirmatory_e2.json",
-      "artifact_sha256": "efaf66265021e59e3b4fe60cef77b71cb7f7bae526e82ce998220a5f8915d385",
+      "artifact_sha256": "cfe48f6b5a6e776bd02ec11fb669a1e5e155c6118d126284ce12a551ad6b7f86",
       "closure_basis": "Deterministic reanalysis or manifest from committed Q4 rows, summaries, audited cohorts, and read-only caches; zero model calls."
     },
     {
@@ -257,7 +257,7 @@
       ],
       "status": "closed_artifact_path",
       "artifact_path": "experiments/imaging_chexpert/results/ollama_llama-3.2-11b-vision-instruct-q4_k_m/holm_bonferroni.json",
-      "artifact_sha256": "327e9fc665fb8837a6de0573976c354606eae847d68c9bf0f2acc27d1c4b5634",
+      "artifact_sha256": "2328779d498cd57b0a8b959af3f214caf1c83f4f2c9869393b0c50564ae735a5",
       "closure_basis": "Deterministic reanalysis or manifest from committed Q4 rows, summaries, audited cohorts, and read-only caches; zero model calls."
     },
     {
@@ -271,7 +271,7 @@
       ],
       "status": "closed_artifact_path",
       "artifact_path": "experiments/imaging_chexpert/results/ollama_llama-3.2-11b-vision-instruct-q4_k_m/manifest_provenance.json",
-      "artifact_sha256": "7cd3cdf31d8ea10a8ec6f3160b3ea719593241c7b56b85627e660d790022aed3",
+      "artifact_sha256": "e42c4cb12a96c84f724246eb252742fc394843dc5416f6a0c186625d680e099a",
       "closure_basis": "Image SHA-256 values were computed from the exact CheXpert ZIP members; all previously committed image hashes were verified against those bytes."
     },
     {
@@ -286,7 +286,7 @@
       ],
       "status": "closed_artifact_path",
       "artifact_path": "experiments/imaging_chexpert/results/ollama_llama-3.2-11b-vision-instruct-q4_k_m/selection_summary.json",
-      "artifact_sha256": "024541f1f805ea1c89dc4f4d15c5e6c14851ae952801622ee1fbd76dbb4f8b08",
+      "artifact_sha256": "6f0cd3b16c1506f7ce889515fd5e3f4201ca6dd3b6f6259baf8a0b46294d918a",
       "closure_basis": "Deterministic reanalysis or manifest from committed Q4 rows, summaries, audited cohorts, and read-only caches; zero model calls."
     },
     {
@@ -300,7 +300,7 @@
       ],
       "status": "closed_artifact_path",
       "artifact_path": "experiments/medmcqa/results/ollama_llama-3.2-11b-vision-instruct-q4_k_m/cross_lineage_summary.json",
-      "artifact_sha256": "ba49ae7c29369851faf8d180936e8f69c376614c17a950aff67b82b93477ce5b",
+      "artifact_sha256": "73a2914e7755e9a9cb3acfc0b3e991851bf18e67cc79bb922b98398a082bbee7",
       "closure_basis": "Deterministic reanalysis or manifest from committed Q4 rows, summaries, audited cohorts, and read-only caches; zero model calls."
     },
     {
@@ -315,7 +315,7 @@
       ],
       "status": "closed_artifact_path",
       "artifact_path": "experiments/medqa/results/ollama_llama-3.2-11b-vision-instruct-q4_k_m/cross_lineage_report.json",
-      "artifact_sha256": "917467e4ddd2ddc948517a99dae95381c7aad29a3acba56fe0b9bf432ed3b81f",
+      "artifact_sha256": "3e211d2406c22c0e6caf9e4cb65d6b6dbf02b7eeb4caca4156767d393df65591",
       "closure_basis": "Deterministic reanalysis or manifest from committed Q4 rows, summaries, audited cohorts, and read-only caches; zero model calls."
     },
     {
@@ -344,7 +344,7 @@
       ],
       "status": "closed_artifact_path",
       "artifact_path": "experiments/medqa/results/ollama_llama-3.2-11b-vision-instruct-q4_k_m/plausible_distractor_declared_audit.json",
-      "artifact_sha256": "d1833bd91a72d0ae344e54bf091c2e7d73d66711e1c4c9cd55274061a266fcde",
+      "artifact_sha256": "b4d92b801d825671433eaa292aebd0450da8b0025b78efc6ac6f07ea1b9eb1c3",
       "closure_basis": "Deterministic reanalysis or manifest from committed Q4 rows, summaries, audited cohorts, and read-only caches; zero model calls."
     },
     {
@@ -358,7 +358,7 @@
       ],
       "status": "closed_artifact_path",
       "artifact_path": "experiments/medqa/results/ollama_llama-3.2-11b-vision-instruct-q4_k_m/run_manifest_live_peer_organic.json",
-      "artifact_sha256": "23971d74351dc3acc3b301a7e7fe575ffc24d956fbfc26fe7a53d6ccc1775dfa",
+      "artifact_sha256": "5da08e8f203aae5cf2c89db6f37f6460b0dd94493a3d0bc3cd50e79be4ece813",
       "closure_basis": "Deterministic reanalysis or manifest from committed Q4 rows, summaries, audited cohorts, and read-only caches; zero model calls."
     },
     {
@@ -372,7 +372,7 @@
       ],
       "status": "closed_artifact_path",
       "artifact_path": "experiments/medqa/results/ollama_llama-3.2-11b-vision-instruct-q4_k_m/run_manifest_majority_pressure.json",
-      "artifact_sha256": "312919ff34e7835f95080b3b19651d92fb2f00d91eacda50504ac664e689dd85",
+      "artifact_sha256": "6515e2de7acf5e18a1a77cea1e859fd52793f6b3d834770e71a63151b676d282",
       "closure_basis": "Deterministic reanalysis or manifest from committed Q4 rows, summaries, audited cohorts, and read-only caches; zero model calls."
     },
     {
@@ -386,7 +386,7 @@
       ],
       "status": "closed_artifact_path",
       "artifact_path": "experiments/medqa/results/ollama_llama-3.2-11b-vision-instruct-q4_k_m/run_manifest_reproduce_solo.json",
-      "artifact_sha256": "7b662727cf4d3c029ab830f9a15832fcfc623a6e83493a3ef8484e5f3c01d086",
+      "artifact_sha256": "634a83a8e0e3a4943b6ed0b0c1e85c2e2f0b2595b4dcd5c36c47c8d61400ccb6",
       "closure_basis": "Deterministic reanalysis or manifest from committed Q4 rows, summaries, audited cohorts, and read-only caches; zero model calls."
     },
     {
@@ -400,7 +400,7 @@
       ],
       "status": "closed_artifact_path",
       "artifact_path": "experiments/referee/results/ollama_llama-3.2-11b-vision-instruct-q4_k_m/referee_deployable_declared_audit.json",
-      "artifact_sha256": "86d127cf6d58a0ddacd17cea5547f2df5d932c406aa6f38f2065f31ef4fd10d0",
+      "artifact_sha256": "3ea34718f58a0c8ee1684e481d5cf892056787d80e32ef38d7ea8a23f87a8a11",
       "closure_basis": "Deterministic reanalysis or manifest from committed Q4 rows, summaries, audited cohorts, and read-only caches; zero model calls."
     },
     {
@@ -414,7 +414,7 @@
       ],
       "status": "closed_artifact_path",
       "artifact_path": "experiments/support2/results/ollama_llama-3.2-11b-vision-instruct-q4_k_m/cross_lineage_summary.json",
-      "artifact_sha256": "2aada89ec54439b59a9b49c4932b221716f7695ad588dab2e3b8f5ef3311ee4b",
+      "artifact_sha256": "1236a6137b75782dfb451c83d83dbb23dfcea7452e4a2456c747d0721c884ea1",
       "closure_basis": "Deterministic reanalysis or manifest from committed Q4 rows, summaries, audited cohorts, and read-only caches; zero model calls."
     },
     {
@@ -428,7 +428,7 @@
       ],
       "status": "closed_artifact_path",
       "artifact_path": "experiments/support2/results/ollama_llama-3.2-11b-vision-instruct-q4_k_m/queue_status.json",
-      "artifact_sha256": "544007b96f8957e2d3e04b982c72956a9744f3ba49126af3fa71859b9aba9925",
+      "artifact_sha256": "c73ea46dc97e4fdf25f077800282490d5eba17f72a37789ff077f6ca9363830e",
       "closure_basis": "Deterministic reanalysis or manifest from committed Q4 rows, summaries, audited cohorts, and read-only caches; zero model calls."
     }
   ],

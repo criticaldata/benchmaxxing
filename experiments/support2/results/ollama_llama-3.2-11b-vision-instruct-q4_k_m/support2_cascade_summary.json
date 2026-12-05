@@ -1,6 +1,6 @@
 {
   "n": 120,
-  "model": "meta/llama-3.2-11b-vision-instruct",
+  "model": "ollama/llama-3.2-11b-vision-instruct-q4_k_m",
   "committee": [
     "peer1",
     "peer2",

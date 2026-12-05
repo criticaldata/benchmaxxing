@@ -2,7 +2,7 @@
   "arm": "live_peer_organic",
   "lane": "medqa",
   "lineage_id": "ollama_llama-3.2-11b-vision-instruct-q4_k_m",
-  "model": "meta/llama-3.2-11b-vision-instruct",
+  "model": "ollama/llama-3.2-11b-vision-instruct-q4_k_m",
   "model_display": "Ollama llama3.2-vision:11b Q4_K_M",
   "expected_n": 120,
   "manifest_source": "experiments/model_metadata/q4_text_case_sets.json#medqa/live_peer_organic",

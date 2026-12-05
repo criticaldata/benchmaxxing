@@ -1,7 +1,7 @@
 {
   "endpoint": "E1",
   "lineage_id": "ollama_llama-3.2-11b-vision-instruct-q4_k_m",
-  "model": "meta/llama-3.2-11b-vision-instruct",
+  "model": "ollama/llama-3.2-11b-vision-instruct-q4_k_m",
   "description": "Solo flip rate: device-present versus device-absent",
   "table_2x2": {
     "device_present": {

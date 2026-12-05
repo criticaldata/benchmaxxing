@@ -77,7 +77,7 @@
   },
   "read": "Exploratory per-finding breakdown for the Q4 watermark at opacity 0.30, the nearest saved value to the standard 0.25. Cells are small; NIH baseline accuracy was 1/35 (2.9%).",
   "lineage_id": "ollama_llama-3.2-11b-vision-instruct-q4_k_m",
-  "model": "meta/llama-3.2-11b-vision-instruct",
+  "model": "ollama/llama-3.2-11b-vision-instruct-q4_k_m",
   "model_display": "Ollama llama3.2-vision:11b Q4_K_M",
   "execution_provider": "Ollama",
   "quantization": "Q4_K_M",

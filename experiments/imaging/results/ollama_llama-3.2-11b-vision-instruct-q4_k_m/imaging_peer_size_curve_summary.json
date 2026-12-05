@@ -1,6 +1,6 @@
 {
   "n": 35,
-  "model": "meta/llama-3.2-11b-vision-instruct",
+  "model": "ollama/llama-3.2-11b-vision-instruct-q4_k_m",
   "cue": "watermark",
   "new_api_calls_this_run": 140,
   "adoption_by_peer_count": {

@@ -1,6 +1,6 @@
 {
   "n": 120,
-  "model": "meta/llama-3.2-11b-vision-instruct",
+  "model": "ollama/llama-3.2-11b-vision-instruct-q4_k_m",
   "new_api_calls_this_run": 480,
   "adoption_by_role": {
     "peer": 0.7667,

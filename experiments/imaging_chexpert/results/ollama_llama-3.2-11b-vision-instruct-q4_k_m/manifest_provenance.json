@@ -1,6 +1,6 @@
 {
   "lineage_id": "ollama_llama-3.2-11b-vision-instruct-q4_k_m",
-  "model": "meta/llama-3.2-11b-vision-instruct",
+  "model": "ollama/llama-3.2-11b-vision-instruct-q4_k_m",
   "source": "SHA-256 computed from each uncompressed member in data/chexpert/CheXpert-v1.0-small.zip; all previously committed hashes were checked against that archive.",
   "source_archive": "data/chexpert/CheXpert-v1.0-small.zip",
   "provenance_coverage": {

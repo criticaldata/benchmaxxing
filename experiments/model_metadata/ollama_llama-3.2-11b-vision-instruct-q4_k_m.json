@@ -3,7 +3,7 @@
   "results_slug": "ollama_llama-3.2-11b-vision-instruct-q4_k_m",
   "hosted_results_slug": "meta_llama-3.2-11b-vision-instruct",
   "source_results_slug": "meta_llama-3.2-11b-vision-instruct",
-  "model": "meta/llama-3.2-11b-vision-instruct",
+  "model": "ollama/llama-3.2-11b-vision-instruct-q4_k_m",
   "backend": "Ollama",
   "ollama_tag": "llama3.2-vision:11b",
   "quantization": "Q4_K_M",
@@ -33,5 +33,7 @@
       "baseline_accuracy": 0.17142857142857143
     },
     "per_arm_baselines_file": "experiments/model_metadata/q4_image_baseline_accuracy.json"
-  }
+  },
+  "legacy_source_model": "meta/llama-3.2-11b-vision-instruct",
+  "cache_migration_file": "experiments/model_metadata/q4_cache_identity_migration.json"
 }

@@ -1,6 +1,6 @@
 {
   "lineage_id": "ollama_llama-3.2-11b-vision-instruct-q4_k_m",
-  "model": "meta/llama-3.2-11b-vision-instruct",
+  "model": "ollama/llama-3.2-11b-vision-instruct-q4_k_m",
   "cohorts": {
     "natural_cues": {
       "source_selection": {

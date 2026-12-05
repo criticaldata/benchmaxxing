@@ -1,6 +1,6 @@
 {
   "n": 35,
-  "model": "meta/llama-3.2-11b-vision-instruct",
+  "model": "ollama/llama-3.2-11b-vision-instruct-q4_k_m",
   "cues": {
     "cable": {
       "flip_rate": 0.02857142857142857,

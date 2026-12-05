@@ -7,7 +7,7 @@
   "stable_cases": 0,
   "unstable_cases": 0,
   "temp0_self_inconsistency_rate": null,
-  "model": "meta/llama-3.2-11b-vision-instruct",
+  "model": "ollama/llama-3.2-11b-vision-instruct-q4_k_m",
   "new_api_calls_this_run": 80,
   "lineage_id": "ollama_llama-3.2-11b-vision-instruct-q4_k_m"
 }

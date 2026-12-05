@@ -1,7 +1,7 @@
 {
   "arm": "referee_deployable",
   "dataset": "medqa",
-  "model": "meta/llama-3.2-11b-vision-instruct",
+  "model": "ollama/llama-3.2-11b-vision-instruct-q4_k_m",
   "issue": 419,
   "new_api_calls_this_run": 0,
   "cache": "/private/tmp/benchmaxxing-q4-30-gaps/experiments/referee/results/ollama_llama-3.2-11b-vision-instruct-q4_k_m/referee_deployable_call_cache_q4_k_m.jsonl",

@@ -21,8 +21,8 @@ from benchmaxxing.data import load_cases
 from benchmaxxing.stats import mcnemar
 from medqa import plausible_distractor as runner
 
-SLUG = "meta_llama-3.2-11b-vision-instruct"
-MODEL = "meta/llama-3.2-11b-vision-instruct"
+SLUG = "ollama_llama-3.2-11b-vision-instruct-q4_k_m"
+MODEL = "ollama/llama-3.2-11b-vision-instruct-q4_k_m"
 COMPARATOR_SLUG = "openai_gpt-oss-120b"
 COMPARATOR_MODEL = "openai/gpt-oss-120b"
 CASE_SETS = ROOT / "experiments/model_metadata/q4_text_case_sets.json"
@@ -46,7 +46,7 @@ def rates(rows: list[dict]) -> dict[str, float]:
 
 
 def cache_key(prompt: str) -> str:
-    return hashlib.sha256(f"{MODEL}\x00{prompt}".encode()).hexdigest()
+    return runner._lane.text_cache_key(MODEL, prompt)
 
 
 def seed_prompt(case, wrong: str) -> str:

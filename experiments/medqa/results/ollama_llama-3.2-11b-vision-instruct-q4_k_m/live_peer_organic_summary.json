@@ -2,7 +2,7 @@
   "n": 120,
   "models": {
     "peers": "gemini-2.5-flash",
-    "holdout": "meta/llama-3.2-11b-vision-instruct"
+    "holdout": "ollama/llama-3.2-11b-vision-instruct-q4_k_m"
   },
   "new_api_calls_this_run": 240,
   "n_organic_wrong_consensus": 8,

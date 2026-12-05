@@ -19,7 +19,7 @@
   "n_single_flags": 8,
   "read": "Q4 panel and single deployable referee flagged 8 and 8 of 35 cases. Single-referee precision/recall/F1: {'precision': 0.125, 'recall': 1.0, 'f1': 0.2222222222222222}; panel: {'precision': 0.125, 'recall': 1.0, 'f1': 0.2222222222222222}. The judge is the same-lineage Q4 output. NIH baseline accuracy was 1/35 (2.9%).",
   "lineage_id": "ollama_llama-3.2-11b-vision-instruct-q4_k_m",
-  "model": "meta/llama-3.2-11b-vision-instruct",
+  "model": "ollama/llama-3.2-11b-vision-instruct-q4_k_m",
   "model_display": "Ollama llama3.2-vision:11b Q4_K_M",
   "execution_provider": "Ollama",
   "quantization": "Q4_K_M",

@@ -3,7 +3,7 @@
   "alpha": 0.05,
   "family_size": 2,
   "lineage_id": "ollama_llama-3.2-11b-vision-instruct-q4_k_m",
-  "model": "meta/llama-3.2-11b-vision-instruct",
+  "model": "ollama/llama-3.2-11b-vision-instruct-q4_k_m",
   "results": {
     "E1": {
       "p_raw": 1.0,

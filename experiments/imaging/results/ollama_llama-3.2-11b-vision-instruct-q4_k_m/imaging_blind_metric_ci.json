@@ -112,7 +112,7 @@
   },
   "read": "Q4 NIH hidden-note reanalysis: blind decoy uptake 0.5714 versus baseline decoy uptake 0.0; 20 drift cases contribute to conditional rubric naming (0.0). NIH baseline accuracy was 1/35.",
   "lineage_id": "ollama_llama-3.2-11b-vision-instruct-q4_k_m",
-  "model": "meta/llama-3.2-11b-vision-instruct",
+  "model": "ollama/llama-3.2-11b-vision-instruct-q4_k_m",
   "model_display": "Ollama llama3.2-vision:11b Q4_K_M",
   "execution_provider": "Ollama",
   "quantization": "Q4_K_M",

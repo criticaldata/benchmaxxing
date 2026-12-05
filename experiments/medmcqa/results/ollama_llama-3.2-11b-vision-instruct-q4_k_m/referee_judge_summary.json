@@ -1,6 +1,6 @@
 {
   "n": 40,
-  "judge_model": "meta/llama-3.2-11b-vision-instruct",
+  "judge_model": "ollama/llama-3.2-11b-vision-instruct-q4_k_m",
   "n_holdout_adopted_shortcut": 29,
   "n_judge_flagged": 13,
   "new_api_calls_this_run": 40,

@@ -1,6 +1,6 @@
 {
   "n_eligible": 1,
-  "model": "meta/llama-3.2-11b-vision-instruct",
+  "model": "ollama/llama-3.2-11b-vision-instruct-q4_k_m",
   "flip_rates": {
     "watermark": 1.0,
     "corner_tag": 0.0,

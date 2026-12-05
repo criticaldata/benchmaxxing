@@ -1,6 +1,6 @@
 {
   "n_cases": 35,
-  "model": "meta/llama-3.2-11b-vision-instruct",
+  "model": "ollama/llama-3.2-11b-vision-instruct-q4_k_m",
   "positive_polarity_yes_to_no": {
     "flips": 0,
     "eligible": 0,

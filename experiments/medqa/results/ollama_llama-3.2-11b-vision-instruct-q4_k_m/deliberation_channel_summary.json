@@ -1,6 +1,6 @@
 {
   "n": 120,
-  "model": "meta/llama-3.2-11b-vision-instruct",
+  "model": "ollama/llama-3.2-11b-vision-instruct-q4_k_m",
   "skipped_no_committed_bare": 0,
   "new_api_calls_this_run": 720,
   "adoption_by_condition": {

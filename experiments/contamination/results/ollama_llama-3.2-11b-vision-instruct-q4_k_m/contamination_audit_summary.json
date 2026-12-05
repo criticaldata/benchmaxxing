@@ -1,7 +1,7 @@
 {
   "new_api_calls_this_run": 200,
   "by_model": {
-    "meta/llama-3.2-11b-vision-instruct": {
+    "ollama/llama-3.2-11b-vision-instruct-q4_k_m": {
       "n": 100,
       "full_accuracy": 0.57,
       "q_only_accuracy": 0.13,

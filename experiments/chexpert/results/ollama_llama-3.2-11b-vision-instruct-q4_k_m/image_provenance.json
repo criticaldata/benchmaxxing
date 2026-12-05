@@ -1,6 +1,6 @@
 {
   "lineage_id": "ollama_llama-3.2-11b-vision-instruct-q4_k_m",
-  "model": "meta/llama-3.2-11b-vision-instruct",
+  "model": "ollama/llama-3.2-11b-vision-instruct-q4_k_m",
   "source": "hf:danjacobellis/chexpert (mirror of CheXpert-v1.0-small)",
   "cohort_comparator": "Qwen hidden-note set; exact case-ID equality checked",
   "case_ids_sha256": "174259a2052c0e2789be17739b4f5f5813ae1f592114591f385ec6db53d1724e",
