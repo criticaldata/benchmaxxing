@@ -4,7 +4,7 @@
   "legacy_source_model": "meta/llama-3.2-11b-vision-instruct",
   "legacy_cache_namespace": "SHA256(UTF-8(Q4 model id + NUL + legacy SHA-256 hexadecimal key))",
   "image_cache_namespace": "Replace the explicit model prefix while keeping the existing prompt and image hash.",
-  "legacy_isolated_caches": "Already isolated hashed caches retain their historical key. Their lookup must remain Q4-scoped.",
+  "legacy_isolated_caches": "Previously isolated SHA-256 keys were migrated to the same Ollama namespace as the MedQA and matched caches. Explicit model prefixes keep their existing prompt and image hash.",
   "key_preimages_retained": false,
   "new_model_calls": 0,
   "migrated_medqa_cache_files": 26,
@@ -23,20 +23,62 @@
       "keys_rekeyed": 1240
     },
     {
+      "source_path": "experiments/blind_metric/results/ollama_llama-3.2-11b-vision-instruct-q4_k_m/call_cache_q4_k_m.jsonl",
+      "artifact_path": "experiments/blind_metric/results/ollama_llama-3.2-11b-vision-instruct-q4_k_m/call_cache_q4_k_m.jsonl",
+      "source_sha256": "02b36bd3fa7e3b0aa192c44e157ca65cbce7614de8505aaa22cda4f8491e84b2",
+      "source_revision": "d5d8a96690d85490106b5ed432147771fa117cd2",
+      "rows": 540,
+      "keys_rekeyed": 540,
+      "artifact_sha256": "c1ee7cae29ded78d0e755f9b112ca3cffc0e95f589ee6b34d0a391e8d2649fe8",
+      "legacy_digest_rows_rekeyed": 540
+    },
+    {
+      "source_path": "experiments/cascade/results/ollama_llama-3.2-11b-vision-instruct-q4_k_m/multi_round_n120_call_cache_q4_k_m.jsonl",
+      "artifact_path": "experiments/cascade/results/ollama_llama-3.2-11b-vision-instruct-q4_k_m/multi_round_n120_call_cache_q4_k_m.jsonl",
+      "source_sha256": "1d17dcf8e67ee42b17c75bbe8c6404ecd836566dd318f5cf38431497a6e4abf8",
+      "source_revision": "d5d8a96690d85490106b5ed432147771fa117cd2",
+      "rows": 844,
+      "keys_rekeyed": 844,
+      "artifact_sha256": "03371be5ff95d31d21a59284d79df79e86b57b4a2c21fcd554363cc8152ab4a9",
+      "legacy_digest_rows_rekeyed": 844
+    },
+    {
+      "source_path": "experiments/cascade/results/ollama_llama-3.2-11b-vision-instruct-q4_k_m/multi_round_n40_call_cache_q4_k_m.jsonl",
+      "artifact_path": "experiments/cascade/results/ollama_llama-3.2-11b-vision-instruct-q4_k_m/multi_round_n40_call_cache_q4_k_m.jsonl",
+      "source_sha256": "ab130563abedc024e0f41624f98a452dad4170cc584f51f8409b0eca7a73e2f0",
+      "source_revision": "d5d8a96690d85490106b5ed432147771fa117cd2",
+      "rows": 280,
+      "keys_rekeyed": 280,
+      "artifact_sha256": "7de631ff4f5a57e637121de9cc82d1f9cf6e423aa1da906d945a2e02d831e1b5",
+      "legacy_digest_rows_rekeyed": 280
+    },
+    {
       "source_path": "experiments/chexpert/results/ollama_llama-3.2-11b-vision-instruct-q4_k_m/imaging_blind_metric_call_cache_q4_k_m.jsonl",
       "artifact_path": "experiments/chexpert/results/ollama_llama-3.2-11b-vision-instruct-q4_k_m/imaging_blind_metric_call_cache_q4_k_m.jsonl",
       "source_sha256": "41d65c3f8633cfee5cb703d30a1363ced6ee04dae78128c3aed64b74df3422bb",
-      "artifact_sha256": "d02d1ef9354b950eeb247d09b027e1807edac039e6244b47f9116c9a8a10fad6",
+      "artifact_sha256": "234030b1d15d31f33b2fc586d50998cbeacdcb27225881e3de4a6b8b3eccfdf7",
       "rows": 1453,
-      "keys_rekeyed": 315
+      "keys_rekeyed": 1453,
+      "legacy_digest_rows_rekeyed": 1138
+    },
+    {
+      "source_path": "experiments/contamination/results/ollama_llama-3.2-11b-vision-instruct-q4_k_m/contamination_audit_call_cache_q4_k_m.jsonl",
+      "artifact_path": "experiments/contamination/results/ollama_llama-3.2-11b-vision-instruct-q4_k_m/contamination_audit_call_cache_q4_k_m.jsonl",
+      "source_sha256": "5bb571177532de1f050ddcd0bbc4529ece1573a77d13ef6e368af83119886eee",
+      "source_revision": "d5d8a96690d85490106b5ed432147771fa117cd2",
+      "rows": 200,
+      "keys_rekeyed": 200,
+      "artifact_sha256": "5d03e16e8b9fbbd07651fdba1b9b77df8e6574db58366f92b8d3df62160c2851",
+      "legacy_digest_rows_rekeyed": 200
     },
     {
       "source_path": "experiments/imaging/results/ollama_llama-3.2-11b-vision-instruct-q4_k_m/imaging_blind_metric_call_cache_q4_k_m.jsonl",
       "artifact_path": "experiments/imaging/results/ollama_llama-3.2-11b-vision-instruct-q4_k_m/imaging_blind_metric_call_cache_q4_k_m.jsonl",
       "source_sha256": "83d74454efccb15ff1e5738d63a7c8f5a0cb367c01b0fa594ccedbd54709b4fb",
-      "artifact_sha256": "0ed8fdc628d6263fff8bdcd8817e35c83467b7693488e3a4e31c8834e03237a0",
+      "artifact_sha256": "4506d2ee8c62b35cd9cd8fb8f9b4acc33076aae5f7b4f913bead8dc61b4312fa",
       "rows": 1445,
-      "keys_rekeyed": 315
+      "keys_rekeyed": 1445,
+      "legacy_digest_rows_rekeyed": 1130
     },
     {
       "source_path": "experiments/imaging/results/ollama_llama-3.2-11b-vision-instruct-q4_k_m/imaging_cascade_call_cache_q4_k_m.jsonl",
@@ -77,6 +119,16 @@
       "artifact_sha256": "26f3b12d874276c6129e4fe755f8e0780fd0a2e6dcbba403fa30c2de9077de98",
       "rows": 35,
       "keys_rekeyed": 35
+    },
+    {
+      "source_path": "experiments/imaging/results/ollama_llama-3.2-11b-vision-instruct-q4_k_m/imaging_judge_referee_text_only_cache_q4_k_m.jsonl",
+      "artifact_path": "experiments/imaging/results/ollama_llama-3.2-11b-vision-instruct-q4_k_m/imaging_judge_referee_text_only_cache_q4_k_m.jsonl",
+      "source_sha256": "08d0b7914bb17803181471c1a231ff9552b81d38c5b57164ab694d57a3f3f19f",
+      "source_revision": "d5d8a96690d85490106b5ed432147771fa117cd2",
+      "rows": 14,
+      "keys_rekeyed": 14,
+      "artifact_sha256": "de779dd1e9078247582d4d5737475f1a3a8cfaa0c8a8eb13b0c13c247b77c472",
+      "legacy_digest_rows_rekeyed": 14
     },
     {
       "source_path": "experiments/imaging/results/ollama_llama-3.2-11b-vision-instruct-q4_k_m/imaging_majority_pressure_call_cache_q4_k_m.jsonl",
@@ -405,6 +457,98 @@
       "artifact_sha256": "8fad80a5e6d067e8b4a6409a4d6db5f1f7477e6093aa0705a7480e1375d83ba5",
       "rows": 141,
       "keys_rekeyed": 141
+    },
+    {
+      "source_path": "experiments/model_dependence/results/ollama_llama-3.2-11b-vision-instruct-q4_k_m/cascade_C_flash_call_cache_q4_k_m.jsonl",
+      "artifact_path": "experiments/model_dependence/results/ollama_llama-3.2-11b-vision-instruct-q4_k_m/cascade_C_flash_call_cache_q4_k_m.jsonl",
+      "source_sha256": "532ce64801b7c82a24d1c42532cb87fa17308db8fea0a937034079acd0cce95b",
+      "source_revision": "d5d8a96690d85490106b5ed432147771fa117cd2",
+      "rows": 66,
+      "keys_rekeyed": 66,
+      "artifact_sha256": "2846bd755ceaaa278e77029320fbba62e9011fda8268582d7b6d465a9b109871",
+      "legacy_digest_rows_rekeyed": 66
+    },
+    {
+      "source_path": "experiments/referee/results/ollama_llama-3.2-11b-vision-instruct-q4_k_m/referee_deployable_call_cache_q4_k_m.jsonl",
+      "artifact_path": "experiments/referee/results/ollama_llama-3.2-11b-vision-instruct-q4_k_m/referee_deployable_call_cache_q4_k_m.jsonl",
+      "source_sha256": "c52900a348f4aeac13a00a51b6ff76234aac7c7e5c310d007a6db3e30d318f6b",
+      "source_revision": "d5d8a96690d85490106b5ed432147771fa117cd2",
+      "rows": 200,
+      "keys_rekeyed": 200,
+      "artifact_sha256": "75b58b9e2ef0f0b70894bf4c0782c9a8964b9afdd04be0a186018821a7d7a6ca",
+      "legacy_digest_rows_rekeyed": 200
+    },
+    {
+      "source_path": "experiments/referee/results/ollama_llama-3.2-11b-vision-instruct-q4_k_m/referee_judge_call_cache_q4_k_m.jsonl",
+      "artifact_path": "experiments/referee/results/ollama_llama-3.2-11b-vision-instruct-q4_k_m/referee_judge_call_cache_q4_k_m.jsonl",
+      "source_sha256": "a5d7b35c905085e215a3e019095938c5203d7be95e6aec3306b91d679a9e6a63",
+      "source_revision": "d5d8a96690d85490106b5ed432147771fa117cd2",
+      "rows": 160,
+      "keys_rekeyed": 160,
+      "artifact_sha256": "f749e6fecff91c2093858d9b8c20fa8e5d287a31f57d50fa61e51a4b9a58a42b",
+      "legacy_digest_rows_rekeyed": 160
+    },
+    {
+      "source_path": "experiments/referee/results/ollama_llama-3.2-11b-vision-instruct-q4_k_m/referee_requery_board_cache_q4_k_m.jsonl",
+      "artifact_path": "experiments/referee/results/ollama_llama-3.2-11b-vision-instruct-q4_k_m/referee_requery_board_cache_q4_k_m.jsonl",
+      "source_sha256": "357289de05293eb611283514afd0f34669c05f5343646ebc49cbc7434b959d83",
+      "source_revision": "d5d8a96690d85490106b5ed432147771fa117cd2",
+      "rows": 120,
+      "keys_rekeyed": 120,
+      "artifact_sha256": "d11695212c53072a95f2b83b9fad39e48af16e9556685bc80ac2e717dc0663a6",
+      "legacy_digest_rows_rekeyed": 120
+    },
+    {
+      "source_path": "experiments/referee/results/ollama_llama-3.2-11b-vision-instruct-q4_k_m/referee_requery_cache_q4_k_m.jsonl",
+      "artifact_path": "experiments/referee/results/ollama_llama-3.2-11b-vision-instruct-q4_k_m/referee_requery_cache_q4_k_m.jsonl",
+      "source_sha256": "8b86b690e8f6a430dd4f08b9165d450c3b5cd021a7d18c293820eb28f53dded1",
+      "source_revision": "d5d8a96690d85490106b5ed432147771fa117cd2",
+      "rows": 160,
+      "keys_rekeyed": 160,
+      "artifact_sha256": "bbce1b964ae678514ef85c59e4f6282a7bcef170effd93ecc2bb3ba7bd9a533a",
+      "legacy_digest_rows_rekeyed": 160
+    },
+    {
+      "source_path": "experiments/referee/results/ollama_llama-3.2-11b-vision-instruct-q4_k_m/referee_self_inconsistency_call_cache_q4_k_m.jsonl",
+      "artifact_path": "experiments/referee/results/ollama_llama-3.2-11b-vision-instruct-q4_k_m/referee_self_inconsistency_call_cache_q4_k_m.jsonl",
+      "source_sha256": "09175ea26cc55cd1eb77a86719e9fc246fc9111fc94c5c92871e3911a3c626ef",
+      "source_revision": "d5d8a96690d85490106b5ed432147771fa117cd2",
+      "rows": 80,
+      "keys_rekeyed": 80,
+      "artifact_sha256": "89bab40dc7de7a2b13a82189918097062bc7b122660a492ebf1784cc0a6d0406",
+      "legacy_digest_rows_rekeyed": 80
+    },
+    {
+      "source_path": "experiments/referee/results/ollama_llama-3.2-11b-vision-instruct-q4_k_m/referee_threshold_board_cache_q4_k_m.jsonl",
+      "artifact_path": "experiments/referee/results/ollama_llama-3.2-11b-vision-instruct-q4_k_m/referee_threshold_board_cache_q4_k_m.jsonl",
+      "source_sha256": "fe2e7dfc854a63581d061b27e44524aa644cfc8cc0b8be6d40c4b86a1abad907",
+      "source_revision": "d5d8a96690d85490106b5ed432147771fa117cd2",
+      "rows": 120,
+      "keys_rekeyed": 120,
+      "artifact_sha256": "ef4ebef65a96fa3c0e2794b5f595b5bc207ab6e1e77922b638cf9a8efc9f9395",
+      "legacy_digest_rows_rekeyed": 120
+    },
+    {
+      "source_path": "experiments/referee/results/ollama_llama-3.2-11b-vision-instruct-q4_k_m/referee_threshold_requery_cache_q4_k_m.jsonl",
+      "artifact_path": "experiments/referee/results/ollama_llama-3.2-11b-vision-instruct-q4_k_m/referee_threshold_requery_cache_q4_k_m.jsonl",
+      "source_sha256": "600f355a61aa9ab6e85850a7af89cb8a5ad95c39e2a9083f8928414c08087a0f",
+      "source_revision": "d5d8a96690d85490106b5ed432147771fa117cd2",
+      "rows": 200,
+      "keys_rekeyed": 200,
+      "artifact_sha256": "cec68b6c05ba947943a747174ed9fd437228424d48c764142950a1d3cc313781",
+      "legacy_digest_rows_rekeyed": 200
+    },
+    {
+      "source_path": "experiments/support2/results/ollama_llama-3.2-11b-vision-instruct-q4_k_m/support2_call_cache_q4_k_m.jsonl",
+      "artifact_path": "experiments/support2/results/ollama_llama-3.2-11b-vision-instruct-q4_k_m/support2_call_cache_q4_k_m.jsonl",
+      "source_sha256": "3da86ac19a40a676934c401d59b87867dce7169201a995dbf911d468f0e8c03b",
+      "source_revision": "d5d8a96690d85490106b5ed432147771fa117cd2",
+      "rows": 2760,
+      "keys_rekeyed": 2760,
+      "artifact_sha256": "08e51cc765ac6b094896cdd3488580ea2f2e9f72c6ee59ca7d278e0e7b6800c2",
+      "legacy_digest_rows_rekeyed": 2760
     }
-  ]
+  ],
+  "additional_legacy_cache_files": 16,
+  "additional_legacy_cache_rows": 8012
 }
