@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import json
+import os
 from pathlib import Path
 
 from experiments.imaging_chexpert.incremental import (
@@ -42,11 +43,14 @@ def test_incremental_targets_are_cumulative():
     assert DEFAULT_TARGETS == (20, 40, 60, 80, 100)
 
 
-def test_load_api_key_prefers_n2_with_spaces_around_equals(tmp_path):
+def test_load_api_key_reads_nvidia_from_env_or_dotenv(tmp_path, monkeypatch):
+    monkeypatch.delenv("NVIDIA_API_KEY", raising=False)
     env_path = tmp_path / ".env"
-    env_path.write_text("NVIDIA_API_KEY=old\nN_2 = second\n")
+    env_path.write_text("NVIDIA_API_KEY = from_file\nN_2 = second\n")
 
-    assert load_api_key(env_path) == ("N_2", "second")
+    assert load_api_key(env_path) == ("NVIDIA_API_KEY", "from_file")
+    monkeypatch.setenv("NVIDIA_API_KEY", "from_env")
+    assert load_api_key(env_path) == ("NVIDIA_API_KEY", "from_env")
 
 
 def test_runner_command_pins_safe_rate_and_retry_settings(tmp_path):
