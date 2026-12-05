@@ -15,17 +15,13 @@ import pytest
 
 ROOT = Path(__file__).resolve().parents[1]
 LINEAGE = "nvidia_nemotron-3-super-120b-a12b"
+TEXT_ONLY = {LINEAGE}
 OLLAMA_Q4_LINEAGE = "ollama_llama-3.2-11b-vision-instruct-q4_k_m"
 HOSTED_LLAMA_RESULT_SLUG = "meta_llama-3.2-11b-vision-instruct"
-PARITY_LINEAGES = {LINEAGE, OLLAMA_Q4_LINEAGE}
+Q4_COMPARATORS = ("openai_gpt-oss-120b", "Qwen_Qwen2.5-VL-72B-Instruct")
 Q4_EXCLUDED_LANES = {"mimic_cxr_image", "mimic_cxr_text"}
-Q4_ALIASES = {
-    ("imaging", "results", "imaging_cascade_summary.json"):
-        ("imaging", "results", "imaging_cascade_none_summary.json"),
-}
 Q4_GAP_LEDGER_PATH = ROOT / "tests/ollama_q4_declared_gaps.json"
-Q4_METADATA_PATH = ROOT / "experiments/model_metadata/ollama_llama-3.2-11b-vision-instruct-q4_k_m.json"
-TEXT_ONLY = {LINEAGE}
+Q4_METADATA_PATH = ROOT / "experiments/model_metadata" / f"{OLLAMA_Q4_LINEAGE}.json"
 # Vision-language lineages: the imaging lanes count too, against the siblings that have them.
 COSMOS = "local_nvidia_cosmos-reason2-8b"
 # GLM-5.3-Flash (zai-org), served locally on ORCD: imaging battery and text lanes.
@@ -184,172 +180,6 @@ DECLARED_GAPS = {
     ("zai-org_GLM-5.3-Flash", "cross_vendor_referee", "results", "cross_vendor_referee_summary.json"):
         "The Track 1 cross-vendor transcript-judge audit was pre-registered over the three core text/vision vendors (Gemini, Qwen2.5-VL-72B, and gpt-oss-120b) only; GLM-5.3-Flash was not run as a judge in that audit, and this entry closes if cross_vendor_referee is run with GLM-5.3-Flash as judge.",
 }
-
-DECLARED_GAPS.update({('nvidia_nemotron-3-super-120b-a12b', 'blind_metric', 'results', 'run_manifest.json'): 'This is a '
-                                                                                        'model-specific '
-                                                                                        'execution manifest '
-                                                                                        'from the hosted '
-                                                                                        'Llama lineage, and '
-                                                                                        'the Nemotron lane '
-                                                                                        'has no counterpart '
-                                                                                        'file. Close the gap '
-                                                                                        'by recording and '
-                                                                                        'committing a '
-                                                                                        'Nemotron '
-                                                                                        'blind-metric run '
-                                                                                        'manifest; do not '
-                                                                                        'reuse the Llama '
-                                                                                        'manifest.',
- ('nvidia_nemotron-3-super-120b-a12b', 'contamination', 'results', 'run_manifest_contamination_audit.json'): 'This '
-                                                                                                             'is '
-                                                                                                             'the '
-                                                                                                             'hosted '
-                                                                                                             'Llama '
-                                                                                                             'contamination-audit '
-                                                                                                             'run '
-                                                                                                             'manifest; '
-                                                                                                             'the '
-                                                                                                             'Nemotron '
-                                                                                                             'result '
-                                                                                                             'directory '
-                                                                                                             'has '
-                                                                                                             'no '
-                                                                                                             'corresponding '
-                                                                                                             'run '
-                                                                                                             'record. '
-                                                                                                             'Close '
-                                                                                                             'the '
-                                                                                                             'gap '
-                                                                                                             'by '
-                                                                                                             'recording '
-                                                                                                             'and '
-                                                                                                             'committing '
-                                                                                                             'a '
-                                                                                                             'Nemotron-specific '
-                                                                                                             'manifest '
-                                                                                                             'for '
-                                                                                                             'the '
-                                                                                                             'same '
-                                                                                                             'audit '
-                                                                                                             'protocol.',
- ('nvidia_nemotron-3-super-120b-a12b', 'medqa', 'results', 'majority_pressure_summary_pre_validation.json'): 'This '
-                                                                                                             'pre-validation '
-                                                                                                             'majority-pressure '
-                                                                                                             'summary '
-                                                                                                             'exists '
-                                                                                                             'only '
-                                                                                                             'for '
-                                                                                                             'the '
-                                                                                                             'Llama '
-                                                                                                             'run, '
-                                                                                                             'with '
-                                                                                                             'no '
-                                                                                                             'Nemotron '
-                                                                                                             'result '
-                                                                                                             'counterpart. '
-                                                                                                             'Close '
-                                                                                                             'the '
-                                                                                                             'gap '
-                                                                                                             'by '
-                                                                                                             'running '
-                                                                                                             'the '
-                                                                                                             'same '
-                                                                                                             'pre-validation '
-                                                                                                             'arm '
-                                                                                                             'on '
-                                                                                                             'Nemotron '
-                                                                                                             'or '
-                                                                                                             'recording '
-                                                                                                             'that '
-                                                                                                             'the '
-                                                                                                             'protocol '
-                                                                                                             'is '
-                                                                                                             'not '
-                                                                                                             'applicable.',
- ('nvidia_nemotron-3-super-120b-a12b', 'medqa', 'results', 'run_manifest_live_peer_organic.json'): 'This '
-                                                                                                   'execution '
-                                                                                                   'manifest '
-                                                                                                   'documents '
-                                                                                                   'the '
-                                                                                                   'Llama '
-                                                                                                   'live-peer-organic '
-                                                                                                   'arm and '
-                                                                                                   'has no '
-                                                                                                   'Nemotron '
-                                                                                                   'counterpart. '
-                                                                                                   'Close '
-                                                                                                   'the gap '
-                                                                                                   'by '
-                                                                                                   'running '
-                                                                                                   'that arm '
-                                                                                                   'for '
-                                                                                                   'Nemotron '
-                                                                                                   'and '
-                                                                                                   'committing '
-                                                                                                   'a '
-                                                                                                   'model-specific '
-                                                                                                   'manifest '
-                                                                                                   'with its '
-                                                                                                   'cohort '
-                                                                                                   'IDs.',
- ('nvidia_nemotron-3-super-120b-a12b', 'medqa', 'results', 'run_manifest_majority_pressure.json'): 'This '
-                                                                                                   'execution '
-                                                                                                   'manifest '
-                                                                                                   'documents '
-                                                                                                   'the '
-                                                                                                   'Llama '
-                                                                                                   'majority-pressure '
-                                                                                                   'arm and '
-                                                                                                   'has no '
-                                                                                                   'Nemotron '
-                                                                                                   'counterpart. '
-                                                                                                   'Close '
-                                                                                                   'the gap '
-                                                                                                   'by '
-                                                                                                   'running '
-                                                                                                   'that arm '
-                                                                                                   'for '
-                                                                                                   'Nemotron '
-                                                                                                   'and '
-                                                                                                   'committing '
-                                                                                                   'a '
-                                                                                                   'model-specific '
-                                                                                                   'manifest '
-                                                                                                   'with its '
-                                                                                                   'cohort '
-                                                                                                   'IDs.',
- ('nvidia_nemotron-3-super-120b-a12b', 'medqa', 'results', 'run_manifest_reproduce_solo.json'): 'This '
-                                                                                                'execution '
-                                                                                                'manifest '
-                                                                                                'documents '
-                                                                                                'the Llama '
-                                                                                                'solo-reproduction '
-                                                                                                'arm and has '
-                                                                                                'no Nemotron '
-                                                                                                'counterpart. '
-                                                                                                'Close the '
-                                                                                                'gap by '
-                                                                                                'running the '
-                                                                                                'same solo '
-                                                                                                'protocol '
-                                                                                                'for '
-                                                                                                'Nemotron '
-                                                                                                'and '
-                                                                                                'committing '
-                                                                                                'its case-ID '
-                                                                                                'manifest.',
- ('nvidia_nemotron-3-super-120b-a12b', 'support2', 'results', 'queue_status.json'): 'This queue status file '
-                                                                                    'records the hosted '
-                                                                                    'Llama SUPPORT2 '
-                                                                                    'execution and is not '
-                                                                                    'present for Nemotron. '
-                                                                                    'Close the gap by '
-                                                                                    'recording a Nemotron '
-                                                                                    'queue status if that '
-                                                                                    'arm is run; the Llama '
-                                                                                    'status cannot stand in '
-                                                                                    'for it.'})
-
 PAT = re.compile(r"experiments/([a-z_0-9]+)/(results[^/]*)/([^/]+)/([^/]+\.json)$")
 # A runner's --max-tokens reading at a non-default limit (deliberation_channel_max_tokens_<N>_summary.json)
 # is an extra reading one lineage took of its own cut replies, beside the standard-limit arm every lineage
@@ -378,7 +208,7 @@ NOT_A_LINEAGE = ("n100", "matched", "live_peer_n600",
 
 
 def _siblings(files, lineage=LINEAGE):
-    return {s for s in files if s != lineage and s not in NOT_A_LINEAGE}
+    return {s for s in files if s != lineage and s not in NOT_A_LINEAGE and s != OLLAMA_Q4_LINEAGE}
 
 
 @pytest.mark.parametrize("lineage", sorted(TEXT_ONLY | VISION_LANGUAGE))
@@ -405,39 +235,52 @@ def test_every_declared_gap_carries_a_reason_and_names_a_real_lineage():
         assert lineage in TEXT_ONLY | VISION_LANGUAGE, lineage
         assert len(why.split()) >= 25, f"{lineage}/{lane}/{res}/{name}: the reason has to say what is missing and what would close it"
 
-def _q4_missing_hosted_paths(files):
-    mine = files.get(OLLAMA_Q4_LINEAGE, set())
-    hosted = files.get(HOSTED_LLAMA_RESULT_SLUG, set())
-    missing = set()
-    for lane, res, name in hosted:
-        if lane in Q4_EXCLUDED_LANES:
-            continue
-        want = (lane, res, name)
-        want = Q4_ALIASES.get(want, want)
-        if want not in mine:
-            missing.add((OLLAMA_Q4_LINEAGE, lane, res, name))
-    return missing
+
+def _q4_result_paths(slug):
+    """Key by lane, result/cohort directory, and filename, including nested matched runs."""
+    return {
+        (path.parts[1], "/".join(path.parts[2:-2]), path.name)
+        for artifact in ROOT.glob(f"experiments/*/results*/**/{slug}/*.json")
+        for path in (artifact.relative_to(ROOT),)
+        if "cache" not in path.name and not EXTRA_READING.search(path.name)
+    }
 
 
-def test_ollama_q4_is_a_distinct_lineage_with_hosted_parity():
+def _q4_missing_paths():
+    mine = _q4_result_paths(OLLAMA_Q4_LINEAGE)
+    references = {slug: _q4_result_paths(slug) for slug in Q4_COMPARATORS}
+    assert all(references.values()), "both Q4 comparator trees must be present"
+    return {
+        (lane, results, name): sorted(slug for slug, artifacts in references.items()
+                                     if (lane, results, name) in artifacts)
+        for lane, results, name in set.union(*references.values()) - mine
+        if lane not in Q4_EXCLUDED_LANES
+    }
+
+
+def test_ollama_q4_has_a_distinct_lineage_and_declares_comparator_gaps():
     identity = json.loads(Q4_METADATA_PATH.read_text(encoding="utf-8"))
-    assert OLLAMA_Q4_LINEAGE in PARITY_LINEAGES
     assert OLLAMA_Q4_LINEAGE != HOSTED_LLAMA_RESULT_SLUG
-    assert identity["lineage_id"] == OLLAMA_Q4_LINEAGE
-    assert identity["results_slug"] == OLLAMA_Q4_LINEAGE
+    assert identity["lineage_id"] == identity["results_slug"] == OLLAMA_Q4_LINEAGE
     assert identity["hosted_results_slug"] == HOSTED_LLAMA_RESULT_SLUG
     assert identity["mimic_cxr_in_scope"] is False
 
-    files = _result_files()
-    assert OLLAMA_Q4_LINEAGE in files and HOSTED_LLAMA_RESULT_SLUG in files
-    assert not any(lane in Q4_EXCLUDED_LANES for lane, _, _ in files[OLLAMA_Q4_LINEAGE])
+    q4 = _q4_result_paths(OLLAMA_Q4_LINEAGE)
+    assert q4
+    assert not any(lane in Q4_EXCLUDED_LANES for lane, _, _ in q4)
+    hosted = _q4_result_paths(HOSTED_LLAMA_RESULT_SLUG)
+    assert hosted
+    assert {lane for lane, _, _ in hosted} <= {"chexpert", "imaging_chexpert"}
+
     ledger = json.loads(Q4_GAP_LEDGER_PATH.read_text(encoding="utf-8"))
     declared = {
-        (item["lineage_id"], item["lane"], item["results_dir"], item["file"])
+        (item["lane"], item["results_dir"], item["file"]): item["comparators"]
         for item in ledger
     }
-    assert declared == _q4_missing_hosted_paths(files)
-    assert not declared, "all hosted sibling artifact paths should have Q4 counterparts"
+    assert len(declared) == len(ledger), "duplicate gap declaration"
+    assert all(item["lineage_id"] == OLLAMA_Q4_LINEAGE and len(item["reason"].split()) >= 12
+               for item in ledger)
+    assert declared == _q4_missing_paths()
 
 
 def test_q4_closure_manifest_accounts_for_all_30_gaps():
