@@ -24,8 +24,8 @@
       "source_sha256": "95704e9c6ac3a2acd39863f0f3c1a2620c3dfc7de8a51fc6ec48d6798aa104de"
     },
     "arms/support2_cascade_strength_summary.json": {
-      "imported_sha256": "48e1bcb639cde38f624363b7522566fba5b2d0fe13031a8a0514f9893a8b92ba",
-      "posthoc_reanalysis": "Exact two-sided McNemar p-values and BH adjustment recomputed from the same Q4 paired rows; zero model calls.",
+      "imported_sha256": "c0931ceb9b0d1e6c817512da0e44a56ca052d4fe34d24dbc0661975830d71b29",
+      "posthoc_reanalysis": "Regenerated exact McNemar p-values, unrounded BH-adjusted p-values, and direction-aware ladder interpretation from the preserved Q4 paired rows; zero model calls. The original inference count remains recorded in the summary.",
       "source_sha256": "cc72e275ab9d000c390c92a01c435e3c19150f6724a3ec95bc8acd4ed2ace297",
       "source_sha256_before_exact_pvalue_reanalysis": "cc72e275ab9d000c390c92a01c435e3c19150f6724a3ec95bc8acd4ed2ace297"
     },

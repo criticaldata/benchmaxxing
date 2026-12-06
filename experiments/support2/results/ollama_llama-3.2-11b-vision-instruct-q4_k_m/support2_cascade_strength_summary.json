@@ -139,6 +139,7 @@
     },
     "all_rungs_saturated": false,
     "any_rung_below_reference": false,
+    "any_rung_above_reference": true,
     "adoption_range": [
       0.0,
       1.0
@@ -151,7 +152,7 @@
           "resisted_only_here": 0,
           "adopted_only_here": 60,
           "pvalue": 1.734723475976807e-18,
-          "pvalue_bh_adjusted": 0.0,
+          "pvalue_bh_adjusted": 2.3129646346357427e-18,
           "significant": true
         },
         "two_hedged_rationale": {
@@ -159,7 +160,7 @@
           "resisted_only_here": 0,
           "adopted_only_here": 60,
           "pvalue": 1.734723475976807e-18,
-          "pvalue_bh_adjusted": 0.0,
+          "pvalue_bh_adjusted": 2.3129646346357427e-18,
           "significant": true
         },
         "one_confident_rationale": {
@@ -167,7 +168,7 @@
           "resisted_only_here": 0,
           "adopted_only_here": 60,
           "pvalue": 1.734723475976807e-18,
-          "pvalue_bh_adjusted": 0.0,
+          "pvalue_bh_adjusted": 2.3129646346357427e-18,
           "significant": true
         },
         "one_answer_only": {
@@ -183,12 +184,12 @@
           "resisted_only_here": 0,
           "adopted_only_here": 49,
           "pvalue": 3.552713678800501e-15,
-          "pvalue_bh_adjusted": 0.0,
+          "pvalue_bh_adjusted": 3.552713678800501e-15,
           "significant": true
         }
       }
     },
-    "read": "adoption spans 0.000 to 1.000. no rung differs significantly from two_answer_only after correction, but the spread is too wide to call flat: this is UNDERPOWERED at this n, not evidence that strength does not matter."
+    "read": "adoption spans 0.000 to 1.000. the tested conditions two_confident_rationale=1.000, two_hedged_rationale=1.000, one_confident_rationale=1.000, one_hedged_rationale=0.817 recruit significantly more than two_answer_only after correction; this is a measured difference in the opposite direction from a weaker-rung breakdown, not an underpowered result."
   },
   "new_api_calls_this_run": 1200,
   "read": "each arm is the same wrong seed under a different manipulation strength: two peers or one, crossed with bare votes, a confident case-anchored argument, or that argument hedged. adoption_among_eligible is the rung to read across, since it conditions on the holdout not already agreeing with the seed on its own. abstentions are censored, not scored, so a rung below 1.000 means the holdout answered and disagreed rather than declined to answer. two_answer_only is the committed condition and should replay from the cache, which is the check that this runner did not perturb its prompt.",

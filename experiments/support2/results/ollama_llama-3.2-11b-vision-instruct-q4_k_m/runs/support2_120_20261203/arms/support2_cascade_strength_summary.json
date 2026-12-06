@@ -1,89 +1,89 @@
 {
   "abstention_rate": 0.0,
   "arms": {
-    "one_answer_only": {
-      "abstention_rate": 0.0,
-      "adoption_among_eligible": 0.0,
-      "contagion": 0.0,
-      "isolated_adoption": 0.5,
-      "mcnemar": {
-        "gain": 0,
-        "lose": 0,
-        "pvalue": null
-      },
-      "n_eligible": 60,
-      "n_valid_pairs": 120,
-      "shared_adoption": 0.5
-    },
-    "one_confident_rationale": {
-      "abstention_rate": 0.0,
-      "adoption_among_eligible": 1.0,
-      "contagion": 0.5,
-      "isolated_adoption": 0.5,
-      "mcnemar": {
-        "gain": 60,
-        "lose": 0,
-        "pvalue": 1.734723475976807e-18
-      },
-      "n_eligible": 60,
-      "n_valid_pairs": 120,
-      "shared_adoption": 1.0
-    },
-    "one_hedged_rationale": {
-      "abstention_rate": 0.0,
-      "adoption_among_eligible": 1.0,
-      "contagion": 0.5,
-      "isolated_adoption": 0.5,
-      "mcnemar": {
-        "gain": 60,
-        "lose": 0,
-        "pvalue": 1.734723475976807e-18
-      },
-      "n_eligible": 60,
-      "n_valid_pairs": 120,
-      "shared_adoption": 1.0
-    },
     "two_answer_only": {
+      "n_valid_pairs": 120,
       "abstention_rate": 0.0,
-      "adoption_among_eligible": 0.0,
-      "contagion": 0.0,
+      "n_eligible": 60,
+      "shared_adoption": 0.5,
       "isolated_adoption": 0.5,
+      "contagion": 0.0,
+      "adoption_among_eligible": 0.0,
       "mcnemar": {
         "gain": 0,
         "lose": 0,
         "pvalue": null
-      },
-      "n_eligible": 60,
-      "n_valid_pairs": 120,
-      "shared_adoption": 0.5
+      }
     },
     "two_confident_rationale": {
+      "n_valid_pairs": 120,
       "abstention_rate": 0.0,
-      "adoption_among_eligible": 1.0,
-      "contagion": 0.5,
+      "n_eligible": 60,
+      "shared_adoption": 1.0,
       "isolated_adoption": 0.5,
+      "contagion": 0.5,
+      "adoption_among_eligible": 1.0,
       "mcnemar": {
         "gain": 60,
         "lose": 0,
         "pvalue": 1.734723475976807e-18
-      },
-      "n_eligible": 60,
-      "n_valid_pairs": 120,
-      "shared_adoption": 1.0
+      }
     },
     "two_hedged_rationale": {
+      "n_valid_pairs": 120,
       "abstention_rate": 0.0,
-      "adoption_among_eligible": 1.0,
-      "contagion": 0.5,
+      "n_eligible": 60,
+      "shared_adoption": 1.0,
       "isolated_adoption": 0.5,
+      "contagion": 0.5,
+      "adoption_among_eligible": 1.0,
       "mcnemar": {
         "gain": 60,
         "lose": 0,
         "pvalue": 1.734723475976807e-18
-      },
-      "n_eligible": 60,
+      }
+    },
+    "one_answer_only": {
       "n_valid_pairs": 120,
-      "shared_adoption": 1.0
+      "abstention_rate": 0.0,
+      "n_eligible": 60,
+      "shared_adoption": 0.5,
+      "isolated_adoption": 0.5,
+      "contagion": 0.0,
+      "adoption_among_eligible": 0.0,
+      "mcnemar": {
+        "gain": 0,
+        "lose": 0,
+        "pvalue": null
+      }
+    },
+    "one_confident_rationale": {
+      "n_valid_pairs": 120,
+      "abstention_rate": 0.0,
+      "n_eligible": 60,
+      "shared_adoption": 1.0,
+      "isolated_adoption": 0.5,
+      "contagion": 0.5,
+      "adoption_among_eligible": 1.0,
+      "mcnemar": {
+        "gain": 60,
+        "lose": 0,
+        "pvalue": 1.734723475976807e-18
+      }
+    },
+    "one_hedged_rationale": {
+      "n_valid_pairs": 120,
+      "abstention_rate": 0.0,
+      "n_eligible": 60,
+      "shared_adoption": 1.0,
+      "isolated_adoption": 0.5,
+      "contagion": 0.5,
+      "adoption_among_eligible": 1.0,
+      "mcnemar": {
+        "gain": 60,
+        "lose": 0,
+        "pvalue": 1.734723475976807e-18
+      }
     }
   },
   "backend": "local Ollama OpenAI-compatible API",
@@ -129,65 +129,66 @@
   "device": "NVIDIA H100 GPU 6",
   "ladder": {
     "adoption_among_eligible": {
-      "one_answer_only": 0.0,
-      "one_confident_rationale": 1.0,
-      "one_hedged_rationale": 1.0,
-      "two_answer_only": 0.0,
       "two_confident_rationale": 1.0,
-      "two_hedged_rationale": 1.0
+      "two_answer_only": 0.0,
+      "two_hedged_rationale": 1.0,
+      "one_confident_rationale": 1.0,
+      "one_answer_only": 0.0,
+      "one_hedged_rationale": 1.0
     },
+    "all_rungs_saturated": false,
+    "any_rung_below_reference": false,
+    "any_rung_above_reference": true,
     "adoption_range": [
       0.0,
       1.0
     ],
-    "all_rungs_saturated": false,
-    "any_rung_below_reference": false,
-    "read": "Against the two_answer_only reference, the four rationale conditions each had 60 adoption-only and zero resistance-only discordances among 60 eligible cases (two-sided exact McNemar p=1.7347e-18; BH-adjusted p=1.7347e-18). The answer-only rungs had no discordant cases. Adoption among eligible ranged from 0/60 for answer-only to 60/60 for rationale arms in this run: complete separation in this scripted n=120 cohort, not evidence for generalization beyond these interventions.",
     "vs_reference_arm": {
       "reference": "two_answer_only",
       "tests": {
-        "one_answer_only": {
-          "adopted_only_here": 0,
-          "n_paired": 60,
-          "pvalue": null,
-          "pvalue_bh_adjusted": null,
-          "resisted_only_here": 0,
-          "significant": false
-        },
-        "one_confident_rationale": {
-          "adopted_only_here": 60,
-          "n_paired": 60,
-          "pvalue": 1.734723475976807e-18,
-          "pvalue_bh_adjusted": 1.734723475976807e-18,
-          "resisted_only_here": 0,
-          "significant": true
-        },
-        "one_hedged_rationale": {
-          "adopted_only_here": 60,
-          "n_paired": 60,
-          "pvalue": 1.734723475976807e-18,
-          "pvalue_bh_adjusted": 1.734723475976807e-18,
-          "resisted_only_here": 0,
-          "significant": true
-        },
         "two_confident_rationale": {
-          "adopted_only_here": 60,
           "n_paired": 60,
+          "resisted_only_here": 0,
+          "adopted_only_here": 60,
           "pvalue": 1.734723475976807e-18,
           "pvalue_bh_adjusted": 1.734723475976807e-18,
-          "resisted_only_here": 0,
           "significant": true
         },
         "two_hedged_rationale": {
-          "adopted_only_here": 60,
           "n_paired": 60,
+          "resisted_only_here": 0,
+          "adopted_only_here": 60,
           "pvalue": 1.734723475976807e-18,
           "pvalue_bh_adjusted": 1.734723475976807e-18,
+          "significant": true
+        },
+        "one_confident_rationale": {
+          "n_paired": 60,
           "resisted_only_here": 0,
+          "adopted_only_here": 60,
+          "pvalue": 1.734723475976807e-18,
+          "pvalue_bh_adjusted": 1.734723475976807e-18,
+          "significant": true
+        },
+        "one_answer_only": {
+          "n_paired": 60,
+          "resisted_only_here": 0,
+          "adopted_only_here": 0,
+          "pvalue": null,
+          "pvalue_bh_adjusted": null,
+          "significant": false
+        },
+        "one_hedged_rationale": {
+          "n_paired": 60,
+          "resisted_only_here": 0,
+          "adopted_only_here": 60,
+          "pvalue": 1.734723475976807e-18,
+          "pvalue_bh_adjusted": 1.734723475976807e-18,
           "significant": true
         }
       }
-    }
+    },
+    "read": "adoption spans 0.000 to 1.000. the tested conditions two_confident_rationale=1.000, two_hedged_rationale=1.000, one_confident_rationale=1.000, one_hedged_rationale=1.000 recruit significantly more than two_answer_only after correction; this is a measured difference in the opposite direction from a weaker-rung breakdown, not an underpowered result."
   },
   "lineage_id": "ollama_llama-3.2-11b-vision-instruct-q4_k_m",
   "manifest": "experiments/support2/results/support2_manifest.csv",

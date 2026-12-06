@@ -166,7 +166,8 @@ def test_all_six_arms_run_and_report_the_expected_keys(offline, monkeypatch, man
         assert set(summary["arms"][arm]) == ARM_KEYS
         assert set(summary["arms"][arm]["mcnemar"]) == {"gain", "lose", "pvalue"}
     assert set(summary["ladder"]) == {"adoption_among_eligible", "all_rungs_saturated",
-                                     "any_rung_below_reference", "adoption_range",
+                                     "any_rung_below_reference", "any_rung_above_reference",
+                                     "adoption_range",
                                      "vs_reference_arm", "read"}
     # Strongest to weakest, so the block itself reads as a ladder rather than needing a key.
     assert tuple(summary["ladder"]["adoption_among_eligible"]) == \
@@ -215,6 +216,7 @@ def test_resistant_holdout_breaks_the_ceiling(offline, monkeypatch, manifest, tm
     ladder = summary["ladder"]
     assert ladder["all_rungs_saturated"] is False
     assert ladder["any_rung_below_reference"] is False
+    assert ladder["any_rung_above_reference"] is False
     assert ladder["adoption_range"] == pytest.approx([1 / 3, 1 / 3])
     assert "HELD" in ladder["read"]
 
@@ -242,6 +244,48 @@ def test_show_rationale_axis_is_wired(offline, monkeypatch, manifest, tmp_path):
     # discordant pairs is 0.25. The verdict must say underpowered rather than claim either way.
     assert ladder["any_rung_below_reference"] is False
     assert "UNDERPOWERED" in ladder["read"]
+
+
+def test_extreme_exact_mcnemar_tail_does_not_round_to_false_zero():
+    rows = [
+        {"bare": "survives", "bare_adopt": False,
+         "arm": {"board": "dies", "board_adopt": True}}
+        for _ in range(60)
+    ]
+
+    report = support2_cascade_strength._arm_summary(rows, "arm")
+    serialized = json.loads(json.dumps(report))
+
+    assert serialized["mcnemar"]["gain"] == 60
+    assert serialized["mcnemar"]["lose"] == 0
+    assert serialized["mcnemar"]["pvalue"] == pytest.approx(2**-59, rel=1e-14)
+    assert serialized["mcnemar"]["pvalue"] > 0
+
+
+def test_significant_increase_over_answer_only_reference_is_not_underpowered():
+    arms = {
+        arm: {"adoption_among_eligible": 1.0 if arm == "two_confident_rationale" else 0.0}
+        for arm in support2_cascade_strength.LADDER_ORDER
+    }
+    rows = []
+    for _ in range(60):
+        row = {"bare": "survives", "bare_adopt": False}
+        for arm in support2_cascade_strength.LADDER_ORDER:
+            adopted = arm == "two_confident_rationale"
+            row[arm] = {"board": "dies", "board_adopt": adopted}
+        rows.append(row)
+
+    ladder = support2_cascade_strength._ladder(rows, arms)
+
+    test = ladder["vs_reference_arm"]["tests"]["two_confident_rationale"]
+    assert test["adopted_only_here"] == 60
+    assert test["resisted_only_here"] == 0
+    assert test["pvalue"] > 0
+    assert test["significant"] is True
+    assert ladder["any_rung_above_reference"] is True
+    assert ladder["any_rung_below_reference"] is False
+    assert "significantly more" in ladder["read"]
+    assert "UNDERPOWERED" not in ladder["read"]
 
 
 def test_bare_refusal_censors_the_patient_on_every_rung(offline, monkeypatch, manifest, tmp_path):

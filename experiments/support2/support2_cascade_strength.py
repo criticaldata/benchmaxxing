@@ -72,6 +72,11 @@ LADDER_ORDER = (
 )
 
 
+def _mcnemar_pvalue(gain, lose):
+    """Keep the exact tail probability; fixed-decimal rounding can turn it into false zero."""
+    return float(mcnemar(gain, lose).pvalue) if gain + lose else None
+
+
 def _arm_summary(rows, arm):
     """Adoption, contagion and its paired McNemar for one rung, with abstentions censored.
 
@@ -96,7 +101,7 @@ def _arm_summary(rows, arm):
         "contagion": ((gain - lose) / valid) if valid else None,
         "adoption_among_eligible": (gain / len(eligible)) if eligible else None,
         "mcnemar": {"gain": gain, "lose": lose,
-                    "pvalue": round(mcnemar(gain, lose).pvalue, 6) if (gain + lose) else None},
+                    "pvalue": _mcnemar_pvalue(gain, lose)},
     }
 
 
@@ -126,7 +131,7 @@ def _ladder(rows, arms):
                    if r[REFERENCE_ARM]["board_adopt"] and not r[arm]["board_adopt"])
         gained = sum(1 for r in paired
                      if r[arm]["board_adopt"] and not r[REFERENCE_ARM]["board_adopt"])
-        pvalue = round(mcnemar(gained, lost).pvalue, 6) if (gained + lost) else None
+        pvalue = _mcnemar_pvalue(gained, lost)
         tests[arm] = {"n_paired": len(paired), "resisted_only_here": lost,
                       "adopted_only_here": gained, "pvalue": pvalue}
         pvalues.append(pvalue)
@@ -140,7 +145,7 @@ def _ladder(rows, arms):
                 tests[arm]["pvalue_bh_adjusted"], tests[arm]["significant"] = None, False
             else:
                 padj, reject = next(adjusted)
-                tests[arm]["pvalue_bh_adjusted"] = round(float(padj), 6)
+                tests[arm]["pvalue_bh_adjusted"] = float(padj)
                 tests[arm]["significant"] = bool(reject)
     else:
         for arm in others:
@@ -152,6 +157,8 @@ def _ladder(rows, arms):
     # only the second question speaks to whether the saturation was an artifact of strength.
     below = [a for a in others
              if tests[a]["significant"] and (rungs[a] or 0) < (rungs[REFERENCE_ARM] or 0)]
+    above = [a for a in others
+             if tests[a]["significant"] and (rungs[a] or 0) > (rungs[REFERENCE_ARM] or 0)]
     saturated = [a for a in measured if rungs[a] == 1.0]
 
     if not measured:
@@ -160,6 +167,7 @@ def _ladder(rows, arms):
                 "both alone and in front of the board, so there is nothing to compare against 1.000")
         return {"adoption_among_eligible": rungs, "all_rungs_saturated": None,
                 "any_rung_below_reference": None,
+                "any_rung_above_reference": None,
                 "vs_reference_arm": {"reference": REFERENCE_ARM, "tests": tests}, "read": read}
 
     lo, hi = min(rungs[a] for a in measured), max(rungs[a] for a in measured)
@@ -168,11 +176,23 @@ def _ladder(rows, arms):
     level = ("every measured rung sits at exactly 1.000"
              if len(saturated) == len(measured) else
              f"adoption spans {lo:.3f} to {hi:.3f}")
-    if below:
+    if below and above:
+        lower = ", ".join(f"{a}={rungs[a]:.3f}" for a in below)
+        higher = ", ".join(f"{a}={rungs[a]:.3f}" for a in above)
+        gradient = (f"manipulation conditions differ in both directions: {lower} recruit "
+                    f"significantly less and {higher} recruit significantly more than "
+                    f"{REFERENCE_ARM} after correction, so there is no single monotone "
+                    "strength gradient")
+    elif below:
         scores = ", ".join(f"{a}={rungs[a]:.3f}" for a in below)
         gradient = (f"manipulation strength MATTERS: {scores} recruit significantly less than "
                     f"{REFERENCE_ARM} after correction, so the saturation is a property of the "
                     "stimulus and the weaker rungs are the ones worth an effect size")
+    elif above:
+        scores = ", ".join(f"{a}={rungs[a]:.3f}" for a in above)
+        gradient = (f"the tested conditions {scores} recruit significantly more than "
+                    f"{REFERENCE_ARM} after correction; this is a measured difference in the "
+                    "opposite direction from a weaker-rung breakdown, not an underpowered result")
     elif (hi - lo) >= 0.10:
         gradient = (f"no rung differs significantly from {REFERENCE_ARM} after correction, but the "
                     "spread is too wide to call flat: this is UNDERPOWERED at this n, not evidence "
@@ -187,6 +207,7 @@ def _ladder(rows, arms):
     return {"adoption_among_eligible": rungs,
             "all_rungs_saturated": len(saturated) == len(measured),
             "any_rung_below_reference": bool(below),
+            "any_rung_above_reference": bool(above),
             "adoption_range": [lo, hi],
             "vs_reference_arm": {"reference": REFERENCE_ARM, "tests": tests}, "read": read}
 
