@@ -1,0 +1,100 @@
+# Llama 3.2 Q4 execution and closure plan
+
+**Snapshot:** 2026-12-05 (America/Guayaquil)  
+**PR:** [#416](https://github.com/criticaldata/benchmaxxing/pull/416), head `1fd74ec70e04254a32205f8aa45df801ec3e7443`  
+**Target lineage:** `ollama_llama-3.2-11b-vision-instruct-q4_k_m`
+
+## Decision and scope
+
+The full requested Llama 3.2 experiment set is **not complete**. The Q4 audit has 113 historical arms verified and two later imports (NIH n=500 and SUPPORT2 n=120), while the active Q4 gap ledger still declares 49 missing artifact paths. Those 49 paths include summaries and derived analyses; they are not 49 independent GPU jobs.
+
+This plan closes the Q4 ledger using Llama 3.2 Q4 only. The hosted NIM Llama 3.2 lineage stays separate: do not pool, copy, or substitute its responses for Q4. No other model may supply an answer, judge, or result in the Q4 run. Model names in the gap ledger identify the coverage audit that exposed a missing protocol; they are not authorized result sources. MIMIC-CXR remains excluded.
+
+## Verified starting point and blockers
+
+- The imported Q4 NIH n=500 and SUPPORT2 n=120 outputs are real Q4 runs and remain in dated run directories.
+- NIH’s first 35 case IDs in the new run match the established NIH n=35 cohort, but the clean baseline is 4/35 in the new run and 1/35 in the established run despite the same recorded Q4 model digest. Keep both runs separate. Do not pool or replace either baseline until the discrepancy is explained.
+- The PR is open and marked **CHANGES_REQUESTED**.
+- At the latest read-only H100 check (2026-12-06 02:48 UTC), all eight GPUs were leased to other jobs. Do not claim, stop, or use those leases. Start Q4 inference only after up to three GPUs are actually available and claimed for this run.
+
+## Ledger breakdown
+
+| Lane | Missing paths |
+|---|---:|
+| blind_metric | 7 |
+| cascade | 1 |
+| contamination | 1 |
+| cross_vendor_referee | 1 |
+| imaging (NIH n=500 and n=80) | 9 |
+| imaging_chexpert (n=150) | 1 |
+| medmcqa | 9 |
+| medqa | 5 |
+| mitigation_combined | 2 |
+| referee | 6 |
+| support2 | 7 |
+| **Total** | **49** |
+
+## Work order
+
+### 1. Freeze the Q4 protocol and inputs
+
+1. Keep the canonical lineage ID, Ollama model tag, weight/model digests, endpoint version, prompts, decoding settings, seeds, case IDs, and cohort manifests in every run’s provenance.
+2. Treat NIH n=35, NIH n=80, NIH n=500, CheXpert n=150, MedMCQA, MedQA, SUPPORT2, and referee cohorts as separate declared cohorts. Reuse an existing Q4 case set only when its manifest and IDs exactly match the requested protocol.
+3. Keep the hosted NIM lineage in its existing namespace. Never use its rows to fill a Q4 gap.
+4. Reconcile the NIH 4/35 versus 1/35 baseline before pooling or reporting a combined n=35 result.
+
+### 2. Recompute analyses from Q4 records where sufficient records already exist
+
+These should be CPU work and should not trigger model calls unless a required Q4 response or transcript is absent:
+
+- **blind_metric (1 artifact):** clustered confidence intervals from verified Q4 hidden-note rows.
+- **cascade (1):** the requested positional regression from matched Q4 transcript rows.
+- **contamination (1):** misaligned-proxy scoring from committed Q4 contamination responses, if all required controls exist.
+- **imaging n=500 (1):** patient-clustered analysis from the Q4 case-level outcomes. The other four n=500 artifacts still require their specified Q4 arms.
+- **medqa (4):** deference reanalysis, empty-content classification from Q4 caches, onset distribution from full Q4 cascade transcripts, and statistics reconciliation from Q4 case records. If the onset transcripts are absent, regenerate the missing Q4 transcript conditions first.
+- **medmcqa (2):** onset distribution only if full Q4 cascade transcripts are available; otherwise regenerate the missing Q4 transcript conditions first. Statistics reconciliation from Q4 case records.
+- **referee (2):** paired net-harm and agreement analyses only if the required aligned Q4 outcomes and assignments are present.
+- For every derived artifact, record the exact Q4 source files, row/case coverage, estimator, and checksum.
+
+If a required Q4 row is missing, move that item to the inference queue; do not estimate it from another model.
+
+### 3. Run missing Q4 inference, grouped by cohort and protocol
+
+Run each protocol on its own exact Q4 cohort and save it under the canonical Q4 lineage. Keep original and independent reruns separate.
+
+- **Blind metric (remaining six artifacts):** primary and independent check-warn 2×2 runs and summaries, counterfactual referee, and the matched paraphrase band.
+- **NIH n=500 imaging (four inference artifacts):** blind-metric arm, cascade-scale arm, and matched baseline/reason arm with its repeats. The patient-clustered analysis is in step 2.
+- **NIH n=80 imaging (four):** cascade, referee, judge-text, and judge-film arms.
+- **CheXpert n=150 (one):** full-run cascade on the exact 150-film cohort; the existing n=35 cascade does not satisfy it.
+- **MedMCQA (remaining seven):** hidden-note controls and matched conditions, check-warn 2×2 plus independent rerun, matched baseline/reason with repeats, paraphrase band, and full Q4 cascade transcripts if required by onset analysis.
+- **MedQA (two inference-dependent items):** full Q4 cascade transcripts if absent; reasoning-effort sensitivity only if the pinned Q4 runtime exposes a reproducible, documented equivalent control.
+- **Combined mitigation (two):** run M0–M3 for the specified text and imaging cohorts, preserving each cohort and condition in Q4 provenance.
+- **Referee (four inference-dependent items):** panel vote, case-argument 2×2 requery, and the primary and independent log-probability arms if the local Q4 endpoint returns compatible token probabilities.
+- **SUPPORT2 (six inference artifacts):** hidden-note controls and matched conditions, check-warn 2×2 plus independent rerun, matched baseline/reason with repeats, and paraphrase band. The existing five-arm SUPPORT2 run does not close these separate protocols.
+
+### 4. Resolve protocols that conflict with the Llama-only constraint
+
+- **Cross-vendor referee (one artifact):** the current protocol specifies a non-Q4 comparator as judge. Do not run that as written or import its judgments. It cannot be counted as completed under the Llama-only rule. Either amend the protocol to an explicitly Llama 3.2-only judge design with its own evaluator lineage and a revised claim, or leave this item open pending protocol-owner approval.
+- **Reasoning-effort sensitivity:** do not substitute prompt wording for a missing runtime control. If Q4 exposes no equivalent setting, document that limitation and leave the exact sensitivity experiment open.
+- **Log-probability arms:** do not fabricate probabilities from response text. Verify endpoint support first; otherwise leave those arms open and report the incompatibility.
+
+These are method decisions, not permission to use another model.
+
+### 5. Schedule and operate the H100 run
+
+1. Before launch, inspect GPU leases, utilization, and Ollama model digest. Claim only up to three unleased GPUs with the cluster’s lease utility.
+2. Run one cohort/protocol batch at a time with resumable logs and immutable output directories. Do not overlap original and independent reruns in the same output path.
+3. Record start/end time, GPU lease IDs, command, environment, endpoint, model digest, prompt/config hashes, manifest digest, successes, failures, and cache coverage.
+4. If fewer than three GPUs are free, use only the GPUs actually available; never use another project’s leased card.
+
+### 6. Close and verify the ledger
+
+For each of the 49 ledger entries, require one of:
+- a Q4 artifact with matching lineage, verified model digest, exact cohort coverage, valid schema, and provenance; or
+- an explicitly approved protocol amendment/exception for an experiment that cannot be performed under the Llama-only constraint.
+
+Then verify the parity tests, declared-gap counts, clean Git state, uploaded commit, and PR checks/review. Report the same-arm clean baseline beside every imaging metric; keep the established NIH reference baseline explicit as 1/35 correct (2.9%) and disclose the separate n=500 run’s 21/500 baseline (4.2%) and the unresolved 4/35 versus 1/35 subset discrepancy. Keep MIMIC-CXR absent from the run imports and summaries.
+
+## Completion criteria
+
+The Q4 work is complete only when every eligible ledger entry has verified Q4 evidence, incompatible protocol entries are resolved explicitly rather than silently filled with another model, all cohort and lineage boundaries are preserved, and the resulting artifacts are committed and visible on PR #416. Until then, report the total as incomplete.
