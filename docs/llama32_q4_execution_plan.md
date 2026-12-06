@@ -1,7 +1,7 @@
 # Llama 3.2 Q4 execution and closure plan
 
-**Snapshot:** 2026-12-06 18:48 UTC
-**PR:** [#416](https://github.com/criticaldata/benchmaxxing/pull/416), inspected head `cc102d1568a3b2cb24f2285774439ee3704b38f5` (open; changes requested)
+**Snapshot:** 2026-12-06 18:56 UTC
+**PR:** [#416](https://github.com/criticaldata/benchmaxxing/pull/416), inspected head `73fbc73f6856906417b690ef7c404698bc7d42db` (open; latest recorded review requests changes)
 **Target lineage:** `ollama_llama-3.2-11b-vision-instruct-q4_k_m`
 
 ## Decision and scope
@@ -17,8 +17,9 @@ This plan closes the Q4 ledger using Llama 3.2 Q4 only. The hosted NIM Llama 3.2
 - The PR is open and marked **CHANGES_REQUESTED**.
 - The H100 check at 2026-12-06 18:33 UTC showed active compute allocations on all eight GPUs. A card reporting 0% utilization still had about 40 GB allocated, so it was not free. Three local Q4 clients were started when an earlier snapshot showed idle cards, then canceled after the updated process map showed those cards in use. They produced no saved completions, cache rows, or result files; whether the remote servers accepted an incomplete request could not be confirmed. No remote process or other user's job was stopped. No new inference was started in this turn.
 - The SUPPORT2 Q4 cascade-strength runner now preserves exact McNemar and BH-adjusted p-values and reports significant increases over the answer-only reference. Both the model-scoped and dated 2026-12-03 summaries were regenerated from their own saved 120-row Q4 outputs, with zero new model calls; the distinct run outputs remain separate (the one-hedged arm is 49/60 in one and 60/60 in the other). The raw responses were not changed.
-- Focused validation after this correction: `tests/test_support2_cascade_strength.py` and `tests/test_support2_arms_replay.py`, 47 passed with one pytest deprecation warning. Current local edits are not yet committed or pushed.
+- Focused validation after this correction: `tests/test_support2_cascade_strength.py` and `tests/test_support2_arms_replay.py`, 47 passed with one pytest deprecation warning.
 - Follow-up validation: the Q4 lineage parity tests plus both SUPPORT2 focused files passed, 62 passed with one pytest deprecation warning. The full suite reported 2,075 passed, 221 skipped, 71 failed, and one deselected. Of the failures, 68 are deterministic replay comparisons for non-Q4 model outputs whose saved JSON predates metadata emitted by current reanalysis scripts; two are local macOS image-cue checksum differences; one SUPPORT2 temperature-cache test lacks `google-genai`. No Q4-specific test failed. The replay test failures do not trigger model inference or provide Q4 results.
+- The correction and PR description update are pushed to `feature/nvidia-nim-integration` as `73fbc73`. GitHub reported no checks/workflow runs for that SHA; the PR remains open with a recorded changes-requested review.
 - Start more Q4 inference only when up to three GPUs are actually free for this run. Do not treat low utilization as proof that a card is unallocated.
 
 ## Ledger breakdown
