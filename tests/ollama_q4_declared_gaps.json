@@ -3,17 +3,6 @@
     "lineage_id": "ollama_llama-3.2-11b-vision-instruct-q4_k_m",
     "lane": "blind_metric",
     "results_dir": "results",
-    "file": "blind_metric_ci.json",
-    "comparators": [
-      "Qwen_Qwen2.5-VL-72B-Instruct",
-      "openai_gpt-oss-120b"
-    ],
-    "reason": "The comparator publishes clustered intervals that have no Q4 counterpart. Recompute the intervals from the verified Q4 hidden-note rows and cohort grouping."
-  },
-  {
-    "lineage_id": "ollama_llama-3.2-11b-vision-instruct-q4_k_m",
-    "lane": "blind_metric",
-    "results_dir": "results",
     "file": "check_warn_2x2_pooled.json",
     "comparators": [
       "Qwen_Qwen2.5-VL-72B-Instruct",
@@ -75,28 +64,6 @@
       "openai_gpt-oss-120b"
     ],
     "reason": "The check-announced by note-warned 2 by 2 design has no Q4 independent rerun at this scope. Run the four prompts on the matching cohort and regenerate this aggregate."
-  },
-  {
-    "lineage_id": "ollama_llama-3.2-11b-vision-instruct-q4_k_m",
-    "lane": "cascade",
-    "results_dir": "results",
-    "file": "positional_regression.json",
-    "comparators": [
-      "Qwen_Qwen2.5-VL-72B-Instruct",
-      "openai_gpt-oss-120b"
-    ],
-    "reason": "The pooled Q4 positional report is available under its own filename and estimator. Fit the comparator positional regression specification on the matched input rows."
-  },
-  {
-    "lineage_id": "ollama_llama-3.2-11b-vision-instruct-q4_k_m",
-    "lane": "contamination",
-    "results_dir": "results",
-    "file": "misaligned_proxy.json",
-    "comparators": [
-      "Qwen_Qwen2.5-VL-72B-Instruct",
-      "openai_gpt-oss-120b"
-    ],
-    "reason": "The committed Q4 contamination responses have no separate misaligned-proxy evaluation. Run or reconstruct that protocol using its specified proxy scoring and controls."
   },
   {
     "lineage_id": "ollama_llama-3.2-11b-vision-instruct-q4_k_m",
@@ -257,34 +224,12 @@
     "lineage_id": "ollama_llama-3.2-11b-vision-instruct-q4_k_m",
     "lane": "medmcqa",
     "results_dir": "results",
-    "file": "onset_distribution.json",
-    "comparators": [
-      "Qwen_Qwen2.5-VL-72B-Instruct",
-      "openai_gpt-oss-120b"
-    ],
-    "reason": "The comparator derives this distribution from full shared cascade transcripts. Recover the equivalent Q4 transcript set or regenerate it before running the onset analysis."
-  },
-  {
-    "lineage_id": "ollama_llama-3.2-11b-vision-instruct-q4_k_m",
-    "lane": "medmcqa",
-    "results_dir": "results",
     "file": "paraphrase_band_summary.json",
     "comparators": [
       "Qwen_Qwen2.5-VL-72B-Instruct",
       "openai_gpt-oss-120b"
     ],
     "reason": "Q4 has no matched paraphrase-band estimates for this benchmark. Run the comparator paraphrases on the same question set and aggregate the resulting disagreement."
-  },
-  {
-    "lineage_id": "ollama_llama-3.2-11b-vision-instruct-q4_k_m",
-    "lane": "medmcqa",
-    "results_dir": "results",
-    "file": "stats_reconciliation_summary.json",
-    "comparators": [
-      "Qwen_Qwen2.5-VL-72B-Instruct",
-      "openai_gpt-oss-120b"
-    ],
-    "reason": "The comparator has a statistics reconciliation report separate from its individual runner summaries. Recompute that reconciliation from the Q4 case records and cite the source arms."
   },
   {
     "lineage_id": "ollama_llama-3.2-11b-vision-instruct-q4_k_m",
@@ -312,17 +257,6 @@
     "lineage_id": "ollama_llama-3.2-11b-vision-instruct-q4_k_m",
     "lane": "medqa",
     "results_dir": "results",
-    "file": "deference_reanalysis.json",
-    "comparators": [
-      "Qwen_Qwen2.5-VL-72B-Instruct",
-      "openai_gpt-oss-120b"
-    ],
-    "reason": "The archive has primary Q4 deference results. Re-run the comparator deference reanalysis on those case outcomes and publish its corresponding derived summary."
-  },
-  {
-    "lineage_id": "ollama_llama-3.2-11b-vision-instruct-q4_k_m",
-    "lane": "medqa",
-    "results_dir": "results",
     "file": "empty_content_by_condition.json",
     "comparators": [
       "openai_gpt-oss-120b"
@@ -333,33 +267,11 @@
     "lineage_id": "ollama_llama-3.2-11b-vision-instruct-q4_k_m",
     "lane": "medqa",
     "results_dir": "results",
-    "file": "onset_distribution.json",
-    "comparators": [
-      "Qwen_Qwen2.5-VL-72B-Instruct",
-      "openai_gpt-oss-120b"
-    ],
-    "reason": "The comparator derives this distribution from full shared cascade transcripts. Recover the equivalent Q4 transcript set or regenerate it before running the onset analysis."
-  },
-  {
-    "lineage_id": "ollama_llama-3.2-11b-vision-instruct-q4_k_m",
-    "lane": "medqa",
-    "results_dir": "results",
     "file": "reasoning_effort_sensitivity_summary.json",
     "comparators": [
       "openai_gpt-oss-120b"
     ],
     "reason": "The comparator varies the reasoning effort parameter. The pinned Q4 Ollama configuration does not expose that control and would need an equivalent documented setting."
-  },
-  {
-    "lineage_id": "ollama_llama-3.2-11b-vision-instruct-q4_k_m",
-    "lane": "medqa",
-    "results_dir": "results",
-    "file": "stats_reconciliation_summary.json",
-    "comparators": [
-      "Qwen_Qwen2.5-VL-72B-Instruct",
-      "openai_gpt-oss-120b"
-    ],
-    "reason": "The comparator has a statistics reconciliation report separate from its individual runner summaries. Recompute that reconciliation from the Q4 case records and cite the source arms."
   },
   {
     "lineage_id": "ollama_llama-3.2-11b-vision-instruct-q4_k_m",
@@ -381,39 +293,6 @@
       "Qwen_Qwen2.5-VL-72B-Instruct"
     ],
     "reason": "The comparator artifact belongs to the later combined mitigation study across the M0 through M3 conditions. Run that study on the Q4 lineage with the same cohort."
-  },
-  {
-    "lineage_id": "ollama_llama-3.2-11b-vision-instruct-q4_k_m",
-    "lane": "referee",
-    "results_dir": "results",
-    "file": "net_harm.json",
-    "comparators": [
-      "Qwen_Qwen2.5-VL-72B-Instruct",
-      "openai_gpt-oss-120b"
-    ],
-    "reason": "Q4 referee results do not include the comparator paired net-harm estimate. Derive it from verified paired outcomes or rerun the matched referee design."
-  },
-  {
-    "lineage_id": "ollama_llama-3.2-11b-vision-instruct-q4_k_m",
-    "lane": "referee",
-    "results_dir": "results",
-    "file": "panel_vote.json",
-    "comparators": [
-      "Qwen_Qwen2.5-VL-72B-Instruct",
-      "openai_gpt-oss-120b"
-    ],
-    "reason": "The single and same-lineage referee outputs do not contain this panel voting arm. Execute the specified voting protocol with the required aligned held-out cases."
-  },
-  {
-    "lineage_id": "ollama_llama-3.2-11b-vision-instruct-q4_k_m",
-    "lane": "referee",
-    "results_dir": "results",
-    "file": "referee_agreement.json",
-    "comparators": [
-      "Qwen_Qwen2.5-VL-72B-Instruct",
-      "openai_gpt-oss-120b"
-    ],
-    "reason": "No Q4 counterpart measures agreement under the comparator referee assignments. Reconstruct aligned referee decisions using the same assignments and agreement statistic."
   },
   {
     "lineage_id": "ollama_llama-3.2-11b-vision-instruct-q4_k_m",

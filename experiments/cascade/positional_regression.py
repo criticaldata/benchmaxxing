@@ -85,7 +85,13 @@ def main():
         sum(r["iso_adopt"][k] for r in rows) / len(rows) for k in range(5)
     ]
 
+    def slope_text(value):
+        return "not estimable because the outcome is constant" if value is None else f"{value:.4f}"
+
     out = {
+        "lineage_id": model.replace("/", "_"),
+        "model": model,
+        "new_api_calls_this_run": 0,
         "k_rounds": 5, "shared_arm": shared, "isolated_arm": iso,
         "empirical_adoption_by_round": {
             "shared": [round(v, 4) for v in empirical_shared_by_round],
@@ -94,30 +100,19 @@ def main():
         "position_confounded_caveat": (
             "Round order was fixed, not randomized or counterbalanced across cases, so any "
             "round_index coefficient reflects position in a fixed sequence, not a validated "
-            "'repeated exposure' effect - it cannot rule out fatigue, drift, or other "
-            "position-correlated confounds. Descriptive only."
+            "repeated-exposure effect. Descriptive only."
         ),
+        "analysis_source": "model-scoped multi_round.jsonl; mixed-effects logistic regression; no model calls",
         "read": (
-            f"Shared-arm round_index coefficient = {shared['round_index_coef']} (small), but its "
-            f"fitted probabilities ({shared['fitted_predicted_probability_by_round']}) sit "
-            f"consistently ~0.17-0.21 below the actual empirical shared adoption "
-            f"({[round(v, 4) for v in empirical_shared_by_round]}, roughly flat around 0.28-0.33) "
-            "- a real, checked offset, not a rounding artifact. This is the expected signature of "
-            "a random-intercept logistic mixed model on heavily heterogeneous per-case data (40 "
-            "cases x 5 rounds each): the population-average-conditional-on-zero-random-effect "
-            "prediction understates the raw empirical mean when between-case variance is large "
-            "(a known non-collapsibility property of mixed logit models), not evidence that the "
-            f"round_index coefficient itself is wrong. Isolated-arm coefficient = "
-            f"{iso['round_index_coef']} (intercept {iso['intercept']}) fits much better (gaps "
-            "under 0.02 every round) since isolated adoption is already at floor "
-            f"({[round(v, 4) for v in empirical_iso_by_round]}, matching the multi-round "
-            "README's already-reported near-floor values) with little between-case variance to "
-            "cause the same offset. Both arms' round_index coefficients are small in absolute "
-            "terms either way; the position-confounded caveat applies regardless."
+            f"From this lineage's {shared['n_cases']} cases and {shared['n_observations']} pooled "
+            f"case-round observations, the shared-arm round-index coefficient was "
+            f"{slope_text(shared['round_index_coef'])}; the isolated-arm coefficient was "
+            f"{slope_text(iso['round_index_coef'])}. Observed shared adoption by round was "
+            f"{[round(v, 4) for v in empirical_shared_by_round]}, and isolated adoption was "
+            f"{[round(v, 4) for v in empirical_iso_by_round]}. The fixed order makes this "
+            "descriptive, not causal; constant outcomes are reported as not estimable."
         ),
     }
-    if model != _lane.DEFAULT_MODEL:
-        out["lineage_note"] = _lane.derived_note(model)
     (results_dir / "positional_regression.json").write_text(json.dumps(out, indent=2))
     print(json.dumps(out, indent=2))
 

@@ -247,8 +247,15 @@ def _q4_result_paths(slug):
     paths = set()
     for artifact in ROOT.glob(f"experiments/*/results*/**/{slug}/*.json"):
         path = artifact.relative_to(ROOT)
-        if "cache" not in path.name and not EXTRA_READING.search(path.name):
-            paths.add((path.parts[1], "/".join(path.parts[2:-2]), path.name))
+        if "cache" in path.name or EXTRA_READING.search(path.name):
+            continue
+        try:
+            payload = json.loads(artifact.read_text(encoding="utf-8"))
+        except (UnicodeDecodeError, json.JSONDecodeError):
+            payload = None
+        if isinstance(payload, dict) and payload.get("coverage_complete") is False:
+            continue
+        paths.add((path.parts[1], "/".join(path.parts[2:-2]), path.name))
     return paths
 
 
@@ -292,6 +299,62 @@ def test_ollama_q4_has_a_distinct_lineage_and_declares_comparator_gaps():
     assert all(item["lineage_id"] == OLLAMA_Q4_LINEAGE and len(item["reason"].split()) >= 12
                for item in ledger)
     assert declared == _q4_missing_paths()
+
+
+def test_q4_partial_empty_content_replay_does_not_close_the_gap():
+    path = ROOT / "experiments/medqa/results" / OLLAMA_Q4_LINEAGE / "empty_content_by_condition.json"
+    report = json.loads(path.read_text(encoding="utf-8"))
+    assert report["lineage_id"] == OLLAMA_Q4_LINEAGE
+    assert report["new_api_calls_this_run"] == 0
+    assert report["coverage_complete"] is False
+    assert report["coverage"]["requested_runners"] == 20
+    assert report["coverage"]["replayed_runners"] == 16
+    assert len(report["coverage"]["incomplete_runners"]) == 4
+    assert ("medqa", "results", "empty_content_by_condition.json") in _q4_missing_paths()
+
+
+def test_q4_followup_derived_closures_are_hashed_and_lineage_scoped():
+    path = ROOT / "experiments/model_metadata/q4_followup_gap_closure_manifest.json"
+    closure = json.loads(path.read_text(encoding="utf-8"))
+    assert closure["lineage_id"] == OLLAMA_Q4_LINEAGE
+    assert closure["model"] == "ollama/llama-3.2-11b-vision-instruct-q4_k_m"
+    assert closure["initial_followup_gap_paths"] == 49
+    assert closure["closed_artifact_paths"] == 11
+    assert closure["unresolved_artifact_paths"] == 38
+    assert closure["new_model_calls"] == 0
+    assert len(closure["entries"]) == 11
+    for entry in closure["entries"]:
+        assert entry["lineage_id"] == OLLAMA_Q4_LINEAGE
+        assert entry["new_model_calls"] == 0
+        artifact = ROOT / entry["artifact_path"]
+        assert artifact.is_file()
+        assert hashlib.sha256(artifact.read_bytes()).hexdigest() == entry["artifact_sha256"]
+        report = json.loads(artifact.read_text(encoding="utf-8"))
+        assert report["lineage_id"] == OLLAMA_Q4_LINEAGE
+        assert report.get("new_model_calls", report.get("new_api_calls_this_run")) == 0
+        source_rows = entry["source_files"]
+        assert source_rows and all(OLLAMA_Q4_LINEAGE in row["path"] for row in source_rows)
+        assert not any("meta_llama-3.2-11b-vision-instruct" in row["path"] for row in source_rows)
+        for source in source_rows:
+            source_path = ROOT / source["path"]
+            assert source_path.is_file()
+            assert hashlib.sha256(source_path.read_bytes()).hexdigest() == source["sha256"]
+        source_blob = "\n".join(f"{row['path']}\t{row['sha256']}" for row in source_rows).encode()
+        assert hashlib.sha256(source_blob).hexdigest() == entry["source_files_sha256"]
+        for external in entry.get("external_sources", []):
+            assert external["uri"].startswith("ssh://nvidia@mit-critical-data-1/")
+            digest = external["sha256"]
+            assert len(digest) == 64 and all(ch in "0123456789abcdef" for ch in digest)
+
+    partial = closure["incomplete_attempts"]
+    assert len(partial) == 1
+    attempt = partial[0]
+    report = json.loads((ROOT / attempt["artifact_path"]).read_text(encoding="utf-8"))
+    assert attempt["status"] == "incomplete_not_closed"
+    assert attempt["new_model_calls"] == 0
+    assert attempt["replayed_runners"] == 16 and attempt["requested_runners"] == 20
+    assert report["coverage_complete"] is False
+    assert hashlib.sha256((ROOT / attempt["artifact_path"]).read_bytes()).hexdigest() == attempt["artifact_sha256"]
 
 
 @pytest.mark.parametrize("cohort", sorted(Q4_CHEXPERT_LAYOUT))

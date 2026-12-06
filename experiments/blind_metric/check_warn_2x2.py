@@ -284,6 +284,10 @@ def main():
                     empty.setdefault(k, []).append(r[0]["case_id"])
     rows.sort(key=lambda r: r["case_id"])
     summary = summarize(rows, cache.calls + (session_cache.calls if session_cache else 0), empty)
+    if model == _lane.OLLAMA_LLAMA_11B:
+        summary["lineage_id"] = model.replace("/", "_")
+        summary["model"] = model
+        summary["new_model_calls"] = summary["new_api_calls_this_run"]
     if session_cache:
         summary["session"] = {
             "tag": args.session,

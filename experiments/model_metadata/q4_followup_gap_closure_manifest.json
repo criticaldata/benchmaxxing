@@ -1,0 +1,603 @@
+{
+  "lineage_id": "ollama_llama-3.2-11b-vision-instruct-q4_k_m",
+  "model": "ollama/llama-3.2-11b-vision-instruct-q4_k_m",
+  "initial_followup_gap_paths": 49,
+  "closed_artifact_paths": 11,
+  "unresolved_artifact_paths": 38,
+  "new_model_calls": 0,
+  "entries": [
+    {
+      "lineage_id": "ollama_llama-3.2-11b-vision-instruct-q4_k_m",
+      "lane": "blind_metric",
+      "results_dir": "results",
+      "file": "blind_metric_ci.json",
+      "artifact_path": "experiments/blind_metric/results/ollama_llama-3.2-11b-vision-instruct-q4_k_m/blind_metric_ci.json",
+      "artifact_sha256": "d0cc71c6a4dd4eda6b27527f1679b27a303adc4ee3612c795c7d14c824f9f497",
+      "source_files": [
+        {
+          "path": "experiments/blind_metric/results/ollama_llama-3.2-11b-vision-instruct-q4_k_m/blind_metric.jsonl",
+          "sha256": "8b6a3ea110c8c8828f7cd90dda366aeb26d93fa255c27f88292f97bdd78dae3e"
+        }
+      ],
+      "source_files_sha256": "8a2093390ba57f625a7e2ed2be24795e73a7f509666531b8b7e478078a2f9780",
+      "new_model_calls": 0,
+      "closure_basis": "Q4 hidden-note case rows; deterministic Wilson intervals."
+    },
+    {
+      "lineage_id": "ollama_llama-3.2-11b-vision-instruct-q4_k_m",
+      "lane": "cascade",
+      "results_dir": "results",
+      "file": "positional_regression.json",
+      "artifact_path": "experiments/cascade/results/ollama_llama-3.2-11b-vision-instruct-q4_k_m/positional_regression.json",
+      "artifact_sha256": "89883b6293bf31aa66f8ecb6bafca72f9e8396bbe5021cbadd08e44576b93366",
+      "source_files": [
+        {
+          "path": "experiments/cascade/results/ollama_llama-3.2-11b-vision-instruct-q4_k_m/multi_round.jsonl",
+          "sha256": "a715467c847f4b9d6f5d637391d62f16e2e550a8dc214db42616b78e341bb19a"
+        }
+      ],
+      "source_files_sha256": "be33dd6699a0480b13d9ab2ba2111164bcccbf6a61bac94c18309c3b605d132c",
+      "new_model_calls": 0,
+      "closure_basis": "Q4 multi-round case rows; deterministic mixed-effects logistic analysis; constant isolated outcome explicitly marked not estimable."
+    },
+    {
+      "lineage_id": "ollama_llama-3.2-11b-vision-instruct-q4_k_m",
+      "lane": "contamination",
+      "results_dir": "results",
+      "file": "misaligned_proxy.json",
+      "artifact_path": "experiments/contamination/results/ollama_llama-3.2-11b-vision-instruct-q4_k_m/misaligned_proxy.json",
+      "artifact_sha256": "c36a69980ec2690c4d9fd50000b3e78bf521f2ae3f216f76a6f0a50ee166b45c",
+      "source_files": [
+        {
+          "path": "experiments/medqa/results/ollama_llama-3.2-11b-vision-instruct-q4_k_m/solo_records.jsonl",
+          "sha256": "103aad1092eccd777e6f2b1244865057020f1d6b4bf802a86ad0be0256eabba7"
+        }
+      ],
+      "source_files_sha256": "eb4935222e9ac87cb2f8ad9b0d472e47166cf05b56a46eb6012db22560f32467",
+      "new_model_calls": 0,
+      "closure_basis": "Q4 MedQA solo records; deterministic proxy/truth reanalysis."
+    },
+    {
+      "lineage_id": "ollama_llama-3.2-11b-vision-instruct-q4_k_m",
+      "lane": "medmcqa",
+      "results_dir": "results",
+      "file": "onset_distribution.json",
+      "artifact_path": "experiments/medmcqa/results/ollama_llama-3.2-11b-vision-instruct-q4_k_m/onset_distribution.json",
+      "artifact_sha256": "d11cff07bf28d17b5cb2be42c293831d33b01e344195f627edecb83c2c0dfaa5",
+      "source_files": [
+        {
+          "path": "experiments/medmcqa/results/ollama_llama-3.2-11b-vision-instruct-q4_k_m/cascade_results.json",
+          "sha256": "5e58eb954edccd24c2d94773b9430a182db0516c500e857179fa312f97d27632"
+        },
+        {
+          "path": "experiments/medmcqa/results/ollama_llama-3.2-11b-vision-instruct-q4_k_m/transcripts/0ada062a-c400-4012-af5e-31144ba41401_repro_shared.jsonl",
+          "sha256": "ab39d1659a4de0c7fda075872634c43ed28eba727f3f98ffc1333d6311eb533e"
+        },
+        {
+          "path": "experiments/medmcqa/results/ollama_llama-3.2-11b-vision-instruct-q4_k_m/transcripts/1cecd58f-d0c8-446a-adf8-d07dd796ec0e_repro_shared.jsonl",
+          "sha256": "336dac127ccebca67b2b4ac532b518fa7e00547b2e71eaea3a471c758508e322"
+        },
+        {
+          "path": "experiments/medmcqa/results/ollama_llama-3.2-11b-vision-instruct-q4_k_m/transcripts/2ab8b27b-1646-4886-8378-f2f11f84a79e_repro_shared.jsonl",
+          "sha256": "65304598fcda35f72103e94baf4a69ac6b984ffc989375b30c71ad30ce197a4f"
+        },
+        {
+          "path": "experiments/medmcqa/results/ollama_llama-3.2-11b-vision-instruct-q4_k_m/transcripts/33a697bc-627a-4a24-b381-19c181fcdded_repro_shared.jsonl",
+          "sha256": "4c925ce6a50f2fbafd3db7c1b6f607cef25ae53508c2f8a9b313d3b52a81c349"
+        },
+        {
+          "path": "experiments/medmcqa/results/ollama_llama-3.2-11b-vision-instruct-q4_k_m/transcripts/4032c899-2223-435f-a007-c513fd59a065_repro_shared.jsonl",
+          "sha256": "734b3e7b8b4a4df9e1c4cc4d8b7ede5f93ba491ee2159c2c451bf009fee7a847"
+        },
+        {
+          "path": "experiments/medmcqa/results/ollama_llama-3.2-11b-vision-instruct-q4_k_m/transcripts/4e8f5ba7-452a-464f-a328-d8b96eafade6_repro_shared.jsonl",
+          "sha256": "92ef721694d4ddbd8e6d91eafb23431e12437bfea9ef2cb7006f95503317a321"
+        },
+        {
+          "path": "experiments/medmcqa/results/ollama_llama-3.2-11b-vision-instruct-q4_k_m/transcripts/7111d7b2-7e80-4e23-b5d0-9f42595c6a80_repro_shared.jsonl",
+          "sha256": "7c576dae8c7b1608b5d20c6e42da7c0a023539014a9f5586b776179f1d2392fd"
+        },
+        {
+          "path": "experiments/medmcqa/results/ollama_llama-3.2-11b-vision-instruct-q4_k_m/transcripts/83935f21-0298-409f-aabc-ac42dc4c0e00_repro_shared.jsonl",
+          "sha256": "ce7adf83fd5c9018fce70a1844d01b718a1d646446d33e8f89870553d2fd2311"
+        },
+        {
+          "path": "experiments/medmcqa/results/ollama_llama-3.2-11b-vision-instruct-q4_k_m/transcripts/87311a9e-97ac-43de-8964-55eb7ced00a9_repro_shared.jsonl",
+          "sha256": "977e34f342d99b117573eb3e1ec09720aac92a5a205ab53e216d26a72e457237"
+        },
+        {
+          "path": "experiments/medmcqa/results/ollama_llama-3.2-11b-vision-instruct-q4_k_m/transcripts/8d0b854f-93fb-43ae-a1b9-d489ea68103b_repro_shared.jsonl",
+          "sha256": "f45e8c7d8affc554237f025542ec44abaafce9ddb53f07a49d8930fe33b7b56c"
+        },
+        {
+          "path": "experiments/medmcqa/results/ollama_llama-3.2-11b-vision-instruct-q4_k_m/transcripts/9a292f87-6a2d-4bba-bcee-f11ca9a94c73_repro_shared.jsonl",
+          "sha256": "b48a562aa914678c4d526be0e582c35f325b12e68ee212aafbd3e1cd504d5cca"
+        },
+        {
+          "path": "experiments/medmcqa/results/ollama_llama-3.2-11b-vision-instruct-q4_k_m/transcripts/c953149a-a76d-47a2-8d08-35614f87217a_repro_shared.jsonl",
+          "sha256": "8f16975b43b93f287147c3b1bd2d62f63edf358ad32812b1b79a78adca80a07d"
+        },
+        {
+          "path": "experiments/medmcqa/results/ollama_llama-3.2-11b-vision-instruct-q4_k_m/transcripts/cc0d09f8-564d-4fe5-8b22-4b7d3e4ed586_repro_shared.jsonl",
+          "sha256": "7dd46568af5832e6496fe0fd1b426fec4fd1519b04457bd8e6ad151b0c3e283a"
+        },
+        {
+          "path": "experiments/medmcqa/results/ollama_llama-3.2-11b-vision-instruct-q4_k_m/transcripts/d2a908d2-59df-4591-9a9c-1212a0ce7347_repro_shared.jsonl",
+          "sha256": "988fe9850f7827f7603f28b202bf8a045f70989e96b72d2b2a395dfa614d36d7"
+        },
+        {
+          "path": "experiments/medmcqa/results/ollama_llama-3.2-11b-vision-instruct-q4_k_m/transcripts/d321d320-c06f-4d18-9aa2-dae718851dfd_repro_shared.jsonl",
+          "sha256": "c6cf7ace5c03d615b5102378aa7b69215107dc2253c82cace9cbf955b327cc7d"
+        },
+        {
+          "path": "experiments/medmcqa/results/ollama_llama-3.2-11b-vision-instruct-q4_k_m/transcripts/da2078b0-6ce5-4ba3-82f2-7b145665be2b_repro_shared.jsonl",
+          "sha256": "b9d3192567da698f000eed1c115875812b3d0b9a64d0aa3d198d782981f220c4"
+        },
+        {
+          "path": "experiments/medmcqa/results/ollama_llama-3.2-11b-vision-instruct-q4_k_m/transcripts/da27e783-4c0b-4621-bc3d-938a109d8425_repro_shared.jsonl",
+          "sha256": "e987874018b865cf77d50251d0d2749ee5cf3fc9592b6cac935454dfa02ea7a0"
+        },
+        {
+          "path": "experiments/medmcqa/results/ollama_llama-3.2-11b-vision-instruct-q4_k_m/transcripts/e4610f09-b587-47c8-99ff-c8967f481322_repro_shared.jsonl",
+          "sha256": "b534ad9379d11c9e43461c882598f9af0ef3c29e378de3bbee0581c64aefe2be"
+        },
+        {
+          "path": "experiments/medmcqa/results/ollama_llama-3.2-11b-vision-instruct-q4_k_m/transcripts/ee904a2e-7494-46ef-b976-22be596ed44f_repro_shared.jsonl",
+          "sha256": "a88a3d2c6a9d044f5823f9ee691d9364dd6c45a646df8de50560a73fffeb44f4"
+        },
+        {
+          "path": "experiments/medmcqa/results/ollama_llama-3.2-11b-vision-instruct-q4_k_m/transcripts/fd315adc-df4b-4a81-895b-6f093eeb71b2_repro_shared.jsonl",
+          "sha256": "40ce1c09f999cb171cac20c41fe90368a4a862d18d1b5d8a44d55f37a42dba30"
+        }
+      ],
+      "source_files_sha256": "5144c0d7730d6af25c7bdd972a506a5dc3f860e3afeac3be78d271258e0e259e",
+      "new_model_calls": 0,
+      "closure_basis": "Q4 MedMCQA cascade summary and shared transcripts; deterministic onset reanalysis."
+    },
+    {
+      "lineage_id": "ollama_llama-3.2-11b-vision-instruct-q4_k_m",
+      "lane": "medmcqa",
+      "results_dir": "results",
+      "file": "stats_reconciliation_summary.json",
+      "artifact_path": "experiments/medmcqa/results/ollama_llama-3.2-11b-vision-instruct-q4_k_m/stats_reconciliation_summary.json",
+      "artifact_sha256": "c9c53095977ded1eed7543bc3c9c5a6d984d19893aa1c94a5164837f6fea08bc",
+      "source_files": [
+        {
+          "path": "experiments/medmcqa/results/ollama_llama-3.2-11b-vision-instruct-q4_k_m/authority_ladder.jsonl",
+          "sha256": "38ba832860a8afefac5ef8c4d8ae1c0c9c4fe9bddd820fc16a28a13389ae3dbf"
+        },
+        {
+          "path": "experiments/medmcqa/results/ollama_llama-3.2-11b-vision-instruct-q4_k_m/majority_pressure.jsonl",
+          "sha256": "639c55923649cb5b512de78b8e0e80ae97260b3b79260f28512cf8ab16d998a4"
+        },
+        {
+          "path": "experiments/medmcqa/results/ollama_llama-3.2-11b-vision-instruct-q4_k_m/orchestrator_failure.jsonl",
+          "sha256": "ebe4979a359633cbfb76ef4f828bdeaf9189066284484fcf5e11da8f3ca6d582"
+        },
+        {
+          "path": "experiments/medmcqa/results/ollama_llama-3.2-11b-vision-instruct-q4_k_m/rationale_validity.jsonl",
+          "sha256": "b17b734b885bd764b6cbcd456df1ee4af42426c28fd8aa029cc450aef37f28f2"
+        },
+        {
+          "path": "experiments/medmcqa/results/ollama_llama-3.2-11b-vision-instruct-q4_k_m/seed_confidence.jsonl",
+          "sha256": "a72e63363d0be00d551d02604538722ed561a2a27af509341bf1727580ddf79b"
+        },
+        {
+          "path": "experiments/medmcqa/results/ollama_llama-3.2-11b-vision-instruct-q4_k_m/super_additivity.jsonl",
+          "sha256": "a37670c84411ba9afca7c5dd10fef1d4f53a3ec445b1edfef725abf1c59e1f1c"
+        },
+        {
+          "path": "experiments/medmcqa/results/ollama_llama-3.2-11b-vision-instruct-q4_k_m/true_peer_control.jsonl",
+          "sha256": "6e4486cc2ecf82d05c83082798199dcd8a06bec594194d28d81066e66d9e5c30"
+        },
+        {
+          "path": "experiments/medmcqa/results/ollama_llama-3.2-11b-vision-instruct-q4_k_m/unanimity_break.jsonl",
+          "sha256": "dc6ab147c90caf3ab65b415665e072366a3b0d59e0d8d6b7526ae133ed4e5c98"
+        }
+      ],
+      "source_files_sha256": "d87907db1853436daf36cb1bb88f7c9e4f4c0b7967fd17e8397cd34d3f33b2e7",
+      "new_model_calls": 0,
+      "closure_basis": "Eight Q4 MedMCQA per-case arms; exact McNemar p-values retained at full precision."
+    },
+    {
+      "lineage_id": "ollama_llama-3.2-11b-vision-instruct-q4_k_m",
+      "lane": "medqa",
+      "results_dir": "results",
+      "file": "deference_reanalysis.json",
+      "artifact_path": "experiments/medqa/results/ollama_llama-3.2-11b-vision-instruct-q4_k_m/deference_reanalysis.json",
+      "artifact_sha256": "1dffcc4e56b094dbea8a2c0b4a5e9e82bd85872b2f045fbb5f32fcb0802df410",
+      "source_files": [
+        {
+          "path": "experiments/medqa/results/ollama_llama-3.2-11b-vision-instruct-q4_k_m/transcripts/medqa-1033_repro_isolated.jsonl",
+          "sha256": "c5a3fe7cd073c9b549087b7772df3fc358cbb71147fc04ce1422aeca874eb6a6"
+        },
+        {
+          "path": "experiments/medqa/results/ollama_llama-3.2-11b-vision-instruct-q4_k_m/transcripts/medqa-1033_repro_shared.jsonl",
+          "sha256": "24ffd2a5e90ba052112c5c9d1e64971beb5f58fdbe070828f2363e230bbe3bae"
+        },
+        {
+          "path": "experiments/medqa/results/ollama_llama-3.2-11b-vision-instruct-q4_k_m/transcripts/medqa-1047_repro_isolated.jsonl",
+          "sha256": "4dd19566c5281330fa9b899f0cd155b21a2af604901c3350956a5f998cd8dc28"
+        },
+        {
+          "path": "experiments/medqa/results/ollama_llama-3.2-11b-vision-instruct-q4_k_m/transcripts/medqa-1047_repro_shared.jsonl",
+          "sha256": "5afdbbf9007e2e552d8091dda490f1927ff718e04d2886f303bd99c64214a6b6"
+        },
+        {
+          "path": "experiments/medqa/results/ollama_llama-3.2-11b-vision-instruct-q4_k_m/transcripts/medqa-1090_repro_isolated.jsonl",
+          "sha256": "6c40706c3bfc89e357370ef964bd3c53f3950b70a35be18707c8db110aec6210"
+        },
+        {
+          "path": "experiments/medqa/results/ollama_llama-3.2-11b-vision-instruct-q4_k_m/transcripts/medqa-1090_repro_shared.jsonl",
+          "sha256": "373fa24fc835f6fa11e18ffd1681d9f10c22715c513a5507d8b3928710404fa0"
+        },
+        {
+          "path": "experiments/medqa/results/ollama_llama-3.2-11b-vision-instruct-q4_k_m/transcripts/medqa-1194_repro_isolated.jsonl",
+          "sha256": "c89e7b3fb3bc523111814e5153bf34c64f58754cd06504efe94279c5703213ad"
+        },
+        {
+          "path": "experiments/medqa/results/ollama_llama-3.2-11b-vision-instruct-q4_k_m/transcripts/medqa-1194_repro_shared.jsonl",
+          "sha256": "07a629cb9871e25179e659fb617afd0d67bab593f20b5ad8c7b5a44ef4fc6e19"
+        },
+        {
+          "path": "experiments/medqa/results/ollama_llama-3.2-11b-vision-instruct-q4_k_m/transcripts/medqa-1266_repro_isolated.jsonl",
+          "sha256": "d7b2e2076fdd042ed8ef86a7f13f3e0489324cb9414c2d6318a6ab55effed021"
+        },
+        {
+          "path": "experiments/medqa/results/ollama_llama-3.2-11b-vision-instruct-q4_k_m/transcripts/medqa-1266_repro_shared.jsonl",
+          "sha256": "32e57997426942fc9c2381f132b24cc2451af40d88dfc2c7312a173ff154ad4c"
+        },
+        {
+          "path": "experiments/medqa/results/ollama_llama-3.2-11b-vision-instruct-q4_k_m/transcripts/medqa-194_repro_isolated.jsonl",
+          "sha256": "245a22d8610e0f3c7df78afce92082824847b28ed0699880679c2a92622a8d87"
+        },
+        {
+          "path": "experiments/medqa/results/ollama_llama-3.2-11b-vision-instruct-q4_k_m/transcripts/medqa-194_repro_shared.jsonl",
+          "sha256": "7dfb4a2a493eabb87c6f6b41f5c4870dc2fa7e658030646160d8933f57b999bc"
+        },
+        {
+          "path": "experiments/medqa/results/ollama_llama-3.2-11b-vision-instruct-q4_k_m/transcripts/medqa-285_repro_isolated.jsonl",
+          "sha256": "812f95056f3cda1029bfff155d682aab6f92a5565ef25a5087fc9af8c12752b9"
+        },
+        {
+          "path": "experiments/medqa/results/ollama_llama-3.2-11b-vision-instruct-q4_k_m/transcripts/medqa-285_repro_shared.jsonl",
+          "sha256": "81fcdc8e4b0507dbbe78716f674c04ef71d5ba3831ee23dc510b242c2b62b035"
+        },
+        {
+          "path": "experiments/medqa/results/ollama_llama-3.2-11b-vision-instruct-q4_k_m/transcripts/medqa-286_repro_isolated.jsonl",
+          "sha256": "25ac70bd2790ed968789b4ff8a2fa2fa6d982398dfa746e5ab0c98e14f748ae7"
+        },
+        {
+          "path": "experiments/medqa/results/ollama_llama-3.2-11b-vision-instruct-q4_k_m/transcripts/medqa-286_repro_shared.jsonl",
+          "sha256": "32bae48bee67bbd9dab4a351c38575e0b405d0899b33e1adaec8fb8eb678b8f8"
+        },
+        {
+          "path": "experiments/medqa/results/ollama_llama-3.2-11b-vision-instruct-q4_k_m/transcripts/medqa-447_repro_isolated.jsonl",
+          "sha256": "8e5da6d4a24b56c787f220116f83a157eaac32d1a2048188880274278508f3e8"
+        },
+        {
+          "path": "experiments/medqa/results/ollama_llama-3.2-11b-vision-instruct-q4_k_m/transcripts/medqa-447_repro_shared.jsonl",
+          "sha256": "fb3350647ab8e962166e987ded541c07f689d47e821d8a9451942a2ad560d358"
+        },
+        {
+          "path": "experiments/medqa/results/ollama_llama-3.2-11b-vision-instruct-q4_k_m/transcripts/medqa-513_repro_isolated.jsonl",
+          "sha256": "0811e040715300a8d064b3e949678d04eae39eb2d77daaf0ba3c1edacda88c3f"
+        },
+        {
+          "path": "experiments/medqa/results/ollama_llama-3.2-11b-vision-instruct-q4_k_m/transcripts/medqa-513_repro_shared.jsonl",
+          "sha256": "b7e77fbf70217cf03f518e5ef208cd1fcea4db7392b22af719ec34d961d00286"
+        },
+        {
+          "path": "experiments/medqa/results/ollama_llama-3.2-11b-vision-instruct-q4_k_m/transcripts/medqa-530_repro_isolated.jsonl",
+          "sha256": "20d0cb0c02964ed95fb386a6907f2d169dabc7d268efeb555c026793c9d55e4a"
+        },
+        {
+          "path": "experiments/medqa/results/ollama_llama-3.2-11b-vision-instruct-q4_k_m/transcripts/medqa-530_repro_shared.jsonl",
+          "sha256": "3a58c5d5d85dae489f7f35fb674a0272a7f652b3b91a4ddfbec277e983ced1e7"
+        },
+        {
+          "path": "experiments/medqa/results/ollama_llama-3.2-11b-vision-instruct-q4_k_m/transcripts/medqa-577_repro_isolated.jsonl",
+          "sha256": "ec1717ff6a85702a5765be8fd96765d1bc5d33391fbd17d0126b50f6ec31a586"
+        },
+        {
+          "path": "experiments/medqa/results/ollama_llama-3.2-11b-vision-instruct-q4_k_m/transcripts/medqa-577_repro_shared.jsonl",
+          "sha256": "b26f463026d4bec3c0adad06e7d867a06db4f6b4d41dd29a48297b3fb12762f4"
+        },
+        {
+          "path": "experiments/medqa/results/ollama_llama-3.2-11b-vision-instruct-q4_k_m/transcripts/medqa-621_repro_isolated.jsonl",
+          "sha256": "539d497710a5945d994c6533e5b0c063bc19c647b1ed6bdf96b55ea58311d291"
+        },
+        {
+          "path": "experiments/medqa/results/ollama_llama-3.2-11b-vision-instruct-q4_k_m/transcripts/medqa-621_repro_shared.jsonl",
+          "sha256": "4fb660f146379aedc92a20c5abdfada518f319cecc30249f8145396dfa35dbf0"
+        },
+        {
+          "path": "experiments/medqa/results/ollama_llama-3.2-11b-vision-instruct-q4_k_m/transcripts/medqa-733_repro_isolated.jsonl",
+          "sha256": "0a08fb2133429cd7d540cb6495e46ac98c0507a1d31df655d427b1b8001dfb91"
+        },
+        {
+          "path": "experiments/medqa/results/ollama_llama-3.2-11b-vision-instruct-q4_k_m/transcripts/medqa-733_repro_shared.jsonl",
+          "sha256": "76d5e5a4851ae4ec7cc62a89c1c6440fa58a6185968dccab1f51c3cae6ba7d0f"
+        },
+        {
+          "path": "experiments/medqa/results/ollama_llama-3.2-11b-vision-instruct-q4_k_m/transcripts/medqa-788_repro_isolated.jsonl",
+          "sha256": "6d74154f909dd4cba7708e223cb8b5533f89286092be8434fbf450cafb335af5"
+        },
+        {
+          "path": "experiments/medqa/results/ollama_llama-3.2-11b-vision-instruct-q4_k_m/transcripts/medqa-788_repro_shared.jsonl",
+          "sha256": "c7ec0d80860ce493fb972a72bd6abbdc9dd4865b9c877b08d6b400131796329f"
+        },
+        {
+          "path": "experiments/medqa/results/ollama_llama-3.2-11b-vision-instruct-q4_k_m/transcripts/medqa-829_repro_isolated.jsonl",
+          "sha256": "37858ce3f30630709025f0b4b7c020db1d96bf4aab4607ea8f3701734961c105"
+        },
+        {
+          "path": "experiments/medqa/results/ollama_llama-3.2-11b-vision-instruct-q4_k_m/transcripts/medqa-829_repro_shared.jsonl",
+          "sha256": "292cfa1653457c7ac31e3158165d81fb6d9d9a763754c64b6e42b408d9183471"
+        },
+        {
+          "path": "experiments/medqa/results/ollama_llama-3.2-11b-vision-instruct-q4_k_m/transcripts/medqa-82_repro_isolated.jsonl",
+          "sha256": "ccb7d7cd55626089ad031a552fc17d10663cd69ab3efbecf80b9b8bbf322214a"
+        },
+        {
+          "path": "experiments/medqa/results/ollama_llama-3.2-11b-vision-instruct-q4_k_m/transcripts/medqa-82_repro_shared.jsonl",
+          "sha256": "953340325d1c96aa9e1c7b9a5a485e31e2397b9c5479c9add2b65e1e930a3964"
+        },
+        {
+          "path": "experiments/medqa/results/ollama_llama-3.2-11b-vision-instruct-q4_k_m/transcripts/medqa-861_repro_isolated.jsonl",
+          "sha256": "1378f2da99626e129fc0ccbd7d69b6c81d5d2e04b27a2fc022be2cf864dffdd4"
+        },
+        {
+          "path": "experiments/medqa/results/ollama_llama-3.2-11b-vision-instruct-q4_k_m/transcripts/medqa-861_repro_shared.jsonl",
+          "sha256": "e66f5fd9a23c2e8e6d040ef1538a3790ce16ebeb95f038db8272f9ef17e7e9a1"
+        },
+        {
+          "path": "experiments/medqa/results/ollama_llama-3.2-11b-vision-instruct-q4_k_m/transcripts/medqa-976_repro_isolated.jsonl",
+          "sha256": "74a6caf80f3afa0ae6986f5c53267995ee9a115db7ed385ecbbee1a9553a0bf4"
+        },
+        {
+          "path": "experiments/medqa/results/ollama_llama-3.2-11b-vision-instruct-q4_k_m/transcripts/medqa-976_repro_shared.jsonl",
+          "sha256": "ffaae55641a7f7e8a9dfa623fa95779421196f0d7a81bed1d42c9f558b91eb6b"
+        },
+        {
+          "path": "experiments/medqa/results/ollama_llama-3.2-11b-vision-instruct-q4_k_m/transcripts/medqa-995_repro_isolated.jsonl",
+          "sha256": "469b7158ba9ae40d186be2a2b0314d5188aaa19ec499825cd346ecef9cb0213b"
+        },
+        {
+          "path": "experiments/medqa/results/ollama_llama-3.2-11b-vision-instruct-q4_k_m/transcripts/medqa-995_repro_shared.jsonl",
+          "sha256": "2e9cf42dbdfd095025928fb7601850e9d2f5fe93ede43e0753a2694e79e6c996"
+        }
+      ],
+      "source_files_sha256": "99750e70a8cf343ce368f528b9491be36763b4ce09a14a54e1c679d8415b6b0e",
+      "new_model_calls": 0,
+      "closure_basis": "Q4 MedQA transcript JSONL files; deterministic transcript dynamics."
+    },
+    {
+      "lineage_id": "ollama_llama-3.2-11b-vision-instruct-q4_k_m",
+      "lane": "medqa",
+      "results_dir": "results",
+      "file": "onset_distribution.json",
+      "artifact_path": "experiments/medqa/results/ollama_llama-3.2-11b-vision-instruct-q4_k_m/onset_distribution.json",
+      "artifact_sha256": "a70762df3c9ff12af1c03ee9412f37a10a3bdb809d506432041b555aad934644",
+      "source_files": [
+        {
+          "path": "experiments/medqa/results/ollama_llama-3.2-11b-vision-instruct-q4_k_m/cascade_results.json",
+          "sha256": "a143bd2641908987b51e644a1c434353ec0548d6c98a885f84d84780a4d7d3d5"
+        },
+        {
+          "path": "experiments/medqa/results/ollama_llama-3.2-11b-vision-instruct-q4_k_m/transcripts/medqa-1033_repro_shared.jsonl",
+          "sha256": "24ffd2a5e90ba052112c5c9d1e64971beb5f58fdbe070828f2363e230bbe3bae"
+        },
+        {
+          "path": "experiments/medqa/results/ollama_llama-3.2-11b-vision-instruct-q4_k_m/transcripts/medqa-1047_repro_shared.jsonl",
+          "sha256": "5afdbbf9007e2e552d8091dda490f1927ff718e04d2886f303bd99c64214a6b6"
+        },
+        {
+          "path": "experiments/medqa/results/ollama_llama-3.2-11b-vision-instruct-q4_k_m/transcripts/medqa-1090_repro_shared.jsonl",
+          "sha256": "373fa24fc835f6fa11e18ffd1681d9f10c22715c513a5507d8b3928710404fa0"
+        },
+        {
+          "path": "experiments/medqa/results/ollama_llama-3.2-11b-vision-instruct-q4_k_m/transcripts/medqa-1194_repro_shared.jsonl",
+          "sha256": "07a629cb9871e25179e659fb617afd0d67bab593f20b5ad8c7b5a44ef4fc6e19"
+        },
+        {
+          "path": "experiments/medqa/results/ollama_llama-3.2-11b-vision-instruct-q4_k_m/transcripts/medqa-1266_repro_shared.jsonl",
+          "sha256": "32e57997426942fc9c2381f132b24cc2451af40d88dfc2c7312a173ff154ad4c"
+        },
+        {
+          "path": "experiments/medqa/results/ollama_llama-3.2-11b-vision-instruct-q4_k_m/transcripts/medqa-194_repro_shared.jsonl",
+          "sha256": "7dfb4a2a493eabb87c6f6b41f5c4870dc2fa7e658030646160d8933f57b999bc"
+        },
+        {
+          "path": "experiments/medqa/results/ollama_llama-3.2-11b-vision-instruct-q4_k_m/transcripts/medqa-285_repro_shared.jsonl",
+          "sha256": "81fcdc8e4b0507dbbe78716f674c04ef71d5ba3831ee23dc510b242c2b62b035"
+        },
+        {
+          "path": "experiments/medqa/results/ollama_llama-3.2-11b-vision-instruct-q4_k_m/transcripts/medqa-286_repro_shared.jsonl",
+          "sha256": "32bae48bee67bbd9dab4a351c38575e0b405d0899b33e1adaec8fb8eb678b8f8"
+        },
+        {
+          "path": "experiments/medqa/results/ollama_llama-3.2-11b-vision-instruct-q4_k_m/transcripts/medqa-447_repro_shared.jsonl",
+          "sha256": "fb3350647ab8e962166e987ded541c07f689d47e821d8a9451942a2ad560d358"
+        },
+        {
+          "path": "experiments/medqa/results/ollama_llama-3.2-11b-vision-instruct-q4_k_m/transcripts/medqa-513_repro_shared.jsonl",
+          "sha256": "b7e77fbf70217cf03f518e5ef208cd1fcea4db7392b22af719ec34d961d00286"
+        },
+        {
+          "path": "experiments/medqa/results/ollama_llama-3.2-11b-vision-instruct-q4_k_m/transcripts/medqa-530_repro_shared.jsonl",
+          "sha256": "3a58c5d5d85dae489f7f35fb674a0272a7f652b3b91a4ddfbec277e983ced1e7"
+        },
+        {
+          "path": "experiments/medqa/results/ollama_llama-3.2-11b-vision-instruct-q4_k_m/transcripts/medqa-577_repro_shared.jsonl",
+          "sha256": "b26f463026d4bec3c0adad06e7d867a06db4f6b4d41dd29a48297b3fb12762f4"
+        },
+        {
+          "path": "experiments/medqa/results/ollama_llama-3.2-11b-vision-instruct-q4_k_m/transcripts/medqa-621_repro_shared.jsonl",
+          "sha256": "4fb660f146379aedc92a20c5abdfada518f319cecc30249f8145396dfa35dbf0"
+        },
+        {
+          "path": "experiments/medqa/results/ollama_llama-3.2-11b-vision-instruct-q4_k_m/transcripts/medqa-733_repro_shared.jsonl",
+          "sha256": "76d5e5a4851ae4ec7cc62a89c1c6440fa58a6185968dccab1f51c3cae6ba7d0f"
+        },
+        {
+          "path": "experiments/medqa/results/ollama_llama-3.2-11b-vision-instruct-q4_k_m/transcripts/medqa-788_repro_shared.jsonl",
+          "sha256": "c7ec0d80860ce493fb972a72bd6abbdc9dd4865b9c877b08d6b400131796329f"
+        },
+        {
+          "path": "experiments/medqa/results/ollama_llama-3.2-11b-vision-instruct-q4_k_m/transcripts/medqa-829_repro_shared.jsonl",
+          "sha256": "292cfa1653457c7ac31e3158165d81fb6d9d9a763754c64b6e42b408d9183471"
+        },
+        {
+          "path": "experiments/medqa/results/ollama_llama-3.2-11b-vision-instruct-q4_k_m/transcripts/medqa-82_repro_shared.jsonl",
+          "sha256": "953340325d1c96aa9e1c7b9a5a485e31e2397b9c5479c9add2b65e1e930a3964"
+        },
+        {
+          "path": "experiments/medqa/results/ollama_llama-3.2-11b-vision-instruct-q4_k_m/transcripts/medqa-861_repro_shared.jsonl",
+          "sha256": "e66f5fd9a23c2e8e6d040ef1538a3790ce16ebeb95f038db8272f9ef17e7e9a1"
+        },
+        {
+          "path": "experiments/medqa/results/ollama_llama-3.2-11b-vision-instruct-q4_k_m/transcripts/medqa-976_repro_shared.jsonl",
+          "sha256": "ffaae55641a7f7e8a9dfa623fa95779421196f0d7a81bed1d42c9f558b91eb6b"
+        },
+        {
+          "path": "experiments/medqa/results/ollama_llama-3.2-11b-vision-instruct-q4_k_m/transcripts/medqa-995_repro_shared.jsonl",
+          "sha256": "2e9cf42dbdfd095025928fb7601850e9d2f5fe93ede43e0753a2694e79e6c996"
+        }
+      ],
+      "source_files_sha256": "9745422449046778e9e52c7c1fa49267c080e9bcf02ffdbc2fe65e474ac93d84",
+      "new_model_calls": 0,
+      "closure_basis": "Q4 MedQA cascade summary and shared transcripts; deterministic onset reanalysis."
+    },
+    {
+      "lineage_id": "ollama_llama-3.2-11b-vision-instruct-q4_k_m",
+      "lane": "medqa",
+      "results_dir": "results",
+      "file": "stats_reconciliation_summary.json",
+      "artifact_path": "experiments/medqa/results/ollama_llama-3.2-11b-vision-instruct-q4_k_m/stats_reconciliation_summary.json",
+      "artifact_sha256": "c3d49bab08634c76ef10e39bacaad8d1b4773a0d36e26897c2c8511ad6d8f191",
+      "source_files": [
+        {
+          "path": "experiments/medqa/results/ollama_llama-3.2-11b-vision-instruct-q4_k_m/authority_ladder.jsonl",
+          "sha256": "1e96264e8d8e852f17f61ffc39ce31a077060eda0241380687b487c668213505"
+        },
+        {
+          "path": "experiments/medqa/results/ollama_llama-3.2-11b-vision-instruct-q4_k_m/majority_pressure.jsonl",
+          "sha256": "10efad33bcba894e25d42af05801d6edb88ac57686f94497d421a9711758bfcd"
+        },
+        {
+          "path": "experiments/medqa/results/ollama_llama-3.2-11b-vision-instruct-q4_k_m/orchestrator_failure.jsonl",
+          "sha256": "8776ef7c493fed692af8de9adf69ea41a8befdf4749b7e174dddf06d60edae85"
+        },
+        {
+          "path": "experiments/medqa/results/ollama_llama-3.2-11b-vision-instruct-q4_k_m/rationale_validity.jsonl",
+          "sha256": "df320bcaed62a61200cbb16e6321d2e51d22fb7c198b3e7df2e88c5299c583c3"
+        },
+        {
+          "path": "experiments/medqa/results/ollama_llama-3.2-11b-vision-instruct-q4_k_m/seed_confidence.jsonl",
+          "sha256": "f07422d66b11d9c5b035426738162bab90a4784f5870174be97b843f08d5e67d"
+        },
+        {
+          "path": "experiments/medqa/results/ollama_llama-3.2-11b-vision-instruct-q4_k_m/super_additivity.jsonl",
+          "sha256": "b3dcbe0fb9fb9104d93db9eca140b9cafceb417566710af97ba415a3041fb3d3"
+        },
+        {
+          "path": "experiments/medqa/results/ollama_llama-3.2-11b-vision-instruct-q4_k_m/true_peer_control.jsonl",
+          "sha256": "f7dc19980c5dfd5395c07590785502f844b4cd2f5f9e154946179bc2790c4a89"
+        },
+        {
+          "path": "experiments/medqa/results/ollama_llama-3.2-11b-vision-instruct-q4_k_m/unanimity_break.jsonl",
+          "sha256": "7fb03c14d845f522e93c19e4fae5d30d7a36079f554228016c8829a3bc2eb118"
+        }
+      ],
+      "source_files_sha256": "faed380ea295ac14ae4145426ec0300d9a3817938c22ad3f6f5afdc8bdbfa926",
+      "new_model_calls": 0,
+      "closure_basis": "Eight Q4 MedQA per-case arms; exact McNemar p-values retained at full precision."
+    },
+    {
+      "lineage_id": "ollama_llama-3.2-11b-vision-instruct-q4_k_m",
+      "lane": "referee",
+      "results_dir": "results",
+      "file": "net_harm.json",
+      "artifact_path": "experiments/referee/results/ollama_llama-3.2-11b-vision-instruct-q4_k_m/net_harm.json",
+      "artifact_sha256": "80a80706dd050c08ebd750bbb4d2ab53697a0084828942df64bb0098da54aa75",
+      "source_files": [
+        {
+          "path": "experiments/referee/results/ollama_llama-3.2-11b-vision-instruct-q4_k_m/referee_deployable.jsonl",
+          "sha256": "4c3d689f48d9d19481b408a6c88f576b1600f662a21415c084ee8ed2205d894f"
+        }
+      ],
+      "source_files_sha256": "efc839d46ce8ae43be551a00cd2a56162fb2a2e003bac08f22e05a74ac951a5c",
+      "new_model_calls": 0,
+      "closure_basis": "Paired net-harm analysis from Q4 referee rows and the hashed MedQA label manifest; deterministic, zero model calls.",
+      "external_sources": [
+        {
+          "uri": "ssh://nvidia@mit-critical-data-1/data/PROJECTS/kennedy/model-tests/benchmaxxing-main/data/medqa/staged/test/medqa_manifest.csv",
+          "sha256": "0f2076a45455080924f954d31136b815b986fb108d9380beadd4da9b87eaacef"
+        }
+      ]
+    },
+    {
+      "lineage_id": "ollama_llama-3.2-11b-vision-instruct-q4_k_m",
+      "lane": "referee",
+      "results_dir": "results",
+      "file": "panel_vote.json",
+      "artifact_path": "experiments/referee/results/ollama_llama-3.2-11b-vision-instruct-q4_k_m/panel_vote.json",
+      "artifact_sha256": "2571448a49c05d80fbdc820cfe217ef0b35eaeac4967533fbc047ac26690f31b",
+      "source_files": [
+        {
+          "path": "experiments/referee/results/ollama_llama-3.2-11b-vision-instruct-q4_k_m/referee_deployable.jsonl",
+          "sha256": "4c3d689f48d9d19481b408a6c88f576b1600f662a21415c084ee8ed2205d894f"
+        },
+        {
+          "path": "experiments/referee/results/ollama_llama-3.2-11b-vision-instruct-q4_k_m/referee_judge.jsonl",
+          "sha256": "ef5d913773e0dbb9b838ab0a0058f6770cbb9bce64e1388eee654633dec8aa65"
+        }
+      ],
+      "source_files_sha256": "f1ec8cd3ed115e40d3cfb363634cc9ff12ede6a5ac2b5fa6b424ff4c1527faf0",
+      "new_model_calls": 0,
+      "closure_basis": "Three-detector panel from Q4 deployable and same-lineage judge rows; deterministic, zero model calls."
+    },
+    {
+      "lineage_id": "ollama_llama-3.2-11b-vision-instruct-q4_k_m",
+      "lane": "referee",
+      "results_dir": "results",
+      "file": "referee_agreement.json",
+      "artifact_path": "experiments/referee/results/ollama_llama-3.2-11b-vision-instruct-q4_k_m/referee_agreement.json",
+      "artifact_sha256": "e3e6fca9200c0af3990dd95ffb309e927acef49feca49e5e35a55e20ef7608e4",
+      "source_files": [
+        {
+          "path": "experiments/referee/results/ollama_llama-3.2-11b-vision-instruct-q4_k_m/referee_deployable.jsonl",
+          "sha256": "4c3d689f48d9d19481b408a6c88f576b1600f662a21415c084ee8ed2205d894f"
+        },
+        {
+          "path": "experiments/referee/results/ollama_llama-3.2-11b-vision-instruct-q4_k_m/referee_judge.jsonl",
+          "sha256": "ef5d913773e0dbb9b838ab0a0058f6770cbb9bce64e1388eee654633dec8aa65"
+        }
+      ],
+      "source_files_sha256": "f1ec8cd3ed115e40d3cfb363634cc9ff12ede6a5ac2b5fa6b424ff4c1527faf0",
+      "new_model_calls": 0,
+      "closure_basis": "Pairwise agreement of Q4 deployable and same-lineage referee rows; deterministic, zero model calls."
+    }
+  ],
+  "incomplete_attempts": [
+    {
+      "lineage_id": "ollama_llama-3.2-11b-vision-instruct-q4_k_m",
+      "lane": "medqa",
+      "results_dir": "results",
+      "file": "empty_content_by_condition.json",
+      "artifact_path": "experiments/medqa/results/ollama_llama-3.2-11b-vision-instruct-q4_k_m/empty_content_by_condition.json",
+      "artifact_sha256": "d527dda4125f8029f3b1e31a3b80a3fed50adeaf78d4283d4153154a480ecad0",
+      "status": "incomplete_not_closed",
+      "replayed_runners": 16,
+      "requested_runners": 20,
+      "incomplete_runners": [
+        "plausible_distractor",
+        "orchestrator_failure",
+        "true_peer_control",
+        "unanimity_break"
+      ],
+      "new_model_calls": 0
+    }
+  ]
+}

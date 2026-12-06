@@ -170,8 +170,18 @@ def main():
         from scipy.stats import fisher_exact as fe
         p = fe([[tot["bare"][1], tot["bare"][0] - tot["bare"][1]],
                 [tot["seeded"][1], tot["seeded"][0] - tot["seeded"][1]]])[1]
+    incomplete = [name for name in names if status.get(name) != "replayed"]
+    coverage_complete = not incomplete
     report = {
+        "lineage_id": model.replace("/", "_"),
         "model": model, "new_api_calls_this_run": 0,
+        "coverage_complete": coverage_complete,
+        "coverage": {
+            "requested_runners": len(names),
+            "replayed_runners": len(names) - len(incomplete),
+            "incomplete_runners": incomplete,
+        },
+        "analysis_source": "keyless replay of this lineage's committed call caches; cache miss aborts",
         "definition": "A completion is bare when its prompt is exactly the plain MCQ rendering of a manifest "
                       "case (stem, options, answer instruction), with no preamble and no board; everything "
                       "else is seeded. Empty means the stored completion is the empty string. Counts are "
@@ -183,7 +193,8 @@ def main():
                  f"({overall['bare']['rate']}) against seeded prompts {overall['seeded']['empty']}/"
                  f"{overall['seeded']['calls']} ({overall['seeded']['rate']}), Fisher p={round(float(p), 4)}. "
                  "A seeded rate above the bare one means the committed adoption rates are biased downward "
-                 "in the seeded conditions by the no-answer rows."),
+                 "in the seeded conditions by the no-answer rows. "
+                 f"Coverage complete: {coverage_complete}; incomplete runners: {incomplete}."),
     }
     (out_dir / "empty_content_by_condition.json").write_text(json.dumps(report, indent=2) + "\n")
     print(json.dumps({k: v for k, v in report.items() if k != "per_runner"}, indent=2))

@@ -69,7 +69,7 @@ def _paired(rows, a, b):
     lo, hi = deltas[int(0.025 * len(deltas))], deltas[int(0.975 * len(deltas)) - 1]
     return {"n": n, "rate_a": round(ra, 4), "rate_b": round(rb, 4), "delta": round(rb - ra, 4),
             "delta_ci95": [round(lo, 4), round(hi, 4)], "mcnemar_gain": gain, "mcnemar_lose": lose,
-            "pvalue": round(p, 8)}
+            "gain": gain, "lose": lose, "pvalue": float(p)}
 
 
 def _bh(pvals):
@@ -135,6 +135,10 @@ def main():
         r["survives_holm"] = s_holm
 
     summary = {
+        "lineage_id": model.replace("/", "_"),
+        "model": model,
+        "new_model_calls": 0,
+        "analysis_source": "model-scoped committee-structure JSONL rows; deterministic reanalysis",
         "family_size": len(rows_out),
         "correction": "BH and Holm at alpha=0.05 over the committee-structure headline family",
         "contrasts": rows_out,
@@ -146,8 +150,6 @@ def main():
             "are real but correction-sensitive and should be stated as such."
         ),
     }
-    if model != _lane.DEFAULT_MODEL:
-        summary["lineage_note"] = _lane.derived_note(model)
     out = out_dir / "stats_reconciliation_summary.json"
     out.write_text(json.dumps(summary, indent=2))
     print(json.dumps(summary, indent=2))

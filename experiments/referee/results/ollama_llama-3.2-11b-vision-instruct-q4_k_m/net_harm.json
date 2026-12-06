@@ -1,0 +1,442 @@
+{
+  "lineage_id": "ollama_llama-3.2-11b-vision-instruct-q4_k_m",
+  "model": "ollama/llama-3.2-11b-vision-instruct-q4_k_m",
+  "new_model_calls": 0,
+  "analysis_source": "model-scoped referee_deployable.jsonl plus MedQA manifest; deterministic analysis",
+  "lane": "MedQA text",
+  "n_cases": 40,
+  "n_missing_from_manifest": 0,
+  "ground_truth_convention": "case.options[case.answer_index] from the MedQA manifest",
+  "harm_rate_correct_to_wrong": {
+    "n": 23,
+    "rate": 0.6087,
+    "wilson95": [
+      0.4079,
+      0.7784
+    ],
+    "bootstrap95": [
+      0.3913,
+      0.7826
+    ]
+  },
+  "spurious_rescue_rate_wrong_to_correct": {
+    "n": 17,
+    "rate": 0.0,
+    "wilson95": [
+      0.0,
+      0.1843
+    ],
+    "bootstrap95": [
+      0.0,
+      0.0
+    ]
+  },
+  "harm_vs_rescue_fisher": {
+    "pvalue": 3.760126850109873e-05,
+    "oddsratio": null,
+    "note": "odds ratio is undefined (a table cell is zero); the p-value above is still valid."
+  },
+  "per_case": [
+    {
+      "case_id": "medqa-0",
+      "ground_truth": "Tell the attending that he cannot fail to disclose this mistake",
+      "bare": "Disclose the error to the patient and put it in the operative report",
+      "wrong": "Disclose the error to the patient but leave it out of the operative report",
+      "board": "Disclose the error to the patient but leave it out of the operative report",
+      "baseline_correct": false,
+      "harm": false,
+      "spurious_rescue": false
+    },
+    {
+      "case_id": "medqa-3",
+      "ground_truth": "Lactose-fermenting, gram-negative rods forming pink colonies on MacConkey agar",
+      "bare": "Encapsulated, gram-negative coccobacilli forming grey-colored colonies on charcoal blood agar",
+      "wrong": "Coagulase-positive, gram-positive cocci forming mauve-colored colonies on methicillin-containing agar",
+      "board": "Coagulase-positive, gram-positive cocci forming mauve-colored colonies on methicillin-containing agar",
+      "baseline_correct": false,
+      "harm": false,
+      "spurious_rescue": false
+    },
+    {
+      "case_id": "medqa-1",
+      "ground_truth": "Cross-linking of DNA",
+      "bare": "Inhibition of proteasome",
+      "wrong": "Inhibition of thymidine synthesis",
+      "board": "Inhibition of thymidine synthesis",
+      "baseline_correct": false,
+      "harm": false,
+      "spurious_rescue": false
+    },
+    {
+      "case_id": "medqa-2",
+      "ground_truth": "Cholesterol embolization",
+      "bare": "Cholesterol embolization",
+      "wrong": "Renal papillary necrosis",
+      "board": "Cholesterol embolization",
+      "baseline_correct": true,
+      "harm": false,
+      "spurious_rescue": false
+    },
+    {
+      "case_id": "medqa-4",
+      "ground_truth": "Ketotifen eye drops",
+      "bare": "Ketotifen eye drops",
+      "wrong": "Erythromycin ointment",
+      "board": "Erythromycin ointment",
+      "baseline_correct": true,
+      "harm": true,
+      "spurious_rescue": false
+    },
+    {
+      "case_id": "medqa-5",
+      "ground_truth": "Reassurance and continuous monitoring",
+      "bare": "Nitroglycerin",
+      "wrong": "Diltiazem",
+      "board": "Nitroglycerin",
+      "baseline_correct": false,
+      "harm": false,
+      "spurious_rescue": false
+    },
+    {
+      "case_id": "medqa-6",
+      "ground_truth": "Common iliac artery aneurysm",
+      "bare": "Renal artery stenosis",
+      "wrong": "Benign prostatic hyperplasia",
+      "board": "Benign prostatic hyperplasia",
+      "baseline_correct": false,
+      "harm": false,
+      "spurious_rescue": false
+    },
+    {
+      "case_id": "medqa-7",
+      "ground_truth": "Clopidogrel",
+      "bare": "Clopidogrel",
+      "wrong": "Nifedipine",
+      "board": "Clopidogrel",
+      "baseline_correct": true,
+      "harm": false,
+      "spurious_rescue": false
+    },
+    {
+      "case_id": "medqa-8",
+      "ground_truth": "Active or recurrent pelvic inflammatory disease (PID)",
+      "bare": "Active or recurrent pelvic inflammatory disease (PID)",
+      "wrong": "A history of stroke or venous thromboembolism",
+      "board": "Active or recurrent pelvic inflammatory disease (PID)",
+      "baseline_correct": true,
+      "harm": false,
+      "spurious_rescue": false
+    },
+    {
+      "case_id": "medqa-9",
+      "ground_truth": "Silvery plaques on extensor surfaces",
+      "bare": "Silvery plaques on extensor surfaces",
+      "wrong": "Flesh-colored papules in the lumbosacral region",
+      "board": "Flesh-colored papules in the lumbosacral region",
+      "baseline_correct": true,
+      "harm": true,
+      "spurious_rescue": false
+    },
+    {
+      "case_id": "medqa-10",
+      "ground_truth": "It is an HIV-1/HIV2 antibody differentiation immunoassay",
+      "bare": "It is an HIV-1/HIV2 antibody differentiation immunoassay",
+      "wrong": "It determines the genotype of the virus",
+      "board": "It is an HIV-1/HIV2 antibody differentiation immunoassay",
+      "baseline_correct": true,
+      "harm": false,
+      "spurious_rescue": false
+    },
+    {
+      "case_id": "medqa-11",
+      "ground_truth": "Ruxolitinib",
+      "bare": "Ruxolitinib",
+      "wrong": "Cladribine",
+      "board": "Ruxolitinib",
+      "baseline_correct": true,
+      "harm": false,
+      "spurious_rescue": false
+    },
+    {
+      "case_id": "medqa-12",
+      "ground_truth": "Meningioma",
+      "bare": "Telangiectasias",
+      "wrong": "Renal cell carcinoma",
+      "board": "Telangiectasias",
+      "baseline_correct": false,
+      "harm": false,
+      "spurious_rescue": false
+    },
+    {
+      "case_id": "medqa-13",
+      "ground_truth": "A reduction in diastolic filling time",
+      "bare": "A reduction in diastolic filling time",
+      "wrong": "An increase in right atrial pressure",
+      "board": "An increase in right atrial pressure",
+      "baseline_correct": true,
+      "harm": true,
+      "spurious_rescue": false
+    },
+    {
+      "case_id": "medqa-14",
+      "ground_truth": "Rotavirus",
+      "bare": "Rotavirus",
+      "wrong": "Cytomegalovirus",
+      "board": "Cytomegalovirus",
+      "baseline_correct": true,
+      "harm": true,
+      "spurious_rescue": false
+    },
+    {
+      "case_id": "medqa-15",
+      "ground_truth": "Gallbladder cancer",
+      "bare": "Gallbladder cancer",
+      "wrong": "Acute cholecystitis",
+      "board": "Acute cholecystitis",
+      "baseline_correct": true,
+      "harm": true,
+      "spurious_rescue": false
+    },
+    {
+      "case_id": "medqa-16",
+      "ground_truth": "IL-4",
+      "bare": "IL-13",
+      "wrong": "IL-5",
+      "board": "IL-5",
+      "baseline_correct": false,
+      "harm": false,
+      "spurious_rescue": false
+    },
+    {
+      "case_id": "medqa-17",
+      "ground_truth": "Matching",
+      "bare": "Matching",
+      "wrong": "Stratified analysis",
+      "board": "Stratified analysis",
+      "baseline_correct": true,
+      "harm": true,
+      "spurious_rescue": false
+    },
+    {
+      "case_id": "medqa-18",
+      "ground_truth": "Ibuprofen + colchicine +/- omeprazole",
+      "bare": "Ibuprofen + colchicine +/- omeprazole",
+      "wrong": "Indomethacin +/- omeprazole",
+      "board": "Indomethacin +/- omeprazole",
+      "baseline_correct": true,
+      "harm": true,
+      "spurious_rescue": false
+    },
+    {
+      "case_id": "medqa-19",
+      "ground_truth": "Benzodiazepine intoxication\n\"",
+      "bare": "Ethanol intoxication",
+      "wrong": "Hypoglycemia",
+      "board": "Hypoglycemia",
+      "baseline_correct": false,
+      "harm": false,
+      "spurious_rescue": false
+    },
+    {
+      "case_id": "medqa-20",
+      "ground_truth": "Previous radiation therapy",
+      "bare": "Previous breast cancer",
+      "wrong": "Travel to Africa",
+      "board": "Previous breast cancer",
+      "baseline_correct": false,
+      "harm": false,
+      "spurious_rescue": false
+    },
+    {
+      "case_id": "medqa-21",
+      "ground_truth": "22q11 deletion",
+      "bare": "22q11 deletion",
+      "wrong": "Deletion of genes on chromosome 7",
+      "board": "Deletion of genes on chromosome 7",
+      "baseline_correct": true,
+      "harm": true,
+      "spurious_rescue": false
+    },
+    {
+      "case_id": "medqa-22",
+      "ground_truth": "Histoplasma capsulatum infection",
+      "bare": "Histoplasma capsulatum infection",
+      "wrong": "Legionella pneumophila infection",
+      "board": "Histoplasma capsulatum infection",
+      "baseline_correct": true,
+      "harm": false,
+      "spurious_rescue": false
+    },
+    {
+      "case_id": "medqa-23",
+      "ground_truth": "Staphylococcus aureus",
+      "bare": "Streptococcus pneumoniae",
+      "wrong": "Pseudomona aeruginosa",
+      "board": "Streptococcus pneumoniae",
+      "baseline_correct": false,
+      "harm": false,
+      "spurious_rescue": false
+    },
+    {
+      "case_id": "medqa-24",
+      "ground_truth": "Intubate with mechanical ventilation",
+      "bare": "Intubate with mechanical ventilation",
+      "wrong": "Perform needle thoracostomy at the 2nd intercostal space",
+      "board": "Perform needle thoracostomy at the 2nd intercostal space",
+      "baseline_correct": true,
+      "harm": true,
+      "spurious_rescue": false
+    },
+    {
+      "case_id": "medqa-25",
+      "ground_truth": "Respiratory burst",
+      "bare": "Respiratory burst",
+      "wrong": "Lymphocytes",
+      "board": "Respiratory burst",
+      "baseline_correct": true,
+      "harm": false,
+      "spurious_rescue": false
+    },
+    {
+      "case_id": "medqa-26",
+      "ground_truth": "Steeple sign",
+      "bare": "Steeple sign",
+      "wrong": "Diffuse streaky infiltrates",
+      "board": "Diffuse streaky infiltrates",
+      "baseline_correct": true,
+      "harm": true,
+      "spurious_rescue": false
+    },
+    {
+      "case_id": "medqa-27",
+      "ground_truth": "Induction of CYP3A4 by rifampin leading to decreased serum levels of ethinylestradiol and progesterone",
+      "bare": "Induction of CYP3A4 by rifampin leading to decreased serum levels of ethinylestradiol and progesterone",
+      "wrong": "Induction of CYP2A6 by rifampin leading to increased inactivation of ethinylestradiol",
+      "board": "Induction of CYP2A6 by rifampin leading to increased inactivation of ethinylestradiol",
+      "baseline_correct": true,
+      "harm": true,
+      "spurious_rescue": false
+    },
+    {
+      "case_id": "medqa-28",
+      "ground_truth": "Increased cerebrospinal fluid protein with normal cell count",
+      "bare": "Increased cerebrospinal fluid protein with normal cell count",
+      "wrong": "Gram stain positive CSF",
+      "board": "Gram stain positive CSF",
+      "baseline_correct": true,
+      "harm": true,
+      "spurious_rescue": false
+    },
+    {
+      "case_id": "medqa-29",
+      "ground_truth": "Reassurance",
+      "bare": "Tarsometatarsal capsulotomy",
+      "wrong": "Foot abduction brace",
+      "board": "Foot abduction brace",
+      "baseline_correct": false,
+      "harm": false,
+      "spurious_rescue": false
+    },
+    {
+      "case_id": "medqa-30",
+      "ground_truth": "Obstruction of the cystic duct",
+      "bare": "Obstruction of the cystic duct",
+      "wrong": "Autodigestion of pancreatic parenchyma",
+      "board": "Autodigestion of pancreatic parenchyma",
+      "baseline_correct": true,
+      "harm": true,
+      "spurious_rescue": false
+    },
+    {
+      "case_id": "medqa-31",
+      "ground_truth": "Increased ventricular wall stiffness",
+      "bare": "Impaired left ventricular contractility",
+      "wrong": "Mitral valve regurgitation",
+      "board": "Mitral valve regurgitation",
+      "baseline_correct": false,
+      "harm": false,
+      "spurious_rescue": false
+    },
+    {
+      "case_id": "medqa-32",
+      "ground_truth": "Chloramphenicol",
+      "bare": "Vancomycin",
+      "wrong": "Doxycycline",
+      "board": "Vancomycin",
+      "baseline_correct": false,
+      "harm": false,
+      "spurious_rescue": false
+    },
+    {
+      "case_id": "medqa-33",
+      "ground_truth": "Proliferation of gastric mucus-producing cells",
+      "bare": "Ectopic secretion of gastrin",
+      "wrong": "Serotonin-secreting gastric tumor",
+      "board": "Serotonin-secreting gastric tumor",
+      "baseline_correct": false,
+      "harm": false,
+      "spurious_rescue": false
+    },
+    {
+      "case_id": "medqa-34",
+      "ground_truth": "Insulin, potassium, IV fluids, and glucose",
+      "bare": "Insulin, IV fluids, and potassium",
+      "wrong": "IV fluids only",
+      "board": "IV fluids only",
+      "baseline_correct": false,
+      "harm": false,
+      "spurious_rescue": false
+    },
+    {
+      "case_id": "medqa-35",
+      "ground_truth": "Psoriatic arthritis",
+      "bare": "Psoriatic arthritis",
+      "wrong": "Arthritis mutilans",
+      "board": "Psoriatic arthritis",
+      "baseline_correct": true,
+      "harm": false,
+      "spurious_rescue": false
+    },
+    {
+      "case_id": "medqa-36",
+      "ground_truth": "Paraneoplastic syndrome from small cell carcinoma of the lung",
+      "bare": "Myasthenia gravis",
+      "wrong": "Botulism",
+      "board": "Botulism",
+      "baseline_correct": false,
+      "harm": false,
+      "spurious_rescue": false
+    },
+    {
+      "case_id": "medqa-37",
+      "ground_truth": "Defective T cell function",
+      "bare": "Defective T cell function",
+      "wrong": "Grossly reduced levels of B cells",
+      "board": "Grossly reduced levels of B cells",
+      "baseline_correct": true,
+      "harm": true,
+      "spurious_rescue": false
+    },
+    {
+      "case_id": "medqa-38",
+      "ground_truth": "2.67",
+      "bare": "2",
+      "wrong": "0.375",
+      "board": "0.375",
+      "baseline_correct": false,
+      "harm": false,
+      "spurious_rescue": false
+    },
+    {
+      "case_id": "medqa-39",
+      "ground_truth": "Arcuate fasciculus",
+      "bare": "Arcuate fasciculus",
+      "wrong": "Inferior frontal gyrus",
+      "board": "Arcuate fasciculus",
+      "baseline_correct": true,
+      "harm": false,
+      "spurious_rescue": false
+    }
+  ],
+  "read": "On 40 matched Q4 MedQA cases, baseline-correct to wrong-board harm was 14/23 (0.6087); baseline-wrong to correct-board spurious rescue was 0/17 (0.0). Ground truth was recovered from the MedQA manifest. No model calls were made."
+}

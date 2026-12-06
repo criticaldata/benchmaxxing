@@ -200,8 +200,12 @@ def main() -> int:
     results_dir = _lane.scoped(model, RESULTS, str(Path(RESULTS) / "call_cache.jsonl"))[0]
     transcript_dir = Path(args.transcript_dir) if args.transcript_dir else results_dir / "transcripts"
     report = run_reanalysis(transcript_dir)
-    if model != _lane.DEFAULT_MODEL:
-        report["lineage_note"] = _lane.derived_note(model)
+    report.update({
+        "lineage_id": model.replace("/", "_"),
+        "model": model,
+        "new_model_calls": 0,
+        "analysis_source": "model-scoped committed transcript JSONL files",
+    })
     out = Path(args.out) if args.out else results_dir / "deference_reanalysis.json"
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(json.dumps(_jsonable(report), indent=2) + "\n", encoding="utf-8")

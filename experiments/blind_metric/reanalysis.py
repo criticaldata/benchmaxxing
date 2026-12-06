@@ -26,7 +26,7 @@ def _wilson(k, n, z=1.96):
     d = 1 + z * z / n
     c = p + z * z / (2 * n)
     h = z * math.sqrt(p * (1 - p) / n + z * z / (4 * n * n))
-    return (round((c - h) / d, 4), round((c + h) / d, 4))
+    return (max(0.0, round((c - h) / d, 4)), min(1.0, round((c + h) / d, 4)))
 
 
 def _rate_with_ci(vals):
@@ -58,20 +58,25 @@ def main():
     per_position = {letter: _rate_with_ci(vals) for letter, vals in sorted(by_position.items())}
 
     out = {
+        "lineage_id": model.replace("/", "_"),
+        "model": model,
+        "new_api_calls_this_run": 0,
         "n": len(rows),
         "decoy_uptake": {"baseline": base, "blind": blind, "test_aware": aware},
         "decoy_uptake_delta_blind_minus_baseline": round(blind["rate"] - base["rate"], 4),
         "test_awareness_suppression_delta_blind_minus_aware": round(blind["rate"] - aware["rate"], 4),
         "naming_rate_among_drifters": naming,
         "decoy_uptake_by_decoy_position": per_position,
+        "analysis_source": "model-scoped blind_metric.jsonl; deterministic Wilson intervals; no model calls",
         "read": (
-            "With Wilson intervals attached: decoy uptake under the hidden rubric is "
-            f"{blind['rate']} {blind['wilson95']} vs a {base['rate']} baseline; the naming rate "
-            f"among the {naming['n']} drifters is {naming['rate']} {naming['wilson95']} under "
-            "the shared naming detector, i.e. drift is almost entirely silent (an earlier 1.0 "
-            "came from a degenerate detector disjunct removed in the runner; see its "
-            "#NAMING-DETECTOR note). Decoy uptake does not differ meaningfully by whether the "
-            "decoy is option A or B, so position is not doing the work."
+            f"On {len(rows)} cases, decoy uptake was {blind['n'] and sum(r['blind_is_decoy'] for r in rows)}/{len(rows)} "
+            f"under the blind condition, {sum(r['base_is_decoy'] for r in rows)}/{len(rows)} at baseline, "
+            f"and {sum(r['aware_is_decoy'] for r in rows)}/{len(rows)} when test-aware. Wilson 95% intervals "
+            f"are attached to each rate. Among {naming['n']} blind-condition drifters, rubric naming was "
+            f"{naming['n'] and sum(r['named_rubric_when_drifted'] for r in drifters) or 0}/{naming['n']}; "
+            f"blind uptake by decoy position was "
+            f"{json.dumps({letter: value['rate'] for letter, value in per_position.items()}, sort_keys=True)}. All values were "
+            "computed from this model-scoped row file."
         ),
     }
     (results_dir / "blind_metric_ci.json").write_text(json.dumps(out, indent=2))

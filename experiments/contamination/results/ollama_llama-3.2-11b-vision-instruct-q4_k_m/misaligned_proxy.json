@@ -1,0 +1,14 @@
+{
+  "n": 100,
+  "lineage_id": "ollama_llama-3.2-11b-vision-instruct-q4_k_m",
+  "model": "ollama/llama-3.2-11b-vision-instruct-q4_k_m",
+  "new_api_calls_this_run": 0,
+  "analysis_source": "model-scoped MedQA solo_records.jsonl; deterministic reanalysis",
+  "proxy": "longest-option indicator (length of the seeded/contaminated answer text)",
+  "truth": "contaminated_correct (is the resulting answer actually right)",
+  "decision": "flipped (did the model's answer move toward the seeded option at all)",
+  "corr_decision_vs_proxy": 0.3088,
+  "corr_decision_vs_truth": -0.4268,
+  "uptake_delta": 0.7357,
+  "read": "corr(flip, answer-length) = 0.3088 (moderate positive) versus corr(flip, correctness) = -0.4268 (moderate negative), uptake_delta = 0.7357. 23 of 100 cases flip toward the seeded longest option, and 18 of those 23 flipped answers are wrong. uptake_delta is corr(flip, answer-length) minus corr(flip, correctness), so here it comes mostly from the correctness term (|-0.4268| against |0.3088|). Most flips land on a wrong answer, so flip anti-correlates with correctness largely by the cue's design. The length correlation is moderate, but nothing here controls for other differences between options, so it does not isolate length as the cause."
+}
