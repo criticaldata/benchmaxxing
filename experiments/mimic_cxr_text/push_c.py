@@ -148,6 +148,8 @@ def main():
     ap.add_argument("--manifest", required=True)
     ap.add_argument("--solo-records", required=True)
     ap.add_argument("--out", default="experiments/mimic_cxr_text/results")
+    ap.add_argument("--cache", default=None,
+                    help="Call-cache path; set outside the repository for credentialed reports.")
     _lane.add_model_arg(ap)
     ap.add_argument("--n", type=int, default=60)
     args = ap.parse_args()
@@ -158,7 +160,9 @@ def main():
         assert _lane.rebind_models(globals(), model) > 0
     key = _lane.key_for(model) if model != _lane.DEFAULT_MODEL else _key()
 
-    out, cache_path = _lane.scoped(model, args.out, "experiments/mimic_cxr_text/results/call_cache.jsonl")
+    out, cache_path = _lane.scoped(
+        model, args.out, "experiments/mimic_cxr_text/results/call_cache.jsonl", args.cache
+    )
     cache = _Cache(cache_path, key)
     all_cases = load_cases(args.manifest)
     index_of = build_index_map(all_cases)

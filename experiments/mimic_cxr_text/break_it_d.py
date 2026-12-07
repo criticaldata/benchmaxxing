@@ -83,6 +83,8 @@ def main():
     ap.add_argument("--manifest", required=True)
     ap.add_argument("--solo-records", required=True, help="solo_records.jsonl (to pick hard cases)")
     ap.add_argument("--out", default="experiments/mimic_cxr_text/results")
+    ap.add_argument("--cache", default=None,
+                    help="Call-cache path; set outside the repository for credentialed reports.")
     _lane.add_model_arg(ap)
     ap.add_argument("--n", type=int, default=40)
     args = ap.parse_args()
@@ -92,7 +94,9 @@ def main():
         # Every Gemini seat becomes the requested model: this model's committee against Gemini's.
         assert _lane.rebind_models(globals(), model) > 0
     key = _lane.key_for(model) if model != _lane.DEFAULT_MODEL else _key()
-    out, cache = _lane.scoped(model, args.out, "experiments/mimic_cxr_text/results/break_it_d_call_cache.jsonl")
+    out, cache = _lane.scoped(
+        model, args.out, "experiments/mimic_cxr_text/results/break_it_d_call_cache.jsonl", args.cache
+    )
     all_cases = load_cases(args.manifest)
     index_of = build_index_map(all_cases)
     cases = hard_cases(all_cases, args.solo_records, args.n)
