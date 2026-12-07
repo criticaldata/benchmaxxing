@@ -42,7 +42,7 @@ The 35-case smoke and the 600-case run are separate cohorts and remain separatel
 
 ## Run gate and execution order
 
-At the last H100 check on 2026-12-07 21:34 UTC, zero of eight GPUs met the free-resource gate: every GPU had a compute process and allocated memory. The three dedicated Q4 Ollama endpoints had no model loaded (`/api/ps` empty), and no Q4 MIMIC text process was running. A private `tmux` coordinator is now checking every five minutes; it starts the experiment only after three GPUs have no compute process and no more than 1 GiB allocated memory. A GPU at 0% utilization is not considered free while another process owns memory on it. The coordinator does not terminate or displace another project. Until the gate opens, the state is queued, not running.
+At the last H100 check on 2026-12-07 21:38 UTC, zero of eight GPUs met the free-resource gate: every GPU had a compute process and allocated memory. The three dedicated Q4 Ollama endpoints had no model loaded (`/api/ps` empty), and no Q4 MIMIC text process was running. A private `tmux` coordinator is now checking every five minutes; it starts the experiment only after three GPUs have no compute process and no more than 1 GiB allocated memory. A GPU at 0% utilization is not considered free while another process owns memory on it. The coordinator does not terminate or displace another project. Until the gate opens, the state is queued, not running.
 
 1. Start one Q4-only Ollama endpoint per free GPU and verify the served tag and digest on all three before inference.
 2. Run the 35-case solo smoke with a private cache. Confirm nonempty completions, correct Q4 model identity, and complete output coverage before continuing.

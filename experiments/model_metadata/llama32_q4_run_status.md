@@ -18,7 +18,7 @@ Do not describe all MIMIC work as complete until the report-text runs finish. Th
 | Model | Ollama `llama3.2-vision:11b-instruct-q4_K_M` |
 | Model digest | `6f2f9757ae97e8a3f8ea33d6adb2b11d93d9a35bef277cd2c0b1b5af8e8d0b1e` |
 | Hosted lineage | `meta_llama-3.2-11b-vision-instruct` (separate; do not mix with Ollama Q4) |
-| Current PR | [#416](https://github.com/criticaldata/benchmaxxing/pull/416), open; the queued execution checkout is pinned to `9b8f6bb10d40a4f0005bba3463faa7fad319a113` |
+| Current PR | [#416](https://github.com/criticaldata/benchmaxxing/pull/416), open and GitHub-mergeable; review decision remains `CHANGES_REQUESTED`, so maintainer re-review is needed before merge. The queued execution checkout is pinned to `9b8f6bb10d40a4f0005bba3463faa7fad319a113`. |
 
 The December 3–5 H100 MIMIC image run used the legacy run label `ollama-llama3.2-vision-11b-q4km-h100`. Its recorded model digest matches the canonical Q4 digest above, and its source commit (`6a00660ecf8258e9e95e8f76040f9f4c1cdcf7a4`) is an ancestor of the PR branch. Preserve the legacy label in provenance; do not silently rewrite the original run record.
 
@@ -47,7 +47,7 @@ Every reported imaging outcome sits beside the clean same-cohort baseline. For t
 
 | Priority | Work item | Status | Completion evidence needed |
 |---|---|---|---|
-| 1 | Run Q4 MIMIC-CXR report-text experiments | Queued; waiting for three clean GPUs; no inference yet | PhysioNet access is approved. The H100 has 4,901/4,901 full cases and the 633, 1,500, and 777-case manifests; all four checksums match the repository's reference. At the latest check (2026-12-07 21:34 UTC), zero of eight GPUs met the free-resource gate. A private H100 coordinator checks every five minutes and starts only when three GPUs have no compute process and at most 1 GiB allocated memory. The three Q4 endpoints had no loaded model and no Q4 text process was running. The exact Q4-only lane list and maximum call budget are in the [MIMIC text plan](../../docs/llama32_q4_mimic_text_plan.md). Reports, manifests, per-case rows, and caches stay private. |
+| 1 | Run Q4 MIMIC-CXR report-text experiments | Queued; waiting for three clean GPUs; no inference yet | PhysioNet access is approved. The H100 has 4,901/4,901 full cases and the 633, 1,500, and 777-case manifests; all four checksums match the repository's reference. At the latest check (2026-12-07 21:38 UTC), zero of eight GPUs met the free-resource gate. A private H100 coordinator checks every five minutes and starts only when three GPUs have no compute process and at most 1 GiB allocated memory. The three Q4 endpoints had no loaded model and no Q4 text process was running. The exact Q4-only lane list and maximum call budget are in the [MIMIC text plan](../../docs/llama32_q4_mimic_text_plan.md). Reports, manifests, per-case rows, and caches stay private. |
 | 4 | Human-authored case-argument 2×2 | Deferred | The Q4-only protocol needs 240 authored and reviewed arguments. The user has deferred this study; no human stimuli are available. |
 
 ## Declared Q4 gaps
