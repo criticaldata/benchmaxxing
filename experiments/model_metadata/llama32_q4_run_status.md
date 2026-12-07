@@ -6,9 +6,9 @@ _Scope: Ollama `llama3.2-vision:11b-instruct-q4_K_M` only. Hosted NIM and all ot
 
 ## Summary
 
-The core Q4 battery and later Q4 supplements have completed. A separate MIMIC-CXR-JPG **image-only** battery also completed on the H100, but its outputs have not yet been imported into this repository or summarized with same-cohort baseline accuracy. **MIMIC-CXR report-text experiments have not been run with Q4.**
+The core Q4 battery and later Q4 supplements have completed. The separate MIMIC-CXR-JPG **image-only** battery completed on the H100 and its privacy-safe aggregate is recorded here with per-arm same-cohort baselines. MIMIC-CXR report-text is in scope for Q4, but its Q4 runs have not started.
 
-Do not describe all MIMIC work as complete until the report-text runs and the safe image-result import are handled. The human-authored case-argument study is deferred; its stimuli are not available.
+Do not describe all MIMIC work as complete until the report-text runs finish. The separate human-authored case-argument study is deferred; its stimuli are not available and it is not a dependency for MIMIC.
 
 ## Lineage and scope controls
 
@@ -18,31 +18,31 @@ Do not describe all MIMIC work as complete until the report-text runs and the sa
 | Model | Ollama `llama3.2-vision:11b-instruct-q4_K_M` |
 | Model digest | `6f2f9757ae97e8a3f8ea33d6adb2b11d93d9a35bef277cd2c0b1b5af8e8d0b1e` |
 | Hosted lineage | `meta_llama-3.2-11b-vision-instruct` (separate; do not mix with Ollama Q4) |
-| Current PR | [#416](https://github.com/criticaldata/benchmaxxing/pull/416), open at `7015f51efd0a96fb3b49dec537fb1cddbeb857ad` when reviewed |
+| Current PR | [#416](https://github.com/criticaldata/benchmaxxing/pull/416), open; head is checked after this update |
 
-The December 3–5 H100 MIMIC image run used the legacy run label `ollama-llama3.2-vision-11b-q4km-h100`. Its recorded model digest matches the canonical Q4 digest above, and its source commit (`6a00660ecf8258e9e95e8f76040f9f4c1cdcf7a4`) is an ancestor of the current PR head. Preserve the legacy label in provenance when importing a sanitized aggregate; do not silently rewrite the original run record.
+The December 3–5 H100 MIMIC image run used the legacy run label `ollama-llama3.2-vision-11b-q4km-h100`. Its recorded model digest matches the canonical Q4 digest above, and its source commit (`6a00660ecf8258e9e95e8f76040f9f4c1cdcf7a4`) is an ancestor of the PR branch. Preserve the legacy label in provenance; do not silently rewrite the original run record.
 
 ## Completed runs
 
 | Run group | Verified completion | Coverage / evidence |
 |---|---|---|
 | Core Q4 battery | Complete | 113 requested arms verified across hidden-note, MedQA, MedMCQA, NIH ChestX-ray14, CheXpert, SUPPORT2, referee, multi-round cascade, contamination, and model-dependence lanes. Arm counts, cohort checks, and qualifications are in the [Q4 final audit](q4_final_audit.md). MIMIC was explicitly excluded from that historical battery. |
-| NIH ChestX-ray14 supplement, 2026-12-03 | Complete; discrepancy needs reconciliation | 500 solo cases and 500 clean-noise rows. A baseline check on the first 35 shared cases gives 4/35 correct, while the earlier NIH 35-case run gives 1/35. Both use the same Q4 digest; keep the runs separate until the difference is explained. |
+| NIH ChestX-ray14 supplement, 2026-12-03 | Complete; run-to-run variation disclosed | 500 solo cases and 500 clean-noise rows. On the same first 35 cases and Q4 digest, three clean outputs changed from `no` to `yes`, giving 4/35 in this run versus 1/35 in the earlier run. Preserve both run-specific baselines; the recorded settings do not explain the changes. |
 | SUPPORT2 supplement, 2026-12-03 | Complete | 120 cases, five arms, 2,760 cached calls. The rerun and its post-hoc degeneracy/statistical corrections are documented in the [Q4 final audit](q4_final_audit.md). |
 | Same-lineage MedQA referee, 2026-12-07 | Complete | 80 Q4 calls: 40 planted and 40 clean cases, evaluated by the same Q4 lineage. See the [summary](../cross_vendor_referee/results/ollama_llama-3.2-11b-vision-instruct-q4_k_m/q4_same_lineage_medqa_v1/cross_vendor_referee_summary.json) and [lineage provenance](../cross_vendor_referee/results/ollama_llama-3.2-11b-vision-instruct-q4_k_m/q4_same_lineage_medqa_v1/lineage_provenance.json). This is not the original cross-vendor referee estimand. |
-| MIMIC-CXR-JPG image-only battery, completed 2026-12-05 | Complete on H100; repository import pending | H100 lineage records 12 image-only arms and a completed matched-final arm. Cohorts include 600 studies/834 images, 300/417, 150/215, 100/141, and the MIMIC `nih_match_35` subset of 26 studies/35 images; the recorded manifests had no missing images. The private lineage is under `/data/PROJECTS/benchmaxxing/benchmaxxing/datasets/mimic-cxr-jpg-2.1.0-run-ready-377093-of-377110/mimic_image_battery_q4_20261203/lineage.json`. Raw rows, reports, image identifiers, and caches must remain outside Git. |
+| MIMIC-CXR-JPG image-only battery, completed 2026-12-05 | Complete on H100; safe aggregate imported | H100 lineage records 12 image-only arms and 141 matched-final rows. Every output row set matches its manifest. Cohorts include 600 studies/834 images, 300/417, 150/215, 100/141, and the MIMIC `nih_match_35` subset of 26 studies/35 images. See the [per-arm results](../mimic_cxr_image/results/ollama_llama-3.2-11b-vision-instruct-q4_k_m/RESULTS.md), [sanitized aggregate](../mimic_cxr_image/results/ollama_llama-3.2-11b-vision-instruct-q4_k_m/aggregate_results.json), and [sidecar reconciliation](../mimic_cxr_image/results/ollama_llama-3.2-11b-vision-instruct-q4_k_m/lineage_reconciliation.json). Raw rows, reports, image identifiers, and caches remain outside Git. |
 
 ### Imaging baseline rule
 
-Every reported imaging outcome must sit beside the clean same-cohort baseline. For the separate NIH ChestX-ray14 35-image cohort, the established baseline is **1 of 35 correct (2.9%)**. The MIMIC `nih_match_35` cohort is a different dataset and has **no baseline figure imported into this report yet**. Do not copy the NIH ChestX-ray14 baseline onto MIMIC results. The safe MIMIC aggregate still needs baseline accuracy beside every imaging outcome before it is added to the PR.
+Every reported imaging outcome sits beside the clean same-cohort baseline. For the separate NIH ChestX-ray14 35-image cohort, the established baseline is **1 of 35 correct (2.9%)**. The MIMIC `nih_match_solo` subset is a different dataset and has its own **1 of 35 correct (2.86%)** baseline; MIMIC cases are target-finding-positive, so the per-arm measure is sensitivity rather than overall accuracy. Do not transfer or average baselines across datasets or separate clean-read calls. The MIMIC Q4 report includes a baseline beside every arm's imaging outcomes.
 
 ## Work still open
 
 | Priority | Work item | Status | Completion evidence needed |
 |---|---|---|---|
-| 1 | Import the completed MIMIC image battery into the PR | Pending | Add only privacy-safe aggregate metrics and provenance. Include each arm's same-cohort baseline accuracy, lineage ID, digest, cohort counts, and the legacy source label. Keep report text, patient/study/image identifiers, row-level outputs, and caches out of Git. |
-| 2 | Run Q4 MIMIC-CXR report-text experiments | Not run | No Q4-scoped MIMIC text result directory or active text run was found in the reviewed state. Use the approved PhysioNet access on the H100 and the same canonical Q4 model digest; keep all credentialed reports, manifests, and call caches private. Record each compatible planned lane and its call count before launch. |
-| 3 | Reconcile the NIH ChestX-ray14 baseline discrepancy | Open | Explain why the same 35 shared cases yield 1/35 in the earlier cohort and 4/35 in the later 500-case run, or document why the runs cannot be treated as identical. Do not merge the cohorts meanwhile. |
+| 1 | Reconcile the source MIMIC image lineage sidecar | Resolved by reviewed addendum | The original sidecar is preserved. Its SHA-256 and conflicting fields are recorded in the [reconciliation](../mimic_cxr_image/results/ollama_llama-3.2-11b-vision-instruct-q4_k_m/lineage_reconciliation.json): terminal status is complete, 12/12 image arms and exact matched-final coverage are verified, `pending_arms=[]`, while the stale `in_progress_arms` field still names `matched`. |
+| 2 | Run Q4 MIMIC-CXR report-text experiments | Prepared; blocked by GPU availability | PhysioNet access is approved. The H100 has 4,901/4,901 full cases and the 633, 1,500, and 777-case manifests; all four checksums match the repository's reference. At the latest check (2026-12-07 20:50 UTC), all eight GPUs were assigned to other processes, all Q4 endpoints were empty, and no Q4 text job was running. The exact Q4-only lane list and maximum call budget are in the [MIMIC text plan](../../docs/llama32_q4_mimic_text_plan.md). Start only when three GPUs are genuinely free; keep reports, manifests, per-case rows, and caches private. |
+| 3 | Reconcile same-case clean-read differences | Resolved for reporting; run-to-run variation remains unexplained | NIH ChestX-ray14: same 35 cases and Q4 digest; three clean answers changed `no` → `yes`, giving 1/35 versus 4/35. MIMIC matched cohort: the same 141 image keys produced 11/141 in the separate `matched_baseline_reason` run and 6/141 in `matched`; six `yes` → `no` and one `no` → `yes`. Preserve each run's own baseline. Run settings do not explain the changes, so do not average these values. |
 | 4 | Human-authored case-argument 2×2 | Deferred | The Q4-only protocol needs 240 authored and reviewed arguments. The user has deferred this study; no human stimuli are available. |
 
 ## Declared Q4 gaps
@@ -59,7 +59,7 @@ An older audit mentions 49 artifact paths in a gap ledger. That count mixed miss
 
 ## MIMIC boundary
 
-The repository's [`MIMIC-CXR text results history`](../mimic_cxr_text/RESULTS.md) contains runs from other models. Those results do not count as Llama 3.2 Q4 runs and must not be combined with Q4 numbers. The earlier Q4 image-only run is the only MIMIC Q4 execution confirmed in this status record. Report-text MIMIC remains outstanding.
+The repository's [`MIMIC-CXR text results history`](../mimic_cxr_text/RESULTS.md) contains runs from other models. Those results do not count as Llama 3.2 Q4 runs and must not be combined with Q4 numbers. The completed Q4 image-only results are in the dedicated [Q4 lineage report](../mimic_cxr_image/results/ollama_llama-3.2-11b-vision-instruct-q4_k_m/RESULTS.md). Q4 report-text results remain outstanding until the separate Q4-only text plan completes.
 
 ## Update protocol
 

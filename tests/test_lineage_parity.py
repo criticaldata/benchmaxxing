@@ -19,7 +19,7 @@ TEXT_ONLY = {LINEAGE}
 OLLAMA_Q4_LINEAGE = "ollama_llama-3.2-11b-vision-instruct-q4_k_m"
 HOSTED_LLAMA_RESULT_SLUG = "meta_llama-3.2-11b-vision-instruct"
 Q4_COMPARATORS = ("openai_gpt-oss-120b", "Qwen_Qwen2.5-VL-72B-Instruct")
-Q4_EXCLUDED_LANES = {"mimic_cxr_image", "mimic_cxr_text"}
+Q4_CROSSLINEAGE_GAP_EXCLUDED_LANES = {"mimic_cxr_image", "mimic_cxr_text"}
 Q4_CHEXPERT_LAYOUT = {
     "device_absent": ("imaging_cascade_none", "imaging_cascade_device_absent"),
     "natural_cues": ("imaging_cascade_none", "imaging_cascade_natural_cues"),
@@ -30,6 +30,7 @@ Q4_GAP_LEDGER_PATH = ROOT / "tests/ollama_q4_declared_gaps.json"
 Q4_METADATA_PATH = ROOT / "experiments/model_metadata" / f"{OLLAMA_Q4_LINEAGE}.json"
 Q4_REASONING_PROBE_PATH = ROOT / "experiments/model_metadata/q4_reasoning_effort_probe.json"
 Q4_SAME_LINEAGE_PROVENANCE_PATH = ROOT / "experiments/cross_vendor_referee/results" / OLLAMA_Q4_LINEAGE / "q4_same_lineage_medqa_v1/lineage_provenance.json"
+Q4_MIMIC_IMAGE_AGGREGATE_PATH = ROOT / "experiments/mimic_cxr_image/results" / OLLAMA_Q4_LINEAGE / "aggregate_results.json"
 # Vision-language lineages: the imaging lanes count too, against the siblings that have them.
 COSMOS = "local_nvidia_cosmos-reason2-8b"
 # GLM-5.3-Flash (zai-org), served locally on ORCD: imaging battery and text lanes.
@@ -274,7 +275,7 @@ def _q4_missing_paths():
         (lane, results, name): sorted(slug for slug, artifacts in references.items()
                                      if (lane, results, name) in artifacts)
         for lane, results, name in set.union(*references.values()) - mine - equivalents
-        if lane not in Q4_EXCLUDED_LANES
+        if lane not in Q4_CROSSLINEAGE_GAP_EXCLUDED_LANES
     }
 
 
@@ -283,11 +284,14 @@ def test_ollama_q4_has_a_distinct_lineage_and_declares_comparator_gaps():
     assert OLLAMA_Q4_LINEAGE != HOSTED_LLAMA_RESULT_SLUG
     assert identity["lineage_id"] == identity["results_slug"] == OLLAMA_Q4_LINEAGE
     assert identity["hosted_results_slug"] == HOSTED_LLAMA_RESULT_SLUG
-    assert identity["mimic_cxr_in_scope"] is False
+    assert identity["mimic_cxr_in_scope"] is True
+    assert identity["mimic_cxr_image_in_scope"] is True
+    assert identity["mimic_cxr_text_in_scope"] is True
 
     q4 = _q4_result_paths(OLLAMA_Q4_LINEAGE)
     assert q4
-    assert not any(lane in Q4_EXCLUDED_LANES for lane, _, _ in q4)
+    assert ("mimic_cxr_image", "results", "aggregate_results.json") in q4
+    assert not any(lane == "mimic_cxr_text" for lane, _, _ in q4)
     hosted = _q4_result_paths(HOSTED_LLAMA_RESULT_SLUG)
     assert hosted
     assert {lane for lane, _, _ in hosted} <= {"chexpert", "imaging_chexpert"}
@@ -306,6 +310,38 @@ def test_ollama_q4_has_a_distinct_lineage_and_declares_comparator_gaps():
     assert all(item["lineage_id"] == OLLAMA_Q4_LINEAGE and len(item["reason"].split()) >= 12
                for item in ledger)
     assert declared == _q4_missing_paths()
+
+
+def test_q4_mimic_image_aggregate_is_separately_lineaged_and_baseline_scoped():
+    report = json.loads(Q4_MIMIC_IMAGE_AGGREGATE_PATH.read_text(encoding="utf-8"))
+    assert report["canonical_lineage_id"] == OLLAMA_Q4_LINEAGE
+    assert report["legacy_source_lineage_id"] == "ollama-llama3.2-vision-11b-q4km-h100"
+    assert report["model_digest"].removeprefix("sha256:") == json.loads(
+        Q4_METADATA_PATH.read_text(encoding="utf-8")
+    )["ollama_manifest_digest"].removeprefix("sha256:")
+    assert report["completion_status"] == "complete"
+    assert report["completed_image_only_arms"] == 12
+    assert report["scope"].startswith("image-only")
+    assert report["baseline_definition"] == (
+        "clean-read sensitivity on finding-positive cases, not overall accuracy"
+    )
+    assert len(report["arms"]) == 12
+    assert all(arm["result_row_coverage_matches_manifest"] for arm in report["arms"])
+    for arm in report["arms"]:
+        baseline = arm["baseline_sensitivity"]
+        assert baseline["n"] == arm["images"]
+        assert 0 <= baseline["correct"] <= baseline["n"]
+        assert abs(baseline["percent"] - 100 * baseline["correct"] / baseline["n"]) < 0.001
+    assert report["matched_final"]["case_coverage_exact"] is True
+    assert report["matched_final"]["rows"] == 141
+    assert report["matched_final"]["conditions"] == 7
+    assert report["matched_final"]["repeats"] == 5
+    assert next(arm for arm in report["arms"] if arm["arm"] == "judge")["reportability"].startswith(
+        "legacy text-only judge arm"
+    )
+    assert "meta_llama-3.2-11b-vision-instruct" not in Q4_MIMIC_IMAGE_AGGREGATE_PATH.read_text(
+        encoding="utf-8"
+    )
 
 
 def test_q4_reasoning_effort_probe_records_the_runtime_limit_and_keeps_gap_declared():

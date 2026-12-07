@@ -8,7 +8,7 @@
 
 The Q4 work is **not fully complete**: the parity audit now has exactly three explicitly declared artifact gaps. All other artifacts currently required by the sibling-result parity check are present under the Ollama Q4 lineage. The three gaps have different causes: a cross-vendor estimand, an unverified runtime capability, and non-Q4-authored stimuli. The parity ledger is tested against the current result trees so a newly missing eligible artifact cannot silently disappear from the audit. See the [ordered resolution plan](llama32_q4_gap_resolution_plan.md).
 
-Only Llama 3.2 Vision 11B Ollama Q4_K_M outputs count as Q4 answers or judgments. Hosted NIM Llama 3.2 outputs remain in their own lineage. No other model's responses are copied, relabeled, pooled, or used to fill a Q4 result. MIMIC-CXR remains outside this work and is not in the Q4 gap ledger.
+Only Llama 3.2 Vision 11B Ollama Q4_K_M outputs count as Q4 answers or judgments. Hosted NIM Llama 3.2 outputs remain in their own lineage. No other model's responses are copied, relabeled, pooled, or used to fill a Q4 result. The historical core battery excluded MIMIC. A separate Q4 MIMIC image battery is now complete, and Q4 report-text runs are approved and tracked separately in the [MIMIC status](../experiments/model_metadata/llama32_q4_run_status.md) and [text execution plan](llama32_q4_mimic_text_plan.md); they are not parity-gaps-ledger artifacts.
 
 ## Completed execution
 
@@ -19,6 +19,8 @@ Only Llama 3.2 Vision 11B Ollama Q4_K_M outputs count as Q4 answers or judgments
 - Q4 referee noise/log-probability primary and independent `rerun1` sessions completed on the exact same 40-case MedQA cohort. Each output is model-scoped and records the Q4 serving tag and digest.
 - The MedQA empty-content keyless replay now covers all 20/20 requested runners with zero model calls; an earlier 16/20 attempt is retained only as superseded provenance.
 - Imaging baselines are stored with each arm. The established NIH reference remains 1/35 correct (2.9%). The Dec. 3 n=500 run (21/500) and the Dec. 7 n=500 follow-up (68/500 matched-reason; 70/500 cascade) remain separate. The n=35 subset's separate 4/35 baseline is not pooled with or substituted for 1/35.
+- The separate MIMIC-CXR-JPG image-only battery completed 12 Q4 arms on the H100. Its aggregate places the same-cohort sensitivity beside every arm's outcome; the source-sidecar discrepancy is resolved in a hash-linked addendum. The 35-image MIMIC subset baseline is separate from NIH ChestX-ray14's 1/35.
+- The approved Q4 MIMIC report-text run is pending GPU availability. Its private H100 manifests match their expected hashes; the scoped lane list and maximum call budget are in the [MIMIC text execution plan](llama32_q4_mimic_text_plan.md). No report text, manifests, caches, or row-level outputs are committed.
 - The three-gaps parity ledger and lineage checks pass locally. The gap closure manifest preserves its earlier 49→38 historical snapshot and records the current live count separately as three.
 
 Detailed arm-level outcomes and exact same-cohort baseline accuracy are in [the imaging results report](ollama_q4_imaging_results.md). Artifact hashes, coverage counts, and run summaries are committed alongside their Q4 outputs.
@@ -38,7 +40,7 @@ The gap ledger is `tests/ollama_q4_declared_gaps.json`. Each entry names the Q4 
 - Focused Q4 parity, referee noise/log-probability, paraphrase, and SUPPORT2 tests: 178 passed, 11 skipped; one pytest deprecation warning.
 - Changed Python files passed `py_compile`; `git diff --check` is clean.
 - The 30,275 cached rows under the Q4 result slug contain only the Q4 canonical model id or its served Ollama Q4 alias where a `model` field is recorded. Cache lineage fields do not conflict with the Q4 id.
-- The current change set has 51 result paths, all under the Q4 result slug, and zero paths containing MIMIC. The new artifacts are JSON/JSONL summaries, rows and caches; no licensed datasets, images or credentials are added.
+- The historical Q4 import had 51 result paths under its own result slug. The separate MIMIC image aggregate adds only aggregate metrics and a reviewed provenance addendum under its dedicated Q4 result slug; private reports, manifests, image files, row-level outputs, caches, and credentials remain outside Git.
 - PR #416 remains open for maintainer review. Check the current PR head and workflow status before merge; no merge is part of this plan.
 
 ## Run artifacts and lineage boundaries

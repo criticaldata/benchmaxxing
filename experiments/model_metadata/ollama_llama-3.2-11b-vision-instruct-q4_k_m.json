@@ -19,8 +19,13 @@
   "audited_result_commit": "1bb6828a750e15a91043dd2f2432ef5d93f83d2f",
   "post_audit_head": "6ace8cc5ba2363a4c6fbbe325c3f8cfa583f722f",
   "audited_arms": 113,
-  "local_artifact_status": "imported from verified H100 bundle under the Q4-specific result slug",
-  "mimic_cxr_in_scope": false,
+  "local_artifact_status": "core Q4 artifacts imported under the Q4-specific result slug; MIMIC-CXR-JPG image-only aggregate imported separately",
+  "mimic_cxr_in_scope": true,
+  "mimic_cxr_image_in_scope": true,
+  "mimic_cxr_text_in_scope": true,
+  "mimic_cxr_q4_image_status": "complete_aggregate_imported",
+  "mimic_cxr_q4_text_status": "manifests_verified_resources_busy",
+  "mimic_cxr_q4_image_aggregate": "experiments/mimic_cxr_image/results/ollama_llama-3.2-11b-vision-instruct-q4_k_m/aggregate_results.json",
   "baseline_accuracy_reference": {
     "nih_chestxray14_n35": {
       "baseline_correct": 1,

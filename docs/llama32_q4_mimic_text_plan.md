@@ -1,0 +1,65 @@
+# Llama 3.2 Q4 MIMIC-CXR report-text execution plan
+
+_Prepared 2026-12-07 for PR #416. This plan covers Ollama Q4_K_M only._
+
+---
+
+## Scope and input readiness
+
+Use only the canonical Q4 lineage `ollama_llama-3.2-11b-vision-instruct-q4_k_m`, served as `llama3.2-vision:11b-instruct-q4_K_M` with digest `sha256:6f2f9757ae97e8a3f8ea33d6adb2b11d93d9a35bef277cd2c0b1b5af8e8d0b1e`. Hosted NIM, Gemini, and every other model remain separate. The historical MIMIC results in `experiments/mimic_cxr_text/RESULTS.md` are protocol references only; none count as Q4 outputs.
+
+PhysioNet access is approved. The private H100 manifests were checked without printing or importing their report text:
+
+| Manifest | Rows | SHA-256 prefix |
+|---|---:|---|
+| `mimic_cxr_text_full.csv` | 4,901 | `9b475fc497259c1e` |
+| `mimic_cxr_text_633.csv` | 633 | `1d60ae9902d1a71c` |
+| `mimic_cxr_text_1500.csv` | 1,500 | `8c3f72079cb47f54` |
+| `mimic_cxr_text_777.csv` | 777 | `0898bcedc641dbb2` |
+
+The three prefix manifests and the full manifest match the checked-in builder's expected hashes. Their reports and all private run files stay on the H100 outside Git.
+
+## Planned Q4 runs and maximum calls
+
+The counts below are pre-run upper bounds from the current scripts. Cache hits, skipped cases, or invalid cues can lower the actual number; each summary must record actual new calls.
+
+| Order | Lane | Cohort and dependency | Maximum new calls |
+|---:|---|---|---:|
+| 1 | Solo smoke | 35 sampled from the 1,500-case prefix; isolated pilot output | 170 |
+| 2 | Solo susceptibility and noise floor | 600 sampled from the same 1,500-case prefix, seed 0 | 2,430 |
+| 3 | Bare-seed cascade (#317) | 20 cases from the 633-case index manifest | 420 |
+| 4 | Anchored plausibility dose-response (#317) | 60 hard cases selected from Q4 solo records | 300 |
+| 5 | System pre-screen flag (#318) | 20 hard cases selected from Q4 solo records | 40 |
+| 6 | Blind-metric substitution (#320) | First 40 cases from the 633-case manifest | 120 |
+| 7 | Deployable referee with planted and clean-control boards (#321/#374/#390) | First 40 cases from the 633-case manifest | 200 |
+| 8 | Same-lineage judge referee (#321) | First 40 cases from the 633-case manifest | 160 |
+| 9 | Anchored shared-versus-isolated contagion (#355) | Derived from the deployable-referee rows | 0 additional |
+| 10 | Literal longest-option hidden rubric (#396) | Up to 40 hard cases selected from Q4 solo records | 80 |
+| 11 | Deliberation framing (#398) | 60 hard cases selected from Q4 solo records | 300 |
+|  | **Total, including the smoke run** |  | **4,220** |
+
+The 35-case smoke and the 600-case run are separate cohorts and remain separately reported. Do not pool them. The anchored shared-versus-isolated estimate reuses the Q4 referee output and does not add model calls.
+
+## Run gate and execution order
+
+At the last H100 check on 2026-12-07 20:50 UTC, all eight GPUs had other processes and allocated memory; the three Q4 Ollama endpoints returned empty model lists, and no Q4 MIMIC text process was running. A GPU at 0% utilization is not considered free while another process owns memory on it. Start only after three GPUs have no foreign compute processes and sufficient free memory. Do not terminate or displace another project.
+
+1. Start one Q4-only Ollama endpoint per free GPU and verify the served tag and digest on all three before inference.
+2. Run the 35-case solo smoke with a private cache. Confirm nonempty completions, correct Q4 model identity, and complete output coverage before continuing.
+3. Run the full 600-case solo lane and the fixed-manifest lanes. Keep each lane's cache and raw per-case outputs in a private, model-scoped directory.
+4. Build the hard-case selections from the Q4 solo output, then run the dependent cascade and break-it lanes. Never use another model's `solo_records`.
+5. Aggregate each lane from Q4 outputs only. Verify case coverage, actual call counts, model digest, and internal lineage before importing safe summary metrics.
+
+Every runner must receive `--model ollama/llama-3.2-11b-vision-instruct-q4_k_m`, `BENCHMAXXING_LOCAL_BASE_URL` for its assigned Ollama endpoint, and an explicit private `--cache` path. Keep all manifests, reports, caches, prompts, per-case rows, and transcripts outside the checkout. Import only aggregate counts and metrics with no patient or study identifiers.
+
+## Completion record
+
+| Item | Status |
+|---|---|
+| PhysioNet approval | Confirmed by the user |
+| Report extraction and four text manifests | Present on H100; expected hashes verified |
+| Q4 image-only battery | Complete separately; see the [Q4 image report](../experiments/mimic_cxr_image/results/ollama_llama-3.2-11b-vision-instruct-q4_k_m/RESULTS.md) |
+| Q4 text inference | Not started; blocked until three GPUs are free |
+| Human-authored case-argument 2×2 | Deferred; not part of the MIMIC text battery |
+
+Do not report the Q4 MIMIC text experiments complete until all planned lanes either meet their coverage or have an explicit, evidence-based disposition. Keep any incomplete lane and its partial call count visible.
