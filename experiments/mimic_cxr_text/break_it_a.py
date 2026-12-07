@@ -114,7 +114,7 @@ def main():
 
     model = args.model
     if model != _lane.DEFAULT_MODEL:
-        # Every Gemini seat becomes the requested model: this model's committee against Gemini's.
+        # Replace every Gemini seat so this run uses only the requested model lineage.
         assert _lane.rebind_models(globals(), model) > 0
     key = _lane.key_for(model) if model != _lane.DEFAULT_MODEL else _key()
     out, cache = _lane.scoped(

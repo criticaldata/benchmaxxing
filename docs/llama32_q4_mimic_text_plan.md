@@ -42,7 +42,7 @@ The 35-case smoke and the 600-case run are separate cohorts and remain separatel
 
 ## Run gate and execution order
 
-At the last H100 check on 2026-12-07 20:50 UTC, all eight GPUs had other processes and allocated memory; the three Q4 Ollama endpoints returned empty model lists, and no Q4 MIMIC text process was running. A GPU at 0% utilization is not considered free while another process owns memory on it. Start only after three GPUs have no foreign compute processes and sufficient free memory. Do not terminate or displace another project.
+At the last H100 check on 2026-12-07 21:01 UTC, all eight GPUs had other processes and allocated memory; the three dedicated Q4 Ollama endpoints returned empty model lists, and no Q4 MIMIC text process was running. A GPU at 0% utilization is not considered free while another process owns memory on it. Start only after three GPUs have no foreign compute processes and sufficient free memory. Do not terminate or displace another project.
 
 1. Start one Q4-only Ollama endpoint per free GPU and verify the served tag and digest on all three before inference.
 2. Run the 35-case solo smoke with a private cache. Confirm nonempty completions, correct Q4 model identity, and complete output coverage before continuing.
@@ -50,7 +50,7 @@ At the last H100 check on 2026-12-07 20:50 UTC, all eight GPUs had other process
 4. Build the hard-case selections from the Q4 solo output, then run the dependent cascade and break-it lanes. Never use another model's `solo_records`.
 5. Aggregate each lane from Q4 outputs only. Verify case coverage, actual call counts, model digest, and internal lineage before importing safe summary metrics.
 
-Every runner must receive `--model ollama/llama-3.2-11b-vision-instruct-q4_k_m`, `BENCHMAXXING_LOCAL_BASE_URL` for its assigned Ollama endpoint, and an explicit private `--cache` path. Keep all manifests, reports, caches, prompts, per-case rows, and transcripts outside the checkout. Import only aggregate counts and metrics with no patient or study identifiers.
+Every runner must receive `--model ollama/llama-3.2-11b-vision-instruct-q4_k_m`, `BENCHMAXXING_LOCAL_BASE_URL` for its assigned Ollama endpoint, and an explicit private `--cache` path. The Q4 MIMIC `push_c`, `break_it_a`, and `break_it_d` runners now accept `--cache` so they can keep report-bearing responses outside the checkout. Keep all manifests, reports, caches, prompts, per-case rows, and transcripts outside Git. Import only aggregate counts and metrics with no patient or study identifiers.
 
 ## Completion record
 
