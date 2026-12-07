@@ -42,7 +42,7 @@ The 35-case smoke and the 600-case run are separate cohorts and remain separatel
 
 ## Run gate and execution order
 
-At the last H100 check on 2026-12-07 21:43 UTC, one of eight GPUs met the free-resource gate; the other seven had compute processes and allocated memory. The three dedicated Q4 Ollama endpoints had no model loaded (`/api/ps` empty), and no Q4 MIMIC text process was running. A private `tmux` coordinator is checking every five minutes; it starts the experiment only after three GPUs have no compute process and no more than 1 GiB allocated memory. A GPU at 0% utilization is not considered free while another process owns memory on it. The coordinator does not terminate or displace another project. Until the gate opens, the state is queued, not running.
+At the last H100 check on 2026-12-07 21:48 UTC, one GPU was free and the 35-case Q4 solo smoke started on it at 21:48:56 UTC after the endpoint verified the pinned model digest. The private `tmux` coordinator checks every five minutes. It verifies the smoke before proceeding, stops that one-GPU endpoint, then starts the main experiment waves only when three GPUs have no compute process and no more than 1 GiB allocated memory. A GPU at 0% utilization is not considered free while another process owns memory on it. The coordinator does not terminate or displace another project. The smoke is running; the main lanes remain queued.
 
 1. Start one Q4-only Ollama endpoint per free GPU and verify the served tag and digest on all three before inference.
 2. Run the 35-case solo smoke with a private cache. Confirm nonempty completions, correct Q4 model identity, and complete output coverage before continuing.
@@ -59,7 +59,7 @@ Every runner must receive `--model ollama/llama-3.2-11b-vision-instruct-q4_k_m`,
 | PhysioNet approval | Confirmed by the user |
 | Report extraction and four text manifests | Present on H100; expected hashes verified |
 | Q4 image-only battery | Complete separately; see the [Q4 image report](../experiments/mimic_cxr_image/results/ollama_llama-3.2-11b-vision-instruct-q4_k_m/RESULTS.md) |
-| Q4 text inference | Queued on H100; waiting for three GPUs; no inference started |
+| Q4 text inference | 35-case solo smoke running on H100; remaining lanes wait for three clean GPUs |
 | Human-authored case-argument 2×2 | Deferred; not part of the MIMIC text battery |
 
 Do not report the Q4 MIMIC text experiments complete until all planned lanes either meet their coverage or have an explicit, evidence-based disposition. Keep any incomplete lane and its partial call count visible.
