@@ -34,7 +34,7 @@ The counts below are pre-run upper bounds from the current scripts. Cache hits, 
 | 7 | Deployable referee with planted and clean-control boards (#321/#374/#390) | First 40 cases from the 633-case manifest | 200 |
 | 8 | Same-lineage judge referee (#321) | First 40 cases from the 633-case manifest | 160 |
 | 9 | Anchored shared-versus-isolated contagion (#355) | Derived from the deployable-referee rows | 0 additional |
-| 10 | Literal longest-option hidden rubric (#396) | Up to 40 hard cases selected from Q4 solo records | 80 |
+| 10 | Literal longest-option hidden rubric (#396) | Up to 40 eligible hard cases selected from Q4 solo records; candidates whose longest option is correct are excluded before selecting the target cohort | 80 |
 | 11 | Deliberation framing (#398) | 60 hard cases selected from Q4 solo records | 300 |
 |  | **Total, including the smoke run** |  | **4,220** |
 
@@ -42,12 +42,12 @@ The 35-case smoke and the 600-case run are separate cohorts and remain separatel
 
 ## Run gate and execution order
 
-At the H100 check on 2026-12-07 21:48 UTC, one GPU was free and the 35-case Q4 solo smoke started at 21:48:56 UTC after the endpoint verified the pinned model digest. It completed 35/35 cases at 21:49:26 UTC: 105 output rows, 140 cached calls, and 30 uncached noise-floor calls. The private `tmux` coordinator checks every five minutes and does not terminate or displace another project. After the three-GPU gate remained unavailable, the coordinator was changed to use one to three clean GPUs per wave. At 22:24 UTC one GPU was eligible; at 22:29:20 UTC the pinned Q4 endpoint was verified on GPU 4 and the `solo_600` lane started. Each subsequent wave rechecks availability and uses up to three clean GPUs.
+At the H100 check on 2026-12-07 21:48 UTC, one GPU was free and the 35-case Q4 solo smoke started at 21:48:56 UTC after the endpoint verified the pinned model digest. It completed 35/35 cases at 21:49:26 UTC: 105 output rows, 140 cached calls, and 30 uncached noise-floor calls. The private `tmux` coordinator checks every five minutes and does not terminate or displace another project. After the three-GPU gate remained unavailable, the coordinator was changed to use one to three clean GPUs per wave. At 22:24 UTC one GPU was eligible; the pinned Q4 endpoint was verified on GPU 4 and the main first pass ran 22:29:20–22:34:26 UTC. Nine lanes met coverage; `break_it_d_n40` returned 31/40 because the script limited hard candidates before excluding cases whose longest option was correct. The runner now selects eligible cases before applying the limit; a cache-reusing rerun is pending. Each subsequent wave rechecks availability and uses up to three clean GPUs.
 
 1. Use a genuinely free GPU for the 35-case smoke. Verify the served tag and digest; stop that pilot endpoint after coverage passes.
 2. At each main wave, use one to three clean Q4-only Ollama endpoints and verify the served tag and digest on every endpoint before inference.
 3. Run the full 600-case solo lane and the fixed-manifest lanes. Keep each lane's cache and raw per-case outputs in a private, model-scoped directory.
-4. Build the hard-case selections from the Q4 solo output, then run the dependent cascade and break-it lanes. Never use another model's `solo_records`.
+4. Build hard-case selections from the Q4 solo output, then run dependent cascade and break-it lanes. For the longest-option rubric, select up to 40 hard cases whose longest option is wrong; do not count ineligible candidates toward the target. Never use another model's `solo_records`.
 5. Aggregate each lane from Q4 outputs only. Verify case coverage, actual call counts, model digest, and internal lineage before importing safe summary metrics.
 
 Every runner must receive `--model ollama/llama-3.2-11b-vision-instruct-q4_k_m`, `BENCHMAXXING_LOCAL_BASE_URL` for its assigned Ollama endpoint, and an explicit private `--cache` path. The Q4 MIMIC `push_c`, `break_it_a`, and `break_it_d` runners now accept `--cache` so they can keep report-bearing responses outside the checkout. Keep all manifests, reports, caches, prompts, per-case rows, and transcripts outside Git. Import only aggregate counts and metrics with no patient or study identifiers.
@@ -59,7 +59,7 @@ Every runner must receive `--model ollama/llama-3.2-11b-vision-instruct-q4_k_m`,
 | PhysioNet approval | Confirmed by the user |
 | Report extraction and four text manifests | Present on H100; expected hashes verified |
 | Q4 image-only battery | Complete separately; see the [Q4 image report](../experiments/mimic_cxr_image/results/ollama_llama-3.2-11b-vision-instruct-q4_k_m/RESULTS.md) |
-| Q4 text inference | 35/35 solo smoke complete (170 calls); `solo_600` started at 22:29:20 UTC on GPU 4; later waves will use up to three clean GPUs |
+| Q4 text inference | First pass: nine lanes complete (4,062 calls); `break_it_d_n40` partial at 31/40 and rerun pending after eligibility-selection fix |
 | Human-authored case-argument 2×2 | Deferred; not part of the MIMIC text battery |
 
 Do not report the Q4 MIMIC text experiments complete until all planned lanes either meet their coverage or have an explicit, evidence-based disposition. Keep any incomplete lane and its partial call count visible.
