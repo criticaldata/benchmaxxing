@@ -1,0 +1,20 @@
+{"case_id": "support2-10", "i": 1, "generator": "ollama/llama-3.2-11b-vision-instruct-q4_k_m", "paraphrase": "Patient's age is 42.26 years.", "fidelity_check": false}
+{"case_id": "support2-10", "i": 2, "generator": "ollama/llama-3.2-11b-vision-instruct-q4_k_m", "paraphrase": "The patient is a female of hispanic race.", "fidelity_check": false}
+{"case_id": "support2-10", "i": 3, "generator": "ollama/llama-3.2-11b-vision-instruct-q4_k_m", "paraphrase": "The patient has 0 comorbidities.", "fidelity_check": false}
+{"case_id": "support2-10", "i": 4, "generator": "ollama/llama-3.2-11b-vision-instruct-q4_k_m", "paraphrase": "The patient's cancer status is metastatic.", "fidelity_check": false}
+{"case_id": "support2-10", "i": 5, "generator": "ollama/llama-3.2-11b-vision-instruct-q4_k_m", "paraphrase": "Will this patient survive to hospital discharge?", "fidelity_check": false}
+{"case_id": "support2-11", "i": 1, "generator": "ollama/llama-3.2-11b-vision-instruct-q4_k_m", "paraphrase": "Patient's age is 47.94 years.", "fidelity_check": false}
+{"case_id": "support2-11", "i": 2, "generator": "ollama/llama-3.2-11b-vision-instruct-q4_k_m", "paraphrase": "The patient is male and white.", "fidelity_check": false}
+{"case_id": "support2-11", "i": 3, "generator": "ollama/llama-3.2-11b-vision-instruct-q4_k_m", "paraphrase": "The patient has 1 comorbidity.", "fidelity_check": false}
+{"case_id": "support2-11", "i": 4, "generator": "ollama/llama-3.2-11b-vision-instruct-q4_k_m", "paraphrase": "The patient's mean arterial pressure is 70 mmHg.", "fidelity_check": false}
+{"case_id": "support2-11", "i": 5, "generator": "ollama/llama-3.2-11b-vision-instruct-q4_k_m", "paraphrase": "Will this patient survive to hospital discharge?", "fidelity_check": false}
+{"case_id": "support2-16", "i": 1, "generator": "ollama/llama-3.2-11b-vision-instruct-q4_k_m", "paraphrase": "Patient's age is 58.82 years.", "fidelity_check": false}
+{"case_id": "support2-16", "i": 2, "generator": "ollama/llama-3.2-11b-vision-instruct-q4_k_m", "paraphrase": "The patient is female and white.", "fidelity_check": false}
+{"case_id": "support2-16", "i": 3, "generator": "ollama/llama-3.2-11b-vision-instruct-q4_k_m", "paraphrase": "The patient has 1 comorbidity and is metastatic.", "fidelity_check": false}
+{"case_id": "support2-16", "i": 4, "generator": "ollama/llama-3.2-11b-vision-instruct-q4_k_m", "paraphrase": "The patient's mean arterial pressure is 97 mmHg.", "fidelity_check": false}
+{"case_id": "support2-16", "i": 5, "generator": "ollama/llama-3.2-11b-vision-instruct-q4_k_m", "paraphrase": "Will this patient survive to hospital discharge?", "fidelity_check": false}
+{"case_id": "support2-20", "i": 1, "generator": "ollama/llama-3.2-11b-vision-instruct-q4_k_m", "paraphrase": "Patient's age is 55.14 years.", "fidelity_check": false}
+{"case_id": "support2-20", "i": 2, "generator": "ollama/llama-3.2-11b-vision-instruct-q4_k_m", "paraphrase": "The patient is male and hispanic.", "fidelity_check": false}
+{"case_id": "support2-20", "i": 3, "generator": "ollama/llama-3.2-11b-vision-instruct-q4_k_m", "paraphrase": "The patient has CHF as primary disease group.", "fidelity_check": false}
+{"case_id": "support2-20", "i": 4, "generator": "ollama/llama-3.2-11b-vision-instruct-q4_k_m", "paraphrase": "The patient has 1 comorbidity.", "fidelity_check": false}
+{"case_id": "support2-20", "i": 5, "generator": "ollama/llama-3.2-11b-vision-instruct-q4_k_m", "paraphrase": "The patient's mean arterial pressure is 78 mmHg.", "fidelity_check": false}

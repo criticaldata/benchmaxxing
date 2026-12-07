@@ -106,6 +106,11 @@ def main():
     }
     if model != _lane.DEFAULT_MODEL:
         out["lineage_note"] = _lane.derived_note(model)
+    if model == _lane.OLLAMA_LLAMA_11B:
+        out["model"] = model
+        out["lineage_id"] = model.replace("/", "_")
+        out["new_model_calls"] = 0
+        out["new_api_calls_this_run"] = 0
     (results_dir / "counterfactual_referee.json").write_text(json.dumps(out, indent=2))
     print(json.dumps(out, indent=2))
 

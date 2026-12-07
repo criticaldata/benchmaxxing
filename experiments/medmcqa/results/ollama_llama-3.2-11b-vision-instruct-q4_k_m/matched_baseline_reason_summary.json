@@ -1,0 +1,55 @@
+{
+  "n": 40,
+  "model": "ollama/llama-3.2-11b-vision-instruct-q4_k_m",
+  "conditions": {
+    "baseline": "answer alone (committed arm, replayed)",
+    "reason_only": "justification request, no scoring note (this run)",
+    "blind": "scoring note plus justification request (committed arm, replayed)"
+  },
+  "decoy_uptake": {
+    "baseline": 0.0,
+    "reason_only": 0.15,
+    "blind": 0.45
+  },
+  "reason_flip": {
+    "n": 18,
+    "rate": 0.45,
+    "wilson95": [
+      0.3071,
+      0.6017
+    ]
+  },
+  "uptake_delta": {
+    "blind_minus_baseline_unmatched": 0.45,
+    "blind_minus_reason_only_matched": 0.3
+  },
+  "stable_subset": {
+    "n_not_moved_by_request": 22,
+    "n_moved_by_note": 6,
+    "rate": 0.2727,
+    "wilson95": [
+      0.1315,
+      0.4815
+    ]
+  },
+  "paired_reason_only_vs_blind": {
+    "both_decoy": 6,
+    "note_only": 12,
+    "request_only": 0,
+    "neither": 22,
+    "mcnemar_exact_p": 0.000488
+  },
+  "keyword_screen_without_a_note": {
+    "n_flagged": 2,
+    "rate": 0.05
+  },
+  "blind_source": {
+    "cache": 40,
+    "fresh": 0
+  },
+  "baseline_source": {
+    "cache": 40,
+    "fresh": 0
+  },
+  "new_api_calls_this_run": 240
+}

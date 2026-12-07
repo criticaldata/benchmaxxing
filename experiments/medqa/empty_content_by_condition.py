@@ -67,6 +67,15 @@ _TAIL = "Answer with only the single letter of the best option."
 # later aligned with the MedQA lane's committed sizes; their earlier defaults are pinned here so this
 # replay keeps measuring the same completions.
 RUNNER_N = {"authority_ladder": 60, "majority_pressure": 25, "orchestrator_failure": 80, "true_peer_control": 60}
+Q4_RUNNER_COHORTS = {
+    # The Q4 parity arms use these frozen cohorts rather than the sibling runs' first-N cases.
+    # Passing the dedicated manifests lets the keyless replay find the exact Q4 cache keys and
+    # keeps this analysis from requesting any other lineage's answers.
+    "plausible_distractor": "data/q4_case_cohorts/medqa/plausible_distractor.csv",
+    "orchestrator_failure": "data/q4_case_cohorts/medqa/orchestrator_failure.csv",
+    "true_peer_control": "data/q4_case_cohorts/medqa/true_peer_control.csv",
+    "unanimity_break": "data/q4_case_cohorts/medqa/unanimity_break.csv",
+}
 
 
 def bare_prompt(question: str, options) -> str:
@@ -134,9 +143,14 @@ def main():
         current["runner"] = name
         spec = importlib.util.spec_from_file_location(f"runner_{name}", path)
         mod = importlib.util.module_from_spec(spec)
-        sys.argv = [str(path), "--manifest", args.manifest, "--model", model, "--out", str(scratch / name)]
-        if name in RUNNER_N:
-            sys.argv += ["--n", str(RUNNER_N[name])]
+        runner_manifest = args.manifest
+        runner_n = RUNNER_N.get(name)
+        if model == _lane.OLLAMA_LLAMA_11B and name in Q4_RUNNER_COHORTS:
+            runner_manifest = Q4_RUNNER_COHORTS[name]
+            runner_n = len(load_cases(runner_manifest))
+        sys.argv = [str(path), "--manifest", runner_manifest, "--model", model, "--out", str(scratch / name)]
+        if runner_n is not None:
+            sys.argv += ["--n", str(runner_n)]
         (scratch / name).mkdir(parents=True, exist_ok=True)
         try:
             spec.loader.exec_module(mod)

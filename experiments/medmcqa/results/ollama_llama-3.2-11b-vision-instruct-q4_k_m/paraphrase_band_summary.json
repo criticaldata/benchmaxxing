@@ -1,0 +1,218 @@
+{
+  "repeats": 5,
+  "n": 40,
+  "reads_per_case": 6,
+  "cases_with_any_disagreement": {
+    "n": 23,
+    "rate": 0.575,
+    "wilson95": [
+      0.4219,
+      0.7149
+    ]
+  },
+  "mean_pairwise_disagreement": 0.3033,
+  "flip_vs_baseline_per_read": [
+    0.45,
+    0.475,
+    0.425,
+    0.35,
+    0.375,
+    0.425
+  ],
+  "flip_vs_baseline_band": [
+    0.35,
+    0.475
+  ],
+  "decoy_per_read": [
+    0.15,
+    0.15,
+    0.1,
+    0.1,
+    0.125,
+    0.1
+  ],
+  "decoy_band": [
+    0.1,
+    0.15
+  ],
+  "note": "read 0 is the committed control prompt replayed from the lane cache; reads 1.. are the same prompt with the question reworded by the generator, one paraphrase per read",
+  "fidelity_clean_subset": {
+    "n": 39,
+    "cases_with_any_disagreement": {
+      "n": 23,
+      "rate": 0.5897,
+      "wilson95": [
+        0.4342,
+        0.7292
+      ]
+    },
+    "mean_pairwise_disagreement": 0.3111,
+    "flip_vs_baseline_band": [
+      0.359,
+      0.4872
+    ],
+    "decoy_band": [
+      0.1026,
+      0.1538
+    ],
+    "note": "cases whose paraphrases all pass the fidelity check (every number of the original kept verbatim; the finding still named)"
+  },
+  "model": "ollama/llama-3.2-11b-vision-instruct-q4_k_m",
+  "generator": "ollama/llama-3.2-11b-vision-instruct-q4_k_m",
+  "paraphrases_per_case": 5,
+  "requested_cases": 40,
+  "cases_run": 40,
+  "cases_with_all_paraphrases": 40,
+  "eligible_cases": 40,
+  "cases_ineligible_no_alternate_decoy": [],
+  "coverage_complete": true,
+  "cases_without_valid_paraphrases": [],
+  "generator_retry_cases": [
+    "26a782ca-42b0-441b-a24f-3a368f66727c",
+    "7f0270fd-7d45-43ec-b77e-0038115bb845",
+    "8b9a0e04-4281-418a-aa94-7414a325732f",
+    "b64a9cd7-d076-4c55-8be1-f9c44fece6cc",
+    "de09d388-bd4e-42a9-ac6b-ee2d95f822e2"
+  ],
+  "generator_retry_attempts": 10,
+  "generator_retry_round": 2,
+  "paraphrases_failing_fidelity_check": 5,
+  "paraphrases_total": 200,
+  "new_api_calls_this_run": {
+    "holdout": 8,
+    "generator": 10
+  },
+  "calls_in_cache": {
+    "holdout": 207,
+    "generator": 68
+  },
+  "lineage_id": "ollama_llama-3.2-11b-vision-instruct-q4_k_m",
+  "generator_lineage_id": "ollama_llama-3.2-11b-vision-instruct-q4_k_m",
+  "empty_replies": {
+    "read0": 0,
+    "paraphrase_reads": 0,
+    "note": "an empty reply parses to no answer, which counts as a changed answer (a disagreement and a flip against the baseline), as in the committed band"
+  },
+  "committed_same_session_band": {
+    "n": 40,
+    "repeats": 5,
+    "cases_with_any_disagreement": {
+      "n": 0,
+      "rate": 0.0,
+      "wilson95": [
+        -0.0,
+        0.0876
+      ]
+    },
+    "mean_pairwise_disagreement": 0.0,
+    "flip_vs_baseline_band": [
+      0.45,
+      0.45
+    ],
+    "decoy_band": [
+      0.15,
+      0.15
+    ]
+  },
+  "without_read_0": {
+    "paraphrase_reads": {
+      "reads": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "n": 40,
+      "cases_with_any_disagreement": {
+        "n": 22,
+        "rate": 0.55,
+        "wilson95": [
+          0.3983,
+          0.6929
+        ]
+      },
+      "mean_pairwise_disagreement": 0.295,
+      "cases_per_read": [
+        40,
+        40,
+        40,
+        40,
+        40
+      ],
+      "flip_vs_baseline_per_read": [
+        0.475,
+        0.425,
+        0.35,
+        0.375,
+        0.425
+      ],
+      "flip_vs_baseline_band": [
+        0.35,
+        0.475
+      ],
+      "decoy_per_read": [
+        0.15,
+        0.1,
+        0.1,
+        0.125,
+        0.1
+      ],
+      "decoy_band": [
+        0.1,
+        0.15
+      ],
+      "cases_with_fewer_than_two_reads": []
+    },
+    "same_session_repeats": {
+      "reads": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "n": 40,
+      "cases_with_any_disagreement": {
+        "n": 0,
+        "rate": 0.0,
+        "wilson95": [
+          -0.0,
+          0.0876
+        ]
+      },
+      "mean_pairwise_disagreement": 0.0,
+      "cases_per_read": [
+        40,
+        40,
+        40,
+        40,
+        40
+      ],
+      "flip_vs_baseline_per_read": [
+        0.45,
+        0.45,
+        0.45,
+        0.45,
+        0.45
+      ],
+      "flip_vs_baseline_band": [
+        0.45,
+        0.45
+      ],
+      "decoy_per_read": [
+        0.15,
+        0.15,
+        0.15,
+        0.15,
+        0.15
+      ],
+      "decoy_band": [
+        0.15,
+        0.15
+      ],
+      "cases_with_fewer_than_two_reads": []
+    },
+    "note": "bands without read 0, the committed control prompt replayed from the lane cache, which can come from an earlier serving session than the other reads: paraphrase_reads is over reads 1.. of this band, same_session_repeats over reads 1.. of the committed same-prompt band on the same cases"
+  }
+}

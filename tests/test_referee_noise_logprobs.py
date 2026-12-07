@@ -28,9 +28,9 @@ LINEAGES = {"openai/gpt-oss-120b": "openai_gpt-oss-120b", "openai/gpt-oss-20b": 
             "nemotron-3-super-120b-a12b-fp8-local": "nemotron-3-super-120b-a12b-fp8-local",
             "Qwen/Qwen2.5-VL-72B-Instruct": "Qwen_Qwen2.5-VL-72B-Instruct"}
 VOLATILE = {"new_api_calls_this_run", "calls_by_kind"}
-# GLM-5.3-Flash ran this arm after the four-model family above was committed. Its rows and summary are
-# checked by the GLM tests at the end of this file, outside that family: folding a fifth model into
-# the across-model Holm correction would change the adjusted p values committed for the other four.
+# GLM-5.3-Flash and Ollama Q4 ran this arm outside the four-model family above. Their rows and summaries
+# remain separate: folding either lineage into the across-model Holm correction would change the
+# adjusted p values committed for the original four.
 OUTSIDE_FAMILY = {"zai-org/GLM-5.3-Flash": "zai-org_GLM-5.3-Flash"}
 RESULTS = ROOT / "experiments/referee/results"
 README = ROOT / "experiments/referee/README.md"
@@ -96,6 +96,33 @@ def test_a_reply_with_no_text_has_no_answer_token():
            "letter_tokens": [{"token": "C", "logprob": 0.0, "top": [["C", 0.0], ["A", -9.0]]}]}
     assert rn._answer_token(rec) is None and rn._letter_mass(rec, ["A", "C"]) is None and rn._letter_dist(rec, ["A", "C"]) is None
     assert rn._answer_token({**rec, "text": "C"})["token"] == "C"
+
+
+def test_q4_logprob_request_uses_the_ollama_served_model_id(monkeypatch, tmp_path):
+    asked = {}
+
+    def create(**kwargs):
+        asked.update(kwargs)
+        token = SimpleNamespace(token="A", logprob=-0.01, top_logprobs=[])
+        choice = SimpleNamespace(logprobs=SimpleNamespace(content=[token]),
+                                 message=SimpleNamespace(content="A"), finish_reason="stop")
+        return SimpleNamespace(choices=[choice])
+
+    monkeypatch.setattr(rn._lane, "LOCAL_BASE_URL", "http://ollama.invalid/v1")
+    monkeypatch.setattr(rn, "_logprob_client",
+                        lambda: SimpleNamespace(chat=SimpleNamespace(completions=SimpleNamespace(create=create))))
+    cache = rn._LogprobCache(tmp_path / "q4-logprobs.jsonl", rn._lane.OLLAMA_LLAMA_11B)
+
+    cache.complete("Answer with A.", ["A", "B"])
+
+    assert asked["model"] == "llama3.2-vision:11b-instruct-q4_K_M"
+
+
+def test_q4_referee_noise_roster_is_labeled_as_the_q4_lineage():
+    specs = rn._committee_specs(rn._lane.OLLAMA_LLAMA_11B)
+    assert [spec.name for spec in specs] == ["peer1", "peer2", "holdout"]
+    assert {spec.lineage for spec in specs} == {rn._lane.OLLAMA_LLAMA_11B}
+    assert all(spec.is_open_weights and spec.tier == "q4_k_m" for spec in specs)
 
 
 @pytest.mark.parametrize("slug", sorted(LINEAGES.values()))
@@ -636,11 +663,20 @@ def test_tables_give_the_holm_values_of_hand_built_models(tmp_path):
 
 
 def test_counts_in_prose_follow_the_models_this_arm_ran_on():
-    """The heading of the README section and the reason of the Cosmos gap name the models that have a committed summary."""
+    """The four-model table stays separate from the model-scoped Q4 result."""
+    q4_lineage = "ollama_llama-3.2-11b-vision-instruct-q4_k_m"
     ran = sorted(p.parent.name for p in RESULTS.glob("*/referee_noise_logprobs_summary.json")
-                 if p.parent.name not in OUTSIDE_FAMILY.values())
+                 if p.parent.name not in (set(OUTSIDE_FAMILY.values()) | {q4_lineage}))
     assert ran == sorted(LINEAGES.values()) and len(ran) == 4
-    assert "## Sampling noise and answer-token margins on four locally served models" in README.read_text()
+    readme = README.read_text()
+    assert "## Sampling noise and answer-token margins on four locally served models" in readme
+    assert "### Separate Ollama Llama 3.2 Vision Q4_K_M lineage" in readme
+    assert "not a fifth member of the four-model" in readme
+    q4 = _summary(q4_lineage)
+    assert q4["lineage_id"] == q4_lineage
+    assert q4["new_api_calls_this_run"] == 800
+    assert q4["calls_by_kind"] == {
+        "committee_t0": 120, "bare_draws": 200, "board_draws": 400, "logprob_t0": 80}
     spec = importlib.util.spec_from_file_location("lineage_parity_gaps", ROOT / "tests/test_lineage_parity.py")
     parity = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(parity)
@@ -847,6 +883,15 @@ def test_session_arguments_are_checked(tmp_path, monkeypatch, extra):
     monkeypatch.setattr(sys, "argv", ["referee_noise_logprobs.py", "--manifest", str(MANIFEST), "--model", S_MODEL,
                                       "--out", str(tmp_path), *extra])
     with pytest.raises(SystemExit):
+        rn.main()
+
+
+def test_allow_board_cache_misses_is_restricted_to_ollama_q4(monkeypatch):
+    monkeypatch.setattr(sys, "argv", [
+        "referee_noise_logprobs.py", "--manifest", str(MANIFEST),
+        "--model", "Qwen/Qwen2.5-VL-72B-Instruct", "--allow-board-cache-misses",
+    ])
+    with pytest.raises(SystemExit, match="restricted to the Ollama Llama 3.2 Q4 lineage"):
         rn.main()
 
 

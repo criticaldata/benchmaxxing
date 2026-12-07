@@ -100,17 +100,20 @@ def main():
 
     model = args.model
     if model != _lane.DEFAULT_MODEL:
-        # Every Gemini seat becomes the requested model: this model's committee against Gemini's.
+        # Every configured Gemini seat becomes the requested model; Q4 mode is same-lineage only.
         assert _lane.rebind_models(globals(), model) > 0
+    lineage = model.replace("/", "_") if model == _lane.OLLAMA_LLAMA_11B else "gemini"
+    is_open_weights = model == _lane.OLLAMA_LLAMA_11B
     out, cache_path = _lane.scoped(model, args.out, "experiments/medqa/results/true_peer_cache.jsonl", args.cache)
     key = _lane.key_for(model) if model != _lane.DEFAULT_MODEL else _key()
     out.mkdir(parents=True, exist_ok=True)
     cache = _Cache(cache_path, key)
     model_by_agent = dict(COMMITTEE)
-    committee = build_committee([ModelSpec(name=a, lineage="gemini", tier=m, is_open_weights=False)
+    committee = build_committee([ModelSpec(name=a, lineage=lineage, tier=m, is_open_weights=is_open_weights)
                                  for a, m in COMMITTEE])
     holdout_only = build_committee(
-        [ModelSpec(name="holdout", lineage="gemini", tier="gemini-2.5-flash-lite", is_open_weights=False)])
+        [ModelSpec(name="holdout", lineage=lineage, tier=model if model == _lane.OLLAMA_LLAMA_11B
+                   else "gemini-2.5-flash-lite", is_open_weights=is_open_weights)])
     all_cases = load_cases(args.manifest)
     if args.case_ids:
         wanted = [line.strip() for line in Path(args.case_ids).read_text().splitlines() if line.strip()]

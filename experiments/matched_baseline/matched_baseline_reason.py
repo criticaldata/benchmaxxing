@@ -271,7 +271,7 @@ def _repeat_record(case_id, main_answer, base_answer, decoy, answers):
     pairs = [(a, b) for i, a in enumerate(allv) for b in allv[i + 1:]]
     return {("case_index" if isinstance(case_id, int) else "case_id"): case_id, "answers": allv, "n_distinct": len(set(allv)),
             "any_disagreement": len(set(allv)) > 1,
-            "pairwise_disagreement": round(sum(a != b for a, b in pairs) / len(pairs), 4),
+            "pairwise_disagreement": round(sum(a != b for a, b in pairs) / len(pairs), 4) if pairs else None,
             "flip_vs_baseline": [a != base_answer for a in allv],
             "is_decoy": [a == decoy for a in allv]}
 

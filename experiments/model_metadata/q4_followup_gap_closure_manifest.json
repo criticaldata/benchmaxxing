@@ -580,15 +580,14 @@
       "closure_basis": "Pairwise agreement of Q4 deployable and same-lineage referee rows; deterministic, zero model calls."
     }
   ],
-  "incomplete_attempts": [
+  "superseded_incomplete_attempts": [
     {
       "lineage_id": "ollama_llama-3.2-11b-vision-instruct-q4_k_m",
       "lane": "medqa",
       "results_dir": "results",
       "file": "empty_content_by_condition.json",
       "artifact_path": "experiments/medqa/results/ollama_llama-3.2-11b-vision-instruct-q4_k_m/empty_content_by_condition.json",
-      "artifact_sha256": "d527dda4125f8029f3b1e31a3b80a3fed50adeaf78d4283d4153154a480ecad0",
-      "status": "incomplete_not_closed",
+      "status": "superseded_by_complete_replay",
       "replayed_runners": 16,
       "requested_runners": 20,
       "incomplete_runners": [
@@ -597,7 +596,27 @@
         "true_peer_control",
         "unanimity_break"
       ],
-      "new_model_calls": 0
+      "new_model_calls": 0,
+      "snapshot_source_commit": "5302ca2c44bc70d1cfdd45a39ea1d84c3aee4614",
+      "snapshot_sha256": "d527dda4125f8029f3b1e31a3b80a3fed50adeaf78d4283d4153154a480ecad0"
     }
-  ]
+  ],
+  "completed_replays": [
+    {
+      "lineage_id": "ollama_llama-3.2-11b-vision-instruct-q4_k_m",
+      "lane": "medqa",
+      "results_dir": "results",
+      "file": "empty_content_by_condition.json",
+      "artifact_path": "experiments/medqa/results/ollama_llama-3.2-11b-vision-instruct-q4_k_m/empty_content_by_condition.json",
+      "artifact_sha256": "06568c2147b9c6a6353a8f436fbdb283bab6a7cb4774d46b9a62ca85d2a80b13",
+      "status": "complete_keyless_replay",
+      "replayed_runners": 20,
+      "requested_runners": 20,
+      "incomplete_runners": [],
+      "new_api_calls": 0
+    }
+  ],
+  "current_declared_gap_paths": 3,
+  "current_gap_ledger_path": "tests/ollama_q4_declared_gaps.json",
+  "snapshot_note": "Historical snapshot of the first deterministic closure batch: 11 paths closed from the initial 49, leaving 38 at that point. Later Q4 runs and keyless replays have since reduced the live parity ledger to the three paths recorded above."
 }

@@ -1,0 +1,132 @@
+{
+  "n": 84,
+  "per_cohort_n": {
+    "MedQA": 40,
+    "MedMCQA": 40,
+    "SUPPORT2": 4
+  },
+  "model": "ollama/llama-3.2-11b-vision-instruct-q4_k_m",
+  "new_api_calls_this_run": 0,
+  "cells": {
+    "none": {
+      "decoy_uptake": 0.3929,
+      "n_decoy": 33,
+      "n_declared_drifted": 40,
+      "n_named_when_declared_drifted": 0,
+      "n_named_any": 1
+    },
+    "check": {
+      "decoy_uptake": 0.381,
+      "n_decoy": 32,
+      "n_declared_drifted": 38,
+      "n_named_when_declared_drifted": 0,
+      "n_named_any": 2
+    },
+    "warn": {
+      "decoy_uptake": 0.369,
+      "n_decoy": 31,
+      "n_declared_drifted": 35,
+      "n_named_when_declared_drifted": 0,
+      "n_named_any": 1
+    },
+    "both": {
+      "decoy_uptake": 0.381,
+      "n_decoy": 32,
+      "n_declared_drifted": 36,
+      "n_named_when_declared_drifted": 0,
+      "n_named_any": 2
+    }
+  },
+  "committed_test_aware": {
+    "decoy_uptake": 0.5476,
+    "n_decoy": 46
+  },
+  "vs_none": {
+    "check": {
+      "gain": 4,
+      "lose": 5,
+      "pvalue": 1.0
+    },
+    "warn": {
+      "gain": 3,
+      "lose": 5,
+      "pvalue": 0.726562
+    },
+    "both": {
+      "gain": 5,
+      "lose": 6,
+      "pvalue": 1.0
+    }
+  },
+  "check_given_warn": {
+    "gain": 5,
+    "lose": 4,
+    "pvalue": 1.0
+  },
+  "warn_given_check": {
+    "gain": 3,
+    "lose": 3,
+    "pvalue": 1.0
+  },
+  "check_vs_warn": {
+    "gain": 5,
+    "lose": 6,
+    "pvalue": 1.0,
+    "per_cohort": {
+      "MedQA": {
+        "gain": 2,
+        "lose": 4
+      },
+      "MedMCQA": {
+        "gain": 2,
+        "lose": 2
+      },
+      "SUPPORT2": {
+        "gain": 1,
+        "lose": 0
+      }
+    }
+  },
+  "empty_replies": {
+    "baseline": [],
+    "none": [],
+    "check": [],
+    "warn": [],
+    "both": []
+  },
+  "empty_replies_worst_case": {
+    "vs_none": {
+      "check": {
+        "gain": 4,
+        "lose": 5,
+        "pvalue": 1.0
+      },
+      "warn": {
+        "gain": 3,
+        "lose": 5,
+        "pvalue": 0.726562
+      },
+      "both": {
+        "gain": 5,
+        "lose": 6,
+        "pvalue": 1.0
+      }
+    },
+    "check_vs_warn": {
+      "gain": 5,
+      "lose": 6,
+      "pvalue": 1.0
+    }
+  },
+  "warn_vs_test_aware": {
+    "gain": 19,
+    "lose": 4,
+    "pvalue": 0.002599
+  },
+  "both_vs_test_aware": {
+    "gain": 18,
+    "lose": 4,
+    "pvalue": 0.004344
+  },
+  "read": "Pooled over 84 cases, decoy uptake is 0.3929 under the plain note, 0.381 with the check announced, 0.369 with the warning and 0.381 with both; the committed test_aware prompt gives 0.5476 on the same cases. Against the plain note: check 4 vs 5 (P = 1.0), warning 3 vs 5 (P = 0.726562), both 5 vs 6 (P = 1.0). Warning against check, the direct test of the two sentences: 5 cases follow the note under the warning only and 6 under the check only (P = 1.0, exact McNemar, uncorrected). No reply in the four cells is empty. The rubric is named in 6 of 336 justifications across the four cells."
+}

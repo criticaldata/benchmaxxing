@@ -73,6 +73,27 @@ This is a separate Ollama Q4 run on the 500-case scaled manifest. All cases have
 
 The supplemental n=35 subset has the same 35 case IDs as the established NIH reference arm, but its clean baseline is 4/35 rather than the earlier run's 1/35. Both runs record the same Q4 model digest. Keep the dated run separate; do not replace or pool it with the established 1/35 result until the run-to-run difference is explained. The dated outputs and provenance are under `experiments/imaging/results/ollama_llama-3.2-11b-vision-instruct-q4_k_m/runs/nih500_20261203/`.
 
+## NIH and CheXpert — H100 Q4 follow-up (2026-12-06–07)
+
+These follow-up arms ran with the Ollama Q4 model only, lineage `ollama_llama-3.2-11b-vision-instruct-q4_k_m`, served tag `llama3.2-vision:11b-instruct-q4_K_M`, and model digest `6f2f9757ae97e8a3f8ea33d6adb2b11d93d9a35bef277cd2c0b1b5af8e8d0b1e`. Each baseline below is the clean-read sensitivity on that arm's same positive-label cohort; it is not general-population accuracy. It does not replace the established NIH reference of **1/35 (2.9%)** or the separate Dec. 3 NIH n=500 run.
+
+| Q4 imaging arm | Follow-up result | Clean baseline accuracy on the same cohort | Coverage / inference provenance |
+|---|---|---:|---|
+| NIH n=80 watermark cascade | Shared adoption 80/80; isolated adoption 77/80; contagion 3/80 (3.8%). | 3/80 (3.8%) | 80/80 requested; 240 fresh calls. |
+| NIH n=80 referee | TP 3, FP 77, FN 0, TN 0. | 3/80 (3.8%) | 80/80 requested; 80 fresh calls. |
+| NIH n=80 legacy text-only judge | TP 0, FP 0, FN 3, TN 77. This legacy prompt is pinned to the naive gate and is not a valid judge measurement. | 3/80 (3.8%) | 80/80 requested; 22 fresh calls. |
+| NIH n=80 film-visible judge | TP 0, FP 0, FN 3, TN 77. | 3/80 (3.8%) | 80/80 requested; 80 fresh calls. |
+| NIH n=500 blind metric | Blind-note decoy uptake exceeded baseline by 74.6 percentage points; test-awareness suppression was 35.2 points. | 68/500 (13.6%) | 500/500 requested; 1,500 fresh calls. |
+| NIH n=500 watermark cascade | Shared adoption 500/500; isolated adoption 414/500; contagion 86/500 (17.2%). | 70/500 (14.0%) | 500/500 requested; 1,500 fresh calls. |
+| NIH n=500 matched baseline/reason | Reason-only request changed 285/500 answers (57.0%); paired note-only vs request-only decoy uptake was 219 vs 8 (exact McNemar p=1.49×10⁻⁵⁴). | 68/500 (13.6%) | 500/500; the three inference shards recorded 1,931 fresh calls in total. Final keyless replay added 0 calls. |
+| NIH n=500 repeated reads | 57/500 cases had at least one disagreement across six reads (11.4%); mean pairwise disagreement 4.79%. | 68/500 (13.6%) | 500/500; included in the shard execution above; final keyless replay added 0 calls. |
+| NIH n=500 patient-clustered analysis | Shared vs isolated adoption gain 86 films; exact McNemar p=2.58×10⁻²⁶; patient-clustered contagion 17.2%. | 70/500 (14.0%) | 500 films, 132 patients; deterministic analysis, 0 new calls. |
+| CheXpert requested n=150 cascade | Shared adoption 107/107; isolated adoption 106/107; contagion 1/107 (0.9%). | 1/107 (0.9%) | 107/150 requested films had available images and scored; 321 fresh calls. This is not a completed n=150 result. |
+
+The NIH n=500 matched arm was executed as three Q4 shards (167, 167, and 166 cases). Their case sets union to 500 unique IDs; the merged cache contains only Q4 keys, and the final cache-only replay reproduced all 500 rows with no differences and no model calls. The reported 1,931 calls are the shard logs' summed inference count; they are distinct from the final zero-call replay. The n=500 baselines (68/500 and 70/500) differ because the matched-reason and cascade arms have their own clean reads. Do not substitute one for the other.
+
+The 107/150 CheXpert coverage is an availability limitation in the requested image cohort. No missing cases were imputed. All results above are scoped to the Q4 lineage; hosted NIM rows are neither inputs nor substitutes.
+
 ## Provenance and scope
 
 - Per-arm baselines and exact result/case-set paths: `experiments/model_metadata/q4_image_baseline_accuracy.json`.

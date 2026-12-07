@@ -301,16 +301,18 @@ def test_ollama_q4_has_a_distinct_lineage_and_declares_comparator_gaps():
     assert declared == _q4_missing_paths()
 
 
-def test_q4_partial_empty_content_replay_does_not_close_the_gap():
+def test_q4_empty_content_replay_closes_all_requested_runners():
     path = ROOT / "experiments/medqa/results" / OLLAMA_Q4_LINEAGE / "empty_content_by_condition.json"
     report = json.loads(path.read_text(encoding="utf-8"))
     assert report["lineage_id"] == OLLAMA_Q4_LINEAGE
     assert report["new_api_calls_this_run"] == 0
-    assert report["coverage_complete"] is False
+    assert report["coverage_complete"] is True
     assert report["coverage"]["requested_runners"] == 20
-    assert report["coverage"]["replayed_runners"] == 16
-    assert len(report["coverage"]["incomplete_runners"]) == 4
-    assert ("medqa", "results", "empty_content_by_condition.json") in _q4_missing_paths()
+    assert report["coverage"]["replayed_runners"] == 20
+    assert report["coverage"]["incomplete_runners"] == []
+    assert len(report["runner_status"]) == 20
+    assert all(status == "replayed" for status in report["runner_status"].values())
+    assert ("medqa", "results", "empty_content_by_condition.json") not in _q4_missing_paths()
 
 
 def test_q4_followup_derived_closures_are_hashed_and_lineage_scoped():
@@ -346,14 +348,25 @@ def test_q4_followup_derived_closures_are_hashed_and_lineage_scoped():
             digest = external["sha256"]
             assert len(digest) == 64 and all(ch in "0123456789abcdef" for ch in digest)
 
-    partial = closure["incomplete_attempts"]
-    assert len(partial) == 1
-    attempt = partial[0]
-    report = json.loads((ROOT / attempt["artifact_path"]).read_text(encoding="utf-8"))
-    assert attempt["status"] == "incomplete_not_closed"
-    assert attempt["new_model_calls"] == 0
-    assert attempt["replayed_runners"] == 16 and attempt["requested_runners"] == 20
-    assert report["coverage_complete"] is False
+    assert closure["current_declared_gap_paths"] == 3
+    assert "historical snapshot" in closure["snapshot_note"].lower()
+    superseded = closure["superseded_incomplete_attempts"]
+    assert len(superseded) == 1
+    old = superseded[0]
+    assert old["status"] == "superseded_by_complete_replay"
+    assert old["new_model_calls"] == 0
+    assert old["replayed_runners"] == 16 and old["requested_runners"] == 20
+    completed = closure["completed_replays"]
+    assert len(completed) == 1
+    attempt = completed[0]
+    artifact = ROOT / attempt["artifact_path"]
+    assert attempt["status"] == "complete_keyless_replay"
+    assert attempt["new_api_calls"] == 0
+    assert attempt["replayed_runners"] == attempt["requested_runners"] == 20
+    assert attempt["incomplete_runners"] == []
+    assert hashlib.sha256(artifact.read_bytes()).hexdigest() == attempt["artifact_sha256"]
+    report = json.loads(artifact.read_text(encoding="utf-8"))
+    assert report["coverage_complete"] is True
     assert hashlib.sha256((ROOT / attempt["artifact_path"]).read_bytes()).hexdigest() == attempt["artifact_sha256"]
 
 
@@ -431,6 +444,47 @@ def test_q4_imaging_results_report_baseline_accuracy():
                 assert 0 <= base["correct"] <= base["n"]
                 assert base["display"] == f"{base['correct']}/{base['n']} ({base['accuracy']*100:.1f}%)"
                 assert base.get("field") != "decoy", path
+
+    followups = baseline.get("followup_arms", [])
+    assert len(followups) == 10
+    for arm in followups:
+        assert arm["lineage_id"] == OLLAMA_Q4_LINEAGE
+        summary_path = ROOT / arm["summary_file"]
+        result_path = ROOT / arm["result_file"]
+        summary = json.loads(summary_path.read_text(encoding="utf-8"))
+        rows = [json.loads(line) for line in result_path.read_text(encoding="utf-8").splitlines() if line.strip()]
+        base = summary["baseline_accuracy"]
+        assert summary["lineage_id"] == OLLAMA_Q4_LINEAGE
+        assert summary["model"] == "ollama/llama-3.2-11b-vision-instruct-q4_k_m"
+        assert (base["correct"], base["n"], base["display"]) == (
+            arm["correct"], arm["n"], arm["display"])
+        assert len(rows) == arm["result_row_count"] == base["n"]
+        assert summary["manifest_coverage"] == arm["manifest_coverage"]
+        assert arm["manifest_coverage"]["available_and_scored_rows"] == base["n"]
+        assert arm["manifest_coverage"]["requested_manifest_rows"] == arm["requested_manifest_n"]
+    chexpert = next(row for row in followups if row["arm"] == "chexpert150_full_cascade")
+    assert (chexpert["n"], chexpert["display"], chexpert["manifest_coverage"]["display"]) == (
+        107, "1/107 (0.9%)", "107/150")
+
+
+def test_q4_referee_noise_logprob_runs_are_model_scoped():
+    root = ROOT / "experiments/referee/results"
+    model = "ollama/llama-3.2-11b-vision-instruct-q4_k_m"
+    for tag in (None, "rerun1"):
+        out = root / (tag if tag else "") / OLLAMA_Q4_LINEAGE
+        summary = json.loads((out / "referee_noise_logprobs_summary.json").read_text(encoding="utf-8"))
+        rows = [json.loads(line) for line in
+                (out / "referee_noise_logprobs.jsonl").read_text(encoding="utf-8").splitlines() if line.strip()]
+        assert summary["lineage_id"] == OLLAMA_Q4_LINEAGE
+        assert summary["model"] == model
+        assert summary["n"] == len(rows) == 40
+        assert len({row["case_id"] for row in rows}) == 40
+        assert summary["k"] == 5 and summary["temperature"] == 0.7
+        assert summary["new_api_calls_this_run"] == sum(summary["calls_by_kind"].values())
+        assert summary["calls_by_kind"]["logprob_t0"] == 80
+        if tag:
+            assert summary["session"]["tag"] == tag
+            assert "H100 GPU" in summary["session"]["serving_note"]
 
 
 def test_q4_nih_watermark_matches_reference_and_has_a_replay_cache():

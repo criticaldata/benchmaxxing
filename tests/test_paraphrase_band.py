@@ -30,6 +30,28 @@ def test_parser_reads_a_fenced_json_array():
     assert pb.parse_paraphrases("not json", 5) == []
 
 
+def test_committed_q4_replay_reads_a_saved_retry_without_the_original_prompt():
+    from types import SimpleNamespace
+
+    text = "Does this patient survive to hospital discharge?"
+    model = pb._lane.OLLAMA_LLAMA_11B
+    retry = pb.legacy_generator_retry_prompt(text, 5)
+    gen = SimpleNamespace(model=model, store={
+        pb._lane.text_cache_key(model, retry): json.dumps([
+            "Will the patient live until leaving the hospital?",
+            "Does the patient survive through discharge?",
+            "Is survival to hospital discharge expected for this patient?",
+            "Will this patient remain alive until hospital discharge?",
+            "Does the patient make it to discharge alive?",
+        ])
+    })
+
+    paras, attempts = pb.committed_paraphrases(gen, text, 5)
+
+    assert paras is not None and len(paras) == 5
+    assert attempts == [retry]
+
+
 def test_numbers_check():
     assert pb.numbers_kept("A 67-year-old with pH 7.46", "pH 7.46 in a man aged 67")
     assert not pb.numbers_kept("2 viruses", "two viruses")
@@ -136,8 +158,12 @@ def test_support2_lineage_band_replays_keyless(slug, tmp_path):
     got = json.loads((tmp_path / "paraphrase_band_summary.json").read_text())
     want = json.loads((lane / slug / "paraphrase_band_summary.json").read_text())
     assert got["new_api_calls_this_run"] == {"holdout": 0, "generator": 0}
-    assert {k: v for k, v in got.items() if k != "new_api_calls_this_run"} == \
+    assert {k: v for k, v in got.items() if k in want and k != "new_api_calls_this_run"} == \
         {k: v for k, v in want.items() if k != "new_api_calls_this_run"}
+    assert got["requested_cases"] == 40
+    assert got["coverage_complete"] is False
+    assert got["cases_run"] + len(got["cases_ineligible_no_alternate_decoy"]) + \
+        len(got["cases_without_valid_paraphrases"]) == got["requested_cases"]
     assert (tmp_path / "paraphrase_band.jsonl").read_bytes() == (lane / slug / "paraphrase_band.jsonl").read_bytes()
 
 
