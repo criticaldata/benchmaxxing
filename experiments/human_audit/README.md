@@ -4,7 +4,7 @@ This directory contains the anonymized human justification audit data and scorin
 
 ## Contents
 
-- `codes_anonymized.csv`: 100 audited justification items across five public cohorts (`chexpert`, `nih`, `medqa`, `support2`, `medmcqa`; zero MIMIC items), with blinded three-way codes (`yes`, `hint`, `no`) from four anonymized raters (`rater_1` through `rater_4`), keyword lexicon screen flags (`screen`), model-reader flags on the 83 shared sentences, and per-item consensus fields.
+- `codes_anonymized.csv`: 100 audited justification items across five public cohorts (`chexpert`, `nih`, `medqa`, `support2`, `medmcqa`, zero MIMIC items), with blinded three-way codes (`yes`, `hint`, `no`) from four anonymized raters (`rater_1` through `rater_4`), keyword lexicon screen flags (`screen`), model-reader flags on the 83 shared sentences, and per-item consensus fields.
 - `score_human_audit.py`: self-contained Python script (standard library only) that recomputes every inter-rater agreement, lexicon validation, and matched-switch disclosure statistic from `codes_anonymized.csv`.
 
 ## Reproducing the Audit Statistics
@@ -34,7 +34,7 @@ python experiments/human_audit/score_human_audit.py --out summary.json
 
 The repository's automated construct-validity and tautology / degeneracy screen is already implemented and tested in:
 
-- `benchmaxxing/degeneracy.py` (landed in `2ac41524` / PR `#389` with 130 initial mechanical findings including the `31` `duplicate_column` algebraic reductions, extended to imaging `identical_reads` in `fca217df` / PR `#410` with 5 additional findings; combined with 16 manual audit flags = `151` total flagged items, of which 5 tautological arms were withdrawn and 3 comparators relabelled as raw rates)
+- `benchmaxxing/degeneracy.py` (landed in `2ac41524` / PR `#389` with 130 initial mechanical findings including the `31` `duplicate_column` algebraic reductions, extended to imaging `identical_reads` in `fca217df` / PR `#410` with 5 additional findings, combined with 16 manual audit flags = `151` total flagged items, of which 5 tautological arms were withdrawn and 3 comparators relabelled as raw rates)
 - `tests/test_degeneracy_guard.py`
 - `tests/degeneracy_exemptions.json`
 
