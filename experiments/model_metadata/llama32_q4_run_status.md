@@ -6,7 +6,7 @@ _Scope: Ollama `llama3.2-vision:11b-instruct-q4_K_M` only. Hosted NIM and all ot
 
 ## Summary
 
-The core Q4 battery and later Q4 supplements have completed. The separate MIMIC-CXR-JPG **image-only** battery completed on the H100 and its privacy-safe aggregate is recorded here with per-arm same-cohort baselines. MIMIC-CXR report-text is in scope for Q4, but its Q4 runs have not started.
+The core Q4 battery and later Q4 supplements have completed. The separate MIMIC-CXR-JPG **image-only** battery completed on the H100 and its privacy-safe aggregate is recorded here with per-arm same-cohort baselines. MIMIC-CXR report-text is in scope for Q4 and is queued on the H100; inference has not started because no three GPUs are free.
 
 Do not describe all MIMIC work as complete until the report-text runs finish. The separate human-authored case-argument study is deferred; its stimuli are not available and it is not a dependency for MIMIC.
 
@@ -18,7 +18,7 @@ Do not describe all MIMIC work as complete until the report-text runs finish. Th
 | Model | Ollama `llama3.2-vision:11b-instruct-q4_K_M` |
 | Model digest | `6f2f9757ae97e8a3f8ea33d6adb2b11d93d9a35bef277cd2c0b1b5af8e8d0b1e` |
 | Hosted lineage | `meta_llama-3.2-11b-vision-instruct` (separate; do not mix with Ollama Q4) |
-| Current PR | [#416](https://github.com/criticaldata/benchmaxxing/pull/416), open at `322ba8432b821b48aadf84f23fd33f2078371cf4` after this update |
+| Current PR | [#416](https://github.com/criticaldata/benchmaxxing/pull/416), open; the queued execution checkout is pinned to `9b8f6bb10d40a4f0005bba3463faa7fad319a113` |
 
 The December 3–5 H100 MIMIC image run used the legacy run label `ollama-llama3.2-vision-11b-q4km-h100`. Its recorded model digest matches the canonical Q4 digest above, and its source commit (`6a00660ecf8258e9e95e8f76040f9f4c1cdcf7a4`) is an ancestor of the PR branch. Preserve the legacy label in provenance; do not silently rewrite the original run record.
 
@@ -36,13 +36,18 @@ The December 3–5 H100 MIMIC image run used the legacy run label `ollama-llama3
 
 Every reported imaging outcome sits beside the clean same-cohort baseline. For the separate NIH ChestX-ray14 35-image cohort, the established baseline is **1 of 35 correct (2.9%)**. The MIMIC `nih_match_solo` subset is a different dataset and has its own **1 of 35 correct (2.86%)** baseline; MIMIC cases are target-finding-positive, so the per-arm measure is sensitivity rather than overall accuracy. Do not transfer or average baselines across datasets or separate clean-read calls. The MIMIC Q4 report includes a baseline beside every arm's imaging outcomes.
 
-## Work still open
+## Resolved follow-ups
 
 | Priority | Work item | Status | Completion evidence needed |
 |---|---|---|---|
 | 1 | Reconcile the source MIMIC image lineage sidecar | Resolved by reviewed addendum | The original sidecar is preserved. Its SHA-256 and conflicting fields are recorded in the [reconciliation](../mimic_cxr_image/results/ollama_llama-3.2-11b-vision-instruct-q4_k_m/lineage_reconciliation.json): terminal status is complete, 12/12 image arms and exact matched-final coverage are verified, `pending_arms=[]`, while the stale `in_progress_arms` field still names `matched`. |
-| 2 | Run Q4 MIMIC-CXR report-text experiments | Prepared; blocked by GPU availability | PhysioNet access is approved. The H100 has 4,901/4,901 full cases and the 633, 1,500, and 777-case manifests; all four checksums match the repository's reference. At the latest check (2026-12-07 21:01 UTC), all eight GPUs were assigned to other processes, the three dedicated Q4 endpoints were empty, and no Q4 text job was running. The exact Q4-only lane list and maximum call budget are in the [MIMIC text plan](../../docs/llama32_q4_mimic_text_plan.md). Start only when three GPUs are genuinely free; keep reports, manifests, per-case rows, and caches private. |
-| 3 | Reconcile same-case clean-read differences | Resolved for reporting; run-to-run variation remains unexplained | NIH ChestX-ray14: same 35 cases and Q4 digest; three clean answers changed `no` → `yes`, giving 1/35 versus 4/35. MIMIC matched cohort: the same 141 image keys produced 11/141 in the separate `matched_baseline_reason` run and 6/141 in `matched`; six `yes` → `no` and one `no` → `yes`. Preserve each run's own baseline. Run settings do not explain the changes, so do not average these values. |
+| 2 | Reconcile same-case clean-read differences | Resolved for reporting; run-to-run variation remains unexplained | NIH ChestX-ray14: same 35 cases and Q4 digest; three clean answers changed `no` → `yes`, giving 1/35 versus 4/35. MIMIC matched cohort: the same 141 image keys produced 11/141 in the separate `matched_baseline_reason` run and 6/141 in `matched`; six `yes` → `no` and one `no` → `yes`. Preserve each run's own baseline. Run settings do not explain the changes, so do not average these values. |
+
+## Work still open
+
+| Priority | Work item | Status | Completion evidence needed |
+|---|---|---|---|
+| 1 | Run Q4 MIMIC-CXR report-text experiments | Queued; waiting for three clean GPUs; no inference yet | PhysioNet access is approved. The H100 has 4,901/4,901 full cases and the 633, 1,500, and 777-case manifests; all four checksums match the repository's reference. At the latest check (2026-12-07 21:34 UTC), zero of eight GPUs met the free-resource gate. A private H100 coordinator checks every five minutes and starts only when three GPUs have no compute process and at most 1 GiB allocated memory. The three Q4 endpoints had no loaded model and no Q4 text process was running. The exact Q4-only lane list and maximum call budget are in the [MIMIC text plan](../../docs/llama32_q4_mimic_text_plan.md). Reports, manifests, per-case rows, and caches stay private. |
 | 4 | Human-authored case-argument 2×2 | Deferred | The Q4-only protocol needs 240 authored and reviewed arguments. The user has deferred this study; no human stimuli are available. |
 
 ## Declared Q4 gaps

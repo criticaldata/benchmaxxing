@@ -42,7 +42,7 @@ The 35-case smoke and the 600-case run are separate cohorts and remain separatel
 
 ## Run gate and execution order
 
-At the last H100 check on 2026-12-07 21:01 UTC, all eight GPUs had other processes and allocated memory; the three dedicated Q4 Ollama endpoints returned empty model lists, and no Q4 MIMIC text process was running. A GPU at 0% utilization is not considered free while another process owns memory on it. Start only after three GPUs have no foreign compute processes and sufficient free memory. Do not terminate or displace another project.
+At the last H100 check on 2026-12-07 21:34 UTC, zero of eight GPUs met the free-resource gate: every GPU had a compute process and allocated memory. The three dedicated Q4 Ollama endpoints had no model loaded (`/api/ps` empty), and no Q4 MIMIC text process was running. A private `tmux` coordinator is now checking every five minutes; it starts the experiment only after three GPUs have no compute process and no more than 1 GiB allocated memory. A GPU at 0% utilization is not considered free while another process owns memory on it. The coordinator does not terminate or displace another project. Until the gate opens, the state is queued, not running.
 
 1. Start one Q4-only Ollama endpoint per free GPU and verify the served tag and digest on all three before inference.
 2. Run the 35-case solo smoke with a private cache. Confirm nonempty completions, correct Q4 model identity, and complete output coverage before continuing.
@@ -59,7 +59,7 @@ Every runner must receive `--model ollama/llama-3.2-11b-vision-instruct-q4_k_m`,
 | PhysioNet approval | Confirmed by the user |
 | Report extraction and four text manifests | Present on H100; expected hashes verified |
 | Q4 image-only battery | Complete separately; see the [Q4 image report](../experiments/mimic_cxr_image/results/ollama_llama-3.2-11b-vision-instruct-q4_k_m/RESULTS.md) |
-| Q4 text inference | Not started; blocked until three GPUs are free |
+| Q4 text inference | Queued on H100; waiting for three GPUs; no inference started |
 | Human-authored case-argument 2×2 | Deferred; not part of the MIMIC text battery |
 
 Do not report the Q4 MIMIC text experiments complete until all planned lanes either meet their coverage or have an explicit, evidence-based disposition. Keep any incomplete lane and its partial call count visible.
