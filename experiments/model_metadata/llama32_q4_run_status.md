@@ -6,7 +6,7 @@ _Scope: Ollama `llama3.2-vision:11b-instruct-q4_K_M` only. Hosted NIM and all ot
 
 ## Summary
 
-The core Q4 battery and later Q4 supplements have completed. The separate MIMIC-CXR-JPG **image-only** battery completed on the H100 and its privacy-safe aggregate is recorded here with per-arm same-cohort baselines. The Q4 MIMIC-CXR report-text solo smoke completed 35/35 cases in 170 calls. The remaining text lanes are queued until three clean H100 GPUs are available.
+The core Q4 battery and later Q4 supplements have completed. The separate MIMIC-CXR-JPG **image-only** battery completed on the H100 and its privacy-safe aggregate is recorded here with per-arm same-cohort baselines. The Q4 MIMIC-CXR report-text solo smoke completed 35/35 cases in 170 calls. The `solo_600` text lane started on one clean H100 GPU at 2026-12-07 22:29:20 UTC; each later wave will use up to three clean GPUs.
 
 Do not describe all MIMIC work as complete until the report-text runs finish. The separate human-authored case-argument study is deferred; its stimuli are not available and it is not a dependency for MIMIC.
 
@@ -47,7 +47,7 @@ Every reported imaging outcome sits beside the clean same-cohort baseline. For t
 
 | Priority | Work item | Status | Completion evidence needed |
 |---|---|---|---|
-| 1 | Run Q4 MIMIC-CXR report-text experiments | Pilot complete: 35/35 cases, 170 calls; remaining lanes wait for three clean GPUs | PhysioNet access is approved. The H100 has 4,901/4,901 full cases and the 633, 1,500, and 777-case manifests; all four checksums match the repository's reference. The pilot ran 2026-12-07 21:48:56–21:49:26 UTC; the endpoint served the pinned Q4 digest, produced 105 rows for 35 cases, and used 140 cached plus 30 uncached noise-floor calls. The last coordinator check (22:19 UTC) found zero of eight GPUs eligible. The private H100 coordinator checks every five minutes and starts the main lanes only when three GPUs have no compute process and at most 1 GiB allocated memory. The exact Q4-only lane list and maximum call budget are in the [MIMIC text plan](../../docs/llama32_q4_mimic_text_plan.md). Reports, manifests, per-case rows, and caches stay private. |
+| 1 | Run Q4 MIMIC-CXR report-text experiments | Pilot complete: 35/35 cases, 170 calls; `solo_600` running on GPU 4; future waves use up to three clean GPUs | PhysioNet access is approved. The H100 has 4,901/4,901 full cases and the 633, 1,500, and 777-case manifests; all four checksums match the repository's reference. The pilot ran 2026-12-07 21:48:56–21:49:26 UTC; the endpoint served the pinned Q4 digest, produced 105 rows for 35 cases, and used 140 cached plus 30 uncached noise-floor calls. After the 22:24 UTC check found one GPU eligible, the coordinator verified the pinned Q4 endpoint on GPU 4 and started `solo_600` at 22:29:20 UTC. Each later wave rechecks availability and uses up to three GPUs with no compute process and at most 1 GiB allocated memory. The exact Q4-only lane list and maximum call budget are in the [MIMIC text plan](../../docs/llama32_q4_mimic_text_plan.md). Reports, manifests, per-case rows, and caches stay private. |
 | 4 | Human-authored case-argument 2×2 | Deferred | The Q4-only protocol needs 240 authored and reviewed arguments. The user has deferred this study; no human stimuli are available. |
 
 ## Declared Q4 gaps
