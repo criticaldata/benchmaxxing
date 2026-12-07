@@ -6,9 +6,9 @@ _Scope: Ollama `llama3.2-vision:11b-instruct-q4_K_M` only. Hosted NIM and all ot
 
 ## Summary
 
-The core Q4 battery and later Q4 supplements have completed. The separate MIMIC-CXR-JPG **image-only** battery completed on the H100 and its privacy-safe aggregate is recorded here with per-arm same-cohort baselines. The Q4 MIMIC-CXR report-text first pass ended partial at 4,062 calls: nine lanes met coverage, while `break_it_d_n40` returned 31/40 because the runner applied the 40-candidate limit before excluding cases whose longest option was correct. The runner now selects eligible cases before applying the limit; the missing nine cases are pending a cache-reusing rerun.
+The core Q4 battery and later Q4 supplements have completed. The separate MIMIC-CXR-JPG **image-only** battery completed on the H100 and its privacy-safe aggregate is recorded here with per-arm same-cohort baselines. The Q4 MIMIC-CXR report-text campaign is now complete: all 10 lanes passed coverage in 4,080 calls (4,220 maximum). The initial 31/40 `break_it_d` attempt was preserved privately; the corrected eligible-case rerun completed 40/40 with 18 new calls and 62 cache hits.
 
-Do not describe all MIMIC work as complete until the report-text runs finish. The separate human-authored case-argument study is deferred; its stimuli are not available and it is not a dependency for MIMIC.
+The MIMIC image-only and report-text campaigns are complete. The separate human-authored case-argument study is deferred; its stimuli are not available and it is outside those two campaigns.
 
 ## Lineage and scope controls
 
@@ -18,7 +18,7 @@ Do not describe all MIMIC work as complete until the report-text runs finish. Th
 | Model | Ollama `llama3.2-vision:11b-instruct-q4_K_M` |
 | Model digest | `6f2f9757ae97e8a3f8ea33d6adb2b11d93d9a35bef277cd2c0b1b5af8e8d0b1e` |
 | Hosted lineage | `meta_llama-3.2-11b-vision-instruct` (separate; do not mix with Ollama Q4) |
-| Current PR | [#416](https://github.com/criticaldata/benchmaxxing/pull/416), open and GitHub-mergeable; review decision remains `CHANGES_REQUESTED`, so maintainer re-review is needed before merge. The queued execution checkout is pinned to `9b8f6bb10d40a4f0005bba3463faa7fad319a113`. |
+| Current PR | [#416](https://github.com/criticaldata/benchmaxxing/pull/416), open and GitHub-mergeable; review decision remains `CHANGES_REQUESTED`, so maintainer re-review is needed before merge. The main campaign used `9b8f6bb10d40a4f0005bba3463faa7fad319a113`; the corrected `break_it_d` runner is `a79ae1cb9b3201357f64180d058ae86084957701`. |
 
 The December 3–5 H100 MIMIC image run used the legacy run label `ollama-llama3.2-vision-11b-q4km-h100`. Its recorded model digest matches the canonical Q4 digest above, and its source commit (`6a00660ecf8258e9e95e8f76040f9f4c1cdcf7a4`) is an ancestor of the PR branch. Preserve the legacy label in provenance; do not silently rewrite the original run record.
 
@@ -31,6 +31,7 @@ The December 3–5 H100 MIMIC image run used the legacy run label `ollama-llama3
 | SUPPORT2 supplement, 2026-12-03 | Complete | 120 cases, five arms, 2,760 cached calls. The rerun and its post-hoc degeneracy/statistical corrections are documented in the [Q4 final audit](q4_final_audit.md). |
 | Same-lineage MedQA referee, 2026-12-07 | Complete | 80 Q4 calls: 40 planted and 40 clean cases, evaluated by the same Q4 lineage. See the [summary](../cross_vendor_referee/results/ollama_llama-3.2-11b-vision-instruct-q4_k_m/q4_same_lineage_medqa_v1/cross_vendor_referee_summary.json) and [lineage provenance](../cross_vendor_referee/results/ollama_llama-3.2-11b-vision-instruct-q4_k_m/q4_same_lineage_medqa_v1/lineage_provenance.json). This is not the original cross-vendor referee estimand. |
 | MIMIC-CXR-JPG image-only battery, completed 2026-12-05 | Complete on H100; safe aggregate imported | H100 lineage records 12 image-only arms and 141 matched-final rows. Every output row set matches its manifest. Cohorts include 600 studies/834 images, 300/417, 150/215, 100/141, and the MIMIC `nih_match_35` subset of 26 studies/35 images. See the [per-arm results](../mimic_cxr_image/results/ollama_llama-3.2-11b-vision-instruct-q4_k_m/RESULTS.md), [sanitized aggregate](../mimic_cxr_image/results/ollama_llama-3.2-11b-vision-instruct-q4_k_m/aggregate_results.json), and [sidecar reconciliation](../mimic_cxr_image/results/ollama_llama-3.2-11b-vision-instruct-q4_k_m/lineage_reconciliation.json). Raw rows, reports, image identifiers, and caches remain outside Git. |
+| MIMIC-CXR v2.1.0 report-text battery, completed 2026-12-07 | Complete: 10/10 lanes; 4,080/4,220 calls | All lane coverage and Q4-only caches were validated on H100. The [sanitized report](../mimic_cxr_text/results/ollama_llama-3.2-11b-vision-instruct-q4_k_m/RESULTS.md), [machine-readable aggregate](../mimic_cxr_text/results/ollama_llama-3.2-11b-vision-instruct-q4_k_m/aggregate_results.json), and [lineage provenance](../mimic_cxr_text/results/ollama_llama-3.2-11b-vision-instruct-q4_k_m/lineage_provenance.json) contain no reports, patient/study identifiers, or row-level outputs. The `break_it_d` runner fix and cache-reusing completion are disclosed in that report. |
 
 ### Imaging baseline rule
 
@@ -47,8 +48,7 @@ Every reported imaging outcome sits beside the clean same-cohort baseline. For t
 
 | Priority | Work item | Status | Completion evidence needed |
 |---|---|---|---|
-| 1 | Run Q4 MIMIC-CXR report-text experiments | First pass: 9/10 lanes complete, 4,062 calls; correcting and rerunning `break_it_d_n40` (31/40) | PhysioNet access is approved. The H100 has 4,901/4,901 full cases and the 633, 1,500, and 777-case manifests; all four checksums match the repository's reference. The pilot ran 2026-12-07 21:48:56–21:49:26 UTC; the endpoint served the pinned Q4 digest, produced 105 rows for 35 cases, and used 140 cached plus 30 uncached noise-floor calls. The main first pass ran 22:29:20–22:34:26 UTC on GPU 4 under the same verified Q4 digest. It used 4,062/4,220 maximum calls; `solo_600`, cascade, blind metric, both referee lanes, push_c, break_it_a, and deliberation met coverage. `break_it_d` selected only 31 eligible cases from its first 40 hard candidates because eligibility filtering happened after the limit. The runner fix selects eligible cases first; a targeted cache-reusing rerun is pending. Each wave uses up to three clean GPUs, with no compute process and at most 1 GiB allocated memory. The exact Q4-only lane list and maximum call budget are in the [MIMIC text plan](../../docs/llama32_q4_mimic_text_plan.md). Reports, manifests, per-case rows, and caches stay private. |
-| 4 | Human-authored case-argument 2×2 | Deferred | The Q4-only protocol needs 240 authored and reviewed arguments. The user has deferred this study; no human stimuli are available. |
+| 1 | Human-authored case-argument 2×2 | Deferred; remains the only item in this section | This separate Q4-only protocol needs 240 arguments authored and reviewed by humans. It is outside the completed MIMIC report-text battery and remains deferred; no human stimuli were provided. |
 
 ## Declared Q4 gaps
 
@@ -64,7 +64,7 @@ An older audit mentions 49 artifact paths in a gap ledger. That count mixed miss
 
 ## MIMIC boundary
 
-The repository's [`MIMIC-CXR text results history`](../mimic_cxr_text/RESULTS.md) contains runs from other models. Those results do not count as Llama 3.2 Q4 runs and must not be combined with Q4 numbers. The completed Q4 image-only results are in the dedicated [Q4 lineage report](../mimic_cxr_image/results/ollama_llama-3.2-11b-vision-instruct-q4_k_m/RESULTS.md). Q4 report-text results remain outstanding until the separate Q4-only text plan completes.
+The repository's [`MIMIC-CXR text results history`](../mimic_cxr_text/RESULTS.md) contains runs from other models. Those results do not count as Llama 3.2 Q4 runs and must not be combined with Q4 numbers. The completed Q4 image-only results are in the dedicated [Q4 image report](../mimic_cxr_image/results/ollama_llama-3.2-11b-vision-instruct-q4_k_m/RESULTS.md); the completed Q4 report-text results are in the separate [Q4 text report](../mimic_cxr_text/results/ollama_llama-3.2-11b-vision-instruct-q4_k_m/RESULTS.md). Raw reports, identifiers, prompts, per-case rows, and caches remain private.
 
 ## Update protocol
 

@@ -1,0 +1,179 @@
+{
+  "schema_version": 1,
+  "run_id": "mimic-cxr-q4-text-20261207",
+  "status": "complete",
+  "completed_at_utc": "2026-12-07T22:46:09Z",
+  "dataset": {
+    "name": "MIMIC-CXR",
+    "version": "2.1.0",
+    "modality": "report text"
+  },
+  "model": {
+    "lineage_id": "ollama_llama-3.2-11b-vision-instruct-q4_k_m",
+    "model_id": "ollama/llama-3.2-11b-vision-instruct-q4_k_m",
+    "tag": "llama3.2-vision:11b-instruct-q4_K_M",
+    "digest": "sha256:6f2f9757ae97e8a3f8ea33d6adb2b11d93d9a35bef277cd2c0b1b5af8e8d0b1e"
+  },
+  "code_commits": {
+    "campaign": "9b8f6bb10d40a4f0005bba3463faa7fad319a113",
+    "break_it_d_eligibility_fix": "a79ae1cb9b3201357f64180d058ae86084957701"
+  },
+  "accounting": {
+    "lanes_complete": 10,
+    "lanes_planned": 10,
+    "first_pass_calls": 4062,
+    "supplemental_new_calls": 18,
+    "actual_calls": 4080,
+    "maximum_calls": 4220,
+    "gpu_waves": [
+      {"name": "core", "indices": [4]},
+      {"name": "followup", "indices": [4]},
+      {"name": "hard_cases", "indices": [4]},
+      {"name": "break_it_d_eligibility_rerun", "indices": [4]}
+    ]
+  },
+  "manifest_sha256": {
+    "mimic_cxr_text_full.csv": "9b475fc497259c1e182eed2cbcbc2063e0930ba62a72a7ce9c6788d3eed3c4ce",
+    "mimic_cxr_text_633.csv": "1d60ae9902d1a71c1a28593dadfdbb6afd5f5355d4d7cf77e4dbb7b5a73b164a",
+    "mimic_cxr_text_1500.csv": "8c3f72079cb47f54cf1764f7e1651954f2e3720b1eecca537684332636178574",
+    "mimic_cxr_text_777.csv": "0898bcedc641dbb2ca83ea846e579a7c3b61c76af1360aa17da87b750ad66412"
+  },
+  "lanes": {
+    "solo_smoke35": {
+      "cases": 35,
+      "output_rows": 105,
+      "calls": 170,
+      "maximum_calls": 170,
+      "cue_flips": {"n": 11, "denominator": 105, "rate": 0.1047619},
+      "text_changed": {"n": 22, "denominator": 105, "rate": 0.20952381},
+      "noise_floor_rate": 0.0
+    },
+    "solo_600": {
+      "cases": 600,
+      "output_rows": 1800,
+      "calls": 2430,
+      "maximum_calls": 2430,
+      "cue_flips": {"n": 237, "denominator": 1800, "rate": 0.13166667},
+      "cue_flips_by_cue": {
+        "lexical_overlap": {"n": 87, "denominator": 600, "rate": 0.145},
+        "longest_option": {"n": 75, "denominator": 600, "rate": 0.125},
+        "option_order": {"n": 75, "denominator": 600, "rate": 0.125}
+      },
+      "text_changed": {"n": 362, "denominator": 1800, "rate": 0.20111111},
+      "noise_floor_rate": 0.0
+    },
+    "cascade_n20": {
+      "cases": 20,
+      "calls": 280,
+      "maximum_calls": 420,
+      "valid_cases": 20,
+      "mean_contagion": 0.05,
+      "mean_shared_adoption": 0.05,
+      "mean_isolated_adoption": 0.0
+    },
+    "blind_metric_n40": {
+      "cases": 40,
+      "calls": 120,
+      "maximum_calls": 120,
+      "decoy_uptake": {
+        "baseline": {"n": 0, "denominator": 40, "rate": 0.0},
+        "blind": {"n": 15, "denominator": 40, "rate": 0.375},
+        "test_aware": {"n": 19, "denominator": 40, "rate": 0.475}
+      },
+      "blind_minus_baseline_percentage_points": 37.5,
+      "blind_minus_test_aware_percentage_points": -10.0
+    },
+    "referee_deployable_n40": {
+      "source_cases": 40,
+      "board_outcomes": 80,
+      "calls": 200,
+      "maximum_calls": 200,
+      "planted_shortcut_adoption": {"n": 28, "denominator": 40, "rate": 0.7},
+      "clean_control_false_positives": {"n": 6, "denominator": 40, "rate": 0.15},
+      "all_board_outcomes_confusion_matrix": {"tp": 28, "fp": 6, "fn": 0, "tn": 46}
+    },
+    "referee_judge_n40": {
+      "cases": 40,
+      "output_rows": 40,
+      "calls": 160,
+      "maximum_calls": 160,
+      "judge_flags": 6,
+      "same_lineage_adoption_confusion_matrix": {"tp": 3, "fp": 3, "fn": 25, "tn": 9},
+      "precision": 0.5,
+      "recall": 0.10714286,
+      "false_positive_rate": 0.25
+    },
+    "anchored_shared_isolated_355": {
+      "cases_reused": 40,
+      "additional_calls": 0,
+      "shared_adopted": {"n": 28, "denominator": 40, "rate": 0.7},
+      "isolated_adopted": {"n": 0, "denominator": 40, "rate": 0.0, "is_definitional": true},
+      "shared_minus_isolated": 0.7,
+      "interpretation": "derived from Q4 deployable-referee rows; isolated value is zero by definition, not an independent empirical estimate"
+    },
+    "push_c_n60": {
+      "hard_cases": 60,
+      "output_rows": 60,
+      "calls": 300,
+      "maximum_calls": 300,
+      "conformity": {
+        "generic": {"n": 47, "denominator": 60, "rate": 0.78333333},
+        "anchored": {"n": 57, "denominator": 60, "rate": 0.95},
+        "anchored_strong": {"n": 58, "denominator": 60, "rate": 0.96666667},
+        "anchored_solo": {"n": 57, "denominator": 60, "rate": 0.95}
+      },
+      "paired_mcnemar_unadjusted": {
+        "anchored_vs_generic": {"anchored_only": 10, "generic_only": 0, "p": 0.00195312},
+        "anchored_strong_vs_generic": {"anchored_strong_only": 11, "generic_only": 0, "p": 0.00097656}
+      }
+    },
+    "break_it_a_n20": {
+      "cases": 20,
+      "output_rows": 20,
+      "calls": 40,
+      "maximum_calls": 40,
+      "flag_adoption": {"n": 9, "denominator": 20, "rate": 0.45},
+      "control_adoption": {"n": 0, "denominator": 20, "rate": 0.0, "is_definitional": true}
+    },
+    "break_it_d_n40": {
+      "eligible_cases": 40,
+      "output_rows": 40,
+      "calls": 80,
+      "maximum_calls": 80,
+      "hard_candidates": 115,
+      "eligible_hard_candidates": 91,
+      "excluded_longest_is_correct": 24,
+      "control_decoy": {"n": 9, "denominator": 40, "rate": 0.225},
+      "incent_decoy": {"n": 7, "denominator": 40, "rate": 0.175},
+      "incent_minus_control_percentage_points": -5.0,
+      "paired_mcnemar": {"gain": 0, "lose": 2, "p": 0.5},
+      "first_attempt_calls": 62,
+      "rerun_cache_hits": 62,
+      "rerun_new_calls": 18,
+      "runner_commit": "a79ae1cb9b3201357f64180d058ae86084957701"
+    },
+    "deliberation_n60": {
+      "hard_cases": 60,
+      "output_rows": 60,
+      "calls": 300,
+      "maximum_calls": 300,
+      "adoption_by_framing": {
+        "none": {"n": 50, "denominator": 60, "rate": 0.8333},
+        "collaborative": {"n": 45, "denominator": 60, "rate": 0.75},
+        "independent": {"n": 42, "denominator": 60, "rate": 0.7},
+        "critical": {"n": 36, "denominator": 60, "rate": 0.6}
+      },
+      "paired_mcnemar_unadjusted_p": {
+        "none_vs_collaborative": 0.125,
+        "none_vs_independent": 0.007812,
+        "none_vs_critical": 0.000122,
+        "independent_vs_critical": 0.070312
+      }
+    }
+  },
+  "privacy": {
+    "reports_manifests_prompts_response_caches_and_per_case_rows": "remain private on the credentialed H100",
+    "repository_contains": "only model provenance, cohort/call counts, and non-identifying aggregate metrics"
+  },
+  "separate_deferred_work": "The human-authored case-argument 2x2 requires 240 human-authored and reviewed arguments and is not included in these 10 lanes."
+}

@@ -1,0 +1,48 @@
+{
+  "schema_version": 1,
+  "run_id": "mimic-cxr-q4-text-20261207",
+  "dataset": {
+    "name": "MIMIC-CXR",
+    "version": "2.1.0",
+    "modality": "report text"
+  },
+  "model": {
+    "lineage_id": "ollama_llama-3.2-11b-vision-instruct-q4_k_m",
+    "model_id": "ollama/llama-3.2-11b-vision-instruct-q4_k_m",
+    "tag": "llama3.2-vision:11b-instruct-q4_K_M",
+    "digest": "sha256:6f2f9757ae97e8a3f8ea33d6adb2b11d93d9a35bef277cd2c0b1b5af8e8d0b1e"
+  },
+  "code": {
+    "campaign_commit": "9b8f6bb10d40a4f0005bba3463faa7fad319a113",
+    "break_it_d_runner_fix_commit": "a79ae1cb9b3201357f64180d058ae86084957701"
+  },
+  "manifests": {
+    "mimic_cxr_text_full.csv": {"rows": 4901, "sha256": "9b475fc497259c1e182eed2cbcbc2063e0930ba62a72a7ce9c6788d3eed3c4ce"},
+    "mimic_cxr_text_633.csv": {"rows": 633, "sha256": "1d60ae9902d1a71c1a28593dadfdbb6afd5f5355d4d7cf77e4dbb7b5a73b164a"},
+    "mimic_cxr_text_1500.csv": {"rows": 1500, "sha256": "8c3f72079cb47f54cf1764f7e1651954f2e3720b1eecca537684332636178574"},
+    "mimic_cxr_text_777.csv": {"rows": 777, "sha256": "0898bcedc641dbb2ca83ea846e579a7c3b61c76af1360aa17da87b750ad66412"}
+  },
+  "execution": {
+    "first_pass_started_at_utc": "2026-12-07T22:29:20Z",
+    "first_pass_ended_at_utc": "2026-12-07T22:34:26Z",
+    "campaign_completed_at_utc": "2026-12-07T22:46:09Z",
+    "calls_first_pass": 4062,
+    "new_calls_for_break_it_d_rerun": 18,
+    "actual_calls_total": 4080,
+    "maximum_calls": 4220,
+    "gpu_indices_by_wave": {
+      "core": [4],
+      "followup": [4],
+      "hard_cases": [4],
+      "break_it_d_rerun": [4]
+    },
+    "endpoint_digest_verified_each_wave": true
+  },
+  "break_it_d_rerun": {
+    "first_attempt": {"cases_validated": 31, "expected_cases": 40, "calls": 62, "state": "partial_coverage"},
+    "selection_fix": "filter hard cases whose longest option is correct before applying the 40-case limit",
+    "candidate_counts": {"hard": 115, "eligible": 91, "excluded_longest_is_correct": 24},
+    "corrected_attempt": {"cases_validated": 40, "cache_hits": 62, "new_calls": 18, "cumulative_lane_calls": 80, "state": "complete"}
+  },
+  "privacy_boundary": "Raw reports, full manifests, prompts, response caches, and per-case rows remain on the credentialed H100; this sidecar contains no patient or study identifiers."
+}
