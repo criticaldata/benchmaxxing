@@ -1,0 +1,21 @@
+{
+  "lineage_id": "ollama_llama-3.2-11b-vision-instruct-q4_k_m",
+  "model": "ollama/llama-3.2-11b-vision-instruct-q4_k_m",
+  "served_tag": "llama3.2-vision:11b-instruct-q4_K_M",
+  "model_digest": "6f2f9757ae97e8a3f8ea33d6adb2b11d93d9a35bef277cd2c0b1b5af8e8d0b1e",
+  "ollama_version": "0.23.2",
+  "verified_at_utc": "2026-12-07T18:36:35Z",
+  "endpoints": [11442, 11444, 11445],
+  "endpoint_digests_identical": true,
+  "api_show_capabilities": ["completion", "vision"],
+  "template_character_count": 269,
+  "template_markers": {
+    "think": false,
+    "reasoning_effort": false,
+    "reasoning-effort": false
+  },
+  "inference_calls": 0,
+  "full_reasoning_effort_sweep_run": false,
+  "disposition": "The pinned runtime/model metadata does not expose a reasoning or thinking capability or an effective effort control. Do not interpret request acceptance or different answers as proof of control; keep the sensitivity sweep declared and do not spend its 1,800-call budget.",
+  "claim_boundary": "Metadata capability probe only; it does not claim a server-side experiment demonstrating that unknown request fields are rejected."
+}

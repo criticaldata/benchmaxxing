@@ -28,6 +28,8 @@ Q4_CHEXPERT_LAYOUT = {
 }
 Q4_GAP_LEDGER_PATH = ROOT / "tests/ollama_q4_declared_gaps.json"
 Q4_METADATA_PATH = ROOT / "experiments/model_metadata" / f"{OLLAMA_Q4_LINEAGE}.json"
+Q4_REASONING_PROBE_PATH = ROOT / "experiments/model_metadata/q4_reasoning_effort_probe.json"
+Q4_SAME_LINEAGE_PROVENANCE_PATH = ROOT / "experiments/cross_vendor_referee/results" / OLLAMA_Q4_LINEAGE / "q4_same_lineage_medqa_v1/lineage_provenance.json"
 # Vision-language lineages: the imaging lanes count too, against the siblings that have them.
 COSMOS = "local_nvidia_cosmos-reason2-8b"
 # GLM-5.3-Flash (zai-org), served locally on ORCD: imaging battery and text lanes.
@@ -291,6 +293,11 @@ def test_ollama_q4_has_a_distinct_lineage_and_declares_comparator_gaps():
     assert {lane for lane, _, _ in hosted} <= {"chexpert", "imaging_chexpert"}
 
     ledger = json.loads(Q4_GAP_LEDGER_PATH.read_text(encoding="utf-8"))
+    assert {item["status"] for item in ledger} == {
+        "protocol_incompatible_for_q4_only",
+        "runtime_capability_unavailable",
+        "human_stimuli_pending",
+    }
     declared = {
         (item["lane"], item["results_dir"], item["file"]): item["comparators"]
         for item in ledger
@@ -299,6 +306,41 @@ def test_ollama_q4_has_a_distinct_lineage_and_declares_comparator_gaps():
     assert all(item["lineage_id"] == OLLAMA_Q4_LINEAGE and len(item["reason"].split()) >= 12
                for item in ledger)
     assert declared == _q4_missing_paths()
+
+
+def test_q4_reasoning_effort_probe_records_the_runtime_limit_and_keeps_gap_declared():
+    probe = json.loads(Q4_REASONING_PROBE_PATH.read_text(encoding="utf-8"))
+    assert probe["lineage_id"] == OLLAMA_Q4_LINEAGE
+    identity = json.loads(Q4_METADATA_PATH.read_text(encoding="utf-8"))
+    assert probe["model_digest"].removeprefix("sha256:") == identity["ollama_manifest_digest"].removeprefix("sha256:")
+    assert probe["endpoint_digests_identical"] is True
+    assert probe["api_show_capabilities"] == ["completion", "vision"]
+    assert not any(probe["template_markers"].values())
+    assert probe["inference_calls"] == 0
+    assert probe["full_reasoning_effort_sweep_run"] is False
+    ledger = json.loads(Q4_GAP_LEDGER_PATH.read_text(encoding="utf-8"))
+    gap = next(item for item in ledger if item["file"] == "reasoning_effort_sensitivity_summary.json")
+    assert gap["status"] == "runtime_capability_unavailable"
+
+
+def test_q4_same_lineage_referee_has_its_own_provenance_and_does_not_close_cross_vendor_gap():
+    provenance = json.loads(Q4_SAME_LINEAGE_PROVENANCE_PATH.read_text(encoding="utf-8"))
+    assert provenance["protocol_id"] == "q4_same_lineage_medqa_v1"
+    assert provenance["lineage_id"] == OLLAMA_Q4_LINEAGE
+    assert provenance["model_digest"] == (
+        "6f2f9757ae97e8a3f8ea33d6adb2b11d93d9a35bef277cd2c0b1b5af8e8d0b1e"
+    )
+    assert provenance["n_cases"] == 80 and provenance["new_q4_calls"] == 80
+    root = Q4_SAME_LINEAGE_PROVENANCE_PATH.parent
+    for name, field in (("cross_vendor_referee_summary.json", "summary_sha256"),
+                        ("cross_vendor_referee.jsonl", "rows_sha256")):
+        assert hashlib.sha256((root / name).read_bytes()).hexdigest() == provenance[field]
+    ledger = json.loads(Q4_GAP_LEDGER_PATH.read_text(encoding="utf-8"))
+    gap = next(item for item in ledger if item["lane"] == "cross_vendor_referee")
+    assert gap["status"] == "protocol_incompatible_for_q4_only"
+    assert gap["file"] == "cross_vendor_referee_summary.json"
+    assert any(item["status"] == "human_stimuli_pending" for item in ledger)
+    assert not (root.parent / "requery_case_argument_2x2_summary.json").exists()
 
 
 def test_q4_empty_content_replay_closes_all_requested_runners():
