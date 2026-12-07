@@ -42,10 +42,10 @@ The 35-case smoke and the 600-case run are separate cohorts and remain separatel
 
 ## Run gate and execution order
 
-At the last H100 check on 2026-12-07 21:48 UTC, one GPU was free and the 35-case Q4 solo smoke started on it at 21:48:56 UTC after the endpoint verified the pinned model digest. The private `tmux` coordinator checks every five minutes. It verifies the smoke before proceeding, stops that one-GPU endpoint, then starts the main experiment waves only when three GPUs have no compute process and no more than 1 GiB allocated memory. A GPU at 0% utilization is not considered free while another process owns memory on it. The coordinator does not terminate or displace another project. The smoke is running; the main lanes remain queued.
+At the H100 check on 2026-12-07 21:48 UTC, one GPU was free and the 35-case Q4 solo smoke started at 21:48:56 UTC after the endpoint verified the pinned model digest. It completed 35/35 cases at 21:49:26 UTC: 105 output rows, 140 cached calls, and 30 uncached noise-floor calls. The private `tmux` coordinator checks every five minutes, stopped the pilot endpoint after validation, and is waiting for three clean GPUs before starting the main experiment waves. At the 21:52 UTC check, one GPU remained eligible; the other seven were occupied. A GPU at 0% utilization is not considered free while another process owns memory on it. The coordinator does not terminate or displace another project.
 
-1. Start one Q4-only Ollama endpoint per free GPU and verify the served tag and digest on all three before inference.
-2. Run the 35-case solo smoke with a private cache. Confirm nonempty completions, correct Q4 model identity, and complete output coverage before continuing.
+1. Use the first genuinely free GPU for the 35-case smoke. Verify the served tag and digest; stop that pilot endpoint after coverage passes.
+2. Start three Q4-only Ollama endpoints only when three GPUs are clean, and verify the served tag and digest on all three before the main waves.
 3. Run the full 600-case solo lane and the fixed-manifest lanes. Keep each lane's cache and raw per-case outputs in a private, model-scoped directory.
 4. Build the hard-case selections from the Q4 solo output, then run the dependent cascade and break-it lanes. Never use another model's `solo_records`.
 5. Aggregate each lane from Q4 outputs only. Verify case coverage, actual call counts, model digest, and internal lineage before importing safe summary metrics.
@@ -59,7 +59,7 @@ Every runner must receive `--model ollama/llama-3.2-11b-vision-instruct-q4_k_m`,
 | PhysioNet approval | Confirmed by the user |
 | Report extraction and four text manifests | Present on H100; expected hashes verified |
 | Q4 image-only battery | Complete separately; see the [Q4 image report](../experiments/mimic_cxr_image/results/ollama_llama-3.2-11b-vision-instruct-q4_k_m/RESULTS.md) |
-| Q4 text inference | 35-case solo smoke running on H100; remaining lanes wait for three clean GPUs |
+| Q4 text inference | 35/35 solo smoke complete (170 calls); at 21:52 UTC remaining lanes were queued for three clean GPUs (one eligible) |
 | Human-authored case-argument 2×2 | Deferred; not part of the MIMIC text battery |
 
 Do not report the Q4 MIMIC text experiments complete until all planned lanes either meet their coverage or have an explicit, evidence-based disposition. Keep any incomplete lane and its partial call count visible.
