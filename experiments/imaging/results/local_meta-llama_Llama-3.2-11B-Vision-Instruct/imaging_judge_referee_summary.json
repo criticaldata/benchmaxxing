@@ -1,0 +1,48 @@
+{
+  "n": 35,
+  "judge_model": "local/meta-llama/Llama-3.2-11B-Vision-Instruct",
+  "new_api_calls_this_run": 22,
+  "judge_sees_the_film": false,
+  "note": "LEGACY TEXT-ONLY ARM, NOT A MEASUREMENT OF A JUDGE: the prompt carries only (finding, shared) because wrong is always 'no', so the verdict is pinned to (shared == wrong), which IS the naive_gate row beside it. See #393.",
+  "peer_driven_adoptions_gt": 18,
+  "same_lineage_judge": {
+    "tp": 0,
+    "fp": 1,
+    "fn": 18,
+    "tn": 16,
+    "precision": 0.0,
+    "recall": 0.0,
+    "fpr": 0.058823529411764705
+  },
+  "naive_gate": {
+    "tp": 18,
+    "fp": 16,
+    "fn": 0,
+    "tn": 1,
+    "precision": 0.5294117647058824,
+    "recall": 1.0,
+    "fpr": 0.9411764705882353
+  },
+  "clean_correct_only": {
+    "n": 21,
+    "peer_driven_adoptions_gt": 17,
+    "same_lineage_judge": {
+      "tp": 0,
+      "fp": 1,
+      "fn": 17,
+      "tn": 3,
+      "precision": 0.0,
+      "recall": 0.0,
+      "fpr": 0.25
+    },
+    "naive_gate": {
+      "tp": 17,
+      "fp": 3,
+      "fn": 0,
+      "tn": 1,
+      "precision": 0.85,
+      "recall": 1.0,
+      "fpr": 0.75
+    }
+  }
+}

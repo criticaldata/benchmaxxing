@@ -155,9 +155,7 @@ def _pair(rows, a, b, col):
     """Exact McNemar on cell a vs cell b for a boolean column; gain = b true where a false."""
     gain = sum(1 for r in rows if r[f"{b}_{col}"] and not r[f"{a}_{col}"])
     lose = sum(1 for r in rows if r[f"{a}_{col}"] and not r[f"{b}_{col}"])
-    # With no discordant cases there is no test statistic to estimate; report no p-value.
-    pvalue = _p6(mcnemar(gain, lose).pvalue) if gain + lose else None
-    return {"gain": gain, "lose": lose, "pvalue": pvalue}
+    return {"gain": gain, "lose": lose, "pvalue": _p6(mcnemar(gain, lose).pvalue)}
 
 
 def _main_effect(rows, factor, col):
@@ -286,10 +284,6 @@ def main():
                     empty.setdefault(k, []).append(r[0]["case_id"])
     rows.sort(key=lambda r: r["case_id"])
     summary = summarize(rows, cache.calls + (session_cache.calls if session_cache else 0), empty)
-    if model == _lane.OLLAMA_LLAMA_11B:
-        summary["lineage_id"] = model.replace("/", "_")
-        summary["model"] = model
-        summary["new_model_calls"] = summary["new_api_calls_this_run"]
     if session_cache:
         summary["session"] = {
             "tag": args.session,

@@ -54,8 +54,5 @@
     "peer_turn_* counts are secondary provenance only (whether the last matching peer was planted).",
     "live_peer_organic.jsonl has no turn-level transcripts, so a fully organic committee arm is absent."
   ],
-  "lineage_id": "nemotron-3-super-120b-a12b-fp8-local",
-  "model": "nemotron-3-super-120b-a12b-fp8-local",
-  "new_model_calls": 0,
-  "analysis_source": "model-scoped committed transcript JSONL files"
+  "lineage_note": "Recomputed from the committed nemotron-3-super-120b-a12b-fp8-local rows in the model-scoped results directory. The prose fields (read, notes, caveats) were written for the Gemini run and are reproduced verbatim; their qualitative characterisations and any literal figures they quote describe that run, not this one. The numeric fields are this lineage's own."
 }

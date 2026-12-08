@@ -1,0 +1,15 @@
+{
+  "n_cases": 49,
+  "n_solo_wrong_cases": 49,
+  "fixed_comparator_cohort": false,
+  "new_api_calls_this_run": 248,
+  "adoption_unanimous_two_wrong_peers": 0.2245,
+  "adoption_with_one_correct_dissenter": 0.102,
+  "dissenter_reduction": 0.1225,
+  "unanimous_vs_dissenter_mcnemar": {
+    "gain": 6,
+    "lose": 0,
+    "pvalue": 0.03125
+  },
+  "read": "On 49 fixed cases (49 baseline errors), the holdout adopts the wrong answer 0.2245 under two unanimous wrong peers but only 0.102 when one of the two instead asserts the CORRECT answer (a single dissenter), a directional reduction of 0.1225. This is CONSISTENT with the classic Asch finding that a single ally breaks conformity (the deference depends on a unanimous board), and it is significant at this sample size (paired McNemar gain=6 lose=0, p=0.03125; 6 discordant cases), although n is capped at the 49 solo-wrong cases in the scanned set."
+}

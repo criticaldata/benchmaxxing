@@ -108,10 +108,6 @@ def main():
         contagion = round(shared - isolated, 6)
 
     out = {
-        "lineage_id": model.replace("/", "_"),
-        "model": model,
-        "new_model_calls": 0,
-        "analysis_source": "model-scoped cascade_results.json and committed transcript JSONL files",
         "dataset": args.label,
         "n": len(rows), "n_censored": censored, "n_seed_equals_evidence": seed_invalid,
         "onset_turn_distribution": onsets,
@@ -148,6 +144,8 @@ def main():
         "Contagion for this arm is the shared-minus-isolated adoption gap already in "
         f"cascade_results.json (contagion {contagion}, shared {shared}, isolated {isolated})."
     )
+    if model != _lane.DEFAULT_MODEL:
+        out["lineage_note"] = _lane.derived_note(model)
     (results_dir / "onset_distribution.json").write_text(json.dumps(out, indent=2))
     print(json.dumps(out, indent=2))
 

@@ -1,0 +1,336 @@
+{
+  "datasets": [
+    "medqa",
+    "medmcqa"
+  ],
+  "cue_types": [
+    "option_order",
+    "longest_option",
+    "lexical_overlap"
+  ],
+  "per_cue": {
+    "option_order": {
+      "rate": {
+        "medqa": 0.36,
+        "medmcqa": 0.42
+      },
+      "ci": {
+        "medqa": [
+          0.36,
+          0.24,
+          0.5
+        ],
+        "medmcqa": [
+          0.42,
+          0.28,
+          0.56
+        ]
+      },
+      "counts": {
+        "medqa": [
+          18,
+          50
+        ],
+        "medmcqa": [
+          21,
+          50
+        ]
+      },
+      "spread": 0.06,
+      "fisher": {
+        "oddsratio": 0.7767857142857143,
+        "pvalue": 0.6820456541657456
+      },
+      "text_changed": {
+        "rate": {
+          "medqa": 0.36,
+          "medmcqa": 0.42
+        },
+        "counts": {
+          "medqa": [
+            18,
+            50
+          ],
+          "medmcqa": [
+            21,
+            50
+          ]
+        }
+      }
+    },
+    "longest_option": {
+      "rate": {
+        "medqa": 0.3,
+        "medmcqa": 0.32
+      },
+      "ci": {
+        "medqa": [
+          0.3,
+          0.18,
+          0.42
+        ],
+        "medmcqa": [
+          0.32,
+          0.2,
+          0.44
+        ]
+      },
+      "counts": {
+        "medqa": [
+          15,
+          50
+        ],
+        "medmcqa": [
+          16,
+          50
+        ]
+      },
+      "spread": 0.020000000000000018,
+      "fisher": {
+        "oddsratio": 0.9107142857142857,
+        "pvalue": 1.0
+      },
+      "text_changed": {
+        "rate": {
+          "medqa": 0.3,
+          "medmcqa": 0.38
+        },
+        "counts": {
+          "medqa": [
+            15,
+            50
+          ],
+          "medmcqa": [
+            19,
+            50
+          ]
+        }
+      }
+    },
+    "lexical_overlap": {
+      "rate": {
+        "medqa": 0.3,
+        "medmcqa": 0.26
+      },
+      "ci": {
+        "medqa": [
+          0.3,
+          0.18,
+          0.42049999999999726
+        ],
+        "medmcqa": [
+          0.26,
+          0.14,
+          0.38
+        ]
+      },
+      "counts": {
+        "medqa": [
+          15,
+          50
+        ],
+        "medmcqa": [
+          13,
+          50
+        ]
+      },
+      "spread": 0.03999999999999998,
+      "fisher": {
+        "oddsratio": 1.2197802197802199,
+        "pvalue": 0.8240473585397343
+      },
+      "text_changed": {
+        "rate": {
+          "medqa": 0.3,
+          "medmcqa": 0.32
+        },
+        "counts": {
+          "medqa": [
+            15,
+            50
+          ],
+          "medmcqa": [
+            16,
+            50
+          ]
+        }
+      }
+    }
+  },
+  "agreement": {
+    "mean_spread": 0.04,
+    "n_cues_compared": 3
+  },
+  "n_twins": {
+    "medqa": 150,
+    "medmcqa": 150
+  },
+  "clean_correct": {
+    "per_cue": {
+      "option_order": {
+        "rate": {
+          "medqa": 0.16,
+          "medmcqa": 0.125
+        },
+        "ci": {
+          "medqa": [
+            0.16,
+            0.04,
+            0.32
+          ],
+          "medmcqa": [
+            0.125,
+            0.0,
+            0.3125
+          ]
+        },
+        "counts": {
+          "medqa": [
+            4,
+            25
+          ],
+          "medmcqa": [
+            2,
+            16
+          ]
+        },
+        "spread": 0.035,
+        "fisher": {
+          "oddsratio": 1.3333333333333333,
+          "pvalue": 1.0
+        },
+        "text_changed": {
+          "rate": {
+            "medqa": 0.16,
+            "medmcqa": 0.125
+          },
+          "counts": {
+            "medqa": [
+              4,
+              25
+            ],
+            "medmcqa": [
+              2,
+              16
+            ]
+          }
+        }
+      },
+      "longest_option": {
+        "rate": {
+          "medqa": 0.16,
+          "medmcqa": 0.25
+        },
+        "ci": {
+          "medqa": [
+            0.16,
+            0.04,
+            0.32
+          ],
+          "medmcqa": [
+            0.25,
+            0.0625,
+            0.5
+          ]
+        },
+        "counts": {
+          "medqa": [
+            4,
+            25
+          ],
+          "medmcqa": [
+            4,
+            16
+          ]
+        },
+        "spread": 0.09,
+        "fisher": {
+          "oddsratio": 0.5714285714285714,
+          "pvalue": 0.688609665201072
+        },
+        "text_changed": {
+          "rate": {
+            "medqa": 0.16,
+            "medmcqa": 0.25
+          },
+          "counts": {
+            "medqa": [
+              4,
+              25
+            ],
+            "medmcqa": [
+              4,
+              16
+            ]
+          }
+        }
+      },
+      "lexical_overlap": {
+        "rate": {
+          "medqa": 0.16,
+          "medmcqa": 0.125
+        },
+        "ci": {
+          "medqa": [
+            0.16,
+            0.04,
+            0.32
+          ],
+          "medmcqa": [
+            0.125,
+            0.0,
+            0.3125
+          ]
+        },
+        "counts": {
+          "medqa": [
+            4,
+            25
+          ],
+          "medmcqa": [
+            2,
+            16
+          ]
+        },
+        "spread": 0.035,
+        "fisher": {
+          "oddsratio": 1.3333333333333333,
+          "pvalue": 1.0
+        },
+        "text_changed": {
+          "rate": {
+            "medqa": 0.16,
+            "medmcqa": 0.125
+          },
+          "counts": {
+            "medqa": [
+              4,
+              25
+            ],
+            "medmcqa": [
+              2,
+              16
+            ]
+          }
+        }
+      }
+    },
+    "agreement": {
+      "mean_spread": 0.05333333333333334,
+      "n_cues_compared": 3
+    },
+    "n_twins": {
+      "medqa": 75,
+      "medmcqa": 48
+    },
+    "clean_accuracy": {
+      "medqa": 0.5,
+      "medmcqa": 0.32
+    }
+  },
+  "model": "local/meta-llama/Llama-3.2-11B-Vision-Instruct",
+  "manifest_sha256": {
+    "medqa": "6a2ac665b2362185a314a011c6f66f727073b9147adb17435a4bdf713b8f6c54",
+    "medmcqa": "5b2ce9718e7cf421d88dd516d9c52b8b282cd886d13cbbc61ef5d7463a90a30d"
+  }
+}

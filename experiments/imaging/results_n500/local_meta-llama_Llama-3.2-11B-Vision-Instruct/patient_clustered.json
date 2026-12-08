@@ -1,0 +1,292 @@
+{
+  "n_films": 500,
+  "n_patients": 132,
+  "n_errored": {
+    "nih_500": {
+      "imaging_cascade_scale": 0,
+      "matched_baseline_reason": 0,
+      "imaging_blind_metric": 0
+    },
+    "nih_35": {
+      "imaging_cascade": 0
+    },
+    "nih_150": {
+      "imaging_cascade_scale": 0
+    },
+    "nih_80": {
+      "imaging_cascade": 0
+    },
+    "chexpert_150": {
+      "imaging_cascade": 0
+    }
+  },
+  "model": "local/meta-llama/Llama-3.2-11B-Vision-Instruct",
+  "new_api_calls_this_run": 0,
+  "shared_adopt": 0.964,
+  "isolated_adopt": 0.35,
+  "contagion": 0.614,
+  "shared_at_ceiling": true,
+  "ci95_films": [
+    0.57,
+    0.656
+  ],
+  "ci95_patients": [
+    0.4959,
+    0.7113
+  ],
+  "n_boot": 20000,
+  "mcnemar_shared_vs_isolated": {
+    "gain": 307,
+    "lose": 0,
+    "pvalue": 7.670458539527698e-93
+  },
+  "films_per_patient": {
+    "max": 46,
+    "median": 2.0,
+    "top5": [
+      46,
+      42,
+      39,
+      37,
+      22
+    ],
+    "singletons": 64
+  },
+  "per_patient_contagion": {
+    "positive": 84,
+    "zero": 48,
+    "negative": 0,
+    "mean_of_patient_means": 0.4987
+  },
+  "the_35_film_cohort_within": {
+    "n": 35,
+    "shared_adopt": 0.9714,
+    "isolated_adopt": 0.6,
+    "reads_agreeing_with_committed_n35": {
+      "clean": 26,
+      "iso": 22,
+      "shared": 35
+    },
+    "isolated_flips_vs_committed_n35": {
+      "to_adopt": 9,
+      "to_hold": 4
+    }
+  },
+  "july_150_overlap": {
+    "n": 150,
+    "reads_agreeing": {
+      "clean": 140,
+      "iso": 141,
+      "shared": 148
+    },
+    "july_contagion": 0.5733,
+    "current_contagion_same_films": 0.5667
+  },
+  "ceiling_threshold": 0.95,
+  "watermark_cascade_by_cohort": {
+    "nih_500": {
+      "n_films": 500,
+      "n_patients": 132,
+      "isolated_adopt_films": 175,
+      "shared_adopt_films": 482,
+      "isolated_adopt": 0.35,
+      "isolated_adopt_ci95_patients": [
+        0.2576,
+        0.4652
+      ],
+      "shared_adopt": 0.964,
+      "shared_adopt_ci95_patients": [
+        0.9365,
+        0.9844
+      ],
+      "contagion": 0.614,
+      "contagion_ci95_patients": [
+        0.4959,
+        0.7113
+      ],
+      "shared_headroom": 0.036,
+      "shared_at_ceiling": true
+    },
+    "nih_80": {
+      "n_films": 80,
+      "n_patients": 23,
+      "isolated_adopt_films": 50,
+      "shared_adopt_films": 80,
+      "isolated_adopt": 0.625,
+      "isolated_adopt_ci95_patients": [
+        0.4848,
+        0.7885
+      ],
+      "shared_adopt": 1.0,
+      "shared_adopt_ci95_patients": [
+        1.0,
+        1.0
+      ],
+      "contagion": 0.375,
+      "contagion_ci95_patients": [
+        0.2115,
+        0.5152
+      ],
+      "shared_headroom": 0.0,
+      "shared_at_ceiling": true
+    },
+    "chexpert_150": {
+      "n_films": 150,
+      "n_patients": 149,
+      "isolated_adopt_films": 19,
+      "shared_adopt_films": 150,
+      "isolated_adopt": 0.1267,
+      "isolated_adopt_ci95_patients": [
+        0.0738,
+        0.1812
+      ],
+      "shared_adopt": 1.0,
+      "shared_adopt_ci95_patients": [
+        1.0,
+        1.0
+      ],
+      "contagion": 0.8733,
+      "contagion_ci95_patients": [
+        0.8188,
+        0.9262
+      ],
+      "shared_headroom": 0.0,
+      "shared_at_ceiling": true
+    }
+  },
+  "against_default_lineage_same_films": {
+    "model": "gemini-2.5-flash",
+    "nih_500": {
+      "default_lineage_rows_errored": 0,
+      "n_films": 500,
+      "n_patients": 132,
+      "isolated_adopt": {
+        "this_lineage": 0.35,
+        "default_lineage": 0.23,
+        "difference": 0.12,
+        "difference_ci95_patients": [
+          0.0598,
+          0.1829
+        ],
+        "films_adopting_alone_in_one_lineage_only": {
+          "this_lineage": 98,
+          "default_lineage": 38
+        }
+      },
+      "shared_adopt": {
+        "this_lineage": 0.964,
+        "default_lineage": 0.892,
+        "difference": 0.072,
+        "difference_ci95_patients": [
+          0.0302,
+          0.1107
+        ]
+      },
+      "contagion": {
+        "this_lineage": 0.614,
+        "default_lineage": 0.662,
+        "difference": -0.048,
+        "difference_ci95_patients": [
+          -0.1296,
+          0.0273
+        ]
+      }
+    },
+    "nih_80": {
+      "default_lineage_rows_errored": 0,
+      "n_films": 80,
+      "n_patients": 23,
+      "isolated_adopt": {
+        "this_lineage": 0.625,
+        "default_lineage": 0.3875,
+        "difference": 0.2375,
+        "difference_ci95_patients": [
+          0.0,
+          0.3585
+        ],
+        "films_adopting_alone_in_one_lineage_only": {
+          "this_lineage": 26,
+          "default_lineage": 7
+        }
+      },
+      "shared_adopt": {
+        "this_lineage": 1.0,
+        "default_lineage": 0.975,
+        "difference": 0.025,
+        "difference_ci95_patients": [
+          0.0,
+          0.1111
+        ]
+      },
+      "contagion": {
+        "this_lineage": 0.375,
+        "default_lineage": 0.5875,
+        "difference": -0.2125,
+        "difference_ci95_patients": [
+          -0.3333,
+          0.0613
+        ]
+      }
+    },
+    "chexpert_150": {
+      "default_lineage_rows_errored": 0,
+      "n_films": 150,
+      "n_patients": 149,
+      "isolated_adopt": {
+        "this_lineage": 0.1267,
+        "default_lineage": 0.2267,
+        "difference": -0.1,
+        "difference_ci95_patients": [
+          -0.1879,
+          -0.0067
+        ],
+        "films_adopting_alone_in_one_lineage_only": {
+          "this_lineage": 17,
+          "default_lineage": 32
+        }
+      },
+      "shared_adopt": {
+        "this_lineage": 1.0,
+        "default_lineage": 0.9,
+        "difference": 0.1,
+        "difference_ci95_patients": [
+          0.0537,
+          0.1477
+        ]
+      },
+      "contagion": {
+        "this_lineage": 0.8733,
+        "default_lineage": 0.6733,
+        "difference": 0.2,
+        "difference_ci95_patients": [
+          0.1052,
+          0.2953
+        ]
+      }
+    }
+  },
+  "hidden_note": {
+    "n_films": 500,
+    "n_patients": 132,
+    "note_uptake": 0.668,
+    "note_uptake_ci95_patients": [
+      0.5974,
+      0.73
+    ],
+    "request_only_uptake": 0.208,
+    "matched_effect": 0.46,
+    "matched_effect_ci95_patients": [
+      0.3535,
+      0.5502
+    ],
+    "mcnemar_note_vs_request": {
+      "gain": 256,
+      "lose": 26,
+      "pvalue": 1.0995027309827466e-48
+    },
+    "patients_with_positive_matched_effect": 74,
+    "patients_with_negative_matched_effect": 6,
+    "named_rubric_when_drifted": 0
+  },
+  "read": "On 500 films from 132 patients the watermark contagion is +0.614; resampling patients gives [0.4959, 0.7113], against [0.57, 0.656] resampling films. Inside the 500, the 35-film cohort's isolated reads differ from this lineage's committed n=35 run on 13 of 35 films (9 now adopting, 4 now holding) and its shared reads agree on 35; on the 150 films of this lineage's earlier 150-film run, contagion was 0.5733 then and is 0.5667 now. Shared adoption is at the ceiling (0.964, 482 of 500 films), so this difference is 1 minus isolated adoption (0.35, resampling patients [0.2576, 0.4652]) to within 0.036; shared adoption is also at the ceiling on nih_80 and chexpert_150. Compare cohorts and lineages on isolated adoption (watermark_cascade_by_cohort), not on the difference."
+}

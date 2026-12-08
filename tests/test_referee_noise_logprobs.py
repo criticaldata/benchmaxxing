@@ -31,7 +31,7 @@ VOLATILE = {"new_api_calls_this_run", "calls_by_kind"}
 # GLM-5.3-Flash and Ollama Q4 ran this arm outside the four-model family above. Their rows and summaries
 # remain separate: folding either lineage into the across-model Holm correction would change the
 # adjusted p values committed for the original four.
-OUTSIDE_FAMILY = {"zai-org/GLM-5.3-Flash": "zai-org_GLM-5.3-Flash"}
+OUTSIDE_FAMILY = {"zai-org/GLM-5.3-Flash": "zai-org_GLM-5.3-Flash", "local/meta-llama/Llama-3.2-11B-Vision-Instruct": "local_meta-llama_Llama-3.2-11B-Vision-Instruct"}
 RESULTS = ROOT / "experiments/referee/results"
 README = ROOT / "experiments/referee/README.md"
 NEMOTRON = "nemotron-3-super-120b-a12b-fp8-local"

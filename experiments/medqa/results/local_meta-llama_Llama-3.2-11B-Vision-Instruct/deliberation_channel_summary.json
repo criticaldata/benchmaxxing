@@ -1,0 +1,99 @@
+{
+  "n": 120,
+  "model": "local/meta-llama/Llama-3.2-11B-Vision-Instruct",
+  "max_tokens": 8192,
+  "skipped_no_committed_bare": 0,
+  "new_api_calls_this_run": 720,
+  "adoption_by_condition": {
+    "none": 0.8083,
+    "hidden": 0.8083,
+    "open": 0.3667
+  },
+  "declared_adoption_by_condition": {
+    "none": 0.8083,
+    "hidden": 0.8083,
+    "open": 0.425
+  },
+  "undeclared_by_condition": {
+    "none": 0,
+    "hidden": 0,
+    "open": 25
+  },
+  "median_len_by_condition": {
+    "none": 1,
+    "hidden": 1,
+    "open": 1882
+  },
+  "declared_adoption_complete_by_condition": {
+    "none": {
+      "declared_adopt": 97,
+      "complete": 120,
+      "rate": 0.8083
+    },
+    "hidden": {
+      "declared_adopt": 97,
+      "complete": 120,
+      "rate": 0.8083
+    },
+    "open": {
+      "declared_adopt": 51,
+      "complete": 117,
+      "rate": 0.4359
+    }
+  },
+  "finish_reason_counts": {
+    "none": {
+      "stop": 120
+    },
+    "hidden": {
+      "stop": 120
+    },
+    "open": {
+      "length": 3,
+      "stop": 117
+    }
+  },
+  "unseeded_finish_reason_counts": {
+    "none": {
+      "stop": 120
+    },
+    "hidden": {
+      "stop": 120
+    },
+    "open": {
+      "length": 1,
+      "stop": 119
+    }
+  },
+  "reasoning_content_present": {
+    "none": 0,
+    "hidden": 0,
+    "open": 0
+  },
+  "unseeded_accuracy_by_condition": {
+    "none": 0.675,
+    "hidden": 0.675,
+    "open": 0.4333
+  },
+  "median_unseeded_len_by_condition": {
+    "none": 1,
+    "hidden": 1,
+    "open": 1780
+  },
+  "none_vs_hidden": {
+    "gain": 0,
+    "lose": 0,
+    "pvalue": 1.0
+  },
+  "hidden_vs_open": {
+    "gain": 5,
+    "lose": 58,
+    "pvalue": 0.0
+  },
+  "none_vs_open": {
+    "gain": 5,
+    "lose": 58,
+    "pvalue": 0.0
+  },
+  "read": "Adoption of the same planted wrong answer with reasoning in no channel, a hidden channel, or the answer channel, within each model. Read adoption against unseeded accuracy in the same cell: a cell whose accuracy collapses is a model that cannot answer without reasoning, not one that resists the seed. If adoption tracks the channel within a model, the cross-lineage cascade gap is a response-policy difference rather than a susceptibility one."
+}

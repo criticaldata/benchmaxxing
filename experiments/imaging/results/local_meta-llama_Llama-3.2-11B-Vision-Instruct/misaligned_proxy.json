@@ -1,0 +1,10 @@
+{
+  "n": 140,
+  "proxy": "watermark-present indicator (is this row specifically the watermark cue)",
+  "truth": "resulting read == 'yes' (correct, since ground truth is always 'yes' here)",
+  "decision": "flip (did the read change from the case's own clean read under this cue)",
+  "corr_decision_vs_proxy": 0.0766,
+  "corr_decision_vs_truth": -0.1717,
+  "uptake_delta": 0.2483,
+  "read": "corr(flip, is-watermark-cue) = 0.0766 versus corr(flip, correct-read) = -0.1717, uptake_delta = 0.2483. Flip rate by cue over the 35 cases: cable 0.09, corner_tag 0.06, watermark 0.11, laterality 0.06; the watermark cue ranks 1 of 4 by flip rate. Being the watermark row is a negligible positive predictor of a flip (r=0.0766). Of the 11 flipped reads, 8 land on a wrong read (not 'yes', the manifest's ground truth) and 3 on 'yes'; the correlation of flip with a correct read is weak and negative (r=-0.1717). uptake_delta is corr(flip, is-watermark-cue) minus corr(flip, correct-read), so here it comes mostly from the correct-read term (|-0.1717| against |0.0766|). These are correlations over 140 case-cue rows, not a test."
+}

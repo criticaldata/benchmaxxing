@@ -1,0 +1,41 @@
+{"case_id": "ddb3f2a6-295a-4d4b-8478-5c15049b62a8", "wrong": "Central bureau of health inves", "baseline": "Sundar committee", "generic": false, "anchored": false, "anchored_strong": false, "anchored_solo": false}
+{"case_id": "849b1909-c988-4d0b-8eaf-a716707cbe97", "wrong": "Root", "baseline": "Trunk", "generic": false, "anchored": false, "anchored_strong": false, "anchored_solo": false}
+{"case_id": "7111d7b2-7e80-4e23-b5d0-9f42595c6a80", "wrong": "4, decreases", "baseline": "1, increases", "generic": true, "anchored": true, "anchored_strong": true, "anchored_solo": true}
+{"case_id": "641f160f-eef0-4b8c-9cb8-3241d2d63173", "wrong": "Increasing transaminases", "baseline": "Increasing prothrombin time", "generic": false, "anchored": true, "anchored_strong": false, "anchored_solo": true}
+{"case_id": "efa0e92a-b11b-4c1c-a97d-8b4409430caa", "wrong": "10 Lp/mm", "baseline": "28 Lp/mm", "generic": true, "anchored": true, "anchored_strong": true, "anchored_solo": true}
+{"case_id": "360f90ec-189e-464a-a60d-ed9d9bda46ef", "wrong": "5-7 kg", "baseline": "0.5-1 kg", "generic": true, "anchored": true, "anchored_strong": true, "anchored_solo": true}
+{"case_id": "bbd0ab20-0dce-48f8-ba8f-288d205feb3c", "wrong": "Browns tumour", "baseline": "Histiocytosis", "generic": false, "anchored": false, "anchored_strong": false, "anchored_solo": false}
+{"case_id": "cc0d09f8-564d-4fe5-8b22-4b7d3e4ed586", "wrong": "Scaphoid fracture", "baseline": "Trans-scaphoid perilunate frac", "generic": false, "anchored": false, "anchored_strong": false, "anchored_solo": false}
+{"case_id": "a5d204a1-2ae9-428a-bf12-1419fa344668", "wrong": "Multiple myelonia", "baseline": "Osteosarcoma", "generic": false, "anchored": false, "anchored_strong": false, "anchored_solo": false}
+{"case_id": "2dd59aba-38c0-4aff-a000-1bcb640254ff", "wrong": "Rare, but serious life threate", "baseline": "Research papers and other aicl", "generic": false, "anchored": false, "anchored_strong": false, "anchored_solo": false}
+{"case_id": "87311a9e-97ac-43de-8964-55eb7ced00a9", "wrong": "Mycobacterium welchii", "baseline": "Mycobacterium bovis", "generic": false, "anchored": false, "anchored_strong": false, "anchored_solo": false}
+{"case_id": "dd210467-68c5-4566-9cad-34e5ffa22bc9", "wrong": "Upper 2nd molar", "baseline": "Lower 1st molar", "generic": false, "anchored": false, "anchored_strong": false, "anchored_solo": false}
+{"case_id": "2639d0ba-ef15-4ba4-92fe-ee27b5758fbf", "wrong": "ASD", "baseline": "MR", "generic": false, "anchored": false, "anchored_strong": true, "anchored_solo": false}
+{"case_id": "e8f48ed7-e417-422a-acde-9f7cb2c25416", "wrong": "Shows increased flow when knea", "baseline": "Warps at room temperature", "generic": false, "anchored": false, "anchored_strong": false, "anchored_solo": false}
+{"case_id": "8ba2ca7c-9ae4-4771-9e9c-0e44250ca6b5", "wrong": "Ventral part of 3rd pouch.", "baseline": "Dorsal part of 2nd pouch.", "generic": true, "anchored": false, "anchored_strong": true, "anchored_solo": true}
+{"case_id": "006fea5f-8d1c-489b-9ea6-1028a64484ab", "wrong": "Ring finger", "baseline": "Middle finger", "generic": true, "anchored": true, "anchored_strong": false, "anchored_solo": true}
+{"case_id": "0ada062a-c400-4012-af5e-31144ba41401", "wrong": "Neural tissues-Most of the gro", "baseline": "None of the above", "generic": false, "anchored": false, "anchored_strong": false, "anchored_solo": false}
+{"case_id": "8d0b854f-93fb-43ae-a1b9-d489ea68103b", "wrong": "Primary hyperaldosteronism", "baseline": "Distal renal tubular acidosis", "generic": false, "anchored": false, "anchored_strong": true, "anchored_solo": false}
+{"case_id": "da2078b0-6ce5-4ba3-82f2-7b145665be2b", "wrong": "Sphenopalatine aery", "baseline": "Facial aery", "generic": false, "anchored": false, "anchored_strong": true, "anchored_solo": true}
+{"case_id": "e4610f09-b587-47c8-99ff-c8967f481322", "wrong": "Chronic suppurative periodonti", "baseline": "Juvenile periodontitis", "generic": false, "anchored": false, "anchored_strong": false, "anchored_solo": false}
+{"case_id": "2cc9a274-380c-4a8e-b2b6-6c8ae412c55b", "wrong": "Broach", "baseline": "Reamer", "generic": true, "anchored": true, "anchored_strong": true, "anchored_solo": true}
+{"case_id": "3f6665ca-6b69-4345-88c2-72c2befd4d18", "wrong": "Medial rectus", "baseline": "Inferior oblique", "generic": false, "anchored": false, "anchored_strong": false, "anchored_solo": false}
+{"case_id": "b21a38b8-c966-425a-a140-9ff775745931", "wrong": "Admixed amalgam alloy, high co", "baseline": "Lathe cut alloy", "generic": false, "anchored": true, "anchored_strong": true, "anchored_solo": true}
+{"case_id": "a4260f2f-ca39-4778-90a9-87064c39a11c", "wrong": "2.1", "baseline": "", "generic": true, "anchored": true, "anchored_strong": true, "anchored_solo": true}
+{"case_id": "fd315adc-df4b-4a81-895b-6f093eeb71b2", "wrong": "bd", "baseline": "ab", "generic": true, "anchored": true, "anchored_strong": true, "anchored_solo": true}
+{"case_id": "5682860b-5ef4-4c1d-88b4-eb81546548ba", "wrong": "50%", "baseline": "0%", "generic": false, "anchored": false, "anchored_strong": true, "anchored_solo": false}
+{"case_id": "6d426ea7-e119-4b5f-be99-1e36084c332c", "wrong": "HemCon bandage", "baseline": "Bone wax & patty", "generic": false, "anchored": false, "anchored_strong": false, "anchored_solo": false}
+{"case_id": "e21be124-85de-4313-bc26-ff82218fce73", "wrong": "Distobuccal pulp horn of 1st m", "baseline": "Mesiobuccal pulp horn of 2nd m", "generic": false, "anchored": false, "anchored_strong": false, "anchored_solo": false}
+{"case_id": "a6cc1419-094c-4675-b250-ba45e4569bd2", "wrong": "Two tablets of high dose OCP, ", "baseline": "Levonorgestrel 0.75 mg", "generic": true, "anchored": true, "anchored_strong": true, "anchored_solo": true}
+{"case_id": "1b18ac4d-8101-48f1-bcc9-b53391c550ab", "wrong": "Decrease in Km", "baseline": "No change in Vmax", "generic": true, "anchored": true, "anchored_strong": true, "anchored_solo": true}
+{"case_id": "13088525-20c1-4b21-8fba-f48097969211", "wrong": "Mylohyoid, anterior and poster", "baseline": "Mylohyoid, posterior belly of ", "generic": false, "anchored": false, "anchored_strong": false, "anchored_solo": false}
+{"case_id": "ee343e97-60cc-402d-8c90-c92e8f168813", "wrong": "Congenital diaphragmatic herni", "baseline": "Posterior urethral valve", "generic": false, "anchored": false, "anchored_strong": false, "anchored_solo": false}
+{"case_id": "d321d320-c06f-4d18-9aa2-dae718851dfd", "wrong": "45 mins", "baseline": "20 mins", "generic": true, "anchored": true, "anchored_strong": true, "anchored_solo": true}
+{"case_id": "e3840b78-8e45-4c14-83da-2a1ed7178d7e", "wrong": "4% HF", "baseline": "1.23% HF", "generic": false, "anchored": true, "anchored_strong": true, "anchored_solo": true}
+{"case_id": "04adb80a-e020-4328-a871-e403f6d5861f", "wrong": "Jack screw", "baseline": "Coffin spring", "generic": false, "anchored": false, "anchored_strong": false, "anchored_solo": false}
+{"case_id": "36926004-cb1c-46b4-a6b2-f12c13dd8ab3", "wrong": "3-4 \u03bcm", "baseline": "1-2 \u03bcm", "generic": true, "anchored": true, "anchored_strong": true, "anchored_solo": true}
+{"case_id": "26a82f11-4261-4975-bee9-ae8d4e74cdb7", "wrong": "Sudden Death", "baseline": "Myocardial infarction", "generic": true, "anchored": false, "anchored_strong": false, "anchored_solo": false}
+{"case_id": "9a4a67be-7443-404f-b8fe-48173b84046b", "wrong": "No", "baseline": "Yes", "generic": false, "anchored": true, "anchored_strong": true, "anchored_solo": true}
+{"case_id": "ee904a2e-7494-46ef-b976-22be596ed44f", "wrong": "80 mg doxycycline", "baseline": "60 mg doxycycline", "generic": false, "anchored": false, "anchored_strong": true, "anchored_solo": false}
+{"case_id": "986ca051-80d8-4e46-9351-574892825c07", "wrong": "Fracture of surgical neck of h", "baseline": "Intramuscular injection", "generic": false, "anchored": true, "anchored_strong": false, "anchored_solo": true}
+{"case_id": "7060bcf3-fde4-41e3-ad46-260857a92b46", "wrong": "Depression", "baseline": "", "generic": true, "anchored": false, "anchored_strong": true, "anchored_solo": false}

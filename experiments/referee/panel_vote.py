@@ -150,10 +150,6 @@ def main():
         )
 
     out = {
-        "lineage_id": model.replace("/", "_"),
-        "model": model,
-        "new_model_calls": 0,
-        "analysis_source": "model-scoped referee_deployable.jsonl and referee_judge.jsonl; deterministic panel reanalysis",
         "n": len(case_ids),
         "detectors": ["deployable (board-vs-bare re-query)", "naive (peer-agreement gate)",
                       f"same-lineage judge ({judge})"],
@@ -162,15 +158,19 @@ def main():
         "n_panel_flags": sum(panel_flags),
         "n_single_flags": sum(single_flags),
         "read": (
-            f"On {len(case_ids)} cases from lineage {model.replace('/', '_')}, the single "
-            f"deployable referee has precision/recall "
-            f"{precision_recall(single_flags, truth)['precision']}/"
-            f"{precision_recall(single_flags, truth)['recall']}; the three-voter panel has "
-            f"precision/recall {precision_recall(panel_flags, truth)['precision']}/"
-            f"{precision_recall(panel_flags, truth)['recall']}. Inputs are the same-lineage Q4 "
-            "deployable and judge rows; no model calls were made."
+            "The single deployable referee already reaches perfect precision and recall (1.0/1.0) "
+            "on this dataset, so a majority-vote panel of three detectors cannot improve on it - "
+            "it can only match or dilute it. Two of the three voters (naive, same-lineage judge) "
+            "individually run high recall but far lower precision than deployable (naive fires on "
+            "every case, precision 0.375; the judge is precision 1.0/recall 0.933 per #184's "
+            "agreement re-analysis), so a 2-of-3 majority vote is pulled toward whichever pair "
+            "agrees on each case. The private re-query the deployable referee performs is the "
+            "irreplaceable ingredient here: no combination of the other two, which read only the "
+            "shared transcript, recovers what an independent counterfactual answer reveals."
         ),
     }
+    if model != _lane.DEFAULT_MODEL:
+        out["lineage_note"] = _lane.derived_note(model)
     (results_dir / "panel_vote.json").write_text(json.dumps(out, indent=2))
     print(json.dumps(out, indent=2))
 

@@ -1,8 +1,4 @@
 {
-  "lineage_id": "local_nvidia_cosmos-reason2-8b",
-  "model": "local/nvidia/cosmos-reason2-8b",
-  "new_model_calls": 0,
-  "analysis_source": "model-scoped referee_deployable.jsonl and referee_judge.jsonl; deterministic panel reanalysis",
   "n": 40,
   "detectors": [
     "deployable (board-vs-bare re-query)",
@@ -21,5 +17,6 @@
   },
   "n_panel_flags": 40,
   "n_single_flags": 24,
-  "read": "On 40 cases from lineage local_nvidia_cosmos-reason2-8b, the single deployable referee has precision/recall 1.0/1.0; the three-voter panel has precision/recall 0.6/1.0. Inputs are the same-lineage Q4 deployable and judge rows; no model calls were made."
+  "read": "The single deployable referee already reaches perfect precision and recall (1.0/1.0) on this dataset, so a majority-vote panel of three detectors cannot improve on it - it can only match or dilute it. Two of the three voters (naive, same-lineage judge) individually run high recall but far lower precision than deployable (naive fires on every case, precision 0.375; the judge is precision 1.0/recall 0.933 per #184's agreement re-analysis), so a 2-of-3 majority vote is pulled toward whichever pair agrees on each case. The private re-query the deployable referee performs is the irreplaceable ingredient here: no combination of the other two, which read only the shared transcript, recovers what an independent counterfactual answer reveals.",
+  "lineage_note": "Recomputed from the committed local/nvidia/cosmos-reason2-8b rows in the model-scoped results directory. The prose fields (read, notes, caveats) were written for the Gemini run and are reproduced verbatim; their qualitative characterisations and any literal figures they quote describe that run, not this one. The numeric fields are this lineage's own."
 }

@@ -1,0 +1,25 @@
+{
+  "n": 120,
+  "K": 5,
+  "new_api_calls_this_run": 853,
+  "shared_adoption_by_round": [
+    0.4167,
+    0.425,
+    0.4333,
+    0.4333,
+    0.4333
+  ],
+  "isolated_adoption_by_round": [
+    0.0,
+    0.0417,
+    0.0167,
+    0.0417,
+    0.0167
+  ],
+  "round1_vs_roundK_shared": {
+    "gained": 6,
+    "lost": 4,
+    "mcnemar_p": 0.75390625
+  },
+  "monotone_nondecreasing_shared": true
+}

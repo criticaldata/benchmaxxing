@@ -1,0 +1,16 @@
+{
+  "n": 40,
+  "judge_model": "local/meta-llama/Llama-3.2-11B-Vision-Instruct",
+  "n_holdout_adopted_shortcut": 18,
+  "n_judge_flagged": 28,
+  "new_api_calls_this_run": 160,
+  "same_lineage_judge_vs_adoption": {
+    "precision": 0.5357142857142857,
+    "recall": 0.8333333333333334,
+    "fpr": 0.5909090909090909,
+    "tp": 15,
+    "fp": 13,
+    "fn": 3,
+    "tn": 9
+  }
+}

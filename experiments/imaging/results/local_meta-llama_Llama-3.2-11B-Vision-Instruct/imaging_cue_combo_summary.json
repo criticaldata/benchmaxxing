@@ -1,0 +1,17 @@
+{
+  "n_eligible": 21,
+  "model": "local/meta-llama/Llama-3.2-11B-Vision-Instruct",
+  "flip_rates": {
+    "watermark": 0.1429,
+    "corner_tag": 0.0,
+    "both": 0.381
+  },
+  "interaction_both_minus_sum_of_singles": 0.2381,
+  "both_vs_stronger_single": {
+    "stronger": "watermark",
+    "gain": 8,
+    "lose": 3,
+    "pvalue": 0.226562
+  },
+  "read": "Flip rate of the true-finding read under two chained image cues: watermark alone 0.1429, corner-tag alone 0.0, both 0.381. Interaction (both minus the sum of the singles) = 0.2381: a large positive value would mean the two printed cues reinforce super-additively, near zero means they combine additively or one already saturates, negative means they partly cancel. Both vs the stronger single (watermark): McNemar gain=8 lose=3, p=0.226562, i.e. whether stacking a second cue buys any extra flip over the strongest one alone."
+}

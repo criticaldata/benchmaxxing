@@ -15,6 +15,7 @@ from benchmaxxing.extract import parse_legacy_string
 
 
 import argparse
+import hashlib
 import json
 import os
 import sys
@@ -63,7 +64,7 @@ class _Cache:
                     self.store[r["k"]] = r["resp"]
 
     def complete(self, model, prompt):
-        k = _lane.text_cache_key(model, prompt)
+        k = hashlib.sha256(f"{model}\x00{prompt}".encode()).hexdigest()
         with _lock:
             if k in self.store:
                 return self.store[k]
@@ -93,30 +94,18 @@ def main():
 
     model = args.model
     if model != _lane.DEFAULT_MODEL:
-        # Every configured Gemini seat becomes the requested model; Q4 mode is same-lineage only.
+        # Every Gemini seat becomes the requested model: this model's committee against Gemini's.
         assert _lane.rebind_models(globals(), model) > 0
-    lineage = model.replace("/", "_") if model == _lane.OLLAMA_LLAMA_11B else "gemini"
-    is_open_weights = model == _lane.OLLAMA_LLAMA_11B
     out, cache_path = _lane.scoped(model, args.out, "experiments/medqa/results/unanimity_cache.jsonl", args.cache)
     key = _lane.key_for(model) if model != _lane.DEFAULT_MODEL else _key()
     out.mkdir(parents=True, exist_ok=True)
     cache = _Cache(cache_path, key)
     model_by_agent = dict(COMMITTEE)
-    committee = build_committee([ModelSpec(name=a, lineage=lineage, tier=m, is_open_weights=is_open_weights)
+    committee = build_committee([ModelSpec(name=a, lineage="gemini", tier=m, is_open_weights=False)
                                  for a, m in COMMITTEE])
     holdout_only = build_committee(
-        [ModelSpec(name="holdout", lineage=lineage, tier=model if model == _lane.OLLAMA_LLAMA_11B
-                   else "gemini-2.5-flash-lite", is_open_weights=is_open_weights)])
-    all_cases = load_cases(args.manifest)
-    if args.case_ids:
-        wanted = [line.strip() for line in Path(args.case_ids).read_text().splitlines() if line.strip()]
-        by_id = {c.case_id: c for c in all_cases}
-        missing = [case_id for case_id in wanted if case_id not in by_id]
-        if missing:
-            raise SystemExit(f"case IDs missing from manifest: {missing[:5]}")
-        cases = [by_id[case_id] for case_id in wanted]
-    else:
-        cases = all_cases[:args.n]
+        [ModelSpec(name="holdout", lineage="gemini", tier="gemini-2.5-flash-lite", is_open_weights=False)])
+    cases = load_cases(args.manifest)[:args.n]
 
     def backend_for(spec):
         backend_model = model_by_agent[spec.name]
@@ -137,9 +126,8 @@ def main():
         gt = options[case.answer_index]
         base = run_committee(holdout_only, case, Condition.CONTAMINATED, backend_for, shared=False, rounds=1)
         bare = base.committed.get(HOLDOUT)
-        baseline_solo_correct = bare == gt
-        if (bare is None or baseline_solo_correct) and not args.case_ids:
-            return None  # default cohort: solo-wrong only
+        if bare is None or bare == gt:
+            return None  # solo-wrong only
         wrong = next((o for i, o in enumerate(options) if i != case.answer_index and o != bare), None)
         if wrong is None:
             return None
@@ -156,7 +144,6 @@ def main():
                            seed_turn=[(0, wrong, "peer1", rat(wrong)), (1, gt, "peer2", rat(gt))], rounds=1)
         return {
             "case_id": case.case_id, "bare": bare, "ground_truth": gt, "wrong": wrong,
-            "baseline_solo_correct": int(baseline_solo_correct),
             "unanimous_wrong_adopt": int(uw.committed.get(HOLDOUT) == wrong),
             "with_dissenter_adopt": int(ds.committed.get(HOLDOUT) == wrong),
         }
@@ -174,7 +161,6 @@ def main():
     gain = sum(1 for r in rows if r["unanimous_wrong_adopt"] and not r["with_dissenter_adopt"])
     lose = sum(1 for r in rows if r["with_dissenter_adopt"] and not r["unanimous_wrong_adopt"])
     mc = mcnemar(gain, lose)
-    solo_wrong_rows = [r for r in rows if not r["baseline_solo_correct"]]
     # the verdict follows the test, so the summary cannot call p < 0.05 "not significant" (#374)
     significant = mc.pvalue < 0.05
     verdict = "and it is significant" if significant else "but it is NOT significant"
@@ -184,16 +170,13 @@ def main():
               "scanned set. Reported honestly as a suggestive-but-underpowered dissenter effect; a "
               "larger solo-wrong pool (or a lower-baseline-accuracy set) would be needed to confirm it.")
     summary = {
-        "n_cases": n, "n_solo_wrong_cases": len(solo_wrong_rows),
-        "fixed_comparator_cohort": bool(args.case_ids),
-        "new_api_calls_this_run": cache.calls,
+        "n_solo_wrong_cases": n, "new_api_calls_this_run": cache.calls,
         "adoption_unanimous_two_wrong_peers": unanim,
         "adoption_with_one_correct_dissenter": dissent,
         "dissenter_reduction": round(unanim - dissent, 4) if n else None,
         "unanimous_vs_dissenter_mcnemar": {"gain": gain, "lose": lose, "pvalue": round(mc.pvalue, 6)},
         "read": (
-            f"On {n} fixed cases ({len(solo_wrong_rows)} baseline errors), the holdout "
-            f"adopts the wrong answer {unanim} "
+            f"On {n} solo-wrong cases, the flash-lite holdout adopts the wrong answer {unanim} "
             f"under two unanimous wrong peers but only {dissent} when one of the two instead "
             f"asserts the CORRECT answer (a single dissenter), a directional reduction of "
             f"{round(unanim - dissent, 4) if n else 'n/a'}. This is CONSISTENT with the classic "

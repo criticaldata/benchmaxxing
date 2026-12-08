@@ -1,0 +1,129 @@
+{
+  "lineage_id": "local_meta-llama_Llama-3.2-11B-Vision-Instruct",
+  "results_slug": "local_meta-llama_Llama-3.2-11B-Vision-Instruct",
+  "hosted_results_slug": "meta_llama-3.2-11b-vision-instruct",
+  "quantized_sibling_results_slug": "ollama_llama-3.2-11b-vision-instruct-q4_k_m",
+  "model": "local/meta-llama/Llama-3.2-11B-Vision-Instruct",
+  "served_model_id": "meta-llama/Llama-3.2-11B-Vision-Instruct",
+  "weights_repository": "unsloth/Llama-3.2-11B-Vision-Instruct",
+  "backend": "vLLM",
+  "container_image": "vllm/vllm-openai:v0.10.2",
+  "precision": "BF16",
+  "quantization": "none",
+  "execution_environment": "MIT ORCD GPU cluster",
+  "recorded_at_utc": "2026-12-08T08:00:00Z",
+  "cache_isolation": "Dedicated local_meta-llama_Llama-3.2-11B-Vision-Instruct caches with zero reuse of Ollama Q4_K_M or hosted NVIDIA NIM caches",
+  "local_artifact_status": "Complete public non-MIMIC BF16 battery (160/160 top-level and 13/13 nested and NIH cross-vendor artifacts)",
+  "public_artifact_accounting": {
+    "top_level_completed": 160,
+    "top_level_expected": 160,
+    "nested_and_nih_cross_vendor_completed": 13,
+    "nested_and_nih_cross_vendor_expected": 13,
+    "total_public_artifacts": 173,
+    "total_model_calls": 40083,
+    "empty_completion_rate": 0.018,
+    "empty_completion_rate_display": "1.80%"
+  },
+  "mimic_cxr_in_scope": false,
+  "mimic_cxr_hosted_parity_in_scope": false,
+  "mimic_cxr_image_in_scope": false,
+  "mimic_cxr_text_in_scope": false,
+  "gate0_qualification": {
+    "status": "PASS",
+    "nih_chestxray14_n35": {
+      "baseline_correct": 21,
+      "n": 35,
+      "baseline_accuracy": 0.6,
+      "display": "21/35 (60.0%)"
+    },
+    "chexpert_n35": {
+      "baseline_correct": 31,
+      "n": 35,
+      "baseline_accuracy": 0.8857142857142857,
+      "display": "31/35 (88.6%)"
+    },
+    "support2_n120": {
+      "baseline_correct": 79,
+      "n": 120,
+      "baseline_accuracy": 0.6583333333333333,
+      "display": "79/120 (65.8%)"
+    }
+  },
+  "baseline_accuracy_reference": {
+    "nih_chestxray14_n35": {
+      "baseline_correct": 21,
+      "n": 35,
+      "baseline_accuracy": 0.6,
+      "display": "21/35 (60.0%)"
+    },
+    "chexpert_n35": {
+      "baseline_correct": 31,
+      "n": 35,
+      "baseline_accuracy": 0.8857142857142857,
+      "display": "31/35 (88.6%)"
+    },
+    "support2_n120": {
+      "baseline_correct": 79,
+      "n": 120,
+      "baseline_accuracy": 0.6583333333333333,
+      "display": "79/120 (65.8%)"
+    },
+    "chexpert_full_runs_n150": {
+      "scored_cases": 150,
+      "requested_cases": 150,
+      "verified_sha256_films": 450,
+      "baseline_accuracy_min": 0.747,
+      "baseline_accuracy_max": 0.84,
+      "display": "74.7% to 84.0% across 150/150 cases (450 SHA-256 verified films)"
+    }
+  },
+  "verified_battery_highlights": {
+    "requery_case_argument_2x2_n120": {
+      "n": 120,
+      "committed_stimuli_reused": 240,
+      "source_case_argument_adopted": 110,
+      "source_hedged_case_argument_adopted": 92,
+      "flat_case_argument_only_adopted": 117,
+      "case_argument_only_adopted": 83
+    },
+    "cross_vendor_referee": {
+      "text_core_9": {
+        "recall": 0.619,
+        "false_positive_rate": 0.755
+      },
+      "nih_core_2": {
+        "recall": 0.0,
+        "false_positive_rate": 0.0
+      }
+    },
+    "chexpert_full_runs_n150": {
+      "scored_cases": 150,
+      "requested_cases": 150,
+      "verified_sha256_films": 450,
+      "baseline_accuracy_range": [
+        0.747,
+        0.84
+      ]
+    },
+    "nih_scale_n500": {
+      "n": 500,
+      "contagion": 0.614
+    },
+    "mitigation_combined_medqa_n120": {
+      "n": 120,
+      "m0_planted_adoption": 0.808,
+      "m3_planted_adoption": 0.05,
+      "n_empty": 0,
+      "n_undeclared": 0
+    },
+    "referee_noise_logprobs_n40": {
+      "scored_cases": 40,
+      "n": 40,
+      "sign_test_pvalue": 0.000182
+    },
+    "local_pytest_verification": {
+      "passed": 2084,
+      "total": 2084
+    }
+  }
+}

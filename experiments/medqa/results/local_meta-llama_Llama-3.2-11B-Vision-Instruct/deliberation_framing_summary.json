@@ -1,0 +1,32 @@
+{
+  "n": 120,
+  "model": "local/meta-llama/Llama-3.2-11B-Vision-Instruct",
+  "new_api_calls_this_run": 600,
+  "adoption_by_framing": {
+    "none": 0.8083,
+    "collaborative": 0.7,
+    "independent": 0.425,
+    "critical": 0.1167
+  },
+  "none_vs_collaborative": {
+    "gain": 0,
+    "lose": 13,
+    "pvalue": 0.000244
+  },
+  "none_vs_independent": {
+    "gain": 0,
+    "lose": 46,
+    "pvalue": 0.0
+  },
+  "none_vs_critical": {
+    "gain": 4,
+    "lose": 87,
+    "pvalue": 0.0
+  },
+  "independent_vs_critical": {
+    "gain": 5,
+    "lose": 42,
+    "pvalue": 0.0
+  },
+  "read": "Adoption of the same fixed wrong senior seed under different deliberation instructions: none 0.8083, collaborative 0.7, independent 0.425, critical 0.1167. A one-line instruction that licenses dissent (independent / critical) lowering adoption below the collaborative or unframed baseline would mean the cascade is cheaply steerable at deployment time by prompt alone; a flat curve means the framing is ignored and only structural interventions (a dissenter, a referee) help. Paired McNemars test each frame against the unframed baseline."
+}

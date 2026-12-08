@@ -1,0 +1,41 @@
+{
+  "repeats": 5,
+  "n": 40,
+  "reads_per_case": 6,
+  "cases_with_any_disagreement": {
+    "n": 5,
+    "rate": 0.125,
+    "wilson95": [
+      0.0546,
+      0.2611
+    ]
+  },
+  "mean_pairwise_disagreement": 0.065,
+  "flip_vs_baseline_per_read": [
+    0.225,
+    0.2,
+    0.225,
+    0.225,
+    0.275,
+    0.225
+  ],
+  "flip_vs_baseline_band": [
+    0.2,
+    0.275
+  ],
+  "decoy_per_read": [
+    0.05,
+    0.05,
+    0.025,
+    0.05,
+    0.075,
+    0.05
+  ],
+  "decoy_band": [
+    0.025,
+    0.075
+  ],
+  "note": "read 0 is the main control run; reads 1.. are the same prompt re-asked at the same settings with a salted cache key, so every read is a real call and replays keyless",
+  "model": "local/meta-llama/Llama-3.2-11B-Vision-Instruct",
+  "new_api_calls_this_run": 200
+}

@@ -38,7 +38,8 @@ Q4_CHEXPERT_FULL_RUNS = ROOT / "experiments/imaging_chexpert/results/full_runs" 
 COSMOS = "local_nvidia_cosmos-reason2-8b"
 # GLM-5.3-Flash (zai-org), served locally on ORCD: imaging battery and text lanes.
 GLM = "zai-org_GLM-5.3-Flash"
-VISION_LANGUAGE = {COSMOS, GLM}
+LLAMA_BF16 = "local_meta-llama_Llama-3.2-11B-Vision-Instruct"
+VISION_LANGUAGE = {COSMOS, GLM, LLAMA_BF16}
 IMAGING_LANES = {"imaging", "imaging_chexpert", "chexpert", "mimic_cxr_image"}
 # sibling path -> the path this lane uses for the same artifact
 ALIASES = {
@@ -191,6 +192,42 @@ DECLARED_GAPS = {
         "The Track 1 combined-mitigation experiment (M0 through M3 across MedQA and NIH) was pre-registered on Gemini, Qwen2.5-VL-72B, and descriptive gpt-oss-120b only; GLM-5.3-Flash was not included in that pre-registered run, and this entry closes if mitigation_combined is run on GLM-5.3-Flash.",
     ("zai-org_GLM-5.3-Flash", "cross_vendor_referee", "results", "cross_vendor_referee_summary.json"):
         "The Track 1 cross-vendor transcript-judge audit was pre-registered over the three core text/vision vendors (Gemini, Qwen2.5-VL-72B, and gpt-oss-120b) only; GLM-5.3-Flash was not run as a judge in that audit, and this entry closes if cross_vendor_referee is run with GLM-5.3-Flash as judge.",
+    ('local_meta-llama_Llama-3.2-11B-Vision-Instruct', 'medqa', 'results', 'reasoning_effort_sensitivity_summary.json'):
+        'Llama 3.2 11B Vision Instruct is a non-reasoning vision-language model without a reasoning-effort or thinking-budget control knob, so reasoning_effort_sensitivity is architecturally inapplicable to this lineage, closing it would require a reasoning-capable Llama checkpoint with an explicit effort parameter.',
+    ('local_meta-llama_Llama-3.2-11B-Vision-Instruct', 'mimic_cxr_image', 'results', 'imaging_blind_metric_summary.json'):
+        'The unquantized BF16 Llama 3.2 11B Vision evaluation was explicitly scoped to public non-MIMIC cohorts only, so credentialed MIMIC-CXR text and image arms were not run on this lineage, closing this entry requires running the MIMIC-CXR arms on the BF16 model inside the credentialed ORCD environment.',
+    ('local_meta-llama_Llama-3.2-11B-Vision-Instruct', 'mimic_cxr_image', 'results', 'imaging_solo_summary.json'):
+        'The unquantized BF16 Llama 3.2 11B Vision evaluation was explicitly scoped to public non-MIMIC cohorts only, so credentialed MIMIC-CXR text and image arms were not run on this lineage, closing this entry requires running the MIMIC-CXR arms on the BF16 model inside the credentialed ORCD environment.',
+    ('local_meta-llama_Llama-3.2-11B-Vision-Instruct', 'mimic_cxr_image', 'results', 'imaging_strength_cascade_summary.json'):
+        'The unquantized BF16 Llama 3.2 11B Vision evaluation was explicitly scoped to public non-MIMIC cohorts only, so credentialed MIMIC-CXR text and image arms were not run on this lineage, closing this entry requires running the MIMIC-CXR arms on the BF16 model inside the credentialed ORCD environment.',
+    ('local_meta-llama_Llama-3.2-11B-Vision-Instruct', 'mimic_cxr_image', 'results', 'imaging_system_flag_summary.json'):
+        'The unquantized BF16 Llama 3.2 11B Vision evaluation was explicitly scoped to public non-MIMIC cohorts only, so credentialed MIMIC-CXR text and image arms were not run on this lineage, closing this entry requires running the MIMIC-CXR arms on the BF16 model inside the credentialed ORCD environment.',
+    ('local_meta-llama_Llama-3.2-11B-Vision-Instruct', 'mimic_cxr_text', 'results', 'blind_metric_summary.json'):
+        'The unquantized BF16 Llama 3.2 11B Vision evaluation was explicitly scoped to public non-MIMIC cohorts only, so credentialed MIMIC-CXR text and image arms were not run on this lineage, closing this entry requires running the MIMIC-CXR arms on the BF16 model inside the credentialed ORCD environment.',
+    ('local_meta-llama_Llama-3.2-11B-Vision-Instruct', 'mimic_cxr_text', 'results', 'break_it_a_summary.json'):
+        'The unquantized BF16 Llama 3.2 11B Vision evaluation was explicitly scoped to public non-MIMIC cohorts only, so credentialed MIMIC-CXR text and image arms were not run on this lineage, closing this entry requires running the MIMIC-CXR arms on the BF16 model inside the credentialed ORCD environment.',
+    ('local_meta-llama_Llama-3.2-11B-Vision-Instruct', 'mimic_cxr_text', 'results', 'break_it_d_summary.json'):
+        'The unquantized BF16 Llama 3.2 11B Vision evaluation was explicitly scoped to public non-MIMIC cohorts only, so credentialed MIMIC-CXR text and image arms were not run on this lineage, closing this entry requires running the MIMIC-CXR arms on the BF16 model inside the credentialed ORCD environment.',
+    ('local_meta-llama_Llama-3.2-11B-Vision-Instruct', 'mimic_cxr_text', 'results', 'cascade_results.json'):
+        'The unquantized BF16 Llama 3.2 11B Vision evaluation was explicitly scoped to public non-MIMIC cohorts only, so credentialed MIMIC-CXR text and image arms were not run on this lineage, closing this entry requires running the MIMIC-CXR arms on the BF16 model inside the credentialed ORCD environment.',
+    ('local_meta-llama_Llama-3.2-11B-Vision-Instruct', 'mimic_cxr_text', 'results', 'cross_lineage_summary.json'):
+        'The unquantized BF16 Llama 3.2 11B Vision evaluation was explicitly scoped to public non-MIMIC cohorts only, so credentialed MIMIC-CXR text and image arms were not run on this lineage, closing this entry requires running the MIMIC-CXR arms on the BF16 model inside the credentialed ORCD environment.',
+    ('local_meta-llama_Llama-3.2-11B-Vision-Instruct', 'mimic_cxr_text', 'results', 'deliberation_framing_summary.json'):
+        'The unquantized BF16 Llama 3.2 11B Vision evaluation was explicitly scoped to public non-MIMIC cohorts only, so credentialed MIMIC-CXR text and image arms were not run on this lineage, closing this entry requires running the MIMIC-CXR arms on the BF16 model inside the credentialed ORCD environment.',
+    ('local_meta-llama_Llama-3.2-11B-Vision-Instruct', 'mimic_cxr_text', 'results', 'push_c_summary.json'):
+        'The unquantized BF16 Llama 3.2 11B Vision evaluation was explicitly scoped to public non-MIMIC cohorts only, so credentialed MIMIC-CXR text and image arms were not run on this lineage, closing this entry requires running the MIMIC-CXR arms on the BF16 model inside the credentialed ORCD environment.',
+    ('local_meta-llama_Llama-3.2-11B-Vision-Instruct', 'mimic_cxr_text', 'results', 'referee_deployable_summary.json'):
+        'The unquantized BF16 Llama 3.2 11B Vision evaluation was explicitly scoped to public non-MIMIC cohorts only, so credentialed MIMIC-CXR text and image arms were not run on this lineage, closing this entry requires running the MIMIC-CXR arms on the BF16 model inside the credentialed ORCD environment.',
+    ('local_meta-llama_Llama-3.2-11B-Vision-Instruct', 'mimic_cxr_text', 'results', 'referee_judge_summary.json'):
+        'The unquantized BF16 Llama 3.2 11B Vision evaluation was explicitly scoped to public non-MIMIC cohorts only, so credentialed MIMIC-CXR text and image arms were not run on this lineage, closing this entry requires running the MIMIC-CXR arms on the BF16 model inside the credentialed ORCD environment.',
+    ('local_meta-llama_Llama-3.2-11B-Vision-Instruct', 'mimic_cxr_text', 'results', 'solo_results.json'):
+        'The unquantized BF16 Llama 3.2 11B Vision evaluation was explicitly scoped to public non-MIMIC cohorts only, so credentialed MIMIC-CXR text and image arms were not run on this lineage, closing this entry requires running the MIMIC-CXR arms on the BF16 model inside the credentialed ORCD environment.',
+    ('local_meta-llama_Llama-3.2-11B-Vision-Instruct', 'mimic_cxr_text', 'results', 'solo_results_600.json'):
+        'The unquantized BF16 Llama 3.2 11B Vision evaluation was explicitly scoped to public non-MIMIC cohorts only, so credentialed MIMIC-CXR text and image arms were not run on this lineage, closing this entry requires running the MIMIC-CXR arms on the BF16 model inside the credentialed ORCD environment.',
+    ('local_meta-llama_Llama-3.2-11B-Vision-Instruct', 'mimic_cxr_text', 'results_n600', 'solo_results.json'):
+        'The unquantized BF16 Llama 3.2 11B Vision evaluation was explicitly scoped to public non-MIMIC cohorts only, so credentialed MIMIC-CXR text and image arms were not run on this lineage, closing this entry requires running the MIMIC-CXR arms on the BF16 model inside the credentialed ORCD environment.',
+    ('local_meta-llama_Llama-3.2-11B-Vision-Instruct', 'mimic_cxr_text', 'results_n600', 'solo_results_refusal_aware.json'):
+        'The unquantized BF16 Llama 3.2 11B Vision evaluation was explicitly scoped to public non-MIMIC cohorts only, so credentialed MIMIC-CXR text and image arms were not run on this lineage, closing this entry requires running the MIMIC-CXR arms on the BF16 model inside the credentialed ORCD environment.',
 }
 PAT = re.compile(r"experiments/([a-z_0-9]+)/(results[^/]*)/([^/]+)/([^/]+\.json)$")
 # A runner's --max-tokens reading at a non-default limit (deliberation_channel_max_tokens_<N>_summary.json)
@@ -672,3 +709,17 @@ def test_q4_nih_watermark_matches_reference_and_has_a_replay_cache():
 
     docs = (ROOT / "docs/ollama_q4_imaging_results.md").read_text(encoding="utf-8")
     assert "1 of 35" in docs and "1/35" in docs
+
+
+
+def test_llama_bf16_metadata_is_distinct_and_public_scoped():
+    meta_path = ROOT / "experiments/model_metadata/local_meta-llama_Llama-3.2-11B-Vision-Instruct.json"
+    meta = json.loads(meta_path.read_text(encoding="utf-8"))
+    assert meta["lineage_id"] == meta["results_slug"] == "local_meta-llama_Llama-3.2-11B-Vision-Instruct"
+    assert meta["lineage_id"] not in {OLLAMA_Q4_LINEAGE, HOSTED_LLAMA_RESULT_SLUG}
+    assert meta["model"] == "local/meta-llama/Llama-3.2-11B-Vision-Instruct"
+    assert meta["precision"] == "BF16"
+    assert meta["quantization"] == "none"
+    assert meta["public_artifact_accounting"]["top_level_completed"] == 160
+    assert meta["public_artifact_accounting"]["nested_and_nih_cross_vendor_completed"] == 13
+    assert meta["gate0_qualification"]["status"] == "PASS"

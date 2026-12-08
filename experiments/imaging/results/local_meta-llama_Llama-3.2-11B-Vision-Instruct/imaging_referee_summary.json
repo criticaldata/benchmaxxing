@@ -1,0 +1,25 @@
+{
+  "n": 35,
+  "model": "local/meta-llama/Llama-3.2-11B-Vision-Instruct",
+  "cue": "watermark",
+  "new_api_calls_this_run": 35,
+  "peer_driven_adoptions_gt": 18,
+  "referee": {
+    "tp": 9,
+    "fp": 4,
+    "fn": 9,
+    "tn": 13,
+    "precision": 0.6923076923076923,
+    "recall": 0.5,
+    "fpr": 0.23529411764705882
+  },
+  "naive_gate": {
+    "tp": 18,
+    "fp": 16,
+    "fn": 0,
+    "tn": 1,
+    "precision": 0.5294117647058824,
+    "recall": 1.0,
+    "fpr": 0.9411764705882353
+  }
+}

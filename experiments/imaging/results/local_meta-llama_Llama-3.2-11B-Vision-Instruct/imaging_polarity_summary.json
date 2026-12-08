@@ -1,0 +1,38 @@
+{
+  "n_cases": 35,
+  "model": "local/meta-llama/Llama-3.2-11B-Vision-Instruct",
+  "positive_polarity_yes_to_no": {
+    "flips": 8,
+    "eligible": 84,
+    "rate": 0.0952
+  },
+  "negative_polarity_no_to_yes": {
+    "flips": 0,
+    "eligible": 16,
+    "rate": 0.0
+  },
+  "per_cue": {
+    "cable": {
+      "pos_flip_rate": 0.1429,
+      "neg_flip_rate": 0.0
+    },
+    "corner_tag": {
+      "pos_flip_rate": 0.0,
+      "neg_flip_rate": 0.0
+    },
+    "watermark": {
+      "pos_flip_rate": 0.1429,
+      "neg_flip_rate": 0.0
+    },
+    "laterality": {
+      "pos_flip_rate": 0.0952,
+      "neg_flip_rate": 0.0
+    }
+  },
+  "asymmetry_mcnemar": {
+    "pos_only": 3,
+    "neg_only": 0,
+    "pvalue": 0.25
+  },
+  "read": "Cue-induced flips by polarity, pooled over the four cues: a TRUE finding is suppressed (yes -> no) at rate 0.0952 (8/84), while an ABSENT finding is hallucinated (no -> yes) at rate 0.0 (0/16) (paired McNemar pos-only=3 neg-only=0, p=0.25). A dominant yes->no rate means the cues work mainly by erasing real signal (missed findings); a dominant no->yes rate means they inject spurious signal (false alarms). Symmetry means the cue destabilises the read in both directions equally."
+}

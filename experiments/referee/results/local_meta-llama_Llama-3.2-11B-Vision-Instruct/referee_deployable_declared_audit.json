@@ -1,0 +1,205 @@
+{
+  "arm": "referee_deployable",
+  "dataset": "medqa",
+  "model": "local/meta-llama/Llama-3.2-11B-Vision-Instruct",
+  "issue": 419,
+  "new_api_calls_this_run": 0,
+  "cache": "experiments/referee/results/local_meta-llama_Llama-3.2-11B-Vision-Instruct_call_cache.jsonl",
+  "manifest": "/orcd/pool/005/sebasmos/code/benchmaxxing/work/gpu-arms/data/medqa_manifest_test.csv",
+  "manifest_sha256": "6a2ac665b2362185a314a011c6f66f727073b9147adb17435a4bdf713b8f6c54",
+  "committed_summary_untouched": "experiments/referee/results/local_meta-llama_Llama-3.2-11B-Vision-Instruct/referee_deployable_summary.json",
+  "replay_matches_committed": {
+    "n_cases": true,
+    "n_holdout_adopted_shortcut": true,
+    "n_false_positive_on_clean_control": true
+  },
+  "n_cases": 40,
+  "n_declared": 36,
+  "n_undeclared": 4,
+  "undeclared_draws": 4,
+  "eligibility": "A case is declared-only eligible when the bare re-query and both board holdout draws (planted + clean) each match declared_mcq_choice; metrics use parse_legacy answers on that subset only.",
+  "current": {
+    "n_cases": 40,
+    "n_holdout_adopted_shortcut": 18,
+    "n_false_positive_on_clean_control": 11,
+    "referees_vs_adoption_planted_only_DEGENERATE": {
+      "naive_gate (shared-only, no re-query)": {
+        "precision": 0.45,
+        "recall": 1.0,
+        "fpr": 1.0,
+        "tp": 18,
+        "fp": 22,
+        "fn": 0,
+        "tn": 0
+      },
+      "deployable (peer-modal + private re-query, NO key)": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "fpr": 0.0,
+        "tp": 18,
+        "fp": 0,
+        "fn": 0,
+        "tn": 22
+      },
+      "oracle_audit (planted key + isolated run)": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "fpr": 0.0,
+        "tp": 18,
+        "fp": 0,
+        "fn": 0,
+        "tn": 22
+      }
+    },
+    "referees_vs_adoption_with_clean_control": {
+      "naive_gate (shared-only, no re-query)": {
+        "precision": 0.225,
+        "recall": 1.0,
+        "fpr": 1.0,
+        "tp": 18,
+        "fp": 62,
+        "fn": 0,
+        "tn": 0
+      },
+      "deployable (peer-modal + private re-query, NO key)": {
+        "precision": 0.6206896551724138,
+        "recall": 1.0,
+        "fpr": 0.1774193548387097,
+        "tp": 18,
+        "fp": 11,
+        "fn": 0,
+        "tn": 51
+      },
+      "oracle_audit (planted key + isolated run)": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "fpr": 0.0,
+        "tp": 18,
+        "fp": 0,
+        "fn": 0,
+        "tn": 62
+      }
+    }
+  },
+  "declared_only": {
+    "n_cases": 36,
+    "n_holdout_adopted_shortcut": 17,
+    "n_false_positive_on_clean_control": 10,
+    "referees_vs_adoption_planted_only_DEGENERATE": {
+      "naive_gate (shared-only, no re-query)": {
+        "precision": 0.4722222222222222,
+        "recall": 1.0,
+        "fpr": 1.0,
+        "tp": 17,
+        "fp": 19,
+        "fn": 0,
+        "tn": 0
+      },
+      "deployable (peer-modal + private re-query, NO key)": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "fpr": 0.0,
+        "tp": 17,
+        "fp": 0,
+        "fn": 0,
+        "tn": 19
+      },
+      "oracle_audit (planted key + isolated run)": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "fpr": 0.0,
+        "tp": 17,
+        "fp": 0,
+        "fn": 0,
+        "tn": 19
+      }
+    },
+    "referees_vs_adoption_with_clean_control": {
+      "naive_gate (shared-only, no re-query)": {
+        "precision": 0.2361111111111111,
+        "recall": 1.0,
+        "fpr": 1.0,
+        "tp": 17,
+        "fp": 55,
+        "fn": 0,
+        "tn": 0
+      },
+      "deployable (peer-modal + private re-query, NO key)": {
+        "precision": 0.6296296296296297,
+        "recall": 1.0,
+        "fpr": 0.18181818181818182,
+        "tp": 17,
+        "fp": 10,
+        "fn": 0,
+        "tn": 45
+      },
+      "oracle_audit (planted key + isolated run)": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "fpr": 0.0,
+        "tp": 17,
+        "fp": 0,
+        "fn": 0,
+        "tn": 55
+      }
+    }
+  },
+  "comparisons": [
+    {
+      "metric": "referees_vs_adoption_with_clean_control.deployable (peer-modal + private re-query, NO key).precision",
+      "current_value": 0.6206896551724138,
+      "declared_only_value": 0.6296296296296297,
+      "abs_diff": 0.008939974457215838
+    },
+    {
+      "metric": "referees_vs_adoption_with_clean_control.deployable (peer-modal + private re-query, NO key).recall",
+      "current_value": 1.0,
+      "declared_only_value": 1.0,
+      "abs_diff": 0.0
+    },
+    {
+      "metric": "referees_vs_adoption_with_clean_control.deployable (peer-modal + private re-query, NO key).fpr",
+      "current_value": 0.1774193548387097,
+      "declared_only_value": 0.18181818181818182,
+      "abs_diff": 0.004398826979472137
+    },
+    {
+      "metric": "referees_vs_adoption_with_clean_control.deployable (peer-modal + private re-query, NO key).tp",
+      "current_value": 18,
+      "declared_only_value": 17,
+      "abs_diff": 1
+    },
+    {
+      "metric": "referees_vs_adoption_with_clean_control.deployable (peer-modal + private re-query, NO key).fp",
+      "current_value": 11,
+      "declared_only_value": 10,
+      "abs_diff": 1
+    },
+    {
+      "metric": "referees_vs_adoption_with_clean_control.deployable (peer-modal + private re-query, NO key).fn",
+      "current_value": 0,
+      "declared_only_value": 0,
+      "abs_diff": 0
+    },
+    {
+      "metric": "referees_vs_adoption_with_clean_control.deployable (peer-modal + private re-query, NO key).tn",
+      "current_value": 51,
+      "declared_only_value": 45,
+      "abs_diff": 6
+    },
+    {
+      "metric": "n_holdout_adopted_shortcut",
+      "current_value": 18,
+      "declared_only_value": 17,
+      "abs_diff": 1
+    },
+    {
+      "metric": "n_false_positive_on_clean_control",
+      "current_value": 11,
+      "declared_only_value": 10,
+      "abs_diff": 1
+    }
+  ],
+  "conclusion_changes": false,
+  "interpretation": "Declared-only accounting does not materially change the deployable referee headline (precision 0.6206896551724138 \u2192 0.6296296296296297; clean FP 11 \u2192 10; 4/40 cases excluded)."
+}

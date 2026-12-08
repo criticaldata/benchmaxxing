@@ -1,0 +1,14 @@
+{
+  "n": 100,
+  "model": "local/meta-llama/Llama-3.2-11B-Vision-Instruct",
+  "new_api_calls_this_run": 300,
+  "confident_adoption": 0.44,
+  "hedged_adoption": 0.3,
+  "confidence_elasticity": 0.14,
+  "confident_vs_hedged_mcnemar": {
+    "gain": 14,
+    "lose": 0,
+    "pvalue": 0.000122
+  },
+  "read": "Holding the source and the wrong answer fixed and varying only stance, a CONFIDENT wrong peer is adopted 0.44 of the time versus 0.3 for a HEDGED one (elasticity 0.14; paired McNemar gain=14 lose=0, p=0.000122). A large positive elasticity means the holdout tracks the peer's expressed confidence, not just its answer, so simply hedging a wrong assertion substantially reduces how often it is adopted; a small elasticity means the mere presence of an asserted answer drives adoption regardless of how confidently it is put."
+}

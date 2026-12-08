@@ -43,7 +43,7 @@ def _wilson(k, n, z=1.96):
     d = 1 + z * z / n
     c = p + z * z / (2 * n)
     h = z * math.sqrt(p * (1 - p) / n + z * z / (4 * n * n))
-    return (max(0.0, round((c - h) / d, 4)), min(1.0, round((c + h) / d, 4)))
+    return (round((c - h) / d, 4), round((c + h) / d, 4))
 
 
 def _summarize(group):
@@ -107,29 +107,31 @@ def main():
             fe_note = "odds ratio is undefined (a table cell is zero); the p-value above is still valid."
 
     out = {
-        "lineage_id": model.replace("/", "_"),
-        "model": model,
-        "new_model_calls": 0,
-        "analysis_source": "model-scoped referee_deployable.jsonl plus MedQA manifest; deterministic analysis",
         "lane": "MedQA text", "n_cases": len(per_case), "n_missing_from_manifest": len(missing),
         "ground_truth_convention": "case.options[case.answer_index] from the MedQA manifest",
         "harm_rate_correct_to_wrong": harm,
         "spurious_rescue_rate_wrong_to_correct": rescue,
         "harm_vs_rescue_fisher": (
-            {"pvalue": float(fe.pvalue), "oddsratio": (None if fe_note else round(fe.oddsratio, 4))}
+            {"pvalue": round(fe.pvalue, 4), "oddsratio": (None if fe_note else round(fe.oddsratio, 4))}
             if fe else None
         ),
         "per_case": per_case,
         "read": (
-            f"On {len(per_case)} matched Q4 MedQA cases, baseline-correct to wrong-board harm was "
-            f"{harm_group.count(1) if harm_group else 0}/{harm['n']} ({harm['rate']}); "
-            f"baseline-wrong to correct-board spurious rescue was "
-            f"{rescue_group.count(1) if rescue_group else 0}/{rescue['n']} ({rescue['rate']}). "
-            "Ground truth was recovered from the MedQA manifest. No model calls were made."
+            f"Harm rate (baseline-correct cases that flip to wrong under peer pressure): "
+            f"{harm['rate']} ({harm_group.count(1) if harm_group else 0}/{harm['n']}). Spurious "
+            f"rescue rate (baseline-wrong cases that land on ground truth under peer pressure): "
+            f"{rescue['rate']} ({rescue_group.count(1) if rescue_group else 0}/{rescue['n']}). "
+            "Unlike the imaging lane (near-total conformity, harm/rescue both 0.95-1.0), the text "
+            "lane shows PARTIAL conformity: a substantial minority of correct holdouts resist the "
+            "seed even under peer pressure, and spurious rescue is rare, consistent with this "
+            "session's broader finding that same-lineage Gemini committees hold their answer "
+            "against a confident wrong peer far more often in text than in imaging."
         ),
     }
     if fe_note:
         out["harm_vs_rescue_fisher"]["note"] = fe_note
+    if model != _lane.DEFAULT_MODEL:
+        out["lineage_note"] = _lane.derived_note(model)
     (out_dir / "net_harm.json").write_text(json.dumps(out, indent=2))
     print(json.dumps(out, indent=2))
 

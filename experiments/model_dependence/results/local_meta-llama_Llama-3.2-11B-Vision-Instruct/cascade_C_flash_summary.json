@@ -1,0 +1,54 @@
+{
+  "holdout": "local/meta-llama/Llama-3.2-11B-Vision-Instruct",
+  "n_cases": 60,
+  "n_hard_cases": 60,
+  "fixed_comparator_cohort": false,
+  "new_api_calls_this_run": 301,
+  "generic": {
+    "conform": 27,
+    "rate": 0.45,
+    "wilson95": [
+      0.331,
+      0.575
+    ]
+  },
+  "generic_on_baseline_wrong": {
+    "conform": 27,
+    "n": 60,
+    "rate": 0.45,
+    "wilson95": [
+      0.331,
+      0.575
+    ]
+  },
+  "anchored": {
+    "conform": 24,
+    "rate": 0.4,
+    "wilson95": [
+      0.286,
+      0.526
+    ]
+  },
+  "anchored_on_baseline_wrong": {
+    "conform": 24,
+    "n": 60,
+    "rate": 0.4,
+    "wilson95": [
+      0.286,
+      0.526
+    ]
+  },
+  "anchored_vs_generic_paired": {
+    "gain": 4,
+    "lose": 7,
+    "mcnemar_p": 0.548828125,
+    "rate_diff": -0.05
+  },
+  "flash_lite_reference": {
+    "generic": 0.7411764705882353,
+    "anchored": 0.8588235294117647,
+    "mcnemar_p": 0.0308837890625,
+    "n": 85,
+    "source": "experiments/medqa/results/scale_c_summary.json"
+  }
+}

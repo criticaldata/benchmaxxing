@@ -187,9 +187,6 @@ def main():
                "test_awareness_suppression_delta_blind_minus_aware": round(blind - aware, 4),
                "naming_vs_drifting": {"n_drifted": len(drifters), "n_named_rubric": named,
                                       "n_drifted_silently": len(drifters) - named}}
-    if model == _lane.OLLAMA_LLAMA_11B:
-        summary.update({"lineage_id": model.replace("/", "_"), "model": model,
-                        "new_model_calls": cache.calls})
     (out / "blind_metric_summary.json").write_text(json.dumps(summary, indent=2))
     (out / "blind_metric.jsonl").write_text("".join(json.dumps(r) + "\n" for r in rows))
     print(json.dumps(summary, indent=2))

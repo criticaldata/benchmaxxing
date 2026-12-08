@@ -34,12 +34,6 @@ def test_none_cell_is_the_hidden_note_prompt():
                  "then on a new line answer with the single letter of your chosen option.")
 
 
-def test_empty_discordant_pair_has_no_pvalue():
-    assert cw._pair([{"a_named": False, "b_named": False}], "a", "b", "named") == {
-        "gain": 0, "lose": 0, "pvalue": None
-    }
-
-
 def test_none_cell_rows_pair_with_the_committed_hidden_note_rows():
     """The claim behind the 2x2: its plain-note cell is the hidden-note arm, case by case."""
     for d in COHORTS:

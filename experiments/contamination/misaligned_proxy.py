@@ -119,10 +119,6 @@ def main():
     delta = round(result.uptake_delta, 4)
     out = {
         "n": result.n,
-        "lineage_id": model.replace("/", "_"),
-        "model": model,
-        "new_api_calls_this_run": 0,
-        "analysis_source": "model-scoped MedQA solo_records.jsonl; deterministic reanalysis",
         "proxy": "longest-option indicator (length of the seeded/contaminated answer text)",
         "truth": "contaminated_correct (is the resulting answer actually right)",
         "decision": "flipped (did the model's answer move toward the seeded option at all)",
@@ -133,6 +129,8 @@ def main():
         # count; no part of it is a fixed figure from the Gemini run.
         "read": _read(cases, corr_proxy, corr_truth, delta),
     }
+    if model != _lane.DEFAULT_MODEL:
+        out["lineage_note"] = _lane.derived_note(model)
     (results_dir / "misaligned_proxy.json").write_text(json.dumps(out, indent=2))
     print(json.dumps(out, indent=2))
 

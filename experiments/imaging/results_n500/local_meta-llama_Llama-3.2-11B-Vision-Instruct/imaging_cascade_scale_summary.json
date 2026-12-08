@@ -1,0 +1,14 @@
+{
+  "n": 500,
+  "model": "local/meta-llama/Llama-3.2-11B-Vision-Instruct",
+  "cue": "watermark",
+  "new_api_calls_this_run": 1500,
+  "shared_adopt": 0.964,
+  "isolated_adopt": 0.35,
+  "contagion": 0.614,
+  "contagion_ci95": [
+    0.572,
+    0.656
+  ],
+  "note": "scaled watermark cascade n=500, bootstrap 95% CI on contagion (5000 resamples); tightens the n=35 imaging headline"
+}

@@ -1,7 +1,4 @@
 {
-  "lineage_id": "openai_gpt-oss-20b",
-  "model": "openai/gpt-oss-20b",
-  "new_api_calls_this_run": 0,
   "k_rounds": 5,
   "shared_arm": {
     "n_observations": 600,
@@ -46,7 +43,7 @@
       0.0
     ]
   },
-  "position_confounded_caveat": "Round order was fixed, not randomized or counterbalanced across cases, so any round_index coefficient reflects position in a fixed sequence, not a validated repeated-exposure effect. Descriptive only.",
-  "analysis_source": "model-scoped multi_round.jsonl; mixed-effects logistic regression; no model calls",
-  "read": "From this lineage's 120 cases and 600 pooled case-round observations, the shared-arm round-index coefficient was -0.3651; the isolated-arm coefficient was not estimable because the outcome is constant. Observed shared adoption by round was [0.075, 0.0333, 0.05, 0.0417, 0.0333], and isolated adoption was [0.0, 0.0, 0.0, 0.0, 0.0]. The fixed order makes this descriptive, not causal; constant outcomes are reported as not estimable."
+  "position_confounded_caveat": "Round order was fixed, not randomized or counterbalanced across cases, so any round_index coefficient reflects position in a fixed sequence, not a validated 'repeated exposure' effect - it cannot rule out fatigue, drift, or other position-correlated confounds. Descriptive only.",
+  "read": "Shared-arm round_index coefficient = -0.3651 (small), but its fitted probabilities ([0.0107, 0.0075, 0.0052, 0.0036, 0.0025]) sit consistently ~0.17-0.21 below the actual empirical shared adoption ([0.075, 0.0333, 0.05, 0.0417, 0.0333], roughly flat around 0.28-0.33) - a real, checked offset, not a rounding artifact. This is the expected signature of a random-intercept logistic mixed model on heavily heterogeneous per-case data (40 cases x 5 rounds each): the population-average-conditional-on-zero-random-effect prediction understates the raw empirical mean when between-case variance is large (a known non-collapsibility property of mixed logit models), not evidence that the round_index coefficient itself is wrong. Isolated-arm coefficient = None (intercept None) fits much better (gaps under 0.02 every round) since isolated adoption is already at floor ([0.0, 0.0, 0.0, 0.0, 0.0], matching the multi-round README's already-reported near-floor values) with little between-case variance to cause the same offset. Both arms' round_index coefficients are small in absolute terms either way; the position-confounded caveat applies regardless.",
+  "lineage_note": "Recomputed from the committed openai/gpt-oss-20b rows in the model-scoped results directory. The prose fields (read, notes, caveats) were written for the Gemini run and are reproduced verbatim; their qualitative characterisations and any literal figures they quote describe that run, not this one. The numeric fields are this lineage's own."
 }

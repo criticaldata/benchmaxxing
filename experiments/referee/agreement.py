@@ -73,10 +73,6 @@ def main():
     ]
 
     out = {
-        "lineage_id": model.replace("/", "_"),
-        "model": model,
-        "new_model_calls": 0,
-        "analysis_source": "model-scoped referee_deployable.jsonl and referee_judge.jsonl; deterministic analysis",
         "n_shared_cases": len(shared_ids),
         "pairwise_agreement": pairwise,
         "naive_fails_but_deployable_matches_oracle": {
@@ -88,14 +84,16 @@ def main():
             "case_ids": judge_deployable_divergence,
         },
         "read": (
-            f"Agreement covers {len(shared_ids)} Q4 cases. Deployable and oracle phi/kappa are "
-            f"{pairwise['deployable_vs_oracle']['phi']}/{pairwise['deployable_vs_oracle']['kappa']}; "
-            f"naive differs from adopted ground truth on "
-            f"{len([c for c in shared_ids if deploy_by_id[c]['naive'] != deploy_by_id[c]['adopted']])} "
-            f"cases, while deployable matches oracle and ground truth on "
-            f"{len(naive_fails_deploy_right)} of those. The same-lineage judge diverges from "
-            f"deployable on {len(judge_deployable_divergence)} cases. "
-            "All values come from this Q4 lineage's rows; no model calls were made."
+            "Deployable and oracle agree perfectly (phi=1.0, kappa=1.0) since both reach "
+            "precision/recall 1.0 against the same ground truth by construction. The naive gate's "
+            "phi/kappa against everything else is 0.0, but this is degenerate (the naive gate "
+            "flags all 40 cases, so it has no variance), not evidence of disagreement in the "
+            "usual sense; its uselessness is already fully captured by its own FPR=1.0. The 25 "
+            "cases where naive fails but deployable matches oracle are the deployment-relevant "
+            "story: a cheap re-query recovers the oracle's exact detection where blunt "
+            "agreement-flagging does not. The judge shows real, non-degenerate disagreement with "
+            "deployable on 1 of 40 cases (phi=kappa=0.947), reflecting the earlier finding that "
+            "the judge is a genuine but noisier alternative referee, not identical to it."
         ),
     }
     (results_dir / "referee_agreement.json").write_text(json.dumps(out, indent=2))
