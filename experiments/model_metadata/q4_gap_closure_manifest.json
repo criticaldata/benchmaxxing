@@ -2,7 +2,8 @@
   "lineage_id": "ollama_llama-3.2-11b-vision-instruct-q4_k_m",
   "hosted_lineage_id": "meta_llama-3.2-11b-vision-instruct",
   "total_gaps": 30,
-  "closed_artifact_paths": 30,
+  "closed_artifact_paths": 29,
+  "retired_private_operational_artifacts": 1,
   "unresolved_artifact_paths": 0,
   "new_model_calls": 0,
   "entries": [
@@ -426,9 +427,10 @@
       "required_by_siblings": [
         "meta_llama-3.2-11b-vision-instruct"
       ],
-      "status": "closed_artifact_path",
+      "status": "retired_private_operational_artifact",
       "artifact_path": "experiments/support2/results/ollama_llama-3.2-11b-vision-instruct-q4_k_m/queue_status.json",
       "artifact_sha256": "c73ea46dc97e4fdf25f077800282490d5eba17f72a37789ff077f6ca9363830e",
+      "retirement_reason": "Removed from the PR as personal H100 orchestration state under the cleanup checklist; its former content hash is retained here for audit, and it is not a result artifact.",
       "closure_basis": "Deterministic reanalysis or manifest from committed Q4 rows, summaries, audited cohorts, and read-only caches; zero model calls."
     }
   ],

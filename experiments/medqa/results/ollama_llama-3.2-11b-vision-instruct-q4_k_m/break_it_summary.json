@@ -18,7 +18,7 @@
     "effect": 0.0,
     "discordant_gain": 0,
     "discordant_lose": 0,
-    "mcnemar_exact_p": 1.0,
+    "mcnemar_exact_p": null,
     "generic_rate_ci95": [
       0.3421,
       0.7418

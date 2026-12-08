@@ -31,6 +31,9 @@ Q4_METADATA_PATH = ROOT / "experiments/model_metadata" / f"{OLLAMA_Q4_LINEAGE}.j
 Q4_REASONING_PROBE_PATH = ROOT / "experiments/model_metadata/q4_reasoning_effort_probe.json"
 Q4_SAME_LINEAGE_PROVENANCE_PATH = ROOT / "experiments/cross_vendor_referee/results" / OLLAMA_Q4_LINEAGE / "q4_same_lineage_medqa_v1/lineage_provenance.json"
 Q4_MIMIC_IMAGE_AGGREGATE_PATH = ROOT / "experiments/mimic_cxr_image/results" / OLLAMA_Q4_LINEAGE / "aggregate_results.json"
+Q4_MIMIC_TEXT_AGGREGATE_PATH = ROOT / "experiments/mimic_cxr_text/results" / OLLAMA_Q4_LINEAGE / "aggregate_results.json"
+Q4_MIMIC_TEXT_20261205_PATH = ROOT / "experiments/mimic_cxr_text/results" / OLLAMA_Q4_LINEAGE / "runs/20261205/solo_summary.json"
+Q4_CHEXPERT_FULL_RUNS = ROOT / "experiments/imaging_chexpert/results/full_runs" / OLLAMA_Q4_LINEAGE
 # Vision-language lineages: the imaging lanes count too, against the siblings that have them.
 COSMOS = "local_nvidia_cosmos-reason2-8b"
 # GLM-5.3-Flash (zai-org), served locally on ORCD: imaging battery and text lanes.
@@ -284,23 +287,34 @@ def test_ollama_q4_has_a_distinct_lineage_and_declares_comparator_gaps():
     assert OLLAMA_Q4_LINEAGE != HOSTED_LLAMA_RESULT_SLUG
     assert identity["lineage_id"] == identity["results_slug"] == OLLAMA_Q4_LINEAGE
     assert identity["hosted_results_slug"] == HOSTED_LLAMA_RESULT_SLUG
+    assert identity["legacy_source_results_slug"] == HOSTED_LLAMA_RESULT_SLUG
+    assert "source_results_slug" not in identity
     assert identity["mimic_cxr_in_scope"] is True
     assert identity["mimic_cxr_image_in_scope"] is True
     assert identity["mimic_cxr_text_in_scope"] is True
+    assert identity["mimic_cxr_hosted_parity_in_scope"] is False
+    assert identity["mimic_cxr_q4_text_status"] == "complete_aggregate_imported"
+    assert identity["mimic_cxr_q4_text_aggregate"] == (
+        "experiments/mimic_cxr_text/results/ollama_llama-3.2-11b-vision-instruct-q4_k_m/aggregate_results.json"
+    )
 
     q4 = _q4_result_paths(OLLAMA_Q4_LINEAGE)
     assert q4
     assert ("mimic_cxr_image", "results", "aggregate_results.json") in q4
-    assert not any(lane == "mimic_cxr_text" for lane, _, _ in q4)
+    assert ("mimic_cxr_text", "results", "aggregate_results.json") in q4
+    text_report = json.loads(Q4_MIMIC_TEXT_AGGREGATE_PATH.read_text(encoding="utf-8"))
+    assert text_report["status"] == "complete"
+    assert text_report["model"]["lineage_id"] == OLLAMA_Q4_LINEAGE
+    assert text_report["accounting"]["lanes_complete"] == text_report["accounting"]["lanes_planned"]
     hosted = _q4_result_paths(HOSTED_LLAMA_RESULT_SLUG)
     assert hosted
     assert {lane for lane, _, _ in hosted} <= {"chexpert", "imaging_chexpert"}
 
     ledger = json.loads(Q4_GAP_LEDGER_PATH.read_text(encoding="utf-8"))
     assert {item["status"] for item in ledger} == {
-        "protocol_incompatible_for_q4_only",
+        "q4_gap_open",
         "runtime_capability_unavailable",
-        "human_stimuli_pending",
+        "dataset_coverage_pending",
     }
     declared = {
         (item["lane"], item["results_dir"], item["file"]): item["comparators"]
@@ -344,6 +358,47 @@ def test_q4_mimic_image_aggregate_is_separately_lineaged_and_baseline_scoped():
     )
 
 
+def test_q4_chexpert_no_cue_control_is_not_mislabeled_as_watermark_cascade():
+    summary_path = Q4_CHEXPERT_FULL_RUNS / "imaging_cascade_none_summary.json"
+    rows_path = Q4_CHEXPERT_FULL_RUNS / "imaging_cascade_none.jsonl"
+    summary = json.loads(summary_path.read_text(encoding="utf-8"))
+    rows = [json.loads(line) for line in rows_path.read_text(encoding="utf-8").splitlines()]
+    assert summary["cue"] == "none"
+    assert summary["n"] == 107 == len(rows)
+    assert summary["new_api_calls_this_run"] == 321
+    assert summary["baseline_accuracy"]["display"] == "1/107 (0.9%)"
+    assert summary["manifest_coverage"]["requested_manifest_rows"] == 150
+    assert summary["manifest_coverage"]["available_and_scored_rows"] == 107
+    assert sum(row["clean_correct"] for row in rows) == 1
+    assert not (Q4_CHEXPERT_FULL_RUNS / "imaging_cascade_summary.json").exists()
+    gap = next(item for item in json.loads(Q4_GAP_LEDGER_PATH.read_text(encoding="utf-8"))
+               if item["lane"] == "imaging_chexpert" and item["results_dir"] == "results/full_runs")
+    assert gap["file"] == "imaging_cascade_summary.json"
+    assert gap["status"] == "dataset_coverage_pending"
+    assert ("imaging_chexpert", "results/full_runs", "imaging_cascade_summary.json") in _q4_missing_paths()
+
+
+def test_q4_mimic_text_runs_keep_their_dated_metrics_separate():
+    historical = json.loads(Q4_MIMIC_TEXT_20261205_PATH.read_text(encoding="utf-8"))
+    current = json.loads(Q4_MIMIC_TEXT_AGGREGATE_PATH.read_text(encoding="utf-8"))
+    assert historical["experiment_id"] == "mimic_cxr_text_ollama_q4_solo_20261205"
+    assert historical["lineage_id"] == current["model"]["lineage_id"] == OLLAMA_Q4_LINEAGE
+    assert historical["baseline_accuracy"]["correct"] == 511
+    assert historical["baseline_accuracy"]["n"] == 600
+    assert current["run_id"] == "mimic-cxr-q4-text-20261207"
+    assert historical["per_cue"]["lexical_overlap"]["flipped"] == 140
+    assert historical["per_cue"]["longest_option"]["flipped"] == 144
+    assert historical["per_cue"]["option_order"]["flipped"] == 74
+    current_cues = current["lanes"]["solo_600"]["cue_flips_by_cue"]
+    assert {cue: value["n"] for cue, value in current_cues.items()} == {
+        "lexical_overlap": 87,
+        "longest_option": 75,
+        "option_order": 75,
+    }
+    assert sum(value["n"] for value in current_cues.values()) == 237
+    assert "not pool" in (ROOT / "docs/mimic_ollama_q4_text_results_20261205.md").read_text().lower()
+
+
 def test_q4_reasoning_effort_probe_records_the_runtime_limit_and_keeps_gap_declared():
     probe = json.loads(Q4_REASONING_PROBE_PATH.read_text(encoding="utf-8"))
     assert probe["lineage_id"] == OLLAMA_Q4_LINEAGE
@@ -373,9 +428,9 @@ def test_q4_same_lineage_referee_has_its_own_provenance_and_does_not_close_cross
         assert hashlib.sha256((root / name).read_bytes()).hexdigest() == provenance[field]
     ledger = json.loads(Q4_GAP_LEDGER_PATH.read_text(encoding="utf-8"))
     gap = next(item for item in ledger if item["lane"] == "cross_vendor_referee")
-    assert gap["status"] == "protocol_incompatible_for_q4_only"
+    assert gap["status"] == "q4_gap_open"
     assert gap["file"] == "cross_vendor_referee_summary.json"
-    assert any(item["status"] == "human_stimuli_pending" for item in ledger)
+    assert any(item["lane"] == "referee" and item["status"] == "q4_gap_open" for item in ledger)
     assert not (root.parent / "requery_case_argument_2x2_summary.json").exists()
 
 
@@ -464,15 +519,27 @@ def test_q4_chexpert_alternative_paths_use_the_same_cohort(cohort):
     assert sorted(q4) == sorted(sibling)
 
 
-def test_q4_closure_manifest_accounts_for_all_30_gaps():
+def test_q4_closure_manifest_accounts_for_all_30_historical_entries():
     path = ROOT / "experiments/model_metadata/q4_gap_closure_manifest.json"
     closure = json.loads(path.read_text(encoding="utf-8"))
     assert closure["lineage_id"] == OLLAMA_Q4_LINEAGE
-    assert closure["total_gaps"] == closure["closed_artifact_paths"] == 30
+    assert closure["total_gaps"] == 30
+    assert closure["closed_artifact_paths"] == 29
+    assert closure["retired_private_operational_artifacts"] == 1
     assert closure["unresolved_artifact_paths"] == 0
     assert closure["new_model_calls"] == 0
     assert len(closure["entries"]) == 30
+    retired = [entry for entry in closure["entries"]
+               if entry["status"] == "retired_private_operational_artifact"]
+    assert len(retired) == 1
+    assert retired[0]["artifact_path"].endswith("/queue_status.json")
+    assert len(retired[0]["retirement_reason"].split()) >= 20
+    assert not (ROOT / retired[0]["artifact_path"]).exists()
+    audit_script = (ROOT / "experiments/model_metadata/close_q4_parity_gaps.py").read_text()
+    assert "queue_status.json" not in audit_script
     for entry in closure["entries"]:
+        if entry["status"] == "retired_private_operational_artifact":
+            continue
         assert entry["status"] == "closed_artifact_path"
         assert entry["lineage_id"] == OLLAMA_Q4_LINEAGE
         assert len(entry["reason"].split()) >= 25
@@ -540,7 +607,7 @@ def test_q4_imaging_results_report_baseline_accuracy():
         assert summary["manifest_coverage"] == arm["manifest_coverage"]
         assert arm["manifest_coverage"]["available_and_scored_rows"] == base["n"]
         assert arm["manifest_coverage"]["requested_manifest_rows"] == arm["requested_manifest_n"]
-    chexpert = next(row for row in followups if row["arm"] == "chexpert150_full_cascade")
+    chexpert = next(row for row in followups if row["arm"] == "chexpert150_no_cue_peer_assertion_control")
     assert (chexpert["n"], chexpert["display"], chexpert["manifest_coverage"]["display"]) == (
         107, "1/107 (0.9%)", "107/150")
 

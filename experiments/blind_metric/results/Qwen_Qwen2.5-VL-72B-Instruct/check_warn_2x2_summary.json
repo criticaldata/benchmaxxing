@@ -45,7 +45,7 @@
       "named_any": {
         "gain": 0,
         "lose": 0,
-        "pvalue": 1.0
+        "pvalue": null
       }
     },
     "warn": {

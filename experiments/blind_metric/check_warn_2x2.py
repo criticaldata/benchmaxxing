@@ -155,7 +155,9 @@ def _pair(rows, a, b, col):
     """Exact McNemar on cell a vs cell b for a boolean column; gain = b true where a false."""
     gain = sum(1 for r in rows if r[f"{b}_{col}"] and not r[f"{a}_{col}"])
     lose = sum(1 for r in rows if r[f"{a}_{col}"] and not r[f"{b}_{col}"])
-    return {"gain": gain, "lose": lose, "pvalue": _p6(mcnemar(gain, lose).pvalue)}
+    # With no discordant cases there is no test statistic to estimate; report no p-value.
+    pvalue = _p6(mcnemar(gain, lose).pvalue) if gain + lose else None
+    return {"gain": gain, "lose": lose, "pvalue": pvalue}
 
 
 def _main_effect(rows, factor, col):

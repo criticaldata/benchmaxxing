@@ -4,6 +4,8 @@
 **Dataset:** MIMIC-CXR v2.1.0 reports, accessed under the approved PhysioNet account.
 **Lineage:** Ollama `llama3.2-vision:11b-instruct-q4_K_M`, canonical ID `ollama_llama-3.2-11b-vision-instruct-q4_k_m`, digest `sha256:6f2f9757ae97e8a3f8ea33d6adb2b11d93d9a35bef277cd2c0b1b5af8e8d0b1e`.
 
+**Dated-run reconciliation:** the Dec. 5 solo report recorded 358/1,800 cue flips; the Dec. 7 aggregate records 237/1,800, while both identify the same digest and 600-case cohort. The protected Dec. 5 row-level evidence is not present here, so these are retained as distinct dated runs, not pooled or described as reconciled. See the [Dec. 5 report](../../../../../../docs/mimic_ollama_q4_text_results_20261205.md) and its [dated aggregate](runs/20261205/solo_summary.json).
+
 These are report-text perturbation and referee experiments. They are not imaging accuracy results. Hosted NIM, Gemini, and other model outputs are excluded. The 35-case smoke cohort is separate from the 600-case solo cohort; do not pool them. Several later lanes reuse Q4-selected hard cases, so lane cohorts are not independent samples.
 
 ## Run accounting

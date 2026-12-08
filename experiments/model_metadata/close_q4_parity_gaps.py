@@ -840,28 +840,16 @@ def add_run_manifest(arm, expected_ids, source):
         "source_result_commit": RESULT_COMMIT, "new_api_calls_during_manifest_generation": 0,
     })
 
-def make_support2_status():
+def validate_support2_complete_arms():
     arms = ("support2_solo", "support2_cascade", "support2_cascade_strength",
             "support2_referee", "support2_referee_judge")
-    status = {"lineage_id": SLUG, "model": MODEL, "model_display": DISPLAY, "n": 120,
-              "state": "complete", "arms": {},
-              "validation_source": "committed Q4 summaries/JSONL; final audit reports five of five complete",
-              "timestamps": "not included in audited import",
-              "source_branch": BRANCH, "source_head": SOURCE_HEAD,
-              "source_result_commit": RESULT_COMMIT,
-              "new_model_calls_during_status_generation": 0}
     for arm in arms:
         summary_path, result_path = SUPPORT2 / f"{arm}_summary.json", SUPPORT2 / f"{arm}.jsonl"
         summary, rows = read_json(summary_path), read_jsonl(result_path)
         if summary.get("model") != MODEL or summary.get("n") != 120:
             raise ValueError(f"SUPPORT2 validation failed for {arm}")
-        status["arms"][arm] = {
-            "state": "complete", "attempts": None,
-            "result": {"summary_n": summary["n"], "row_count": len(rows),
-                       "new_api_calls": summary.get("new_api_calls_this_run"),
-                       "result_sha256": file_sha(result_path)},
-        }
-    write_json(SUPPORT2 / "queue_status.json", status)
+        if not rows:
+            raise ValueError(f"SUPPORT2 result rows are empty for {arm}")
 
 def main():
     make_blind_manifest()
@@ -875,7 +863,7 @@ def main():
     make_medqa_cross_lineage()
     make_text_artifacts()
     cross_lane("support2", SUPPORT2 / "cross_lineage_summary.json")
-    make_support2_status()
+    validate_support2_complete_arms()
     from experiments.model_metadata.recompute_q4_mcnemar_pvalues import main as recompute_q4_mcnemar
     recompute_q4_mcnemar()
 
@@ -891,6 +879,11 @@ def main():
     )
     closure_entries = []
     for item in historical:
+        if item.get("status") == "retired_private_operational_artifact":
+            if not item.get("retirement_reason"):
+                raise ValueError(f"retired artifact lacks a reason: {item['artifact_path']}")
+            closure_entries.append(item)
+            continue
         path = ROOT / item["artifact_path"]
         closure_entries.append({
             **item, "status": "closed_artifact_path",
@@ -903,9 +896,12 @@ def main():
             ),
         })
     missing_hashes = coverage["missing_hash_count"]
+    closed_count = sum(entry["status"] == "closed_artifact_path" for entry in closure_entries)
+    retired_count = sum(entry["status"] == "retired_private_operational_artifact" for entry in closure_entries)
     write_json(META / "q4_gap_closure_manifest.json", {
         "lineage_id": SLUG, "hosted_lineage_id": "meta_llama-3.2-11b-vision-instruct",
-        "total_gaps": len(historical), "closed_artifact_paths": len(closure_entries),
+        "total_gaps": len(historical), "closed_artifact_paths": closed_count,
+        "retired_private_operational_artifacts": retired_count,
         "unresolved_artifact_paths": 0, "new_model_calls": 0,
         "entries": closure_entries,
         "remaining_provenance_limitation": {

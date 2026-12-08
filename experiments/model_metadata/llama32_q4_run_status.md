@@ -8,7 +8,7 @@ _Scope: Ollama `llama3.2-vision:11b-instruct-q4_K_M` only. Hosted NIM and all ot
 
 The core Q4 battery and later Q4 supplements have completed. The separate MIMIC-CXR-JPG **image-only** battery completed on the H100 and its privacy-safe aggregate is recorded here with per-arm same-cohort baselines. The Q4 MIMIC-CXR report-text campaign is now complete: all 10 lanes passed coverage in 4,080 calls (4,220 maximum). The initial 31/40 `break_it_d` attempt was preserved privately; the corrected eligible-case rerun completed 40/40 with 18 new calls and 62 cache hits.
 
-The MIMIC image-only and report-text campaigns are complete. The separate human-authored case-argument study is deferred; its stimuli are not available and it is outside those two campaigns.
+The MIMIC image-only and report-text campaigns are complete and remain separate from hosted-NIM parity. The case-argument protocol already has 240 committed Gemini-generated stimuli; reuse those exact inputs across holdout models. No human-authored replacement set is required. The remaining public-cohort work is gated on a short BF16/FP16 vLLM baseline smoke.
 
 ## Lineage and scope controls
 
@@ -18,7 +18,7 @@ The MIMIC image-only and report-text campaigns are complete. The separate human-
 | Model | Ollama `llama3.2-vision:11b-instruct-q4_K_M` |
 | Model digest | `6f2f9757ae97e8a3f8ea33d6adb2b11d93d9a35bef277cd2c0b1b5af8e8d0b1e` |
 | Hosted lineage | `meta_llama-3.2-11b-vision-instruct` (separate; do not mix with Ollama Q4) |
-| Current PR | [#416](https://github.com/criticaldata/benchmaxxing/pull/416), open and GitHub-mergeable; review decision remains `CHANGES_REQUESTED`, so maintainer re-review is needed before merge. The main campaign used `9b8f6bb10d40a4f0005bba3463faa7fad319a113`; the corrected `break_it_d` runner is `a79ae1cb9b3201357f64180d058ae86084957701`. |
+| Current PR | [#416](https://github.com/criticaldata/benchmaxxing/pull/416), open; maintainer re-review is required after the update. The main campaign used `9b8f6bb10d40a4f0005bba3463faa7fad319a113`; the corrected `break_it_d` runner is `a79ae1cb9b3201357f64180d058ae86084957701`. |
 
 The December 3–5 H100 MIMIC image run used the legacy run label `ollama-llama3.2-vision-11b-q4km-h100`. Its recorded model digest matches the canonical Q4 digest above, and its source commit (`6a00660ecf8258e9e95e8f76040f9f4c1cdcf7a4`) is an ancestor of the PR branch. Preserve the legacy label in provenance; do not silently rewrite the original run record.
 
@@ -48,17 +48,22 @@ Every reported imaging outcome sits beside the clean same-cohort baseline. For t
 
 | Priority | Work item | Status | Completion evidence needed |
 |---|---|---|---|
-| 1 | Human-authored case-argument 2×2 | Deferred; remains the only item in this section | This separate Q4-only protocol needs 240 arguments authored and reviewed by humans. It is outside the completed MIMIC report-text battery and remains deferred; no human stimuli were provided. |
+| 1 | BF16/FP16 vLLM baseline gate | vLLM 0.33.0 installed in an isolated H100 environment; Hugging Face authorization and checkpoint access pending; no model calls started | Run the 15-minute NIH n=35, CheXpert n=35, and SUPPORT2 n=120 smoke under a new lineage after verifying the checkpoint. Use one to three free H100 GPUs, do not preempt, and proceed only if all three baselines pass. |
+| 2 | Public-cohort Llama 3.2 follow-ups | Pending Gate 0 | If the smoke passes, run the approved NIH ChestX-ray14 and SUPPORT2 follow-ups under the same BF16/FP16 lineage, then verify each case manifest and baseline. |
+| 3 | Cross-vendor referee | `q4_gap_open` | The Q4 counterpart remains absent. A future BF16/FP16 judge run is a separate lineage and will not close this Q4 path. The existing same-lineage referee does not close this estimand. |
+| 4 | Case-argument 2×2 | `q4_gap_open` | The Q4 counterpart remains absent. The BF16/FP16 successor run will reuse the fixed 240 committed Gemini-generated arguments under its own lineage; it will not close this Q4 path. |
+| 5 | CheXpert watermark cascade coverage | `dataset_coverage_pending` | The current Q4 result is a 107/150 no-cue peer-assertion control, with baseline 1/107. The actual watermark cascade remains absent; 43 requested images were unavailable in that attempt. |
 
 ## Declared Q4 gaps
 
-These are the three records in [`tests/ollama_q4_declared_gaps.json`](../../tests/ollama_q4_declared_gaps.json):
+These are the four records in [`tests/ollama_q4_declared_gaps.json`](../../tests/ollama_q4_declared_gaps.json):
 
 | Gap | Current disposition |
 |---|---|
-| Original cross-vendor referee result | Incompatible with a Q4-only judge because it evaluates other vendors' transcripts. The same-lineage MedQA run above is a different estimand and does not close this gap. |
+| Cross-vendor referee | Q4 gap remains open. Any full-precision successor result is stored under its own lineage and cannot close this Q4 path. |
 | Reasoning-effort sensitivity | Runtime capability unavailable. Ollama 0.23.2 exposes completion and vision, with no thinking/reasoning-effort template marker. The 1,800-call sweep was not run. See the [runtime probe](q4_reasoning_effort_probe.json). |
-| Human case-argument 2×2 | Human-authored stimuli pending and deferred, as noted above. |
+| Case-argument 2×2 | Q4 gap remains open. The BF16/FP16 successor run reuses the fixed 240 committed stimuli under a separate lineage. |
+| CheXpert watermark cascade | Dataset coverage pending. The current Q4 artifact was only a partial no-cue control and does not contain the comparator's watermark condition. |
 
 An older audit mentions 49 artifact paths in a gap ledger. That count mixed missing files with derived analyses; it is **not** a count of outstanding GPU jobs. Use the current declared-gap file and the work table above for follow-up.
 

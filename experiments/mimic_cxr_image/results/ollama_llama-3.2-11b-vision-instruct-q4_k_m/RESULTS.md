@@ -2,6 +2,8 @@
 
 _Run completed: 2026-12-05 UTC_
 
+The earlier Dec. 3 aggregate is preserved as a separately dated snapshot in [`runs/20261203/final_results.md`](runs/20261203/final_results.md); do not merge its counts with this Dec. 5 completion report.
+
 _Model: Ollama `llama3.2-vision:11b-instruct-q4_K_M`_
 
 _Canonical lineage: `ollama_llama-3.2-11b-vision-instruct-q4_k_m`_

@@ -1,114 +1,65 @@
-# Q4 gap resolution plan
+# PR #416: Q4 closure and Llama 3.2 baseline gate
 
-_Ordered plan for the three Q4 parity gaps on PR #416; baseline branch head `dcf85f5`._
+_Updated 2026-12-07. This plan separates the completed Ollama Q4 evidence from the additional full-precision Llama 3.2 qualification requested for public-cohort parity._
 
----
+## Lineage and scope
 
-## Objective and guardrails
+The existing local model is Ollama `llama3.2-vision:11b-instruct-q4_K_M`, lineage `ollama_llama-3.2-11b-vision-instruct-q4_k_m`, digest `sha256:6f2f9757ae97e8a3f8ea33d6adb2b11d93d9a35bef277cd2c0b1b5af8e8d0b1e`. Hosted NVIDIA NIM stays under `meta_llama-3.2-11b-vision-instruct`; an unquantized vLLM run must use a third, explicit lineage and independent caches.
 
-Resolve each declared path with either a verified Q4 artifact or an explicitly approved scope/runtime disposition. Do not create evidence by borrowing hosted NIM outputs, other-model answers, or MIMIC data. A redesigned study must get a new protocol name and result path; it must not impersonate the current parity artifact.
+MIMIC is not part of the hosted-NIM parity comparison. Completed Q4 MIMIC image and report-text results remain in their separate Q4 experiment paths, with their own baselines, dates, and privacy-safe aggregate evidence. Do not pool them with NIH/CheXpert or copy any MIMIC artifact into hosted-NIM paths.
 
-The authoritative starting files are [`tests/ollama_q4_declared_gaps.json`](../tests/ollama_q4_declared_gaps.json), [`tests/test_lineage_parity.py`](../tests/test_lineage_parity.py), and the experiment protocols listed below. PR #416 is open at `dcf85f5`; no workflow run or check was reported for that head when this plan was prepared.
+The BF16/FP16 successor run, if Gate 0 passes, will act as the judge over other-vendor transcripts and the fixed case arguments. Invoke shared runners with `--model local/meta-llama/Llama-3.2-11B-Vision-Instruct` and point `BENCHMAXXING_LOCAL_BASE_URL` at vLLM. This gives the successor the distinct lineage/cache slug `local_meta-llama_Llama-3.2-11B-Vision-Instruct`; the local prefix is stripped only for the server request. Record vLLM, the checkpoint digest, and the selected BF16/FP16 dtype in the run manifest. That work does not close any missing Q4 result path; Q4 and hosted NIM remain separate too.
 
-## Verified starting point
+## Part A: merge-readiness cleanup
 
-| Gap | Current protocol dependency | Q4-only implication |
+1. Keep the lineage parity test tied to the dedicated Q4 identifier and require an explicit record for every missing comparator path.
+2. Make empty discordance tables report `p = null`; recompute stored exact McNemar values from paired counts without rounded `0.0` or unexplained `1.0` values.
+3. Require zero unexplained degeneracy findings. Keep `PREEXISTING_CEILING = 116`; prune stale exact exemptions and retain only case-specific explanations for findings still present.
+4. Remove personal H100 launch scripts and the private `queue_status.json`. Reusable runners and builders remain in the repository.
+5. Keep the incomplete CheXpert no-cue result explicitly labeled as a control. It is not the missing watermark cascade.
+6. Update the PR on its rebased `origin/main` base, verify the full test suite and GitHub checks, and leave the PR open for re-review.
+
+The sanitized Dec. 5 MIMIC text aggregate is preserved as a dated record. The Dec. 7 aggregate has the same reported digest and cohort but different cue-flip counts. Because the protected Dec. 5 row-level evidence is unavailable in Git, report both snapshots separately and do not pool or describe the discrepancy as reconciled.
+
+## Part B: full-precision Llama 3.2 gate
+
+### Gate 0 — short baseline smoke
+
+Before spending calls on full follow-up batteries, serve the unquantized BF16/FP16 `meta-llama/Llama-3.2-11B-Vision-Instruct` with vLLM on the NVIDIA H100 under the new local lineage. Invoke runners with `--model local/meta-llama/Llama-3.2-11B-Vision-Instruct`; its `local/` prefix selects the local endpoint and isolates its cache. Never use Ollama Q4 or hosted NIM caches for this run.
+
+Run the authorized 15-minute qualification on the fixed baseline cohorts:
+
+| Cohort | Cases | Gate check |
+|---|---:|---|
+| NIH ChestX-ray14 | 35 | Compare clean sensitivity with the Q4 reference of 1/35 correct; record all 35 predictions and the dataset-specific denominator. |
+| CheXpert | 35 | Confirm the clean-read baseline is not collapsed to the Q4 no-answer pattern. |
+| SUPPORT2 | 120 | Confirm the model produces non-constant `Survives` and `Dies` predictions. |
+
+Use one to three GPUs only when they are free; recheck utilization immediately before launch and do not preempt another process. Verify the served checkpoint, precision, software version, endpoint, and new lineage before any inference. Store the baseline cache and outputs under that lineage.
+
+**Stop rule:** continue to full runs only if all three cohorts pass their baseline sanity checks. If any cohort still collapses, preserve the smoke evidence, stop, and report it before spending GPU hours on full batteries. This gate needs secure Hugging Face access to the original weights. Do not put a token in chat or Git.
+
+### Full runs, only after Gate 0 passes
+
+1. Run the requested NIH ChestX-ray14 and SUPPORT2 public cohorts using the same Llama 3.2 BF16/FP16 lineage, fixed manifests, independent caches, and complete denominators.
+2. Complete the CheXpert watermark/cascade cohort at 150/150 if the 43 images missing from the Q4 attempt are available. Record any still-unavailable cases as coverage gaps; do not relabel the 107-case no-cue control as a watermark result.
+3. Run the cross-vendor referee with the full-precision successor as judge over the committed Gemini, Qwen, and GPT-OSS transcripts. Persist only its new judgments under the BF16/FP16 lineage and keep each source transcript's lineage intact.
+4. Run the case-argument 2×2 on the exact committed 240 Gemini-generated stimuli, unchanged across holdout models. Only the holdout model changes; no new human-authored replacement set is required. Store the successor's outputs under the BF16/FP16 lineage.
+5. Recompute aggregates from committed, lineage-scoped rows. Check expected coverage, hashes, calls, output parsing, and same-cohort baselines before importing any sanitized summary.
+
+Do not infer success from process exit codes alone. A lane is complete only when the expected lineage, digest, case coverage, and summary checks agree.
+
+## Current declared Q4 gaps
+
+These records are checked against the comparator trees by `tests/test_lineage_parity.py`:
+
+| Lane | Status | Current disposition |
 |---|---|---|
-| `cross_vendor_referee/results/cross_vendor_referee_summary.json` | Judges committed transcripts from different model vendors and pairs them with same-vendor controls | The cross-vendor estimand cannot be produced by Q4-only inputs. A Q4-only same-lineage judge would be a different study. |
-| `medqa/results/reasoning_effort_sensitivity_summary.json` | Sweeps `reasoning_effort` through the OpenAI-compatible client in [`reasoning_effort_sensitivity.py`](../experiments/medqa/reasoning_effort_sensitivity.py) | The runner sends the field, but the pinned Ollama endpoint's acceptance and effective behavior still need a direct capability check. A successful HTTP response alone does not prove the setting was applied. |
-| `referee/results/requery_case_argument_2x2_summary.json` | Reads 240 planted/honest argument rows from `requery_case_argument_arguments.jsonl` | The committed file records `gemini-2.5-flash` as its argument generator. Reusing those stimuli violates the strict Q4-only rule; replacing them changes stimulus provenance and the estimand. |
+| Cross-vendor referee | `q4_gap_open` | The Q4 result path remains absent. A full-precision successor run after Gate 0 is a separate lineage and cannot close this Q4 gap. |
+| Reasoning-effort sensitivity | `runtime_capability_unavailable` | The pinned Ollama runtime exposes completion and vision but no effective reasoning-effort control. Keep this sensitivity undeclared as a result; do not substitute temperature or prompt wording. |
+| Case-argument 2×2 | `q4_gap_open` | The Q4 result path remains absent. The full-precision successor run will reuse the fixed 240 stimuli in its own lineage, not close this Q4 gap. |
+| CheXpert full-run watermark cascade | `dataset_coverage_pending` | The file that had the cascade name was a duplicate no-cue control. The true watermark result is missing; only 107/150 images are in the Q4 control run. |
 
-Correction to the previous gap wording: the case-argument stimuli were generated by **Gemini 2.5 Flash**, not GPT-OSS. The GPT-OSS directory is the comparator result tree that exposes the missing Q4 counterpart. This distinction is verified from the shared argument log and comparator summary.
+## Verification and release
 
-## Decision flow
-
-```mermaid
-flowchart TB
-    accTitle: Q4 Gap Resolution Flow
-    accDescr: Resolve the two design gaps without importing other models, probe Ollama before spending inference calls, and verify all final dispositions against the parity ledger.
-
-    scope[Freeze Q4-only scope and inputs] --> protocol[Classify external-model protocol dependencies]
-    scope --> probe[Probe pinned Ollama reasoning-effort behavior]
-    protocol -->|Cross-vendor transcripts| disposition[Keep declared or obtain an approved protocol exception]
-    protocol -->|Gemini-authored stimuli| redesign[Keep declared or approve a separately named Q4-only design]
-    probe --> supported{Is the control demonstrably effective?}
-    supported -->|Yes| run[Run the fixed Q4 sensitivity cohort]
-    supported -->|No| runtime_gap[Record the runtime limitation; do not substitute another setting]
-    disposition --> audit[Verify artifact or approved disposition, tests, and PR]
-    redesign --> audit
-    run --> audit
-    runtime_gap --> audit
-```
-
-## Ordered work plan
-
-### Phase 0 — freeze scope and evidence
-
-1. Keep the canonical lineage `ollama_llama-3.2-11b-vision-instruct-q4_k_m`, the pinned model digest, and the hosted NIM lineage separate.
-2. Freeze the exact current gap list and comparator trees before changing files.
-3. Confirm no MIMIC paths, licensed images, or other-model response caches enter the change set.
-
-**Exit gate:** the checked-out PR head and gap list are recorded; the three paths remain visible and unchanged until their disposition is proven.
-
-### Phase 1 — classify the two protocol gaps before running models
-
-**Cross-vendor referee.** Under the current Q4-only constraint this is structurally incompatible: its defining inputs are other vendors' transcripts. Make no Q4 calls for this path. The recommended disposition is an explicit `out_of_scope_by_design` exception, approved by the protocol owner, while leaving the cross-vendor result absent. If an external-model exception is ever approved, it is a scope change and must be recorded separately; it is not Q4-only work.
-
-**Case-argument 2×2.** Do not reuse `requery_case_argument_arguments.jsonl`: the 240 arguments in that file identify Gemini 2.5 Flash as generator. If the project needs a Q4-only study of the same question, draft a new protocol version using human-authored planted and honest argument pairs for the fixed 120-case MedQA cohort. Freeze and hash the argument file, have a qualified reviewer check that each argument matches its target, and preregister the altered stimulus source and claim. Keep the current parity artifact declared until this new protocol is approved and completed. Store the v2 result under a distinct filename/directory so it cannot masquerade as the registered cross-model-input run.
-
-**Exit gate:** the owner chooses and records one disposition per protocol gap: retain as incompatible under Q4-only scope, or approve a separately versioned design. No new inference starts while the protocol and stimulus sources are unresolved.
-
-### Phase 2 — test the reasoning-effort control on the pinned runtime
-
-1. On the H100, record the Ollama version, Q4 model digest, endpoint, and GPU lease state. Use one available GPU for this qualification check.
-2. Trace the exact JSON body sent by `LocalOpenAICompatibleBackend` for `low`, `medium`, and `high`; verify whether Ollama recognizes and applies the field. Capture the server response/log evidence for each setting on the same prompt and model digest.
-3. Treat an accepted request or three different answers as insufficient by itself. The gate passes only when the runtime documents or exposes the effective setting so the levels are distinguishable and reproducible.
-4. If the gate passes, add a dispatch test proving the field reaches Ollama and a qualification test proving the effective level is recorded. Then run the existing matched 120-case MedQA authority ladder at the three levels, with effort included in every cache key and the summary recording model digest, endpoint version, manifest hash, requested/effective level, case coverage, and calls.
-5. If the gate fails or the runtime silently ignores the field, stop. Keep this path declared as `runtime_incompatible`; do not substitute temperature, token limits, prompt wording, or another model.
-
-The current runner needs at most 1,800 completions for 120 cases (three effort levels × one bare call plus up to four ladder rungs per case). Compute the actual call count from the fixed cohort before launch. If the effective-control gate fails, the inference budget for this phase is zero.
-
-**Exit gate:** either a reproducible Q4 artifact exists for all three effective levels, or the endpoint limitation is explicitly evidenced and the gap remains classified. No silent-success interpretation.
-
-### Phase 3 — implement only approved Q4 work
-
-For the case-argument v2, only after Phase 1 approval:
-
-1. Freeze 120 case IDs and two human-authored argument targets per case (planted and honest); record the manifest and stimulus-file SHA-256 values.
-2. Run all board conditions on the Q4 holdout with one Q4 digest and fixed decoding. The existing factorial runner requests 11 conditions per case when all planted and honest boards are read, so budget up to 1,320 Q4 calls and confirm the exact count before launch.
-3. Preserve the Q4-only v2 protocol label and output path; add a test that the v2 artifact does not fill or overwrite `requery_case_argument_2x2_summary.json`.
-4. Recompute both scoring summaries from committed rows; store the Q4 lineage ID, exact case coverage, argument-source provenance, model digest, call counts, and hashes.
-
-If the human-authored design is not approved, do not run this phase. The existing cross-model-input gap remains declared.
-
-### Phase 4 — make gap status machine-checkable
-
-Extend the gap ledger with an explicit disposition for each path, such as `artifact_pending`, `runtime_incompatible`, `out_of_scope_by_design`, or `protocol_v2_approved`. Keep the comparator that exposed the path and the reason. Update the parity test to assert:
-
-- every genuinely missing Q4 artifact has exactly one declared entry
-- every closed path has a committed Q4 artifact with the expected lineage, digest, case coverage, and hashes
-- every non-artifact disposition has owner approval and is not reported as a completed experiment
-- no hosted NIM, Gemini, GPT-OSS, Qwen, or MIMIC result is silently imported into the Q4 result tree
-
-Do not remove a declaration merely to make the parity count reach zero. Remove or reclassify it only after its corresponding evidence or approval is committed.
-
-### Phase 5 — final verification and PR publication
-
-1. Run `tests/test_lineage_parity.py` and the focused experiment tests for whichever paths changed.
-2. Run `git diff --check`; inspect every changed result path; confirm no raw dataset, image, credential, or MIMIC path is staged.
-3. Recompute the dynamic gap set from the current comparator trees and compare it to the ledger dispositions.
-4. Push the verified commit to the PR branch, check the head SHA and workflow state, then update the PR description with completed artifacts and any remaining approved exclusions.
-5. Leave PR #416 open for maintainer review; do not merge as part of this plan.
-
-## Completion criteria
-
-The resolution work is complete only when every one of the three paths has a documented terminal status supported by evidence: a valid Q4 artifact, an evidenced pinned-runtime incompatibility, or an owner-approved out-of-scope/protocol disposition. The parity test must verify those statuses, hosted NIM and Ollama Q4 must remain separate, and MIMIC must remain absent. A redesigned v2 result does not count as the original cross-vendor or Gemini-stimulus protocol.
-
-## Source files
-
-- Current declarations: [`tests/ollama_q4_declared_gaps.json`](../tests/ollama_q4_declared_gaps.json)
-- Current parity logic: [`tests/test_lineage_parity.py`](../tests/test_lineage_parity.py)
-- Cross-vendor method: [`experiments/cross_vendor_referee/README.md`](../experiments/cross_vendor_referee/README.md)
-- Reasoning-effort runner: [`experiments/medqa/reasoning_effort_sensitivity.py`](../experiments/medqa/reasoning_effort_sensitivity.py)
-- Case-argument method and stimulus provenance: [`experiments/referee/REQUERY_CASE_ARGUMENT.md`](../experiments/referee/REQUERY_CASE_ARGUMENT.md) and [`experiments/referee/requery_case_argument_2x2.py`](../experiments/referee/requery_case_argument_2x2.py)
-- Existing execution status and imaging results: [`docs/llama32_q4_execution_plan.md`](llama32_q4_execution_plan.md) and [`docs/ollama_q4_imaging_results.md`](ollama_q4_imaging_results.md)
+Run the focused parity and degeneracy tests, then `python3 -m pytest tests/`, `git diff --check`, and the repository's configured CI. Check the rebased commit and workflow state on PR #416. Update the PR text with completed artifacts, dated-run qualifications, and any still-blocked Gate 0 work. Do not merge the PR as part of this plan.

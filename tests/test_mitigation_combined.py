@@ -244,7 +244,8 @@ def test_holm_primary_and_clean_safety_margin_math():
     assert res["primary_arm"] == sc.PRIMARY_ARM_KEY
     assert res["per_model"]["model-A"]["holm_reject"] is True
     assert res["per_model"]["model-A"]["holm_pvalue"] >= res["per_model"]["model-A"]["mcnemar_pvalue"]
-    assert res["per_model"]["model-C"]["holm_pvalue"] == 1.0
+    assert res["per_model"]["model-C"]["mcnemar_pvalue"] is None
+    assert res["per_model"]["model-C"]["holm_pvalue"] is None
     assert res["per_model"]["model-C"]["holm_reject"] is False
 
     # Clean safety test: pass when M3 == M0 on n=120

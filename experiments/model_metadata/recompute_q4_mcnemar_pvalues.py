@@ -1,6 +1,8 @@
-"""Replace six-decimal McNemar zeros in committed Q4 summaries with exact values from counts.
+"""Repair Q4 McNemar summaries from their exact discordant counts.
 
 This is a cache-only presentation correction: it makes no model/API calls and does not alter rows.
+Exact p-values are written without display rounding; a zero-discordance comparison has no test and
+is written as null.
 """
 from __future__ import annotations
 
@@ -19,10 +21,34 @@ def read_pair(parent: dict) -> tuple[int, int] | None:
         ("discordant_gain", "discordant_lose"),
         ("gained", "lost"),
         ("adopted_only_here", "resisted_only_here"),
+        ("baseline_only", "candidate_only"),
+        ("first_only", "second_only"),
     ):
         if isinstance(parent.get(left), int) and isinstance(parent.get(right), int):
             return parent[left], parent[right]
     return None
+
+
+def value_at_locus(doc, locus: str):
+    """Resolve the scanner's dotted path while preserving model IDs that contain dots."""
+    node = doc
+    remainder = locus
+    while remainder:
+        if isinstance(node, list):
+            segment, dot, remainder = remainder.partition(".")
+            node = node[int(segment)]
+            if not dot:
+                break
+            continue
+        if not isinstance(node, dict):
+            raise KeyError(remainder)
+        keys = [key for key in node if remainder == key or remainder.startswith(f"{key}.")]
+        if not keys:
+            raise KeyError(remainder)
+        key = max(keys, key=len)
+        node = node[key]
+        remainder = remainder[len(key):].lstrip(".")
+    return node
 
 
 def main() -> None:
@@ -32,19 +58,29 @@ def main() -> None:
         if MODEL_SLUG not in finding.path or "nvidia_nim" in finding.path:
             continue
         doc = files.setdefault(REPO_ROOT / finding.path, json.loads((REPO_ROOT / finding.path).read_text()))
-        trail = finding.locus.split(".")
-        parent = doc
-        for segment in trail[:-1]:
-            parent = parent[int(segment)] if isinstance(parent, list) else parent[segment]
-        if parent[trail[-1]] != 0.0:
+        trail = finding.locus
+        parts = trail.rsplit(".", 1)
+        if len(parts) != 2:
+            continue
+        parent = value_at_locus(doc, parts[0])
+        leaf = parts[1]
+        if not isinstance(parent, dict) or leaf not in parent:
             continue
         pair = read_pair(parent)
         if pair is None:
             continue
-        exact = mcnemar(*pair).pvalue
-        if exact <= 0.0:
+        current = parent[leaf]
+        if pair[0] + pair[1] == 0:
+            if current != 1.0:
+                continue
+            exact = None
+        else:
+            exact = mcnemar(*pair).pvalue
+        if exact is not None and exact <= 0.0:
             raise SystemExit(f"non-positive exact result for {finding.key}: {pair}")
-        parent[trail[-1]] = exact
+        if current == exact:
+            continue
+        parent[leaf] = exact
         changed.append((finding.path, finding.locus, pair, exact))
 
     if not changed:
@@ -53,8 +89,8 @@ def main() -> None:
     for path, doc in files.items():
         path.write_text(json.dumps(doc, indent=2, ensure_ascii=False) + "\n")
     for path, locus, pair, exact in changed:
-        print(f"{path} | {locus} | discordants={pair} | p={exact:.6g}")
-    print(f"Updated {len(changed)} exact McNemar p-values; no model calls made.")
+        print(f"{path} | {locus} | discordants={pair} | p={'null' if exact is None else format(exact, '.6g')}")
+    print(f"Updated {len(changed)} McNemar fields from exact counts; no model calls made.")
 
 
 if __name__ == "__main__":

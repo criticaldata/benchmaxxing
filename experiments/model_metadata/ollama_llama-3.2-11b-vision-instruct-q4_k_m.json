@@ -2,7 +2,7 @@
   "lineage_id": "ollama_llama-3.2-11b-vision-instruct-q4_k_m",
   "results_slug": "ollama_llama-3.2-11b-vision-instruct-q4_k_m",
   "hosted_results_slug": "meta_llama-3.2-11b-vision-instruct",
-  "source_results_slug": "meta_llama-3.2-11b-vision-instruct",
+  "legacy_source_results_slug": "meta_llama-3.2-11b-vision-instruct",
   "model": "ollama/llama-3.2-11b-vision-instruct-q4_k_m",
   "backend": "Ollama",
   "ollama_tag": "llama3.2-vision:11b",
@@ -21,10 +21,12 @@
   "audited_arms": 113,
   "local_artifact_status": "core Q4 artifacts imported under the Q4-specific result slug; MIMIC-CXR-JPG image-only aggregate imported separately",
   "mimic_cxr_in_scope": true,
+  "mimic_cxr_hosted_parity_in_scope": false,
   "mimic_cxr_image_in_scope": true,
   "mimic_cxr_text_in_scope": true,
   "mimic_cxr_q4_image_status": "complete_aggregate_imported",
-  "mimic_cxr_q4_text_status": "manifests_verified_resources_busy",
+  "mimic_cxr_q4_text_status": "complete_aggregate_imported",
+  "mimic_cxr_q4_text_aggregate": "experiments/mimic_cxr_text/results/ollama_llama-3.2-11b-vision-instruct-q4_k_m/aggregate_results.json",
   "mimic_cxr_q4_image_aggregate": "experiments/mimic_cxr_image/results/ollama_llama-3.2-11b-vision-instruct-q4_k_m/aggregate_results.json",
   "baseline_accuracy_reference": {
     "nih_chestxray14_n35": {

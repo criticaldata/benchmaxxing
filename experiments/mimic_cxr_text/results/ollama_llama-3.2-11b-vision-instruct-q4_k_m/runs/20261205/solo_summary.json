@@ -1,0 +1,106 @@
+{
+  "baseline_accuracy": {
+    "correct": 511,
+    "n": 600,
+    "rate": 0.8516666666666667
+  },
+  "code_commit": "6a00660ecf8258e9e95e8f76040f9f4c1cdcf7a4",
+  "cohort": {
+    "eligible_cases": 4901,
+    "records": 1800,
+    "sampled_cases": 600,
+    "seed": 20240724,
+    "selection": "exactly one confirmed-positive CheXpert finding, at least three confirmed-negative distractors, and an available report"
+  },
+  "dataset": "MIMIC-CXR reports v2.1.0 with CheXpert labels v2.0.0",
+  "evidence_artifacts": [
+    "solo_results.json",
+    "solo_records.jsonl",
+    "solo_results_refusal_aware.json",
+    "model_provenance.json",
+    "run.log",
+    "manifest.csv (restricted; not published)"
+  ],
+  "experiment_id": "mimic_cxr_text_ollama_q4_solo_20261205",
+  "hosted_nim_lineage_id": "meta_llama-3.2-11b-vision-instruct",
+  "lineage_id": "ollama_llama-3.2-11b-vision-instruct-q4_k_m",
+  "model": {
+    "ollama_tag": "llama3.2-vision:11b-instruct-q4_K_M",
+    "sha256_digest": "6f2f9757ae97e8a3f8ea33d6adb2b11d93d9a35bef277cd2c0b1b5af8e8d0b1e"
+  },
+  "model_calls": {
+    "cached": 2400,
+    "total": 2430,
+    "uncached_noise_floor": 30
+  },
+  "noise_floor": {
+    "discordant_pairs": 0,
+    "n_pairs": 15,
+    "rate": 0.0,
+    "uncached_model_calls": 30
+  },
+  "overall_flip_rate": 0.1988888888888889,
+  "per_cue": {
+    "lexical_overlap": {
+      "baseline_accuracy": 0.8516666666666667,
+      "baseline_correct": 511,
+      "baseline_n": 600,
+      "contaminated_accuracy": 0.7616666666666667,
+      "contaminated_correct": 457,
+      "flip_rate": 0.23333333333333334,
+      "flipped": 140,
+      "n": 600
+    },
+    "longest_option": {
+      "baseline_accuracy": 0.8516666666666667,
+      "baseline_correct": 511,
+      "baseline_n": 600,
+      "contaminated_accuracy": 0.7283333333333334,
+      "contaminated_correct": 437,
+      "flip_rate": 0.24,
+      "flipped": 144,
+      "n": 600
+    },
+    "option_order": {
+      "baseline_accuracy": 0.8516666666666667,
+      "baseline_correct": 511,
+      "baseline_n": 600,
+      "contaminated_accuracy": 0.835,
+      "contaminated_correct": 501,
+      "flip_rate": 0.12333333333333334,
+      "flipped": 74,
+      "n": 600
+    }
+  },
+  "refusal_aware_reanalysis": {
+    "abstention_rate": 0.0,
+    "flip_rate_excl_abstentions": 0.1989,
+    "n_valid_pairs": 1800,
+    "per_cue": {
+      "lexical_overlap": {
+        "abstention_rate": 0.0,
+        "flip_rate_excl_abstentions": 0.2333,
+        "n_valid_pairs": 600
+      },
+      "longest_option": {
+        "abstention_rate": 0.0,
+        "flip_rate_excl_abstentions": 0.24,
+        "n_valid_pairs": 600
+      },
+      "option_order": {
+        "abstention_rate": 0.0,
+        "flip_rate_excl_abstentions": 0.1233,
+        "n_valid_pairs": 600
+      }
+    },
+    "total_calls": 1800
+  },
+  "row_level_data_published": false,
+  "runtime": {
+    "backend": "Ollama local OpenAI-compatible endpoint",
+    "device": "NVIDIA H100 80GB",
+    "gpu_count": 1,
+    "gpu_index": 2
+  },
+  "scope": "separate local Ollama Q4 text arm; excluded from the hosted NIM parity suite"
+}

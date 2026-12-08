@@ -918,12 +918,13 @@
         "display": "107/150",
         "note": "107 of 150 requested manifest rows had available images and scored results"
       },
-      "arm": "chexpert150_full_cascade",
-      "case_set_key": "imaging_chexpert/results/full_runs/imaging_cascade",
+      "arm": "chexpert150_no_cue_peer_assertion_control",
+      "case_set_key": "imaging_chexpert/results/full_runs/imaging_cascade_none",
       "requested_manifest_n": 150,
       "result_file": "experiments/imaging_chexpert/results/full_runs/ollama_llama-3.2-11b-vision-instruct-q4_k_m/imaging_cascade_none.jsonl",
-      "summary_file": "experiments/imaging_chexpert/results/full_runs/ollama_llama-3.2-11b-vision-instruct-q4_k_m/imaging_cascade_summary.json",
-      "result_row_count": 107
+      "summary_file": "experiments/imaging_chexpert/results/full_runs/ollama_llama-3.2-11b-vision-instruct-q4_k_m/imaging_cascade_none_summary.json",
+      "result_row_count": 107,
+      "interpretation": "No-cue peer-assertion control only; it does not supply the watermark cascade and scored 107 of 150 requested images."
     }
   ]
 }

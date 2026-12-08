@@ -113,7 +113,7 @@
       "baseline_only": 0,
       "candidate_only": 0,
       "neither": 2,
-      "mcnemar_pvalue": 1.0
+      "mcnemar_pvalue": null
     }
   },
   "arms": {

@@ -1,52 +1,46 @@
-# Llama 3.2 Q4 execution and closure status
+# Llama 3.2 Vision Q4 execution status
 
-**Snapshot:** 2026-12-07 13:48 UTC
-**PR:** [#416](https://github.com/criticaldata/benchmaxxing/pull/416)
-**Q4 lineage:** `ollama_llama-3.2-11b-vision-instruct-q4_k_m`
-**Hosted lineage:** `meta_llama-3.2-11b-vision-instruct` (separate results and cache identity)
-## Scope and status
+**Snapshot:** 2026-12-07
+**Pull request:** [#416](https://github.com/criticaldata/benchmaxxing/pull/416)
+**Ollama Q4 lineage:** `ollama_llama-3.2-11b-vision-instruct-q4_k_m`
+**Hosted NIM lineage:** `meta_llama-3.2-11b-vision-instruct`
 
-The Q4 work is **not fully complete**: the parity audit now has exactly three explicitly declared artifact gaps. All other artifacts currently required by the sibling-result parity check are present under the Ollama Q4 lineage. The three gaps have different causes: a cross-vendor estimand, an unverified runtime capability, and non-Q4-authored stimuli. The parity ledger is tested against the current result trees so a newly missing eligible artifact cannot silently disappear from the audit. See the [ordered resolution plan](llama32_q4_gap_resolution_plan.md).
+## Completed Q4 work
 
-Only Llama 3.2 Vision 11B Ollama Q4_K_M outputs count as Q4 answers or judgments. Hosted NIM Llama 3.2 outputs remain in their own lineage. No other model's responses are copied, relabeled, pooled, or used to fill a Q4 result. The historical core battery excluded MIMIC. A separate Q4 MIMIC image battery is now complete, and Q4 report-text runs are approved and tracked separately in the [MIMIC status](../experiments/model_metadata/llama32_q4_run_status.md) and [text execution plan](llama32_q4_mimic_text_plan.md); they are not parity-gaps-ledger artifacts.
+The existing result set is only the Ollama Llama 3.2 Vision 11B Q4_K_M lineage. It remains separate from hosted NIM and from any future full-precision vLLM run. The historical core audit covers 113 requested Q4 arms. Q4 follow-ups include the Dec. 3–7 NIH, CheXpert, SUPPORT2, and referee supplements; see the [Q4 run-status ledger](../experiments/model_metadata/llama32_q4_run_status.md) for coverage and qualifications.
 
-## Completed execution
+The separate Q4 MIMIC-CXR-JPG image-only campaign completed 12 arms, and its sanitized report shows the same-run clean sensitivity next to each image outcome. The Q4 MIMIC-CXR report-text campaign completed 10/10 lanes in 4,080 calls against a 4,220-call maximum. MIMIC remains outside hosted-NIM parity and all MIMIC values remain separate from NIH/CheXpert.
 
-- The H100 Q4 follow-up outputs were copied into lineage-scoped result directories. The server-side data was not copied into the repository; there are no raw datasets or image files in this update.
-- NIH n=80 follow-ups completed for the cascade, referee, legacy text-only judge, and film-visible judge; all 80 requested cases were scored in each arm.
-- NIH n=500 follow-ups completed for blind metric, watermark cascade, matched baseline/reason, repeated reads, and patient-clustered analysis. The matched/repeat inference was split into 167/167/166-case shards. Their merged Q4 cache and 500 case IDs were checked; final keyless replay reproduced the results with zero additional model calls.
-- CheXpert's requested n=150 Q4 cascade scored 107 films with available images. Its result is reported as 107/150 coverage, not as a completed 150-film experiment.
-- Q4 referee noise/log-probability primary and independent `rerun1` sessions completed on the exact same 40-case MedQA cohort. Each output is model-scoped and records the Q4 serving tag and digest.
-- The MedQA empty-content keyless replay now covers all 20/20 requested runners with zero model calls; an earlier 16/20 attempt is retained only as superseded provenance.
-- Imaging baselines are stored with each arm. The established NIH reference remains 1/35 correct (2.9%). The Dec. 3 n=500 run (21/500) and the Dec. 7 n=500 follow-up (68/500 matched-reason; 70/500 cascade) remain separate. The n=35 subset's separate 4/35 baseline is not pooled with or substituted for 1/35.
-- The separate MIMIC-CXR-JPG image-only battery completed 12 Q4 arms on the H100. Its aggregate places the same-cohort sensitivity beside every arm's outcome; the source-sidecar discrepancy is resolved in a hash-linked addendum. The 35-image MIMIC subset baseline is separate from NIH ChestX-ray14's 1/35.
-- The approved Q4 MIMIC report-text run is pending GPU availability. Its private H100 manifests match their expected hashes; the scoped lane list and maximum call budget are in the [MIMIC text execution plan](llama32_q4_mimic_text_plan.md). No report text, manifests, caches, or row-level outputs are committed.
-- The three-gaps parity ledger and lineage checks pass locally. The gap closure manifest preserves its earlier 49→38 historical snapshot and records the current live count separately as three.
+The Dec. 5 MIMIC text snapshot reports 358/1,800 cue flips; the Dec. 7 aggregate reports 237/1,800. They name the same model digest and 600-case cohort, but the protected Dec. 5 row-level evidence is not committed. Preserve both dated runs and do not pool them or claim they are reconciled. See the [dated Dec. 5 report](mimic_ollama_q4_text_results_20261205.md) and [current Q4 text report](../experiments/mimic_cxr_text/results/ollama_llama-3.2-11b-vision-instruct-q4_k_m/RESULTS.md).
 
-Detailed arm-level outcomes and exact same-cohort baseline accuracy are in [the imaging results report](ollama_q4_imaging_results.md). Artifact hashes, coverage counts, and run summaries are committed alongside their Q4 outputs.
+## Imaging baselines and coverage
 
-## Current declared gaps
+Every Q4 imaging outcome is reported beside its own same-cohort clean baseline. The established NIH ChestX-ray14 reference is **1/35 correct (2.9%)**. The separate Dec. 3 clean run measured 4/35 on that 35-case subset; preserve that as a distinct run. The later NIH summaries use their own baselines: 3/80, 70/500, or 68/500 according to the arm's cohort and source read.
 
-| Lane / artifact | Why a Q4 result is not supplied |
-|---|---|
-| `cross_vendor_referee/results/cross_vendor_referee_summary.json` | The registered design judges transcripts from other vendors. Replacing those transcripts with Q4-only transcripts changes it into a same-lineage study and changes the estimand. |
-| `medqa/results/reasoning_effort_sensitivity_summary.json` | The runner sends `reasoning_effort`, but effective handling by the pinned Ollama Q4 runtime has not been demonstrated. A successful response or different text alone does not prove the control is applied. |
-| `referee/results/requery_case_argument_2x2_summary.json` | The committed planted/honest arguments were generated by Gemini 2.5 Flash; GPT-OSS is the holdout comparator. Reusing them violates the Q4-only stimulus provenance rule. Human-authored or Q4-generated replacements require a separate protocol version and result path. |
+The Q4 CheXpert full-run artifact with `imaging_cascade` in its old filename was a duplicate of the `cue=none` peer-assertion control, not a watermark cascade. The misleading alias is removed. Its actual result is 107/150 images available, with a clean baseline of **1/107 (0.9%)** and observed shared adoption of 107/107. The missing 43 images remain a coverage gap for a future eligible run. The baseline and denominators are recorded in the [baseline manifest](../experiments/model_metadata/q4_image_baseline_accuracy.json).
 
-The gap ledger is `tests/ollama_q4_declared_gaps.json`. Each entry names the Q4 lineage, comparator tree that exposed the missing counterpart, and protocol/runtime reason. These paths remain declared until the registered protocol is run on Q4 or a tested protocol/runtime disposition is recorded; no alternate model fills them. The [gap resolution plan](llama32_q4_gap_resolution_plan.md) sets the order, gates, and call budgets.
+MIMIC's positive-only image cohort reports sensitivity, not overall accuracy. Its `nih_match_solo` subset has its own **1/35 (2.86%)** baseline; it is a separate dataset and must never be substituted for the NIH 1/35 reference.
 
-## Validation and PR state
+## Current parity gaps
 
-- Focused Q4 parity, referee noise/log-probability, paraphrase, and SUPPORT2 tests: 178 passed, 11 skipped; one pytest deprecation warning.
-- Changed Python files passed `py_compile`; `git diff --check` is clean.
-- The 30,275 cached rows under the Q4 result slug contain only the Q4 canonical model id or its served Ollama Q4 alias where a `model` field is recorded. Cache lineage fields do not conflict with the Q4 id.
-- The historical Q4 import had 51 result paths under its own result slug. The separate MIMIC image aggregate adds only aggregate metrics and a reviewed provenance addendum under its dedicated Q4 result slug; private reports, manifests, image files, row-level outputs, caches, and credentials remain outside Git.
-- PR #416 remains open for maintainer review. Check the current PR head and workflow status before merge; no merge is part of this plan.
+The tested Q4 gap ledger has four entries:
 
-## Run artifacts and lineage boundaries
+| Gap | Status | Meaning |
+|---|---|---|
+| Cross-vendor referee | `q4_gap_open` | The Q4 counterpart remains absent. A BF16/FP16 successor judge run is a distinct lineage and will not close this Q4 gap. |
+| Reasoning-effort sensitivity | `runtime_capability_unavailable` | The pinned Ollama runtime exposes no effective reasoning-effort control. |
+| Case-argument 2×2 | `q4_gap_open` | The Q4 counterpart remains absent. The BF16/FP16 successor run will reuse the same 240 committed arguments under its own lineage. |
+| CheXpert watermark cascade | `dataset_coverage_pending` | The true watermark arm is absent; the extant Q4 run is a partial no-cue control. |
 
-- Q4 model metadata: `experiments/model_metadata/ollama_llama-3.2-11b-vision-instruct-q4_k_m.json`.
-- Current Q4 result gap ledger: `tests/ollama_q4_declared_gaps.json`.
-- Imaging same-cohort baselines: `experiments/model_metadata/q4_image_baseline_accuracy.json`.
-- Historical 11-path closure snapshot and later MedQA replay: `experiments/model_metadata/q4_followup_gap_closure_manifest.json`.
-- Historical 30-path Q4 artifact closure: `experiments/model_metadata/q4_gap_closure_manifest.json`.
+## Required next gate: full-precision Llama 3.2
+
+The attached PR review checklist asks for a short BF16/FP16 vLLM baseline smoke before the full follow-up campaign. Invoke the existing shared runners with `--model local/meta-llama/Llama-3.2-11B-Vision-Instruct` and `BENCHMAXXING_LOCAL_BASE_URL` pointed at vLLM's OpenAI-compatible endpoint. This creates the independent lineage/cache slug `local_meta-llama_Llama-3.2-11B-Vision-Instruct`; the request sent to vLLM uses the checkpoint id without the `local/` prefix. Run NIH n=35, CheXpert n=35, and SUPPORT2 n=120 on one to three free H100 GPUs. Verify the original checkpoint and served digest first. Do not preempt other GPU processes. Continue to full public-cohort runs only if all three baseline checks pass. If a baseline collapses, stop and report the smoke result before running more experiments.
+
+The isolated H100 environment now has vLLM 0.33.0 installed at `/data/PROJECTS/benchmaxxing/_venvs/llama32-bf16-vllm`. The original checkpoint is not in the Hugging Face cache, and Hugging Face authorization is pending. No model calls have started. This gate remains incomplete until access to the original weights is verified. Never put credentials in this repository, a PR, or chat.
+
+## Run records
+
+- [Q4 image baseline manifest](../experiments/model_metadata/q4_image_baseline_accuracy.json)
+- [Q4 declared-gap ledger](../tests/ollama_q4_declared_gaps.json)
+- [Q4 experiment status and lineage evidence](../experiments/model_metadata/llama32_q4_run_status.md)
+- [BF16/FP16 gate and execution plan](llama32_q4_gap_resolution_plan.md)

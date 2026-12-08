@@ -124,8 +124,9 @@ def over_models(rows_by_model):
             diff[(r["cohort"], r["case_id"])] += int(r["warn_is_decoy"]) - int(r["check_is_decoy"])
     lower = sum(1 for d in diff.values() if d < 0)
     higher = sum(1 for d in diff.values() if d > 0)
+    pvalue = _p6(mcnemar(higher, lower).pvalue) if lower + higher else None
     return {"n_cases": len(diff), "cases_lower_under_warning": lower, "cases_higher_under_warning": higher,
-            "cases_equal": len(diff) - lower - higher, "sign_test_p": _p6(mcnemar(higher, lower).pvalue)}
+            "cases_equal": len(diff) - lower - higher, "sign_test_p": pvalue}
 
 
 def compare(rows_by_model, detail=False):
@@ -142,15 +143,16 @@ def compare(rows_by_model, detail=False):
             per[model]["decoy_uptake"] = {c: round(sum(r[f"{c}_is_decoy"] for r in rows) / len(rows), 4) for c in CELLS}
             per[model]["vs_none"] = {c: _pair(rows, "none", c) for c in CELLS[1:]}
     # Holm on the unrounded p of each model's discordant counts, rounded afterwards
-    raw = [mcnemar(v["gain"], v["lose"]).pvalue for v in per.values()]
+    raw = [mcnemar(v["gain"], v["lose"]).pvalue if v["gain"] + v["lose"] else 1.0
+           for v in per.values()]
     for v, h in zip(per.values(), multiple_comparison(raw, method="holm").pvalues_adjusted):
-        v["p_holm"] = _p6(float(h))
+        v["p_holm"] = _p6(float(h)) if v["gain"] + v["lose"] else None
     return {
         "per_model": per,
         "n_models": len(per),
         "alpha": ALPHA,
-        "n_models_below_alpha": sum(1 for v in per.values() if v["pvalue"] < ALPHA),
-        "n_models_below_alpha_holm": sum(1 for v in per.values() if v["p_holm"] < ALPHA),
+        "n_models_below_alpha": sum(1 for v in per.values() if v["pvalue"] is not None and v["pvalue"] < ALPHA),
+        "n_models_below_alpha_holm": sum(1 for v in per.values() if v["p_holm"] is not None and v["p_holm"] < ALPHA),
         "model_case_pairs": {"gain": sum(v["gain"] for v in per.values()), "lose": sum(v["lose"] for v in per.values())},
         "over_models": over_models(rows_by_model),
     }

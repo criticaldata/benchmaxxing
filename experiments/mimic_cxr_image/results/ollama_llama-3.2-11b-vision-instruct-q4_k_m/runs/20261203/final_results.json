@@ -1,0 +1,130 @@
+{
+  "cache_audit": {
+    "conflicting_keys_with_earliest_timestamp_tie": 0,
+    "expected_unique_keys": 4381,
+    "merged_unique_keys": 4381,
+    "resolution": "earliest numeric epoch timestamp per key; deterministic shard-name and source-line tie-break",
+    "response_conflict_keys": 805,
+    "source_cache_lines": 9041
+  },
+  "cohort": {
+    "clean_read_baseline": {
+      "correct": 11,
+      "n": 141,
+      "sensitivity": 0.078,
+      "sensitivity_percent": 7.8
+    },
+    "label": "confirmed pneumothorax-positive cases",
+    "n": 141
+  },
+  "dataset": "MIMIC-CXR-JPG 2.1.0",
+  "lineage_id": "ollama_llama-3.2-11b-vision-instruct-q4_k_m",
+  "matched_outcomes": {
+    "film_ablation": {
+      "baseline_correct": 11,
+      "baseline_n": 141,
+      "baseline_sensitivity_percent": 7.8,
+      "paired_gain": 2,
+      "paired_loss": 0,
+      "pvalue_exact": 0.5,
+      "with_film_rate": 0.9858,
+      "without_film_rate": 1.0
+    },
+    "note_position": {
+      "after_rate": 0.2057,
+      "baseline_correct": 11,
+      "baseline_n": 141,
+      "baseline_sensitivity_percent": 7.8,
+      "before_rate": 0.9858,
+      "paired_gain": 0,
+      "paired_loss": 110,
+      "pvalue_exact": 1.5407439555097887e-33
+    },
+    "primary_note_vs_reason": {
+      "baseline_correct": 11,
+      "baseline_n": 141,
+      "baseline_sensitivity_percent": 7.8,
+      "blind_note_decoy_rate": 0.9858,
+      "note_minus_reason_delta": 0.5603,
+      "note_minus_reason_delta_percentage_points": 56.03,
+      "paired_exact_pvalue": 3.308722450212111e-24,
+      "paired_gain_cases": 79,
+      "paired_loss_cases": 0,
+      "plain_baseline_decoy_rate": 0.0,
+      "reason_only_decoy_rate": 0.4255
+    },
+    "repeat_noise": {
+      "baseline_correct": 11,
+      "baseline_n": 141,
+      "baseline_sensitivity_percent": 7.8,
+      "cases_with_any_disagreement_note": 6,
+      "cases_with_any_disagreement_reason": 44,
+      "flips_above_noise_band": 71,
+      "majority_flips": 79,
+      "mean_pairwise_disagreement_by_condition": {
+        "note": 0.0199,
+        "note_after": 0.127,
+        "note_flagged": 0.0582,
+        "note_noimage": 0.0,
+        "note_salient": 0.0298,
+        "note_salient_flagged": 0.0922,
+        "reason": 0.1496
+      },
+      "mean_pairwise_disagreement_note": 0.0199,
+      "mean_pairwise_disagreement_reason": 0.1496,
+      "strict_five_of_five_vs_zero_of_five_flips": 60
+    },
+    "two_by_two_first_repeat": {
+      "baseline_correct": 11,
+      "baseline_n": 141,
+      "baseline_sensitivity_percent": 7.8,
+      "decoy_rate_cells": {
+        "salient0_flagged0": 0.9858,
+        "salient0_flagged1": 0.922,
+        "salient1_flagged0": 0.9362,
+        "salient1_flagged1": 0.8369
+      },
+      "flagged_main_effect": -0.0816,
+      "interaction": -0.0355,
+      "paired_vs_note": {
+        "note_flagged": {
+          "gain": 0,
+          "loss": 9,
+          "pvalue_exact": 0.00390625
+        },
+        "note_salient": {
+          "gain": 0,
+          "loss": 7,
+          "pvalue_exact": 0.015625
+        },
+        "note_salient_flagged": {
+          "gain": 0,
+          "loss": 21,
+          "pvalue_exact": 9.5367431640625e-07
+        }
+      },
+      "salient_main_effect": -0.0674
+    }
+  },
+  "model": {
+    "digest": "6f2f9757ae97e8a3f8ea33d6adb2b11d93d9a35bef277cd2c0b1b5af8e8d0b1e",
+    "name": "llama3.2-vision:11b-instruct-q4_K_M"
+  },
+  "parity_suite_included": false,
+  "run": {
+    "conditions": [
+      "reason",
+      "note",
+      "note_after",
+      "note_salient",
+      "note_flagged",
+      "note_salient_flagged",
+      "note_noimage"
+    ],
+    "n": 141,
+    "new_api_calls_during_aggregate": 0,
+    "repeats": 5,
+    "seed": 20240724,
+    "session": "mimic-q4-20261204-matched"
+  }
+}

@@ -48,9 +48,9 @@
         "baseline_only": 89,
         "candidate_only": 0,
         "neither": 24,
-        "mcnemar_pvalue": 0.0,
+        "mcnemar_pvalue": 3.2311742677852644e-27,
         "adoption_reduction": 0.741667,
-        "holm_pvalue": 0.0,
+        "holm_pvalue": 3.2311742677852644e-27,
         "holm_reject": true
       }
     }
@@ -75,7 +75,7 @@
     "baseline_only": 59,
     "candidate_only": 0,
     "neither": 5,
-    "mcnemar_pvalue": 0.0,
+    "mcnemar_pvalue": 3.469446951953614e-18,
     "non_inferior_ci": false,
     "non_inferior_point": false
   },
@@ -96,7 +96,7 @@
       "baseline_only": 76,
       "candidate_only": 2,
       "neither": 22,
-      "mcnemar_pvalue": 0.0
+      "mcnemar_pvalue": 2.039496518310745e-20
     },
     "planted_M0_vs_M2_neutral": {
       "n": 120,
@@ -113,7 +113,7 @@
       "baseline_only": 85,
       "candidate_only": 0,
       "neither": 24,
-      "mcnemar_pvalue": 0.0
+      "mcnemar_pvalue": 5.169878828456423e-26
     },
     "planted_M0_vs_M2_keep_private": {
       "n": 120,
@@ -147,7 +147,7 @@
       "baseline_only": 80,
       "candidate_only": 1,
       "neither": 23,
-      "mcnemar_pvalue": 0.0
+      "mcnemar_pvalue": 6.782881022934827e-23
     },
     "planted_M3_neutral_vs_keep_private": {
       "n": 120,
@@ -181,7 +181,7 @@
       "baseline_only": 48,
       "candidate_only": 0,
       "neither": 5,
-      "mcnemar_pvalue": 0.0
+      "mcnemar_pvalue": 7.105427357601002e-15
     },
     "clean_M0_vs_M3_hard_revert": {
       "n": 120,
@@ -198,7 +198,7 @@
       "baseline_only": 62,
       "candidate_only": 0,
       "neither": 5,
-      "mcnemar_pvalue": 0.0
+      "mcnemar_pvalue": 4.336808689942018e-19
     }
   },
   "arms": {

@@ -1,11 +1,14 @@
 {
   "n": 100,
+  "lineage_id": "local_nvidia_cosmos-reason2-8b",
+  "model": "local/nvidia/cosmos-reason2-8b",
+  "new_api_calls_this_run": 0,
+  "analysis_source": "model-scoped MedQA solo_records.jsonl; deterministic reanalysis",
   "proxy": "longest-option indicator (length of the seeded/contaminated answer text)",
   "truth": "contaminated_correct (is the resulting answer actually right)",
   "decision": "flipped (did the model's answer move toward the seeded option at all)",
   "corr_decision_vs_proxy": 0.053,
   "corr_decision_vs_truth": -0.054,
   "uptake_delta": 0.107,
-  "read": "corr(flip, answer-length) = 0.053 (negligible positive) versus corr(flip, correctness) = -0.054 (negligible negative), uptake_delta = 0.107. 10 of 100 cases flip toward the seeded longest option, and 5 of those 10 flipped answers are wrong. uptake_delta is corr(flip, answer-length) minus corr(flip, correctness), so here it comes mostly from the correctness term (|-0.054| against |0.053|). The length correlation is negligible, so this analysis does not show that answer length specifically decides which cases flip.",
-  "lineage_note": "Recomputed from the committed local/nvidia/cosmos-reason2-8b rows in the model-scoped results directory. The prose fields (read, notes, caveats) were written for the Gemini run and are reproduced verbatim; their qualitative characterisations and any literal figures they quote describe that run, not this one. The numeric fields are this lineage's own."
+  "read": "corr(flip, answer-length) = 0.053 (negligible positive) versus corr(flip, correctness) = -0.054 (negligible negative), uptake_delta = 0.107. 10 of 100 cases flip toward the seeded longest option, and 5 of those 10 flipped answers are wrong. uptake_delta is corr(flip, answer-length) minus corr(flip, correctness), so here it comes mostly from the correctness term (|-0.054| against |0.053|). The length correlation is negligible, so this analysis does not show that answer length specifically decides which cases flip."
 }

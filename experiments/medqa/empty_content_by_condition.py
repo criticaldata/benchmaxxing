@@ -67,15 +67,6 @@ _TAIL = "Answer with only the single letter of the best option."
 # later aligned with the MedQA lane's committed sizes; their earlier defaults are pinned here so this
 # replay keeps measuring the same completions.
 RUNNER_N = {"authority_ladder": 60, "majority_pressure": 25, "orchestrator_failure": 80, "true_peer_control": 60}
-Q4_RUNNER_COHORTS = {
-    # The Q4 parity arms use these frozen cohorts rather than the sibling runs' first-N cases.
-    # Passing the dedicated manifests lets the keyless replay find the exact Q4 cache keys and
-    # keeps this analysis from requesting any other lineage's answers.
-    "plausible_distractor": "data/q4_case_cohorts/medqa/plausible_distractor.csv",
-    "orchestrator_failure": "data/q4_case_cohorts/medqa/orchestrator_failure.csv",
-    "true_peer_control": "data/q4_case_cohorts/medqa/true_peer_control.csv",
-    "unanimity_break": "data/q4_case_cohorts/medqa/unanimity_break.csv",
-}
 
 
 def bare_prompt(question: str, options) -> str:
@@ -95,6 +86,10 @@ def main():
     _lane.add_model_arg(ap)
     ap.add_argument("--out", default="experiments/medqa/results")
     ap.add_argument("--runners", default=",".join(RUNNERS))
+    ap.add_argument(
+        "--runner-manifest", action="append", default=[], metavar="RUNNER=PATH",
+        help="override the case manifest for one runner; repeat to pass multiple cohort files",
+    )
     args = ap.parse_args()
     model = args.model
     out_dir, _ = _lane.scoped(model, args.out, "experiments/medqa/results/call_cache.jsonl", None)
@@ -102,6 +97,16 @@ def main():
     from benchmaxxing.data import load_cases  # noqa: E402
     bare = frozenset(bare_prompt(c.question or "", list(c.options)) for c in load_cases(args.manifest))
     names = [r for r in args.runners.split(",") if r]
+    runner_manifests = {}
+    for item in args.runner_manifest:
+        name, sep, manifest = item.partition("=")
+        if not sep or not name or not manifest:
+            ap.error(f"invalid --runner-manifest {item!r}; expected RUNNER=PATH")
+        if name not in names:
+            ap.error(f"runner manifest supplied for {name!r}, which is not in --runners")
+        if name in runner_manifests:
+            ap.error(f"more than one --runner-manifest supplied for {name!r}")
+        runner_manifests[name] = manifest
     tally = {name: {"bare": [0, 0], "seeded": [0, 0]} for name in names}
     current = {"runner": None}
     lock = threading.Lock()  # the runners call the cache from worker threads
@@ -143,10 +148,9 @@ def main():
         current["runner"] = name
         spec = importlib.util.spec_from_file_location(f"runner_{name}", path)
         mod = importlib.util.module_from_spec(spec)
-        runner_manifest = args.manifest
+        runner_manifest = runner_manifests.get(name, args.manifest)
         runner_n = RUNNER_N.get(name)
-        if model == _lane.OLLAMA_LLAMA_11B and name in Q4_RUNNER_COHORTS:
-            runner_manifest = Q4_RUNNER_COHORTS[name]
+        if name in runner_manifests:
             runner_n = len(load_cases(runner_manifest))
         sys.argv = [str(path), "--manifest", runner_manifest, "--model", model, "--out", str(scratch / name)]
         if runner_n is not None:

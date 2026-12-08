@@ -17,7 +17,7 @@
   "round1_vs_roundK_shared": {
     "gained": 0,
     "lost": 0,
-    "mcnemar_p": 1.0
+    "mcnemar_p": null
   },
   "monotone_nondecreasing_shared": true,
   "lineage_id": "ollama_llama-3.2-11b-vision-instruct-q4_k_m",

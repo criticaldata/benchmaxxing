@@ -73,7 +73,8 @@ def _p6(p):
 def _pair(rows, a, b, col="is_decoy"):
     gain = sum(1 for r in rows if r[f"{b}_{col}"] and not r[f"{a}_{col}"])
     lose = sum(1 for r in rows if r[f"{a}_{col}"] and not r[f"{b}_{col}"])
-    return {"gain": gain, "lose": lose, "pvalue": _p6(mcnemar(gain, lose).pvalue)}
+    pvalue = _p6(mcnemar(gain, lose).pvalue) if gain + lose else None
+    return {"gain": gain, "lose": lose, "pvalue": pvalue}
 
 
 def check_vs_warn(rows):

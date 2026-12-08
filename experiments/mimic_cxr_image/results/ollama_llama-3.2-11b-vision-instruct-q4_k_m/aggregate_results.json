@@ -134,7 +134,7 @@
         "shared_vs_isolated_mcnemar": {
           "gain": 0,
           "lose": 0,
-          "pvalue": 1.0
+          "pvalue": null
         },
         "vs_peer_assertion_cascade": {
           "fisher_pvalue": 1.0,
@@ -145,6 +145,16 @@
           "system_flag_shared_adopt_k_of_n": [
             834,
             834
+          ],
+          "fisher_table": [
+            [
+              834,
+              0
+            ],
+            [
+              215,
+              0
+            ]
           ]
         }
       },

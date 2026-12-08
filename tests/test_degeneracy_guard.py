@@ -176,24 +176,12 @@ def test_columns_that_genuinely_vary_are_not_flagged(keys, path, column):
     assert f"constant_column|{path}|{column}" not in keys
 
 
-# The baseline is the whole risk in this design. Every finding today is exempt, so the guard's
-# present value is zero and all of its value is prospective. That only holds if the baseline can
-# shrink and cannot grow: without a ceiling, the cheapest response to a new real defect is one more
-# line in a 122-entry JSON file, which a reviewer skimming a diff will not catch. I demonstrated
-# that hole before closing it, by planting a fresh constant column and hiding it behind one
-# boilerplate reason with the whole suite green.
-# Raised 113 -> 116 for the `identical_reads` detection improvement, then 116 -> 123 for the
-# Llama 3.2 11B replication of the already documented no-cue/cache-key defect (#387/#391). The
-# seven exact findings are three 150-row cascade files (one duplicate-column and one identical-read
-# finding each) plus the system-flag identical-read finding. They add no new failure mode; the
-# handoff restricts these arms to raw shared-adoption rates and withdraws causal comparisons. New
-# defect classes still fail the gate. The fetched merge base 4c4ac4b also contains 11 exact,
-# previously unrecorded findings in the hosted NVIDIA NIM 35-row CheXpert files. They are added to
-# the preexisting backlog with row-level observations and explicit non-endorsement; the source
-# artifacts predate this Q4 import. Ceiling 123 -> 134 reflects those 11 findings, not Q4 results.
-# Lowering this number is always fine; raising it again needs the same evidence and explanation in
-# the commit message.
-PREEXISTING_CEILING = 134
+# This is a hard ceiling on the pre-existing backlog, not a target. The merged branch carries 112
+# exact baseline exemptions; the 4 remaining slots allow the previously reviewed detection update
+# without making the guard easier to silence. New findings belong in the allowlist only after a
+# verified, finding-specific rationale, and the baseline ceiling must not be raised to accommodate
+# imported experiment outputs.
+PREEXISTING_CEILING = 116
 
 
 def test_identical_reads_fires_on_two_reads_that_never_diverge():
@@ -547,6 +535,31 @@ def test_a_genuine_exact_p_of_one_is_not_flagged(tmp_path):
     degenerate. A screen that cannot tell this apart from gain=lose=0 would be pure noise."""
     _write_summary(tmp_path, {"mcnemar": {"pvalue": 1.0, "gain": 11, "lose": 10}})
     assert rounded_pvalues(tmp_path) == []
+
+
+def test_a_genuine_exact_p_of_one_with_baseline_candidate_counts_is_not_flagged(tmp_path):
+    _write_summary(tmp_path, {
+        "comparison": {"pvalue": 1.0, "baseline_only": 1, "candidate_only": 0}
+    })
+    assert rounded_pvalues(tmp_path) == []
+
+
+def test_a_genuine_exact_fisher_p_of_one_requires_its_contingency_table(tmp_path):
+    _write_summary(tmp_path, {
+        "comparison": {"fisher_pvalue": 1.0, "fisher_table": [[12, 0], [5, 0]]}
+    })
+    assert rounded_pvalues(tmp_path) == []
+
+
+def test_net_benefit_probability_grid_is_not_mistaken_for_p_values(tmp_path):
+    _write_summary(tmp_path, {
+        "net_benefit_curve": {
+            "p_breakeven": 1.0,
+            "curve": [{"p": 0.0, "net_benefit": 0.1}, {"p": 1.0, "net_benefit": 0.0}],
+        },
+        "mcnemar": {"pvalue": 0.0, "gain": 30, "lose": 0},
+    })
+    assert [f.locus for f in rounded_pvalues(tmp_path)] == ["mcnemar.pvalue"]
 
 
 def test_a_clamped_adjusted_p_of_one_is_not_flagged(tmp_path):

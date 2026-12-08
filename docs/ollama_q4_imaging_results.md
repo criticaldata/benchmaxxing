@@ -88,11 +88,15 @@ These follow-up arms ran with the Ollama Q4 model only, lineage `ollama_llama-3.
 | NIH n=500 matched baseline/reason | Reason-only request changed 285/500 answers (57.0%); paired note-only vs request-only decoy uptake was 219 vs 8 (exact McNemar p=1.49×10⁻⁵⁴). | 68/500 (13.6%) | 500/500; the three inference shards recorded 1,931 fresh calls in total. Final keyless replay added 0 calls. |
 | NIH n=500 repeated reads | 57/500 cases had at least one disagreement across six reads (11.4%); mean pairwise disagreement 4.79%. | 68/500 (13.6%) | 500/500; included in the shard execution above; final keyless replay added 0 calls. |
 | NIH n=500 patient-clustered analysis | Shared vs isolated adoption gain 86 films; exact McNemar p=2.58×10⁻²⁶; patient-clustered contagion 17.2%. | 70/500 (14.0%) | 500 films, 132 patients; deterministic analysis, 0 new calls. |
-| CheXpert requested n=150 cascade | Shared adoption 107/107; isolated adoption 106/107; contagion 1/107 (0.9%). | 1/107 (0.9%) | 107/150 requested films had available images and scored; 321 fresh calls. This is not a completed n=150 result. |
+| CheXpert no-cue peer-assertion control, requested n=150 | Shared adoption 107/107; isolated adoption 106/107; contagion 1/107 (0.9%). | 1/107 (0.9%) | Only 107/150 requested films were available; 321 fresh calls. This is a no-cue control, not the watermark cascade and not a completed n=150 run. |
 
 The NIH n=500 matched arm was executed as three Q4 shards (167, 167, and 166 cases). Their case sets union to 500 unique IDs; the merged cache contains only Q4 keys, and the final cache-only replay reproduced all 500 rows with no differences and no model calls. The reported 1,931 calls are the shard logs' summed inference count; they are distinct from the final zero-call replay. The n=500 baselines (68/500 and 70/500) differ because the matched-reason and cascade arms have their own clean reads. Do not substitute one for the other.
 
-The 107/150 CheXpert coverage is an availability limitation in the requested image cohort. No missing cases were imputed. All results above are scoped to the Q4 lineage; hosted NIM rows are neither inputs nor substitutes.
+The 107/150 CheXpert coverage is an availability limitation in the requested image cohort. No missing cases were imputed. The no-cue output had been copied under both the `imaging_cascade` and `imaging_cascade_none` names; the duplicate alias has been removed. The correctly named no-cue control remains, and the missing Q4 watermark cascade is declared because 43 requested films were unavailable. All results above are scoped to the Q4 lineage; hosted NIM rows are neither inputs nor substitutes.
+
+## MIMIC-CXR image-only Q4 results
+
+MIMIC-CXR was subsequently run as a separate Q4 image-only evaluation after PhysioNet access was granted. It remains outside the hosted NIM parity comparison. Its selected cases are positive for the target finding, so each baseline is clean-read sensitivity rather than overall accuracy. The detailed report places the baseline beside every imaging outcome: [MIMIC-CXR Q4 image results](../experiments/mimic_cxr_image/results/ollama_llama-3.2-11b-vision-instruct-q4_k_m/RESULTS.md). The dated Dec. 3 aggregate snapshot is preserved separately under that lineage’s `runs/20261203/` directory.
 
 ## Provenance and scope
 
@@ -100,5 +104,5 @@ The 107/150 CheXpert coverage is an availability limitation in the requested ima
 - Source audit and cohort IDs: `experiments/model_metadata/q4_final_audit.md`, `experiments/model_metadata/q4_image_case_sets.json`.
 - CheXpert cross-model hidden-note definitions: `docs/ollama_q4_chexpert_cross_model_rates.md`.
 - Matched multi-condition summaries: `experiments/imaging/results/matched/ollama_llama-3.2-11b-vision-instruct-q4_k_m/matched_conditions_summary.json` and `experiments/chexpert/results/matched/ollama_llama-3.2-11b-vision-instruct-q4_k_m/matched_conditions_summary.json`.
-- MIMIC-CXR is excluded; no MIMIC-CXR results or gap declarations are imported.
+- MIMIC-CXR results use the Ollama Q4 lineage only and are not part of hosted NIM parity. MIMIC imaging uses positive-cohort sensitivity; see its separate report for per-arm baselines.
 - Percentages are count/denominator values; each baseline in the table is the model’s clean read on that arm’s matching cohort. The polarity arm reports separate positive-finding and absent-finding baselines.
