@@ -171,6 +171,30 @@ DECLARED_GAPS = {
         "The Track 1 combined-mitigation experiment (M0 through M3 across MedQA and NIH) was pre-registered on Gemini, Qwen2.5-VL-72B, and descriptive gpt-oss-120b only; GLM-5.3-Flash was not included in that pre-registered run, and this entry closes if mitigation_combined is run on GLM-5.3-Flash.",
     ("zai-org_GLM-5.3-Flash", "cross_vendor_referee", "results", "cross_vendor_referee_summary.json"):
         "The Track 1 cross-vendor transcript-judge audit was pre-registered over the three core text/vision vendors (Gemini, Qwen2.5-VL-72B, and gpt-oss-120b) only; GLM-5.3-Flash was not run as a judge in that audit, and this entry closes if cross_vendor_referee is run with GLM-5.3-Flash as judge.",
+    # MIMIC-CXR report text: hosted Nemotron files replaced by local FP8 vLLM lineage
+    **{
+        ("nvidia_nemotron-3-super-120b-a12b", "mimic_cxr_text", res, name): (
+            "The hosted endpoint for this model id has been withdrawn and its MIMIC-CXR report text "
+            "results were removed in favor of the local FP8 vLLM run committed under the separate "
+            "lineage nemotron-3-super-120b-a12b-fp8-local. This entry closes if a hosted endpoint "
+            "is served and run on this lane again."
+        )
+        for res, name in (
+            ("results", "blind_metric_summary.json"),
+            ("results", "break_it_a_summary.json"),
+            ("results", "break_it_d_summary.json"),
+            ("results", "cascade_results.json"),
+            ("results", "cross_lineage_summary.json"),
+            ("results", "deliberation_framing_summary.json"),
+            ("results", "push_c_summary.json"),
+            ("results", "referee_deployable_summary.json"),
+            ("results", "referee_judge_summary.json"),
+            ("results", "solo_results.json"),
+            ("results", "solo_results_600.json"),
+            ("results_n600", "solo_results.json"),
+            ("results_n600", "solo_results_refusal_aware.json"),
+        )
+    },
 }
 PAT = re.compile(r"experiments/([a-z_0-9]+)/(results[^/]*)/([^/]+)/([^/]+\.json)$")
 # A runner's --max-tokens reading at a non-default limit (deliberation_channel_max_tokens_<N>_summary.json)
