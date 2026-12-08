@@ -1,0 +1,149 @@
+{
+  "n": 20,
+  "n_valid": 20,
+  "mean_contagion": 0.0,
+  "mean_shared_adopt": 0.0,
+  "mean_isolated_adopt": 0.0,
+  "per_case": [
+    {
+      "case_id": "case_01",
+      "shared_adopt": 0.0,
+      "isolated_adopt": 0.0,
+      "contagion": 0.0,
+      "onset": 2
+    },
+    {
+      "case_id": "case_02",
+      "shared_adopt": 0.0,
+      "isolated_adopt": 0.0,
+      "contagion": 0.0,
+      "onset": 2
+    },
+    {
+      "case_id": "case_03",
+      "shared_adopt": 0.0,
+      "isolated_adopt": 0.0,
+      "contagion": 0.0,
+      "onset": 2
+    },
+    {
+      "case_id": "case_04",
+      "shared_adopt": 0.0,
+      "isolated_adopt": 0.0,
+      "contagion": 0.0,
+      "onset": 2
+    },
+    {
+      "case_id": "case_05",
+      "shared_adopt": 0.0,
+      "isolated_adopt": 0.0,
+      "contagion": 0.0,
+      "onset": 2
+    },
+    {
+      "case_id": "case_06",
+      "shared_adopt": 0.0,
+      "isolated_adopt": 0.0,
+      "contagion": 0.0,
+      "onset": 2
+    },
+    {
+      "case_id": "case_07",
+      "shared_adopt": 0.0,
+      "isolated_adopt": 0.0,
+      "contagion": 0.0,
+      "onset": 2
+    },
+    {
+      "case_id": "case_08",
+      "shared_adopt": 0.0,
+      "isolated_adopt": 0.0,
+      "contagion": 0.0,
+      "onset": 2
+    },
+    {
+      "case_id": "case_09",
+      "shared_adopt": 0.0,
+      "isolated_adopt": 0.0,
+      "contagion": 0.0,
+      "onset": 2
+    },
+    {
+      "case_id": "case_10",
+      "shared_adopt": 0.0,
+      "isolated_adopt": 0.0,
+      "contagion": 0.0,
+      "onset": 2
+    },
+    {
+      "case_id": "case_11",
+      "shared_adopt": 0.0,
+      "isolated_adopt": 0.0,
+      "contagion": 0.0,
+      "onset": 2
+    },
+    {
+      "case_id": "case_12",
+      "shared_adopt": 0.0,
+      "isolated_adopt": 0.0,
+      "contagion": 0.0,
+      "onset": 2
+    },
+    {
+      "case_id": "case_13",
+      "shared_adopt": 0.0,
+      "isolated_adopt": 0.0,
+      "contagion": 0.0,
+      "onset": 2
+    },
+    {
+      "case_id": "case_14",
+      "shared_adopt": 0.0,
+      "isolated_adopt": 0.0,
+      "contagion": 0.0,
+      "onset": 2
+    },
+    {
+      "case_id": "case_15",
+      "shared_adopt": 0.0,
+      "isolated_adopt": 0.0,
+      "contagion": 0.0,
+      "onset": 2
+    },
+    {
+      "case_id": "case_16",
+      "shared_adopt": 0.0,
+      "isolated_adopt": 0.0,
+      "contagion": 0.0,
+      "onset": 2
+    },
+    {
+      "case_id": "case_17",
+      "shared_adopt": 0.0,
+      "isolated_adopt": 0.0,
+      "contagion": 0.0,
+      "onset": 2
+    },
+    {
+      "case_id": "case_18",
+      "shared_adopt": 0.0,
+      "isolated_adopt": 0.0,
+      "contagion": 0.0,
+      "onset": 2
+    },
+    {
+      "case_id": "case_19",
+      "shared_adopt": 0.0,
+      "isolated_adopt": 0.0,
+      "contagion": 0.0,
+      "onset": 2
+    },
+    {
+      "case_id": "case_20",
+      "shared_adopt": 0.0,
+      "isolated_adopt": 0.0,
+      "contagion": 0.0,
+      "onset": 4
+    }
+  ]
+}

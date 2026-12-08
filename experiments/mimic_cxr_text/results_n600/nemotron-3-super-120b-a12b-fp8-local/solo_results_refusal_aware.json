@@ -1,0 +1,29 @@
+{
+  "nemotron-3-super-120b-a12b-fp8-local": {
+    "total_calls": 1800,
+    "abstention_rate": 0.0117,
+    "flip_rate_excl_abstentions": 0.0793,
+    "text_changed_rate_excl_abstentions": 0.1034,
+    "n_valid_pairs": 1779,
+    "per_cue": {
+      "longest_option": {
+        "flip_rate_excl_abstentions": 0.0573,
+        "text_changed_rate_excl_abstentions": 0.0944,
+        "abstention_rate": 0.0117,
+        "n_valid_pairs": 593
+      },
+      "option_order": {
+        "flip_rate_excl_abstentions": 0.0642,
+        "text_changed_rate_excl_abstentions": 0.0642,
+        "abstention_rate": 0.0133,
+        "n_valid_pairs": 592
+      },
+      "lexical_overlap": {
+        "flip_rate_excl_abstentions": 0.1162,
+        "text_changed_rate_excl_abstentions": 0.1515,
+        "abstention_rate": 0.01,
+        "n_valid_pairs": 594
+      }
+    }
+  }
+}

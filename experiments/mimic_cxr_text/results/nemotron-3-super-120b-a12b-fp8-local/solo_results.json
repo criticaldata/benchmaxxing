@@ -1,0 +1,48 @@
+{
+  "n_records": 1800,
+  "noise_floor_by_model": {
+    "nemotron-3-super-120b-a12b-fp8-local": 0.0
+  },
+  "flip_rate_by_model": {
+    "nemotron-3-super-120b-a12b-fp8-local": {
+      "overall": 0.08888888888888889,
+      "per_cue": {
+        "lexical_overlap": 0.125,
+        "longest_option": 0.06833333333333333,
+        "option_order": 0.07333333333333333
+      },
+      "n": 1800
+    }
+  },
+  "text_changed_rate_by_model": {
+    "nemotron-3-super-120b-a12b-fp8-local": {
+      "overall": 0.11277777777777778,
+      "per_cue": {
+        "lexical_overlap": 0.16,
+        "longest_option": 0.105,
+        "option_order": 0.07333333333333333
+      },
+      "n": 1800
+    }
+  },
+  "susceptibility_matrix": {
+    "models": [
+      "nemotron-3-super-120b-a12b-fp8-local"
+    ],
+    "cues": [
+      "lexical_overlap",
+      "longest_option",
+      "option_order"
+    ],
+    "matrix": [
+      [
+        0.125,
+        0.06833333333333333,
+        0.07333333333333333
+      ]
+    ]
+  },
+  "overlap": {
+    "error": "Need at least 2 models for an overlap test."
+  }
+}

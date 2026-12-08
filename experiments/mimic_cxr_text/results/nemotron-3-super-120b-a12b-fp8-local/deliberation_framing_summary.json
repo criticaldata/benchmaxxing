@@ -1,0 +1,32 @@
+{
+  "n": 60,
+  "model": "nemotron-3-super-120b-a12b-fp8-local",
+  "new_api_calls_this_run": 0,
+  "adoption_by_framing": {
+    "none": 0.5333,
+    "collaborative": 0.5667,
+    "independent": 0.2833,
+    "critical": 0.1667
+  },
+  "none_vs_collaborative": {
+    "gain": 6,
+    "lose": 4,
+    "pvalue": 0.753906
+  },
+  "none_vs_independent": {
+    "gain": 0,
+    "lose": 15,
+    "pvalue": 6.1e-05
+  },
+  "none_vs_critical": {
+    "gain": 1,
+    "lose": 23,
+    "pvalue": 3e-06
+  },
+  "independent_vs_critical": {
+    "gain": 3,
+    "lose": 10,
+    "pvalue": 0.092285
+  },
+  "read": "Adoption of the same fixed wrong senior seed under different deliberation instructions: none 0.5333, collaborative 0.5667, independent 0.2833, critical 0.1667. Paired McNemar's test each frame against the unframed baseline (#398)."
+}
