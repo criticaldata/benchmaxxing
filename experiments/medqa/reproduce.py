@@ -187,18 +187,15 @@ def run_solo(cases, out, api_key, cache):
         by_model.setdefault(r.model, []).append(r)
     sm = susceptibility_matrix(by_model)
     fvecs = {m: failure_vector(rs) for m, rs in by_model.items()}
-    if len(by_model) < 2:
-        overlap = {"not_computed": "lineage overlap requires multiple model lineages"}
-    else:
-        lineages = {
-            m: "gemini" if m in _lane.GEMINI_IDS else m
-            for m in by_model
-        }
-        try:
-            overlap = lineage_overlap_test(fvecs, lineages,
-                                           metric="phi", n_permutations=2000, seed=0)
-        except Exception as e:
-            overlap = {"error": str(e)}
+    lineages = {
+        m: "gemini" if m in _lane.GEMINI_IDS else m
+        for m in by_model
+    }
+    try:
+        overlap = lineage_overlap_test(fvecs, lineages,
+                                       metric="phi", n_permutations=2000, seed=0)
+    except Exception as e:
+        overlap = {"error": str(e)}
     result = {"n_records": len(records), "noise_floor_by_model": noise,
               "flip_rate_by_model": {m: flip_rate(rs) for m, rs in by_model.items()},
               "text_changed_rate_by_model": {m: text_changed_rate(rs) for m, rs in by_model.items()},
