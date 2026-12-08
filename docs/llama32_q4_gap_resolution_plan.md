@@ -10,6 +10,8 @@ Three distinct Llama 3.2 11B Vision lineages are tracked in this repository with
 2. **Hosted NVIDIA NIM (`meta_llama-3.2-11b-vision-instruct`):** Restricted strictly to CheXpert imaging cohorts (`experiments/chexpert/` and `experiments/imaging_chexpert/`), with zero MIMIC or Q4 cache sharing.
 3. **Local vLLM BF16 (`local_meta-llama_Llama-3.2-11B-Vision-Instruct`):** Unquantized BF16 `unsloth/Llama-3.2-11B-Vision-Instruct` weights served via `vllm/vllm-openai:v0.10.2` on MIT ORCD and invoked through shared runners with `--model local/meta-llama/Llama-3.2-11B-Vision-Instruct` (`BENCHMAXXING_LOCAL_BASE_URL` pointed at local vLLM). Its outputs and caches live exclusively under `local_meta-llama_Llama-3.2-11B-Vision-Instruct` and do not back-fill or close any archived Q4 path.
 
+MIMIC is excluded only from hosted-NIM parity and from the completed public non-MIMIC BF16 batch; it remains in the overall experiment program. The approved MIMIC-CXR data are staged on the H100. The separate Q4 MIMIC image campaign (12 arms) and report-text campaign (10/10 lanes) are complete. A BF16/FP16 MIMIC image and report-text follow-on is still required as the final separate data phase; keep it out of NIH/CheXpert aggregates and hosted-NIM paths.
+
 ## Part A: Q4 merge-readiness cleanup (completed)
 
 1. Keep `tests/test_lineage_parity.py` tied to `ollama_llama-3.2-11b-vision-instruct-q4_k_m` and require an explicit declaration in `tests/ollama_q4_declared_gaps.json` for every missing Q4 comparator path.
@@ -45,6 +47,10 @@ Following Gate 0 qualification, 100% of the public non-MIMIC battery completed o
 | Referee sampling noise and token logprobs (`experiments/referee/referee_noise_logprobs.py`) | MedQA `40/40` cases | Complete `40/40` logprob and sampling coverage, sign-test `p = 0.000182` |
 
 Provenance metadata for the completed BF16 lineage is recorded in `experiments/model_metadata/local_meta-llama_Llama-3.2-11B-Vision-Instruct.json`.
+
+### MIMIC-CXR BF16 follow-on (pending; final separate phase)
+
+The current BF16 metadata correctly records that the completed 160/160 public battery did not include MIMIC. That batch-level exclusion is not a permanent MIMIC exclusion. After the completed public-cohort battery, run the MIMIC-CXR-JPG image battery and MIMIC-CXR report-text battery using the approved H100 data and verified manifests. Reuse `local_meta-llama_Llama-3.2-11B-Vision-Instruct` only if the served checkpoint digest, dtype, and vLLM configuration match its provenance; otherwise assign a new lineage. Verify every requested image/report resolves before launch, preserve each manifest denominator, report sensitivity (not overall accuracy) for positive-only image cohorts, and keep report-text outcomes separate from image accuracy. The existing Q4 MIMIC campaigns remain Q4 evidence and must not be relabeled as BF16/FP16.
 
 ## Current declared Q4 gaps
 

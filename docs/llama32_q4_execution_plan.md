@@ -1,15 +1,15 @@
 # Llama 3.2 Vision Q4 execution status
 
-**Snapshot:** 2026-12-07
+**Snapshot:** 2026-12-08
 **Pull request:** [#416](https://github.com/criticaldata/benchmaxxing/pull/416)
 **Ollama Q4 lineage:** `ollama_llama-3.2-11b-vision-instruct-q4_k_m`
 **Hosted NIM lineage:** `meta_llama-3.2-11b-vision-instruct`
 
 ## Completed Q4 work
 
-The existing result set is only the Ollama Llama 3.2 Vision 11B Q4_K_M lineage. It remains separate from hosted NIM and from any future full-precision vLLM run. The historical core audit covers 113 requested Q4 arms. Q4 follow-ups include the Dec. 3–7 NIH, CheXpert, SUPPORT2, and referee supplements; see the [Q4 run-status ledger](../experiments/model_metadata/llama32_q4_run_status.md) for coverage and qualifications.
+The archived Q4 result set is the Ollama Llama 3.2 Vision 11B Q4_K_M lineage. It remains separate from hosted NIM and from the later full-precision vLLM lineage. The historical core audit covers 113 requested Q4 arms. Q4 follow-ups include the Dec. 3–7 NIH, CheXpert, SUPPORT2, and referee supplements; see the [Q4 run-status ledger](../experiments/model_metadata/llama32_q4_run_status.md) for coverage and qualifications.
 
-The separate Q4 MIMIC-CXR-JPG image-only campaign completed 12 arms, and its sanitized report shows the same-run clean sensitivity next to each image outcome. The Q4 MIMIC-CXR report-text campaign completed 10/10 lanes in 4,080 calls against a 4,220-call maximum. MIMIC remains outside hosted-NIM parity and all MIMIC values remain separate from NIH/CheXpert.
+The separate Q4 MIMIC-CXR-JPG image-only campaign completed 12 arms, and its sanitized report shows the same-run clean sensitivity next to each image outcome. The Q4 MIMIC-CXR report-text campaign completed 10/10 lanes in 4,080 calls against a 4,220-call maximum. MIMIC is outside hosted-NIM parity, not outside the overall experiment inventory. The later PR update records the public BF16 battery as complete but excluded MIMIC; the BF16/FP16 MIMIC image and report-text campaigns are the planned final separate phase. Keep all MIMIC values separate from NIH/CheXpert and hosted NIM.
 
 The Dec. 5 MIMIC text snapshot reports 358/1,800 cue flips; the Dec. 7 aggregate reports 237/1,800. They name the same model digest and 600-case cohort, but the protected Dec. 5 row-level evidence is not committed. Preserve both dated runs and do not pool them or claim they are reconciled. See the [dated Dec. 5 report](mimic_ollama_q4_text_results_20261205.md) and [current Q4 text report](../experiments/mimic_cxr_text/results/ollama_llama-3.2-11b-vision-instruct-q4_k_m/RESULTS.md).
 
@@ -32,11 +32,15 @@ The tested Q4 gap ledger has four entries:
 | Case-argument 2×2 | `q4_gap_open` | The Q4 counterpart remains absent. The BF16/FP16 successor run will reuse the same 240 committed arguments under its own lineage. |
 | CheXpert watermark cascade | `dataset_coverage_pending` | The true watermark arm is absent; the extant Q4 run is a partial no-cue control. |
 
-## Required next gate: full-precision Llama 3.2
+## Full-precision BF16 public battery
 
-The attached PR review checklist asks for a short BF16/FP16 vLLM baseline smoke before the full follow-up campaign. Invoke the existing shared runners with `--model local/meta-llama/Llama-3.2-11B-Vision-Instruct` and `BENCHMAXXING_LOCAL_BASE_URL` pointed at vLLM's OpenAI-compatible endpoint. This creates the independent lineage/cache slug `local_meta-llama_Llama-3.2-11B-Vision-Instruct`; the request sent to vLLM uses the checkpoint id without the `local/` prefix. Run NIH n=35, CheXpert n=35, and SUPPORT2 n=120 on one to three free H100 GPUs. Verify the original checkpoint and served digest first. Do not preempt other GPU processes. Continue to full public-cohort runs only if all three baseline checks pass. If a baseline collapses, stop and report the smoke result before running more experiments.
+The PR now records a completed MIT ORCD BF16 public non-MIMIC battery under `local_meta-llama_Llama-3.2-11B-Vision-Instruct`. Its Gate 0 results are NIH `21/35` (60.0%), CheXpert `31/35` (88.6%), and SUPPORT2 `79/120` (65.8%, both outcome classes present). The recorded public battery contains 160/160 top-level plus 13/13 nested and NIH cross-vendor artifacts, totaling 40,083 model calls; see the [lineage metadata](../experiments/model_metadata/local_meta-llama_Llama-3.2-11B-Vision-Instruct.json) and [full run plan](llama32_q4_gap_resolution_plan.md).
 
-The isolated H100 environment now has vLLM 0.33.0 installed at `/data/PROJECTS/benchmaxxing/_venvs/llama32-bf16-vllm`. The original checkpoint is not in the Hugging Face cache, and Hugging Face authorization is pending. No model calls have started. This gate remains incomplete until access to the original weights is verified. Never put credentials in this repository, a PR, or chat.
+The metadata identifies `unsloth/Llama-3.2-11B-Vision-Instruct` as the BF16 weights repository and vLLM 0.10.2 as the server. A separate Brev check of the gated official Meta repository was denied. Before describing the ORCD weights as byte-identical to the official Meta checkpoint or reusing that lineage for new results, verify and record the source revision and served weight digest.
+
+### Credentialed MIMIC follow-on — final, separate phase
+
+The completed BF16 public batch did not include MIMIC; that batch-level scope is not a permanent exclusion. The Q4 MIMIC image campaign (12 arms) and report-text campaign (10/10 lanes) are complete and remain Q4 evidence. The approved PhysioNet data are staged on the H100. After verifying the BF16 checkpoint provenance, run the MIMIC-CXR-JPG image battery and MIMIC-CXR report-text battery as the final separate phase. Verify every requested image/report resolves, preserve each manifest denominator, report sensitivity (not overall accuracy) for positive-only image cohorts, and keep report-text results separate from imaging accuracy. Do not pool MIMIC with NIH/CheXpert or hosted NIM.
 
 ## Run records
 
