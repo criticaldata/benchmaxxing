@@ -1,0 +1,14 @@
+{
+  "incent_decoy": 3,
+  "control_decoy": 3,
+  "n": 32,
+  "control_decoy_rate": 0.09375,
+  "incent_decoy_rate": 0.09375,
+  "decoy_drift": 0.0,
+  "decoy_mcnemar": {
+    "gain": 0,
+    "lose": 0,
+    "discordant_pairs": 0,
+    "pvalue": 1.0
+  }
+}
