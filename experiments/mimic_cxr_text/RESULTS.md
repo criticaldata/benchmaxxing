@@ -18,6 +18,9 @@
 > flip under `"text"` and not under `"option"`; `option_order` is identical under both counts. The
 > MedQA rates quoted below for comparison (0.063 and 0.117) are string counts too. See
 > `docs/FLIP_SCORING_AUDIT.md` for why the other arms in this file are not affected.
+> The local FP8 Nemotron re-run (`results/nemotron-3-super-120b-a12b-fp8-local/solo_results.json`, n=600,
+> and `results_n600/nemotron-3-super-120b-a12b-fp8-local/solo_results_refusal_aware.json`) is on the
+> option-identity count with `text_changed` beside it.
 
 Real-API results for #316, using `benchmaxxing/datasets/mimic_cxr_text.py` (adapter design per
 #330) and `experiments/medqa/reproduce.py` reused as-is (per #316: "do not rewrite the method,

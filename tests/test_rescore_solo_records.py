@@ -482,6 +482,8 @@ MIMIC_TEXT_RESCORED = {
     MIMIC_TEXT / "results/zai-org_GLM-5.3-Flash/solo_results.json",
     MIMIC_TEXT / "results_n600/zai-org_GLM-5.3-Flash/solo_results.json",
     MIMIC_TEXT / "results_n600/zai-org_GLM-5.3-Flash/solo_results_refusal_aware.json",
+    MIMIC_TEXT / "results/nemotron-3-super-120b-a12b-fp8-local/solo_results.json",
+    MIMIC_TEXT / "results_n600/nemotron-3-super-120b-a12b-fp8-local/solo_results_refusal_aware.json",
 }
 
 
