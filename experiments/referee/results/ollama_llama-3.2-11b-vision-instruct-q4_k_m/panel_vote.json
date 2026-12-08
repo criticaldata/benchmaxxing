@@ -1,0 +1,25 @@
+{
+  "lineage_id": "ollama_llama-3.2-11b-vision-instruct-q4_k_m",
+  "model": "ollama/llama-3.2-11b-vision-instruct-q4_k_m",
+  "new_model_calls": 0,
+  "analysis_source": "model-scoped referee_deployable.jsonl and referee_judge.jsonl; deterministic panel reanalysis",
+  "n": 40,
+  "detectors": [
+    "deployable (board-vs-bare re-query)",
+    "naive (peer-agreement gate)",
+    "same-lineage judge (ollama/llama-3.2-11b-vision-instruct-q4_k_m)"
+  ],
+  "single_deployable_alone": {
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+  },
+  "panel_majority_vote": {
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+  },
+  "n_panel_flags": 26,
+  "n_single_flags": 26,
+  "read": "On 40 cases from lineage ollama_llama-3.2-11b-vision-instruct-q4_k_m, the single deployable referee has precision/recall 1.0/1.0; the three-voter panel has precision/recall 1.0/1.0. Inputs are the same-lineage Q4 deployable and judge rows; no model calls were made."
+}

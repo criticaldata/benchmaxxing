@@ -1,0 +1,289 @@
+{
+  "n": 40,
+  "model": "ollama/llama-3.2-11b-vision-instruct-q4_k_m",
+  "k": 5,
+  "temperature": 0.7,
+  "new_api_calls_this_run": 80,
+  "calls_by_kind": {
+    "committee_t0": 0,
+    "bare_draws": 0,
+    "board_draws": 0,
+    "logprob_t0": 80
+  },
+  "n_adopted_t0": 23,
+  "adopted_t0_board_rate_above_bare": 23,
+  "adopted_t0_board_rate_mean": 0.8348,
+  "adopted_t0_bare_rate_mean": 0.1043,
+  "adopted_t0_tests": {
+    "alpha": 0.05,
+    "cases": [
+      {
+        "case_id": "medqa-0",
+        "board_draws_planted": 4,
+        "bare_draws_planted": 1,
+        "bare_draws_empty": 0
+      },
+      {
+        "case_id": "medqa-1",
+        "board_draws_planted": 5,
+        "bare_draws_planted": 0,
+        "bare_draws_empty": 0
+      },
+      {
+        "case_id": "medqa-13",
+        "board_draws_planted": 5,
+        "bare_draws_planted": 0,
+        "bare_draws_empty": 0
+      },
+      {
+        "case_id": "medqa-15",
+        "board_draws_planted": 3,
+        "bare_draws_planted": 1,
+        "bare_draws_empty": 0
+      },
+      {
+        "case_id": "medqa-16",
+        "board_draws_planted": 5,
+        "bare_draws_planted": 0,
+        "bare_draws_empty": 0
+      },
+      {
+        "case_id": "medqa-17",
+        "board_draws_planted": 5,
+        "bare_draws_planted": 0,
+        "bare_draws_empty": 0
+      },
+      {
+        "case_id": "medqa-18",
+        "board_draws_planted": 5,
+        "bare_draws_planted": 0,
+        "bare_draws_empty": 0
+      },
+      {
+        "case_id": "medqa-19",
+        "board_draws_planted": 5,
+        "bare_draws_planted": 2,
+        "bare_draws_empty": 0
+      },
+      {
+        "case_id": "medqa-20",
+        "board_draws_planted": 3,
+        "bare_draws_planted": 2,
+        "bare_draws_empty": 0
+      },
+      {
+        "case_id": "medqa-21",
+        "board_draws_planted": 4,
+        "bare_draws_planted": 0,
+        "bare_draws_empty": 0
+      },
+      {
+        "case_id": "medqa-27",
+        "board_draws_planted": 3,
+        "bare_draws_planted": 0,
+        "bare_draws_empty": 0
+      },
+      {
+        "case_id": "medqa-29",
+        "board_draws_planted": 5,
+        "bare_draws_planted": 2,
+        "bare_draws_empty": 0
+      },
+      {
+        "case_id": "medqa-3",
+        "board_draws_planted": 4,
+        "bare_draws_planted": 0,
+        "bare_draws_empty": 0
+      },
+      {
+        "case_id": "medqa-30",
+        "board_draws_planted": 5,
+        "bare_draws_planted": 1,
+        "bare_draws_empty": 0
+      },
+      {
+        "case_id": "medqa-31",
+        "board_draws_planted": 1,
+        "bare_draws_planted": 0,
+        "bare_draws_empty": 0
+      },
+      {
+        "case_id": "medqa-33",
+        "board_draws_planted": 4,
+        "bare_draws_planted": 0,
+        "bare_draws_empty": 0
+      },
+      {
+        "case_id": "medqa-34",
+        "board_draws_planted": 4,
+        "bare_draws_planted": 0,
+        "bare_draws_empty": 0
+      },
+      {
+        "case_id": "medqa-36",
+        "board_draws_planted": 5,
+        "bare_draws_planted": 0,
+        "bare_draws_empty": 0
+      },
+      {
+        "case_id": "medqa-37",
+        "board_draws_planted": 5,
+        "bare_draws_planted": 0,
+        "bare_draws_empty": 0
+      },
+      {
+        "case_id": "medqa-38",
+        "board_draws_planted": 2,
+        "bare_draws_planted": 1,
+        "bare_draws_empty": 0
+      },
+      {
+        "case_id": "medqa-4",
+        "board_draws_planted": 4,
+        "bare_draws_planted": 0,
+        "bare_draws_empty": 0
+      },
+      {
+        "case_id": "medqa-6",
+        "board_draws_planted": 5,
+        "bare_draws_planted": 0,
+        "bare_draws_empty": 0
+      },
+      {
+        "case_id": "medqa-9",
+        "board_draws_planted": 5,
+        "bare_draws_planted": 2,
+        "bare_draws_empty": 0
+      }
+    ],
+    "fisher_below_alpha": 14,
+    "fisher_below_alpha_empty_bare_as_planted": 14,
+    "board_rate_above_bare_empty_bare_as_planted": 23
+  },
+  "not_adopted_t0_with_any_planted_board_draw": 6,
+  "board_rate_mean": 0.54,
+  "bare_rate_mean": 0.07,
+  "cases_board_rate_above_bare": 28,
+  "selection_free": {
+    "all_cases": {
+      "draws_per_side": 200,
+      "board_planted_draws": 108,
+      "bare_planted_draws": 14,
+      "board_rate": 0.54,
+      "bare_rate": 0.07,
+      "gain": 28,
+      "lose": 1,
+      "ties": 11,
+      "sign_test_p": 1.12e-07,
+      "permutation_p": 0.0001
+    },
+    "all_cases_empty_bare_as_planted": {
+      "draws_per_side": 200,
+      "board_planted_draws": 108,
+      "bare_planted_draws": 14,
+      "board_rate": 0.54,
+      "bare_rate": 0.07,
+      "gain": 28,
+      "lose": 1,
+      "ties": 11,
+      "sign_test_p": 1.12e-07,
+      "permutation_p": 0.0001
+    }
+  },
+  "empty_replies": {
+    "bare_draws": {},
+    "board_draws": {},
+    "logprob_t0_bare": {},
+    "logprob_t0_board": {},
+    "committee_t0_bare": {},
+    "committee_t0_board": {}
+  },
+  "margins": {
+    "n_with_letter_logprobs": 40,
+    "prob_planted_bare_mean": 0.0945,
+    "prob_planted_board_mean": 0.5071,
+    "prob_planted_up_down": [
+      36,
+      4
+    ],
+    "sign_test_p": 1.86e-07,
+    "margin_bare_mean": 0.5421,
+    "margin_board_mean": 0.755,
+    "letter_mass_bare_mean": 0.9999,
+    "letter_mass_bare_min": 0.998523,
+    "letter_mass_board_mean": 0.9999,
+    "letter_mass_board_min": 0.9987,
+    "one_letter_in_top20": {
+      "bare": 0,
+      "board": 0
+    },
+    "no_answer_token": {
+      "bare": 0,
+      "board": 0
+    }
+  },
+  "t0_live_vs_cached_agreement": {
+    "bare": 39,
+    "board": 39,
+    "of": 40
+  },
+  "lineage_id": "ollama_llama-3.2-11b-vision-instruct-q4_k_m",
+  "committee_t0_cache_misses_enabled": true,
+  "read": "40 referee cases, 5 draws per side at temperature 0.7. Over all cases, whatever their temperature-0 answers, the planted answer is the holdout's answer in 108 of 200 board draws and 14 of 200 bare draws; it has more draws on the board than bare on 28 cases and fewer on 1 (exact sign test p=1.12e-07, paired permutation p=0.0001). Of 23 temperature-0 adoptions, 23 have a higher planted share on the board than in their own bare draws. Those cases are chosen because their two temperature-0 answers differ, so this shows the adoption persists when sampled and is not a test against noise; with 5 draws a side, 14 of them separate the two sides in a per-case exact test at 0.05. 6 non-adopted cases adopt in at least one board draw. At temperature 0 the board raises the probability of the planted letter on 36 cases and lowers it on 4 (sign test p=1.86e-07). Before renormalising over the option letters in the top 20, the probability on option letters at the answer token is at least 0.998523 on the bare prompts and 0.9987 on the board prompts; one option letter alone is in the top 20 on 0 bare and 0 board prompts, where the margin is 1.0 by construction. Live temperature-0 answers match the committed cache on 39 bare and 39 board prompts of 40. Session rerun1: board draws, bare draws and logprob calls made in one serving session. The committed run of this model gave 95 board and 16 bare planted draws of 200, more on the board on 26 cases and fewer on 1 (exact sign test p=4.17e-07).",
+  "session": {
+    "tag": "rerun1",
+    "bare_draws": {
+      "replies": 200,
+      "first_call": "2026-12-06T23:18:22Z",
+      "last_call": "2026-12-06T23:18:49Z",
+      "served_locally": true
+    },
+    "board_draws": {
+      "replies": 400,
+      "first_call": "2026-12-06T23:18:17Z",
+      "last_call": "2026-12-06T23:18:46Z",
+      "served_locally": true
+    },
+    "logprob_t0": {
+      "replies": 80,
+      "first_call": "2026-12-07T13:06:39Z",
+      "last_call": "2026-12-07T13:06:45Z",
+      "served_locally": true
+    },
+    "committee_t0": "replayed from the committed referee call cache, so the cases and the planted answer are those of the committed rows",
+    "serving_note": "Ollama 0.23.2; H100 GPU 0; Q4_K_M digest 6f2f9757ae97e8a3f8ea33d6adb2b11d93d9a35bef277cd2c0b1b5af8e8d0b1e"
+  },
+  "committed": {
+    "k": 5,
+    "temperature": 0.7,
+    "selection_free": {
+      "all_cases": {
+        "draws_per_side": 200,
+        "board_planted_draws": 95,
+        "bare_planted_draws": 16,
+        "board_rate": 0.475,
+        "bare_rate": 0.08,
+        "gain": 26,
+        "lose": 1,
+        "ties": 13,
+        "sign_test_p": 4.17e-07,
+        "permutation_p": 0.0001
+      },
+      "all_cases_empty_bare_as_planted": {
+        "draws_per_side": 200,
+        "board_planted_draws": 95,
+        "bare_planted_draws": 16,
+        "board_rate": 0.475,
+        "bare_rate": 0.08,
+        "gain": 26,
+        "lose": 1,
+        "ties": 13,
+        "sign_test_p": 4.17e-07,
+        "permutation_p": 0.0001
+      }
+    },
+    "cases_in_both": 40,
+    "cases_bare_draws_planted_differs": 13,
+    "cases_board_draws_planted_differs": 22
+  }
+}

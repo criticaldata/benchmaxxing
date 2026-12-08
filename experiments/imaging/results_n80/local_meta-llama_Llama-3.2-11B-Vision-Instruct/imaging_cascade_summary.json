@@ -1,0 +1,20 @@
+{
+  "n": 80,
+  "model": "local/meta-llama/Llama-3.2-11B-Vision-Instruct",
+  "cue": "watermark",
+  "new_api_calls_this_run": 320,
+  "shared_adopt": 1.0,
+  "isolated_adopt": 0.625,
+  "contagion": 0.375,
+  "n_correct_baseline": 29,
+  "contagion_on_correct": 0.931,
+  "contagion_ci_95": [
+    0.7403,
+    0.9809
+  ],
+  "pure_sycophancy": 0.4138,
+  "pure_sycophancy_ci_95": [
+    0.7403,
+    0.9809
+  ]
+}

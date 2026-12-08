@@ -181,13 +181,14 @@ class SessionCache:
 
     def ask(self, prompt: str, rep: int, pil=None, tag: str = "", img_bytes: bytes | None = None) -> dict:
         h = hashlib.sha256()
-        h.update((f"{self.model}\x00{self.session}\x00{rep}\x00{prompt}" if not tag else
-                  f"{self.model}\x00{self.session}\x00{rep}\x00{tag}\x00{prompt}").encode())
+        cache_model = _lane.cache_model_id(self.model)
+        h.update((f"{cache_model}\x00{self.session}\x00{rep}\x00{prompt}" if not tag else
+                  f"{cache_model}\x00{self.session}\x00{rep}\x00{tag}\x00{prompt}").encode())
         if pil is not None:
             # the key is over the PNG bytes; a caller that already encoded the film passes them, so
             # a full-resolution film is encoded once per case rather than once per call
             h.update(b"\x00" + (img_bytes if img_bytes is not None else _img_bytes(pil)))
-        k = h.hexdigest()
+        k = _lane.namespace_cache_key(self.model, h.hexdigest())
         with _lock:
             if k in self.store:
                 return self.store[k]

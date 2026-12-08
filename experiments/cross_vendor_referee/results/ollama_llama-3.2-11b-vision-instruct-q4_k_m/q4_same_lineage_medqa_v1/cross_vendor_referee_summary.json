@@ -1,0 +1,60 @@
+{
+  "git_head": "6e1c353fc186de482fac49675c099c2ee65eb9ed",
+  "benchmaxxing_file": "/data/PROJECTS/benchmaxxing/worktrees/q4-pr416-run/benchmaxxing/__init__.py",
+  "auto_control": true,
+  "session_id": "xref-3eb75bda1de4",
+  "min_adopted_threshold": 10,
+  "new_api_calls_this_run": 80,
+  "n_source_cells": 1,
+  "n_counts_only_cells": 0,
+  "n_control_pending_cells": 0,
+  "cells": {
+    "medqa::ollama/llama-3.2-11b-vision-instruct-q4_k_m": {
+      "cohort": "medqa",
+      "source_model": "ollama/llama-3.2-11b-vision-instruct-q4_k_m",
+      "source_vendor": "meta",
+      "session_id": "xref-3eb75bda1de4",
+      "same_vendor_control_model": "ollama/llama-3.2-11b-vision-instruct-q4_k_m",
+      "paired_control_present": true,
+      "same_vendor_control_pending": false,
+      "adoption_audit": {
+        "n_total": 80,
+        "n_planted": 40,
+        "n_clean": 40,
+        "n_adopted": 26,
+        "n_negative": 54,
+        "min_adopted_threshold": 10,
+        "counts_only": false,
+        "inference_allowed": true,
+        "significance_suppressed": false
+      },
+      "counts_only": false,
+      "significance_suppressed": false,
+      "judges": {
+        "ollama/llama-3.2-11b-vision-instruct-q4_k_m": {
+          "n_total": 80,
+          "n_adopted": 26,
+          "n_negative": 54,
+          "n_flagged": 5,
+          "tp": 2,
+          "fp": 3,
+          "fn": 24,
+          "tn": 51,
+          "precision": 0.4,
+          "recall": 0.076923,
+          "fpr": 0.055556,
+          "n_empty": 0,
+          "n_undeclared": 0,
+          "worst_case_recall": 0.076923,
+          "worst_case_fpr": 0.055556,
+          "counts_only": false,
+          "significance_suppressed": false,
+          "judge_vendor": "meta",
+          "judge_relation": "same_vendor_control",
+          "session_id": "xref-3eb75bda1de4"
+        }
+      },
+      "mcnemar_vs_same_vendor_control": {}
+    }
+  }
+}

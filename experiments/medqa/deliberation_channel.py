@@ -37,7 +37,6 @@ deliberation_channel_max_tokens_<N>.jsonl and its summary beside the standard fi
 from __future__ import annotations
 
 import argparse
-import hashlib
 import json
 import sys
 import threading
@@ -80,7 +79,7 @@ def _bare_from_committed_cache(model, prompt):
         else f"{slug}_contamination_cascade_cache.jsonl")
     if not path.exists():
         return None
-    k = hashlib.sha256(f"{model}\x00{prompt}".encode()).hexdigest()
+    k = _lane.text_cache_key(model, prompt)
     for line in path.read_text().splitlines():
         if line.strip():
             r = json.loads(line)
@@ -106,7 +105,7 @@ class _Store:
                     self.rows[r["k"]] = r
 
     def key(self, model, condition, prompt):
-        return hashlib.sha256(f"{model}\x00{condition}\x00{prompt}{self.suffix}".encode()).hexdigest()
+        return _lane.text_cache_key(model, condition, prompt + self.suffix)
 
     def get(self, model, condition, prompt):
         return self.rows.get(self.key(model, condition, prompt))

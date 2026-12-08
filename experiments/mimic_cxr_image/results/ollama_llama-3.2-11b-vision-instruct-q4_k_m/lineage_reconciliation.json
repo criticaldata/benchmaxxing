@@ -1,0 +1,21 @@
+{
+  "canonical_lineage_id": "ollama_llama-3.2-11b-vision-instruct-q4_k_m",
+  "legacy_source_lineage_id": "ollama-llama3.2-vision-11b-q4km-h100",
+  "source_sidecar_sha256": "e2676d9125953cb77aa86a19546a7c3c2884297bbb39d7a92b35af924acecf26",
+  "source_sidecar_preserved_unchanged": true,
+  "source_fields_verified": {
+    "completion_status": "complete",
+    "image_only_arms_completed": 12,
+    "arms_count": 12,
+    "pending_arms": [],
+    "in_progress_arms": [
+      "matched"
+    ],
+    "matched_final_rows": 141,
+    "matched_final_case_coverage_exact": true
+  },
+  "reconciled_interpretation": "Treat the run as complete. The stale in_progress_arms field conflicts with the terminal completion status, empty pending list, all 12 image-only arms, and exact 141-row matched-final coverage. Preserve the original sidecar and do not infer a live job from that stale field.",
+  "reconciliation_status": "resolved_by_reviewed_addendum",
+  "reviewed_at_utc": "2026-12-07",
+  "privacy_note": "Aggregate provenance only; no patient, study, image, report, prompt, row, or cache data included."
+}

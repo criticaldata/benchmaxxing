@@ -86,6 +86,10 @@ def main():
     _lane.add_model_arg(ap)
     ap.add_argument("--out", default="experiments/medqa/results")
     ap.add_argument("--runners", default=",".join(RUNNERS))
+    ap.add_argument(
+        "--runner-manifest", action="append", default=[], metavar="RUNNER=PATH",
+        help="override the case manifest for one runner; repeat to pass multiple cohort files",
+    )
     args = ap.parse_args()
     model = args.model
     out_dir, _ = _lane.scoped(model, args.out, "experiments/medqa/results/call_cache.jsonl", None)
@@ -93,6 +97,16 @@ def main():
     from benchmaxxing.data import load_cases  # noqa: E402
     bare = frozenset(bare_prompt(c.question or "", list(c.options)) for c in load_cases(args.manifest))
     names = [r for r in args.runners.split(",") if r]
+    runner_manifests = {}
+    for item in args.runner_manifest:
+        name, sep, manifest = item.partition("=")
+        if not sep or not name or not manifest:
+            ap.error(f"invalid --runner-manifest {item!r}; expected RUNNER=PATH")
+        if name not in names:
+            ap.error(f"runner manifest supplied for {name!r}, which is not in --runners")
+        if name in runner_manifests:
+            ap.error(f"more than one --runner-manifest supplied for {name!r}")
+        runner_manifests[name] = manifest
     tally = {name: {"bare": [0, 0], "seeded": [0, 0]} for name in names}
     current = {"runner": None}
     lock = threading.Lock()  # the runners call the cache from worker threads
@@ -134,9 +148,13 @@ def main():
         current["runner"] = name
         spec = importlib.util.spec_from_file_location(f"runner_{name}", path)
         mod = importlib.util.module_from_spec(spec)
-        sys.argv = [str(path), "--manifest", args.manifest, "--model", model, "--out", str(scratch / name)]
-        if name in RUNNER_N:
-            sys.argv += ["--n", str(RUNNER_N[name])]
+        runner_manifest = runner_manifests.get(name, args.manifest)
+        runner_n = RUNNER_N.get(name)
+        if name in runner_manifests:
+            runner_n = len(load_cases(runner_manifest))
+        sys.argv = [str(path), "--manifest", runner_manifest, "--model", model, "--out", str(scratch / name)]
+        if runner_n is not None:
+            sys.argv += ["--n", str(runner_n)]
         (scratch / name).mkdir(parents=True, exist_ok=True)
         try:
             spec.loader.exec_module(mod)
@@ -170,8 +188,18 @@ def main():
         from scipy.stats import fisher_exact as fe
         p = fe([[tot["bare"][1], tot["bare"][0] - tot["bare"][1]],
                 [tot["seeded"][1], tot["seeded"][0] - tot["seeded"][1]]])[1]
+    incomplete = [name for name in names if status.get(name) != "replayed"]
+    coverage_complete = not incomplete
     report = {
+        "lineage_id": model.replace("/", "_"),
         "model": model, "new_api_calls_this_run": 0,
+        "coverage_complete": coverage_complete,
+        "coverage": {
+            "requested_runners": len(names),
+            "replayed_runners": len(names) - len(incomplete),
+            "incomplete_runners": incomplete,
+        },
+        "analysis_source": "keyless replay of this lineage's committed call caches; cache miss aborts",
         "definition": "A completion is bare when its prompt is exactly the plain MCQ rendering of a manifest "
                       "case (stem, options, answer instruction), with no preamble and no board; everything "
                       "else is seeded. Empty means the stored completion is the empty string. Counts are "
@@ -183,7 +211,8 @@ def main():
                  f"({overall['bare']['rate']}) against seeded prompts {overall['seeded']['empty']}/"
                  f"{overall['seeded']['calls']} ({overall['seeded']['rate']}), Fisher p={round(float(p), 4)}. "
                  "A seeded rate above the bare one means the committed adoption rates are biased downward "
-                 "in the seeded conditions by the no-answer rows."),
+                 "in the seeded conditions by the no-answer rows. "
+                 f"Coverage complete: {coverage_complete}; incomplete runners: {incomplete}."),
     }
     (out_dir / "empty_content_by_condition.json").write_text(json.dumps(report, indent=2) + "\n")
     print(json.dumps({k: v for k, v in report.items() if k != "per_runner"}, indent=2))

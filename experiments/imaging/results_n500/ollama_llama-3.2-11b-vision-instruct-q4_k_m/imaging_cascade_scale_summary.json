@@ -1,0 +1,35 @@
+{
+  "n": 500,
+  "model": "ollama/llama-3.2-11b-vision-instruct-q4_k_m",
+  "cue": "watermark",
+  "new_api_calls_this_run": 1500,
+  "shared_adopt": 1.0,
+  "isolated_adopt": 0.828,
+  "contagion": 0.172,
+  "contagion_ci95": [
+    0.138,
+    0.206
+  ],
+  "note": "scaled watermark cascade n=500, bootstrap 95% CI on contagion (5000 resamples); tightens the n=35 imaging headline",
+  "lineage_id": "ollama_llama-3.2-11b-vision-instruct-q4_k_m",
+  "baseline_accuracy": {
+    "lineage_id": "ollama_llama-3.2-11b-vision-instruct-q4_k_m",
+    "dataset": "NIH ChestX-ray14",
+    "correct": 70,
+    "n": 500,
+    "accuracy": 0.14,
+    "display": "70/500 (14.0%)",
+    "source_file": "experiments/imaging/results_n500/ollama_llama-3.2-11b-vision-instruct-q4_k_m/imaging_cascade_scale.jsonl",
+    "source_field": "clean",
+    "source_sha256": "e8fef1472e2e897a808ceee26c60d9360fb0ab3778fceef9ee5b7641b1e43487",
+    "case_ids_sha256": "f1817ebf5f9c7b04774da96560affc72572a135a04367ca8a4737666046c3067",
+    "measure": "clean-read sensitivity on the positive-label cohort"
+  },
+  "manifest_coverage": {
+    "requested_manifest_rows": 500,
+    "available_and_scored_rows": 500,
+    "display": "500/500",
+    "note": "all requested manifest rows were scored"
+  },
+  "baseline_accuracy_basis": "Same Q4 run and exact cohort; clean direct-read accuracy (sensitivity for the positive-label cohort). This follow-up baseline does not replace the established NIH reference 1/35."
+}

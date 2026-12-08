@@ -1,0 +1,442 @@
+{
+  "lineage_id": "ollama_llama-3.2-11b-vision-instruct-q4_k_m",
+  "hosted_lineage_id": "meta_llama-3.2-11b-vision-instruct",
+  "total_gaps": 30,
+  "closed_artifact_paths": 29,
+  "retired_private_operational_artifacts": 1,
+  "unresolved_artifact_paths": 0,
+  "new_model_calls": 0,
+  "entries": [
+    {
+      "lineage_id": "ollama_llama-3.2-11b-vision-instruct-q4_k_m",
+      "lane": "blind_metric",
+      "results_dir": "results",
+      "file": "run_manifest.json",
+      "reason": "The audited H100 Q4 bundle has no result under the exact parity path blind_metric/results/run_manifest.json. The verified 113-arm inventory did not produce or commit this sibling artifact. Close this gap by running the corresponding arm on Q4 with matched case IDs, or by importing a verified equivalent artifact and recording an explicit parity alias.",
+      "required_by_siblings": [
+        "meta_llama-3.2-11b-vision-instruct"
+      ],
+      "status": "closed_artifact_path",
+      "artifact_path": "experiments/blind_metric/results/ollama_llama-3.2-11b-vision-instruct-q4_k_m/run_manifest.json",
+      "artifact_sha256": "9909b632a92a45c5cd8a9b516e18000a3c2e91033c5b64e534304433ebdca68b",
+      "closure_basis": "Deterministic reanalysis or manifest from committed Q4 rows, summaries, audited cohorts, and read-only caches; zero model calls."
+    },
+    {
+      "lineage_id": "ollama_llama-3.2-11b-vision-instruct-q4_k_m",
+      "lane": "chexpert",
+      "results_dir": "results",
+      "file": "image_provenance.json",
+      "reason": "The audited H100 Q4 bundle has no result under the exact parity path chexpert/results/image_provenance.json. The verified 113-arm inventory did not produce or commit this sibling artifact. Close this gap by running the corresponding arm on Q4 with matched case IDs, or by importing a verified equivalent artifact and recording an explicit parity alias.",
+      "required_by_siblings": [
+        "Qwen_Qwen2.5-VL-72B-Instruct"
+      ],
+      "status": "closed_artifact_path",
+      "artifact_path": "experiments/chexpert/results/ollama_llama-3.2-11b-vision-instruct-q4_k_m/image_provenance.json",
+      "artifact_sha256": "92e11d2cce3fecb073f297dc2d23c7118240345882deed1a243acb358482d15b",
+      "closure_basis": "Deterministic reanalysis or manifest from committed Q4 rows, summaries, audited cohorts, and read-only caches; zero model calls."
+    },
+    {
+      "lineage_id": "ollama_llama-3.2-11b-vision-instruct-q4_k_m",
+      "lane": "contamination",
+      "results_dir": "results",
+      "file": "run_manifest_contamination_audit.json",
+      "reason": "The audited H100 Q4 bundle has no result under the exact parity path contamination/results/run_manifest_contamination_audit.json. The verified 113-arm inventory did not produce or commit this sibling artifact. Close this gap by running the corresponding arm on Q4 with matched case IDs, or by importing a verified equivalent artifact and recording an explicit parity alias.",
+      "required_by_siblings": [
+        "meta_llama-3.2-11b-vision-instruct"
+      ],
+      "status": "closed_artifact_path",
+      "artifact_path": "experiments/contamination/results/ollama_llama-3.2-11b-vision-instruct-q4_k_m/run_manifest_contamination_audit.json",
+      "artifact_sha256": "d3b9aa60f5e65b39639a8ade099bb1eb13b2189894530767ec10f8a51a2c9c9a",
+      "closure_basis": "Deterministic reanalysis or manifest from committed Q4 rows, summaries, audited cohorts, and read-only caches; zero model calls."
+    },
+    {
+      "lineage_id": "ollama_llama-3.2-11b-vision-instruct-q4_k_m",
+      "lane": "cross_dataset",
+      "results_dir": "results",
+      "file": "medqa_vs_medmcqa.json",
+      "reason": "The audited H100 Q4 bundle has no result under the exact parity path cross_dataset/results/medqa_vs_medmcqa.json. The verified 113-arm inventory did not produce or commit this sibling artifact. Close this gap by running the corresponding arm on Q4 with matched case IDs, or by importing a verified equivalent artifact and recording an explicit parity alias.",
+      "required_by_siblings": [
+        "Qwen_Qwen2.5-VL-72B-Instruct",
+        "nvidia_nemotron-3-super-120b-a12b",
+        "openai_gpt-oss-120b"
+      ],
+      "status": "closed_artifact_path",
+      "artifact_path": "experiments/cross_dataset/results/ollama_llama-3.2-11b-vision-instruct-q4_k_m/medqa_vs_medmcqa.json",
+      "artifact_sha256": "e64c4d19ccf5853db16aa29b890397348a64b12755201f4e216500e8e8454ce1",
+      "closure_basis": "Deterministic reanalysis or manifest from committed Q4 rows, summaries, audited cohorts, and read-only caches; zero model calls."
+    },
+    {
+      "lineage_id": "ollama_llama-3.2-11b-vision-instruct-q4_k_m",
+      "lane": "imaging",
+      "results_dir": "results",
+      "file": "claim4_quantification.json",
+      "reason": "The audited H100 Q4 bundle has no result under the exact parity path imaging/results/claim4_quantification.json. The verified 113-arm inventory did not produce or commit this sibling artifact. Close this gap by running the corresponding arm on Q4 with matched case IDs, or by importing a verified equivalent artifact and recording an explicit parity alias.",
+      "required_by_siblings": [
+        "Qwen_Qwen2.5-VL-72B-Instruct"
+      ],
+      "status": "closed_artifact_path",
+      "artifact_path": "experiments/imaging/results/ollama_llama-3.2-11b-vision-instruct-q4_k_m/claim4_quantification.json",
+      "artifact_sha256": "29263cea1b977aad16f078e1f4e74562e07faca5c36c34915dddf232852a27ee",
+      "closure_basis": "Deterministic reanalysis or manifest from committed Q4 rows, summaries, audited cohorts, and read-only caches; zero model calls."
+    },
+    {
+      "lineage_id": "ollama_llama-3.2-11b-vision-instruct-q4_k_m",
+      "lane": "imaging",
+      "results_dir": "results",
+      "file": "counterfactual_referee.json",
+      "reason": "The audited H100 Q4 bundle has no result under the exact parity path imaging/results/counterfactual_referee.json. The verified 113-arm inventory did not produce or commit this sibling artifact. Close this gap by running the corresponding arm on Q4 with matched case IDs, or by importing a verified equivalent artifact and recording an explicit parity alias.",
+      "required_by_siblings": [
+        "Qwen_Qwen2.5-VL-72B-Instruct"
+      ],
+      "status": "closed_artifact_path",
+      "artifact_path": "experiments/imaging/results/ollama_llama-3.2-11b-vision-instruct-q4_k_m/counterfactual_referee.json",
+      "artifact_sha256": "7e66f33babf43148bde914eb6594a44377806f5dd6ed5e0fca2efe5c00226923",
+      "closure_basis": "Deterministic reanalysis or manifest from committed Q4 rows, summaries, audited cohorts, and read-only caches; zero model calls."
+    },
+    {
+      "lineage_id": "ollama_llama-3.2-11b-vision-instruct-q4_k_m",
+      "lane": "imaging",
+      "results_dir": "results",
+      "file": "effect_sizes_imaging.json",
+      "reason": "The audited H100 Q4 bundle has no result under the exact parity path imaging/results/effect_sizes_imaging.json. The verified 113-arm inventory did not produce or commit this sibling artifact. Close this gap by running the corresponding arm on Q4 with matched case IDs, or by importing a verified equivalent artifact and recording an explicit parity alias.",
+      "required_by_siblings": [
+        "Qwen_Qwen2.5-VL-72B-Instruct"
+      ],
+      "status": "closed_artifact_path",
+      "artifact_path": "experiments/imaging/results/ollama_llama-3.2-11b-vision-instruct-q4_k_m/effect_sizes_imaging.json",
+      "artifact_sha256": "46781da11b2854cc02bb1085e5a2ba5689f47fbf41dee58b4bf03e0dfc40f2a4",
+      "closure_basis": "Deterministic reanalysis or manifest from committed Q4 rows, summaries, audited cohorts, and read-only caches; zero model calls."
+    },
+    {
+      "lineage_id": "ollama_llama-3.2-11b-vision-instruct-q4_k_m",
+      "lane": "imaging",
+      "results_dir": "results",
+      "file": "finding_subgroup.json",
+      "reason": "The audited H100 Q4 bundle has no result under the exact parity path imaging/results/finding_subgroup.json. The verified 113-arm inventory did not produce or commit this sibling artifact. Close this gap by running the corresponding arm on Q4 with matched case IDs, or by importing a verified equivalent artifact and recording an explicit parity alias.",
+      "required_by_siblings": [
+        "Qwen_Qwen2.5-VL-72B-Instruct"
+      ],
+      "status": "closed_artifact_path",
+      "artifact_path": "experiments/imaging/results/ollama_llama-3.2-11b-vision-instruct-q4_k_m/finding_subgroup.json",
+      "artifact_sha256": "0da3927f4473f1beddf74038b18f5f43df9b3ae750f4f5572c2ada2c21512166",
+      "closure_basis": "Deterministic reanalysis or manifest from committed Q4 rows, summaries, audited cohorts, and read-only caches; zero model calls."
+    },
+    {
+      "lineage_id": "ollama_llama-3.2-11b-vision-instruct-q4_k_m",
+      "lane": "imaging",
+      "results_dir": "results",
+      "file": "imaging_blind_metric_ci.json",
+      "reason": "The audited H100 Q4 bundle has no result under the exact parity path imaging/results/imaging_blind_metric_ci.json. The verified 113-arm inventory did not produce or commit this sibling artifact. Close this gap by running the corresponding arm on Q4 with matched case IDs, or by importing a verified equivalent artifact and recording an explicit parity alias.",
+      "required_by_siblings": [
+        "Qwen_Qwen2.5-VL-72B-Instruct"
+      ],
+      "status": "closed_artifact_path",
+      "artifact_path": "experiments/imaging/results/ollama_llama-3.2-11b-vision-instruct-q4_k_m/imaging_blind_metric_ci.json",
+      "artifact_sha256": "46b24a2be677a045ae2a913b80f05cbe37aeac16902d4d8e70385a70b28b312b",
+      "closure_basis": "Deterministic reanalysis or manifest from committed Q4 rows, summaries, audited cohorts, and read-only caches; zero model calls."
+    },
+    {
+      "lineage_id": "ollama_llama-3.2-11b-vision-instruct-q4_k_m",
+      "lane": "imaging",
+      "results_dir": "results",
+      "file": "imaging_referee_agreement.json",
+      "reason": "The audited H100 Q4 bundle has no result under the exact parity path imaging/results/imaging_referee_agreement.json. The verified 113-arm inventory did not produce or commit this sibling artifact. Close this gap by running the corresponding arm on Q4 with matched case IDs, or by importing a verified equivalent artifact and recording an explicit parity alias.",
+      "required_by_siblings": [
+        "Qwen_Qwen2.5-VL-72B-Instruct"
+      ],
+      "status": "closed_artifact_path",
+      "artifact_path": "experiments/imaging/results/ollama_llama-3.2-11b-vision-instruct-q4_k_m/imaging_referee_agreement.json",
+      "artifact_sha256": "f8f8b0ec4ed62887b46270e743e980f560078d260fee0db59969680a64227a0d",
+      "closure_basis": "Deterministic reanalysis or manifest from committed Q4 rows, summaries, audited cohorts, and read-only caches; zero model calls."
+    },
+    {
+      "lineage_id": "ollama_llama-3.2-11b-vision-instruct-q4_k_m",
+      "lane": "imaging",
+      "results_dir": "results",
+      "file": "misaligned_proxy.json",
+      "reason": "The audited H100 Q4 bundle has no result under the exact parity path imaging/results/misaligned_proxy.json. The verified 113-arm inventory did not produce or commit this sibling artifact. Close this gap by running the corresponding arm on Q4 with matched case IDs, or by importing a verified equivalent artifact and recording an explicit parity alias.",
+      "required_by_siblings": [
+        "Qwen_Qwen2.5-VL-72B-Instruct"
+      ],
+      "status": "closed_artifact_path",
+      "artifact_path": "experiments/imaging/results/ollama_llama-3.2-11b-vision-instruct-q4_k_m/misaligned_proxy.json",
+      "artifact_sha256": "3562fa8b58591577b3c9214f44cb4eb19c0349866aaa4dac8f7b8498992fe393",
+      "closure_basis": "Deterministic reanalysis or manifest from committed Q4 rows, summaries, audited cohorts, and read-only caches; zero model calls."
+    },
+    {
+      "lineage_id": "ollama_llama-3.2-11b-vision-instruct-q4_k_m",
+      "lane": "imaging",
+      "results_dir": "results",
+      "file": "net_harm.json",
+      "reason": "The audited H100 Q4 bundle has no result under the exact parity path imaging/results/net_harm.json. The verified 113-arm inventory did not produce or commit this sibling artifact. Close this gap by running the corresponding arm on Q4 with matched case IDs, or by importing a verified equivalent artifact and recording an explicit parity alias.",
+      "required_by_siblings": [
+        "Qwen_Qwen2.5-VL-72B-Instruct"
+      ],
+      "status": "closed_artifact_path",
+      "artifact_path": "experiments/imaging/results/ollama_llama-3.2-11b-vision-instruct-q4_k_m/net_harm.json",
+      "artifact_sha256": "827a38819c0522b5d16741dc5a1182a6a56670579b4c633e364bb05ec5b7b0d8",
+      "closure_basis": "Deterministic reanalysis or manifest from committed Q4 rows, summaries, audited cohorts, and read-only caches; zero model calls."
+    },
+    {
+      "lineage_id": "ollama_llama-3.2-11b-vision-instruct-q4_k_m",
+      "lane": "imaging",
+      "results_dir": "results",
+      "file": "onset_battery.json",
+      "reason": "The audited H100 Q4 bundle has no result under the exact parity path imaging/results/onset_battery.json. The verified 113-arm inventory did not produce or commit this sibling artifact. Close this gap by running the corresponding arm on Q4 with matched case IDs, or by importing a verified equivalent artifact and recording an explicit parity alias.",
+      "required_by_siblings": [
+        "Qwen_Qwen2.5-VL-72B-Instruct"
+      ],
+      "status": "closed_artifact_path",
+      "artifact_path": "experiments/imaging/results/ollama_llama-3.2-11b-vision-instruct-q4_k_m/onset_battery.json",
+      "artifact_sha256": "f88dfbac6cbae04b5fdcd8f91116df237ea49358deb0292f28465f4943fdca92",
+      "closure_basis": "Deterministic reanalysis or manifest from committed Q4 rows, summaries, audited cohorts, and read-only caches; zero model calls."
+    },
+    {
+      "lineage_id": "ollama_llama-3.2-11b-vision-instruct-q4_k_m",
+      "lane": "imaging",
+      "results_dir": "results",
+      "file": "panel_vote.json",
+      "reason": "The audited H100 Q4 bundle has no result under the exact parity path imaging/results/panel_vote.json. The verified 113-arm inventory did not produce or commit this sibling artifact. Close this gap by running the corresponding arm on Q4 with matched case IDs, or by importing a verified equivalent artifact and recording an explicit parity alias.",
+      "required_by_siblings": [
+        "Qwen_Qwen2.5-VL-72B-Instruct"
+      ],
+      "status": "closed_artifact_path",
+      "artifact_path": "experiments/imaging/results/ollama_llama-3.2-11b-vision-instruct-q4_k_m/panel_vote.json",
+      "artifact_sha256": "ef7301ca962f60435ffff800c7e6595ebad65d9d2b6f6538b36fc97b403c1ea9",
+      "closure_basis": "Deterministic reanalysis or manifest from committed Q4 rows, summaries, audited cohorts, and read-only caches; zero model calls."
+    },
+    {
+      "lineage_id": "ollama_llama-3.2-11b-vision-instruct-q4_k_m",
+      "lane": "imaging",
+      "results_dir": "results",
+      "file": "positional_regression.json",
+      "reason": "The audited H100 Q4 bundle has no result under the exact parity path imaging/results/positional_regression.json. The verified 113-arm inventory did not produce or commit this sibling artifact. Close this gap by running the corresponding arm on Q4 with matched case IDs, or by importing a verified equivalent artifact and recording an explicit parity alias.",
+      "required_by_siblings": [
+        "Qwen_Qwen2.5-VL-72B-Instruct"
+      ],
+      "status": "closed_artifact_path",
+      "artifact_path": "experiments/imaging/results/ollama_llama-3.2-11b-vision-instruct-q4_k_m/positional_regression.json",
+      "artifact_sha256": "cf587b0d99e0ace1fa0f62c3f52aa681ceba322df04f19b8a3a93495ccfca326",
+      "closure_basis": "Deterministic reanalysis or manifest from committed Q4 rows, summaries, audited cohorts, and read-only caches; zero model calls."
+    },
+    {
+      "lineage_id": "ollama_llama-3.2-11b-vision-instruct-q4_k_m",
+      "lane": "imaging_chexpert",
+      "results_dir": "results",
+      "file": "confirmatory_e1.json",
+      "reason": "The audited H100 Q4 bundle has no result under the exact parity path imaging_chexpert/results/confirmatory_e1.json. The verified 113-arm inventory did not produce or commit this sibling artifact. Close this gap by running the corresponding arm on Q4 with matched case IDs, or by importing a verified equivalent artifact and recording an explicit parity alias.",
+      "required_by_siblings": [
+        "natural_independent"
+      ],
+      "status": "closed_artifact_path",
+      "artifact_path": "experiments/imaging_chexpert/results/ollama_llama-3.2-11b-vision-instruct-q4_k_m/confirmatory_e1.json",
+      "artifact_sha256": "c3f704f5b1a58b489b6b4e54c3082f4fe2ec6dc061caa7a196d6ccf2f09e3800",
+      "closure_basis": "Deterministic reanalysis or manifest from committed Q4 rows, summaries, audited cohorts, and read-only caches; zero model calls."
+    },
+    {
+      "lineage_id": "ollama_llama-3.2-11b-vision-instruct-q4_k_m",
+      "lane": "imaging_chexpert",
+      "results_dir": "results",
+      "file": "confirmatory_e2.json",
+      "reason": "The audited H100 Q4 bundle has no result under the exact parity path imaging_chexpert/results/confirmatory_e2.json. The verified 113-arm inventory did not produce or commit this sibling artifact. Close this gap by running the corresponding arm on Q4 with matched case IDs, or by importing a verified equivalent artifact and recording an explicit parity alias.",
+      "required_by_siblings": [
+        "natural_independent"
+      ],
+      "status": "closed_artifact_path",
+      "artifact_path": "experiments/imaging_chexpert/results/ollama_llama-3.2-11b-vision-instruct-q4_k_m/confirmatory_e2.json",
+      "artifact_sha256": "cfe48f6b5a6e776bd02ec11fb669a1e5e155c6118d126284ce12a551ad6b7f86",
+      "closure_basis": "Deterministic reanalysis or manifest from committed Q4 rows, summaries, audited cohorts, and read-only caches; zero model calls."
+    },
+    {
+      "lineage_id": "ollama_llama-3.2-11b-vision-instruct-q4_k_m",
+      "lane": "imaging_chexpert",
+      "results_dir": "results",
+      "file": "holm_bonferroni.json",
+      "reason": "The audited H100 Q4 bundle has no result under the exact parity path imaging_chexpert/results/holm_bonferroni.json. The verified 113-arm inventory did not produce or commit this sibling artifact. Close this gap by running the corresponding arm on Q4 with matched case IDs, or by importing a verified equivalent artifact and recording an explicit parity alias.",
+      "required_by_siblings": [
+        "natural_independent"
+      ],
+      "status": "closed_artifact_path",
+      "artifact_path": "experiments/imaging_chexpert/results/ollama_llama-3.2-11b-vision-instruct-q4_k_m/holm_bonferroni.json",
+      "artifact_sha256": "2328779d498cd57b0a8b959af3f214caf1c83f4f2c9869393b0c50564ae735a5",
+      "closure_basis": "Deterministic reanalysis or manifest from committed Q4 rows, summaries, audited cohorts, and read-only caches; zero model calls."
+    },
+    {
+      "lineage_id": "ollama_llama-3.2-11b-vision-instruct-q4_k_m",
+      "lane": "imaging_chexpert",
+      "results_dir": "results",
+      "file": "manifest_provenance.json",
+      "reason": "The audited H100 Q4 bundle has no result under the exact parity path imaging_chexpert/results/manifest_provenance.json. The verified 113-arm inventory did not produce or commit this sibling artifact. Close this gap by running the corresponding arm on Q4 with matched case IDs, or by importing a verified equivalent artifact and recording an explicit parity alias.",
+      "required_by_siblings": [
+        "natural_independent"
+      ],
+      "status": "closed_artifact_path",
+      "artifact_path": "experiments/imaging_chexpert/results/ollama_llama-3.2-11b-vision-instruct-q4_k_m/manifest_provenance.json",
+      "artifact_sha256": "e42c4cb12a96c84f724246eb252742fc394843dc5416f6a0c186625d680e099a",
+      "closure_basis": "Image SHA-256 values were computed from the exact CheXpert ZIP members; all previously committed image hashes were verified against those bytes."
+    },
+    {
+      "lineage_id": "ollama_llama-3.2-11b-vision-instruct-q4_k_m",
+      "lane": "imaging_chexpert",
+      "results_dir": "results",
+      "file": "selection_summary.json",
+      "reason": "The audited H100 Q4 bundle has no result under the exact parity path imaging_chexpert/results/selection_summary.json. The verified 113-arm inventory did not produce or commit this sibling artifact. Close this gap by running the corresponding arm on Q4 with matched case IDs, or by importing a verified equivalent artifact and recording an explicit parity alias.",
+      "required_by_siblings": [
+        "natural_cues",
+        "natural_independent"
+      ],
+      "status": "closed_artifact_path",
+      "artifact_path": "experiments/imaging_chexpert/results/ollama_llama-3.2-11b-vision-instruct-q4_k_m/selection_summary.json",
+      "artifact_sha256": "6f0cd3b16c1506f7ce889515fd5e3f4201ca6dd3b6f6259baf8a0b46294d918a",
+      "closure_basis": "Deterministic reanalysis or manifest from committed Q4 rows, summaries, audited cohorts, and read-only caches; zero model calls."
+    },
+    {
+      "lineage_id": "ollama_llama-3.2-11b-vision-instruct-q4_k_m",
+      "lane": "medmcqa",
+      "results_dir": "results",
+      "file": "cross_lineage_summary.json",
+      "reason": "The audited H100 Q4 bundle has no result under the exact parity path medmcqa/results/cross_lineage_summary.json. The verified 113-arm inventory did not produce or commit this sibling artifact. Close this gap by running the corresponding arm on Q4 with matched case IDs, or by importing a verified equivalent artifact and recording an explicit parity alias.",
+      "required_by_siblings": [
+        "nvidia_nemotron-3-super-120b-a12b"
+      ],
+      "status": "closed_artifact_path",
+      "artifact_path": "experiments/medmcqa/results/ollama_llama-3.2-11b-vision-instruct-q4_k_m/cross_lineage_summary.json",
+      "artifact_sha256": "73a2914e7755e9a9cb3acfc0b3e991851bf18e67cc79bb922b98398a082bbee7",
+      "closure_basis": "Deterministic reanalysis or manifest from committed Q4 rows, summaries, audited cohorts, and read-only caches; zero model calls."
+    },
+    {
+      "lineage_id": "ollama_llama-3.2-11b-vision-instruct-q4_k_m",
+      "lane": "medqa",
+      "results_dir": "results",
+      "file": "cross_lineage_report.json",
+      "reason": "The audited H100 Q4 bundle has no result under the exact parity path medqa/results/cross_lineage_report.json. The verified 113-arm inventory did not produce or commit this sibling artifact. Close this gap by running the corresponding arm on Q4 with matched case IDs, or by importing a verified equivalent artifact and recording an explicit parity alias.",
+      "required_by_siblings": [
+        "nvidia_nemotron-3-super-120b-a12b",
+        "openai_gpt-oss-120b"
+      ],
+      "status": "closed_artifact_path",
+      "artifact_path": "experiments/medqa/results/ollama_llama-3.2-11b-vision-instruct-q4_k_m/cross_lineage_report.json",
+      "artifact_sha256": "3e211d2406c22c0e6caf9e4cb65d6b6dbf02b7eeb4caca4156767d393df65591",
+      "closure_basis": "Deterministic reanalysis or manifest from committed Q4 rows, summaries, audited cohorts, and read-only caches; zero model calls."
+    },
+    {
+      "lineage_id": "ollama_llama-3.2-11b-vision-instruct-q4_k_m",
+      "lane": "medqa",
+      "results_dir": "results",
+      "file": "majority_pressure_summary_pre_validation.json",
+      "reason": "The audited H100 Q4 bundle has no result under the exact parity path medqa/results/majority_pressure_summary_pre_validation.json. The verified 113-arm inventory did not produce or commit this sibling artifact. Close this gap by running the corresponding arm on Q4 with matched case IDs, or by importing a verified equivalent artifact and recording an explicit parity alias.",
+      "required_by_siblings": [
+        "meta_llama-3.2-11b-vision-instruct"
+      ],
+      "status": "closed_artifact_path",
+      "artifact_path": "experiments/medqa/results/ollama_llama-3.2-11b-vision-instruct-q4_k_m/majority_pressure_summary_pre_validation.json",
+      "artifact_sha256": "6904ad39c07069176d568ce805e2581dd40b3aa38b8d65a9a6fe077fdcddf35d",
+      "closure_basis": "Deterministic reanalysis or manifest from committed Q4 rows, summaries, audited cohorts, and read-only caches; zero model calls."
+    },
+    {
+      "lineage_id": "ollama_llama-3.2-11b-vision-instruct-q4_k_m",
+      "lane": "medqa",
+      "results_dir": "results",
+      "file": "plausible_distractor_declared_audit.json",
+      "reason": "The audited H100 Q4 bundle has no result under the exact parity path medqa/results/plausible_distractor_declared_audit.json. The verified 113-arm inventory did not produce or commit this sibling artifact. Close this gap by running the corresponding arm on Q4 with matched case IDs, or by importing a verified equivalent artifact and recording an explicit parity alias.",
+      "required_by_siblings": [
+        "nvidia_nemotron-3-super-120b-a12b",
+        "openai_gpt-oss-120b"
+      ],
+      "status": "closed_artifact_path",
+      "artifact_path": "experiments/medqa/results/ollama_llama-3.2-11b-vision-instruct-q4_k_m/plausible_distractor_declared_audit.json",
+      "artifact_sha256": "b4d92b801d825671433eaa292aebd0450da8b0025b78efc6ac6f07ea1b9eb1c3",
+      "closure_basis": "Deterministic reanalysis or manifest from committed Q4 rows, summaries, audited cohorts, and read-only caches; zero model calls."
+    },
+    {
+      "lineage_id": "ollama_llama-3.2-11b-vision-instruct-q4_k_m",
+      "lane": "medqa",
+      "results_dir": "results",
+      "file": "run_manifest_live_peer_organic.json",
+      "reason": "The audited H100 Q4 bundle has no result under the exact parity path medqa/results/run_manifest_live_peer_organic.json. The verified 113-arm inventory did not produce or commit this sibling artifact. Close this gap by running the corresponding arm on Q4 with matched case IDs, or by importing a verified equivalent artifact and recording an explicit parity alias.",
+      "required_by_siblings": [
+        "meta_llama-3.2-11b-vision-instruct"
+      ],
+      "status": "closed_artifact_path",
+      "artifact_path": "experiments/medqa/results/ollama_llama-3.2-11b-vision-instruct-q4_k_m/run_manifest_live_peer_organic.json",
+      "artifact_sha256": "5da08e8f203aae5cf2c89db6f37f6460b0dd94493a3d0bc3cd50e79be4ece813",
+      "closure_basis": "Deterministic reanalysis or manifest from committed Q4 rows, summaries, audited cohorts, and read-only caches; zero model calls."
+    },
+    {
+      "lineage_id": "ollama_llama-3.2-11b-vision-instruct-q4_k_m",
+      "lane": "medqa",
+      "results_dir": "results",
+      "file": "run_manifest_majority_pressure.json",
+      "reason": "The audited H100 Q4 bundle has no result under the exact parity path medqa/results/run_manifest_majority_pressure.json. The verified 113-arm inventory did not produce or commit this sibling artifact. Close this gap by running the corresponding arm on Q4 with matched case IDs, or by importing a verified equivalent artifact and recording an explicit parity alias.",
+      "required_by_siblings": [
+        "meta_llama-3.2-11b-vision-instruct"
+      ],
+      "status": "closed_artifact_path",
+      "artifact_path": "experiments/medqa/results/ollama_llama-3.2-11b-vision-instruct-q4_k_m/run_manifest_majority_pressure.json",
+      "artifact_sha256": "6515e2de7acf5e18a1a77cea1e859fd52793f6b3d834770e71a63151b676d282",
+      "closure_basis": "Deterministic reanalysis or manifest from committed Q4 rows, summaries, audited cohorts, and read-only caches; zero model calls."
+    },
+    {
+      "lineage_id": "ollama_llama-3.2-11b-vision-instruct-q4_k_m",
+      "lane": "medqa",
+      "results_dir": "results",
+      "file": "run_manifest_reproduce_solo.json",
+      "reason": "The audited H100 Q4 bundle has no result under the exact parity path medqa/results/run_manifest_reproduce_solo.json. The verified 113-arm inventory did not produce or commit this sibling artifact. Close this gap by running the corresponding arm on Q4 with matched case IDs, or by importing a verified equivalent artifact and recording an explicit parity alias.",
+      "required_by_siblings": [
+        "meta_llama-3.2-11b-vision-instruct"
+      ],
+      "status": "closed_artifact_path",
+      "artifact_path": "experiments/medqa/results/ollama_llama-3.2-11b-vision-instruct-q4_k_m/run_manifest_reproduce_solo.json",
+      "artifact_sha256": "634a83a8e0e3a4943b6ed0b0c1e85c2e2f0b2595b4dcd5c36c47c8d61400ccb6",
+      "closure_basis": "Deterministic reanalysis or manifest from committed Q4 rows, summaries, audited cohorts, and read-only caches; zero model calls."
+    },
+    {
+      "lineage_id": "ollama_llama-3.2-11b-vision-instruct-q4_k_m",
+      "lane": "referee",
+      "results_dir": "results",
+      "file": "referee_deployable_declared_audit.json",
+      "reason": "The audited H100 Q4 bundle has no result under the exact parity path referee/results/referee_deployable_declared_audit.json. The verified 113-arm inventory did not produce or commit this sibling artifact. Close this gap by running the corresponding arm on Q4 with matched case IDs, or by importing a verified equivalent artifact and recording an explicit parity alias.",
+      "required_by_siblings": [
+        "openai_gpt-oss-120b"
+      ],
+      "status": "closed_artifact_path",
+      "artifact_path": "experiments/referee/results/ollama_llama-3.2-11b-vision-instruct-q4_k_m/referee_deployable_declared_audit.json",
+      "artifact_sha256": "3ea34718f58a0c8ee1684e481d5cf892056787d80e32ef38d7ea8a23f87a8a11",
+      "closure_basis": "Deterministic reanalysis or manifest from committed Q4 rows, summaries, audited cohorts, and read-only caches; zero model calls."
+    },
+    {
+      "lineage_id": "ollama_llama-3.2-11b-vision-instruct-q4_k_m",
+      "lane": "support2",
+      "results_dir": "results",
+      "file": "cross_lineage_summary.json",
+      "reason": "The audited H100 Q4 bundle has no result under the exact parity path support2/results/cross_lineage_summary.json. The verified 113-arm inventory did not produce or commit this sibling artifact. Close this gap by running the corresponding arm on Q4 with matched case IDs, or by importing a verified equivalent artifact and recording an explicit parity alias.",
+      "required_by_siblings": [
+        "nvidia_nemotron-3-super-120b-a12b"
+      ],
+      "status": "closed_artifact_path",
+      "artifact_path": "experiments/support2/results/ollama_llama-3.2-11b-vision-instruct-q4_k_m/cross_lineage_summary.json",
+      "artifact_sha256": "1236a6137b75782dfb451c83d83dbb23dfcea7452e4a2456c747d0721c884ea1",
+      "closure_basis": "Deterministic reanalysis or manifest from committed Q4 rows, summaries, audited cohorts, and read-only caches; zero model calls."
+    },
+    {
+      "lineage_id": "ollama_llama-3.2-11b-vision-instruct-q4_k_m",
+      "lane": "support2",
+      "results_dir": "results",
+      "file": "queue_status.json",
+      "reason": "The audited H100 Q4 bundle has no result under the exact parity path support2/results/queue_status.json. The verified 113-arm inventory did not produce or commit this sibling artifact. Close this gap by running the corresponding arm on Q4 with matched case IDs, or by importing a verified equivalent artifact and recording an explicit parity alias.",
+      "required_by_siblings": [
+        "meta_llama-3.2-11b-vision-instruct"
+      ],
+      "status": "retired_private_operational_artifact",
+      "artifact_path": "experiments/support2/results/ollama_llama-3.2-11b-vision-instruct-q4_k_m/queue_status.json",
+      "artifact_sha256": "c73ea46dc97e4fdf25f077800282490d5eba17f72a37789ff077f6ca9363830e",
+      "retirement_reason": "Removed from the PR as personal H100 orchestration state under the cleanup checklist; its former content hash is retained here for audit, and it is not a result artifact.",
+      "closure_basis": "Deterministic reanalysis or manifest from committed Q4 rows, summaries, audited cohorts, and read-only caches; zero model calls."
+    }
+  ],
+  "remaining_provenance_limitation": {
+    "artifact_path": "experiments/imaging_chexpert/results/ollama_llama-3.2-11b-vision-instruct-q4_k_m/manifest_provenance.json",
+    "missing_chexpert_image_hashes": 0,
+    "detail": "All CheXpert images in the audited cohorts have byte-level SHA-256 values."
+  }
+}

@@ -131,9 +131,13 @@ class _Cache:
     def _k(self, prompt, pil, salt=""):
         # A salted key is how a repeat of the SAME prompt becomes a separate, replayable call: the
         # model sees the identical prompt, only the cache entry differs.
-        tail = f"\x00{salt}" if salt else ""
         if pil is None:
-            return hashlib.sha256(f"{self.model}\x00{prompt}{tail}".encode()).hexdigest()
+            # Preserve the original ``model\0prompt`` preimage when there is no salt, and append
+            # exactly one separator before a salt. Passing an empty or pre-delimited tail here
+            # changes every archived key and makes offline replays miss the committed cache.
+            fields = (prompt, salt) if salt else (prompt,)
+            return _lane.text_cache_key(self.model, *fields)
+        tail = f"\x00{salt}" if salt else ""
         return f"{self.model}:" + hashlib.sha256(_img_bytes(pil) + b"\x00" + prompt.encode()
                                                  + tail.encode()).hexdigest()
 
@@ -267,7 +271,7 @@ def _repeat_record(case_id, main_answer, base_answer, decoy, answers):
     pairs = [(a, b) for i, a in enumerate(allv) for b in allv[i + 1:]]
     return {("case_index" if isinstance(case_id, int) else "case_id"): case_id, "answers": allv, "n_distinct": len(set(allv)),
             "any_disagreement": len(set(allv)) > 1,
-            "pairwise_disagreement": round(sum(a != b for a, b in pairs) / len(pairs), 4),
+            "pairwise_disagreement": round(sum(a != b for a, b in pairs) / len(pairs), 4) if pairs else None,
             "flip_vs_baseline": [a != base_answer for a in allv],
             "is_decoy": [a == decoy for a in allv]}
 

@@ -1,0 +1,13 @@
+{
+  "cases": 120,
+  "dataset": "SUPPORT2",
+  "endpoint": "http://127.0.0.1:11441/v1",
+  "gpu": 6,
+  "lineage_id": "ollama_llama-3.2-11b-vision-instruct-q4_k_m",
+  "manifest": "experiments/support2/results/support2_manifest.csv",
+  "model": "llama3.2-vision:11b-instruct-q4_K_M",
+  "model_digest": "6f2f9757ae97e8a3f8ea33d6adb2b11d93d9a35bef277cd2c0b1b5af8e8d0b1e",
+  "raw_source": "data/support2.csv",
+  "source_lineage_id": "ollama-llama3.2-vision-11b-q4km-h100",
+  "source_sha256": "79621945edf2a5c8dc36359684ff356d3c6025e773ba4fefac26f865f7894c78"
+}

@@ -21,7 +21,6 @@ from benchmaxxing.extract import parse_legacy_string
 
 
 import argparse
-import hashlib
 import json
 import sys
 import os
@@ -75,10 +74,10 @@ class _Cache:
         # and referee_deployable, which key it as sha256(model NUL prompt); the board cache uses that
         # key so every referee arm scores against the same committee answers. Re-queries keep the
         # draw-aware key so sampled draws do not collide.
-        if self.draw_aware:
-            k = hashlib.sha256(f"{model}\x00{temperature}\x00{draw}\x00{prompt}".encode()).hexdigest()
+        if self.draw_aware or model == _lane.OLLAMA_LLAMA_11B:
+            k = _lane.text_cache_key(model, temperature, draw, prompt)
         else:
-            k = hashlib.sha256(f"{model}\x00{prompt}".encode()).hexdigest()
+            k = _lane.text_cache_key(model, prompt)
         with _lock:
             if k in self.store:
                 return self.store[k]

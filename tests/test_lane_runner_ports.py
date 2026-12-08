@@ -27,7 +27,7 @@ def test_each_runner_goes_through_the_shared_dispatch(runner):
     src = (ROOT / "experiments" / f"{runner}.py").read_text()
     assert "import _lane" in src and "_lane.add_model_arg(ap)" in src
     assert "_lane.rebind_models(globals(), model)" in src
-    assert "_lane.scoped(model, args.out," in src
+    assert re.search(r"_lane\.scoped\(\s*model,\s*args\.out,", src)
     assert "GeminiBackend(" not in src
     # a --cache default is None so the scoped path is used; an explicit path is still honoured
     assert not re.search(r'add_argument\("--(board-|requery-|noise-log|)cache", default="', src)

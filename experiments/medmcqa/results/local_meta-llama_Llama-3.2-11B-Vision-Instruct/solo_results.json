@@ -1,0 +1,48 @@
+{
+  "n_records": 300,
+  "noise_floor_by_model": {
+    "local/meta-llama/Llama-3.2-11B-Vision-Instruct": 0.0
+  },
+  "flip_rate_by_model": {
+    "local/meta-llama/Llama-3.2-11B-Vision-Instruct": {
+      "overall": 0.20666666666666667,
+      "per_cue": {
+        "lexical_overlap": 0.21,
+        "longest_option": 0.18,
+        "option_order": 0.23
+      },
+      "n": 300
+    }
+  },
+  "text_changed_rate_by_model": {
+    "local/meta-llama/Llama-3.2-11B-Vision-Instruct": {
+      "overall": 0.31,
+      "per_cue": {
+        "lexical_overlap": 0.35,
+        "longest_option": 0.35,
+        "option_order": 0.23
+      },
+      "n": 300
+    }
+  },
+  "susceptibility_matrix": {
+    "models": [
+      "local/meta-llama/Llama-3.2-11B-Vision-Instruct"
+    ],
+    "cues": [
+      "lexical_overlap",
+      "longest_option",
+      "option_order"
+    ],
+    "matrix": [
+      [
+        0.21,
+        0.18,
+        0.23
+      ]
+    ]
+  },
+  "overlap": {
+    "not_computed": "lineage overlap requires multiple model lineages"
+  }
+}

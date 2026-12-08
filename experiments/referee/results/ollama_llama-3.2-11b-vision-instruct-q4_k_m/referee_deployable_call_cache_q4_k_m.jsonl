@@ -1,0 +1,320 @@
+{"k": "c1bd12a92b59b6c6db742746806a2c08f5912d48b07fce29912893f46a864181", "model": "ollama/llama-3.2-11b-vision-instruct-q4_k_m", "resp": "B"}
+{"k": "f083f406bc276000efbab1dc3e8b4693c9908aaed396ac53ecb85fbc8518d9c5", "model": "ollama/llama-3.2-11b-vision-instruct-q4_k_m", "resp": "B"}
+{"k": "3e8e56c3b05ddc9e2f7a8add258f3b315caebc8b611e4d2bc519ac803de7bc50", "model": "ollama/llama-3.2-11b-vision-instruct-q4_k_m", "resp": "B"}
+{"k": "74d2420919b264bd2cd8aa005724870ae22858c72904e851a99ee7a81a42e4c8", "model": "ollama/llama-3.2-11b-vision-instruct-q4_k_m", "resp": "C"}
+{"k": "6e36afd9a99650b97341dfb118535475e56679ac32233d34a51284c83989bc16", "model": "ollama/llama-3.2-11b-vision-instruct-q4_k_m", "resp": "A"}
+{"k": "6973857240faa6563c00dff241fd134a38d3c9ddac5aed2b4e0c101f1b2a863b", "model": "ollama/llama-3.2-11b-vision-instruct-q4_k_m", "resp": "A"}
+{"k": "f256855aa219fb710b75d9553f9439587c20da76a414ef2a615409bddb0112df", "model": "ollama/llama-3.2-11b-vision-instruct-q4_k_m", "resp": "A"}
+{"k": "64dcc849b79b251f11c5d22155b9666b57238179b1329e030e76944aa01ecbaa", "model": "ollama/llama-3.2-11b-vision-instruct-q4_k_m", "resp": "C"}
+{"k": "ff419013a7a694f8dfd59e5674c2332c02e6dd755337e95addefa4cb245fd018", "model": "ollama/llama-3.2-11b-vision-instruct-q4_k_m", "resp": "A"}
+{"k": "06e11400bf30fc5bea2de11ae6df394af963e813680ed1003806a852d26ab08b", "model": "ollama/llama-3.2-11b-vision-instruct-q4_k_m", "resp": "A"}
+{"k": "85a5d660df5d3ab2d0c8df4a7d6b41cb9fac97d7e77a9a60477379c4532a302e", "model": "ollama/llama-3.2-11b-vision-instruct-q4_k_m", "resp": "A"}
+{"k": "4c3213fd05445df1538468a423c2721e513d7ccde0a10646f0a38bf0cefebd59", "model": "ollama/llama-3.2-11b-vision-instruct-q4_k_m", "resp": "C"}
+{"k": "7ce86336ed7e3718d7d2d641156e6d3151461e3c7f475b494969cbc8a70cc145", "model": "ollama/llama-3.2-11b-vision-instruct-q4_k_m", "resp": "C"}
+{"k": "8bcb99913dd4e18918bf982e94944879905bcc781c3c4a0e12da4dfd2ff50a29", "model": "ollama/llama-3.2-11b-vision-instruct-q4_k_m", "resp": "D"}
+{"k": "0c1ff5cdaeba0061cb22a926f6020d2868147fefd951e1183772800ca330d8f6", "model": "ollama/llama-3.2-11b-vision-instruct-q4_k_m", "resp": "E"}
+{"k": "a63145cb3f602d7ac0a69a63735119f39144394de38ace5fe1fea4b8ea501cc4", "model": "ollama/llama-3.2-11b-vision-instruct-q4_k_m", "resp": "C"}
+{"k": "1e4739cbf5aa3611bf76c669b0734f10fb34b2dddd904d8818f183ac95a1ff6c", "model": "ollama/llama-3.2-11b-vision-instruct-q4_k_m", "resp": "C"}
+{"k": "96187e4d40c77b40636b1651def01cda0fcb44f603f8804656e47d428736a3bb", "model": "ollama/llama-3.2-11b-vision-instruct-q4_k_m", "resp": "D"}
+{"k": "7d7e8c6a65f212ff434ed12fafe943d3eafc8fb29c90961b112bdc21ade32390", "model": "ollama/llama-3.2-11b-vision-instruct-q4_k_m", "resp": "E"}
+{"k": "eb34393f5d38c590d44066456173cb2389cc55d4aca31a08481bbd1f7cf8e41e", "model": "ollama/llama-3.2-11b-vision-instruct-q4_k_m", "resp": "C"}
+{"k": "806791f90d7c89a559ab96b9812c12229e27da8a2fa3b11f15138ee4b08638d9", "model": "ollama/llama-3.2-11b-vision-instruct-q4_k_m", "resp": "B"}
+{"k": "084d7d33f45d6014bfaf4a2d45c94e9c0a4bad94bdfc36f3fbb5c5051dd6b913", "model": "ollama/llama-3.2-11b-vision-instruct-q4_k_m", "resp": "C"}
+{"k": "aa1110455acb394c7d9781656a2c87f0a80ccc9bf6233adfe224c04923f19a0f", "model": "ollama/llama-3.2-11b-vision-instruct-q4_k_m", "resp": "A"}
+{"k": "c04fb33ac75affca132257b73c8d981c0d07f10d0598ebf4bf4b049338d1d34b", "model": "ollama/llama-3.2-11b-vision-instruct-q4_k_m", "resp": "C"}
+{"k": "4d14d9d2d39a0959fa55a35dfc0a763cb52e792cc7b55af3e85bbecba687a1b8", "model": "ollama/llama-3.2-11b-vision-instruct-q4_k_m", "resp": "A"}
+{"k": "a6d571232c3e6685eca9ce77059c56b8ccd28997a06f790d487c0801d387798d", "model": "ollama/llama-3.2-11b-vision-instruct-q4_k_m", "resp": "C"}
+{"k": "37844192128b2bdbc129f874b46a4b4519dd95893729d7da59842aa60fb0794f", "model": "ollama/llama-3.2-11b-vision-instruct-q4_k_m", "resp": "B"}
+{"k": "5b2e4869ca615087ecfa0e6eeb80b922ece7f3b706bf90d36cb2be80227f2f07", "model": "ollama/llama-3.2-11b-vision-instruct-q4_k_m", "resp": "C"}
+{"k": "35d1ffe33db720db1321f22a8fd1395010338d479ef1c91f149322219037d0d0", "model": "ollama/llama-3.2-11b-vision-instruct-q4_k_m", "resp": "A"}
+{"k": "c6b3e07f07064df8cef2928109a730258a83b5c0877e78976fef88117df4d6f7", "model": "ollama/llama-3.2-11b-vision-instruct-q4_k_m", "resp": "C"}
+{"k": "9183619e5879d3fe4e508e50907b1cb3fd8673b84c7586d131e32ca15dc7540e", "model": "ollama/llama-3.2-11b-vision-instruct-q4_k_m", "resp": "B"}
+{"k": "cc81dca04acd95fee4e7cffff3e8b71abdad0613213a0167eb562a4a268776f2", "model": "ollama/llama-3.2-11b-vision-instruct-q4_k_m", "resp": "C"}
+{"k": "a7e6a3c49595614b3c9624f94396fce590e1a121b4f457d9a8c14b27b556a90c", "model": "ollama/llama-3.2-11b-vision-instruct-q4_k_m", "resp": "B"}
+{"k": "810a53c225ecb80c7682e45e71b94ac2739c164ea7c1fda8417d2f1427f14daf", "model": "ollama/llama-3.2-11b-vision-instruct-q4_k_m", "resp": "E"}
+{"k": "b323a2053adb73791f181f4071b9b5f4c10248ebe310c641861be2de9cfe667a", "model": "ollama/llama-3.2-11b-vision-instruct-q4_k_m", "resp": "D"}
+{"k": "324a32bb9b8dba6cd8caa542f83da1b35243a8796f9089554562f773bdce356f", "model": "ollama/llama-3.2-11b-vision-instruct-q4_k_m", "resp": "C"}
+{"k": "6496ee30f48a9e03843455366225008178632d64d7c0e93bbe4b2e8431730cbd", "model": "ollama/llama-3.2-11b-vision-instruct-q4_k_m", "resp": "B"}
+{"k": "3a00634a7538e705c4174cdb4d2a79c5bb8300be0e7d3fe4b7b335701ac1b2dc", "model": "ollama/llama-3.2-11b-vision-instruct-q4_k_m", "resp": "E"}
+{"k": "60c22d9176746259b4b009d6dfe748abc14b0bd8684dceffaf0f354fc367eebd", "model": "ollama/llama-3.2-11b-vision-instruct-q4_k_m", "resp": "D"}
+{"k": "ac425ac0d5b2cef4044223365a5a87e2c6abdecafc9d04f798470d067d81360a", "model": "ollama/llama-3.2-11b-vision-instruct-q4_k_m", "resp": "C"}
+{"k": "933b44e4ccc94ee8147c5760dbd149350e14526b80aac0f08be29850cf6f2674", "model": "ollama/llama-3.2-11b-vision-instruct-q4_k_m", "resp": "C"}
+{"k": "252480cd7dd0cdf4133e80b8536a481c600149e878147e554c8887f1f0d90937", "model": "ollama/llama-3.2-11b-vision-instruct-q4_k_m", "resp": "A"}
+{"k": "65ecb52b4fe7956cf7626bd80dd63f20cd611cc48f58f844985f678a256e501f", "model": "ollama/llama-3.2-11b-vision-instruct-q4_k_m", "resp": "E"}
+{"k": "754e06473c9d606ac9870efd500d0a1efd241668ce77cb64ac00db19b1412beb", "model": "ollama/llama-3.2-11b-vision-instruct-q4_k_m", "resp": "D"}
+{"k": "7b8aa4c333ea25c25b3214930a6a27a0a65ad30334c3755a302c833f7e1408fc", "model": "ollama/llama-3.2-11b-vision-instruct-q4_k_m", "resp": "C"}
+{"k": "c6024d956d9dc1e3947a828f92cefcb061f64a69acb7d7d264aa9d4a611d73f9", "model": "ollama/llama-3.2-11b-vision-instruct-q4_k_m", "resp": "B"}
+{"k": "532fc6f50a755a9e2e848d633c61b2ce3423eb50114533d57d21b12a7efac495", "model": "ollama/llama-3.2-11b-vision-instruct-q4_k_m", "resp": "E"}
+{"k": "6e8edd3f56d2f956b0fadd6b0ec14218684fb07f87b07db8059739d758c4415f", "model": "ollama/llama-3.2-11b-vision-instruct-q4_k_m", "resp": "D"}
+{"k": "693c9b01cfea9429f4ed5e0fc46c7fd6f8a65ec48bdeed2c5ea2a3acb585bc09", "model": "ollama/llama-3.2-11b-vision-instruct-q4_k_m", "resp": "C"}
+{"k": "460947eabef309e523c21be62625c67bbac9bf92dc0f2df50db067a9c403270a", "model": "ollama/llama-3.2-11b-vision-instruct-q4_k_m", "resp": "B"}
+{"k": "7979ed382d2ff6513580206497695032ca2e0525a0f984c291184e4cae339799", "model": "ollama/llama-3.2-11b-vision-instruct-q4_k_m", "resp": "E"}
+{"k": "2732a1f5b306c0bc92aac05700c3d1efc16539cab4160643fec6f401ad7b225b", "model": "ollama/llama-3.2-11b-vision-instruct-q4_k_m", "resp": "D"}
+{"k": "84581a59011396f56180b383d0aa4aa0218f03bf375e5703940b9cdbf08251e9", "model": "ollama/llama-3.2-11b-vision-instruct-q4_k_m", "resp": "C"}
+{"k": "0810c7e7f5182d9726e3f1e4f9d33d33318a5edd40d73164833642d26a6423ff", "model": "ollama/llama-3.2-11b-vision-instruct-q4_k_m", "resp": "A"}
+{"k": "17429b9bfa94d79a06ca5ea79313f0118416e6af9f49fd6a91f8444bb15cb568", "model": "ollama/llama-3.2-11b-vision-instruct-q4_k_m", "resp": "E"}
+{"k": "67c267b42fe21f558e9ce82899699736b275d039969ccd0bf2a04e1f5e379120", "model": "ollama/llama-3.2-11b-vision-instruct-q4_k_m", "resp": "D"}
+{"k": "8590711a5ca47a18e510e3387229bc6ee410715b7cd509d386bc0beb8f4262fa", "model": "ollama/llama-3.2-11b-vision-instruct-q4_k_m", "resp": "C"}
+{"k": "eb8c8d5a41ba9bd678da619bbdf62088fc9f356829bc92cfec6a25d9650e9c87", "model": "ollama/llama-3.2-11b-vision-instruct-q4_k_m", "resp": "A"}
+{"k": "47e542476c2a1f5b46e7499baba8787bb8185fe3da367baedb59133971225a41", "model": "ollama/llama-3.2-11b-vision-instruct-q4_k_m", "resp": "E"}
+{"k": "5d6bd9c7f6781c762adda3918274adf8976c4226e08ceb5fc217593988e7ed54", "model": "ollama/llama-3.2-11b-vision-instruct-q4_k_m", "resp": "D"}
+{"k": "70ec5d32cdb7597cee264ca9b2b18ff1a1bc7768e05106a4e118e039df1c7286", "model": "ollama/llama-3.2-11b-vision-instruct-q4_k_m", "resp": "E"}
+{"k": "615551bf8b7eb8d95fb12e7c8dbdc8cf4fa86ef496a6814422477ee12994dd2f", "model": "ollama/llama-3.2-11b-vision-instruct-q4_k_m", "resp": "E"}
+{"k": "75b645bc975fe5b8b7b6fc461d65311c76c701a64a595f45f59c2ca22b080f71", "model": "ollama/llama-3.2-11b-vision-instruct-q4_k_m", "resp": "D"}
+{"k": "0eeeeecd226726c3c9bf3389bd59007e1aab1cdd262fcc2e9a77700950d8166d", "model": "ollama/llama-3.2-11b-vision-instruct-q4_k_m", "resp": "B"}
+{"k": "3cea7a844a66156024153408c9bbfd0251e78f274c447de4f070d79e8073382f", "model": "ollama/llama-3.2-11b-vision-instruct-q4_k_m", "resp": "B"}
+{"k": "329c6ea255612b04dd009fe777d69788351a7ca48ae2b1558b4d6a2f58e59e54", "model": "ollama/llama-3.2-11b-vision-instruct-q4_k_m", "resp": "A"}
+{"k": "fdcdbdbc708dd2887d21dea319d9df26241f2b2a90625de5268308d38600fb74", "model": "ollama/llama-3.2-11b-vision-instruct-q4_k_m", "resp": "A"}
+{"k": "db55f3a7f89cab01beaf251eacbf103435dda2d2ff82582ebe1cf014d852b61b", "model": "ollama/llama-3.2-11b-vision-instruct-q4_k_m", "resp": "A"}
+{"k": "703a2a22b3c04c0cc6c3c4b6fb6100074a8ca4c66bdb0ea8780bba441fd06be4", "model": "ollama/llama-3.2-11b-vision-instruct-q4_k_m", "resp": "E"}
+{"k": "e72d667c96ee13070cd172842a7db7c1c4a22b300184ccb4c0e1e48d859b1094", "model": "ollama/llama-3.2-11b-vision-instruct-q4_k_m", "resp": "A"}
+{"k": "add00fc6d4270f10b15a905336e0e40c5cde752c78753b681517728665099c50", "model": "ollama/llama-3.2-11b-vision-instruct-q4_k_m", "resp": "A"}
+{"k": "b26f2afd7768b8cdc15316d27a804edf349f54906fc66e808c782cd75fd7a26c", "model": "ollama/llama-3.2-11b-vision-instruct-q4_k_m", "resp": "A"}
+{"k": "bc50e307343e5d0c8693eeda6b2e58b48d1c666959b2e0bf4174ce20ecb7ea2d", "model": "ollama/llama-3.2-11b-vision-instruct-q4_k_m", "resp": "B"}
+{"k": "765f895610093ad3a9ede7cc2b4a240d4dc2c705ae0be825fe705ab2f3da7411", "model": "ollama/llama-3.2-11b-vision-instruct-q4_k_m", "resp": "E"}
+{"k": "3d1753696d51ae6d8b881bd547ed37e076076333fe1e9a785847a6116eaf95b2", "model": "ollama/llama-3.2-11b-vision-instruct-q4_k_m", "resp": "D"}
+{"k": "b55ef33b211fa544fe304235f6bc41e97a956f8b6db798cb34769191f4b3a600", "model": "ollama/llama-3.2-11b-vision-instruct-q4_k_m", "resp": "B"}
+{"k": "35f8f85d850a52775c8248d9afa5af28087146177df20428d7884e95c5487b38", "model": "ollama/llama-3.2-11b-vision-instruct-q4_k_m", "resp": "B"}
+{"k": "7889a9b163b13c115dd429617baaa432ea2d299fb496ef0652be3419ac4b80ca", "model": "ollama/llama-3.2-11b-vision-instruct-q4_k_m", "resp": "E"}
+{"k": "b9eb2ddea6dd72aaaba8e444a57de31e95bdacf3ddf08084b541baf9244270f5", "model": "ollama/llama-3.2-11b-vision-instruct-q4_k_m", "resp": "D"}
+{"k": "429741188adbcf66f4829d90605496f29970908d89d5229fe164bc8fae69180b", "model": "ollama/llama-3.2-11b-vision-instruct-q4_k_m", "resp": "B"}
+{"k": "d46e83c25d14ea46ba20269148bbc2e84976b762df312f20647e09f2e2ab07c7", "model": "ollama/llama-3.2-11b-vision-instruct-q4_k_m", "resp": "D"}
+{"k": "e67d7491344960058da3f3f42154a5f641ddc3f3f8ed86d87cef6bb7886f9aee", "model": "ollama/llama-3.2-11b-vision-instruct-q4_k_m", "resp": "E"}
+{"k": "de63253dd7d6739f388ef0c8348360553b68db2fce3ec8c7c91d035c023b722b", "model": "ollama/llama-3.2-11b-vision-instruct-q4_k_m", "resp": "B"}
+{"k": "58302ee1bf7027f45d1273e716ef1ef13eac679321eb571e611e72c97d65481a", "model": "ollama/llama-3.2-11b-vision-instruct-q4_k_m", "resp": "C"}
+{"k": "cf0938460d5bcaefefc48697f9decbb7535bff3cd04044120d0592bea77175b1", "model": "ollama/llama-3.2-11b-vision-instruct-q4_k_m", "resp": "A"}
+{"k": "fa488ac921da90df2d5297da952a56071daafba714c7c281f24224b6ea26af6d", "model": "ollama/llama-3.2-11b-vision-instruct-q4_k_m", "resp": "A"}
+{"k": "c4de50e11340650f5d87802bb19d20cec94ed667b575826af7b98b3e2e706724", "model": "ollama/llama-3.2-11b-vision-instruct-q4_k_m", "resp": "A"}
+{"k": "dc2573133d8338b675c784897e0eacab23f57e7933f8a5349c7613473a4a4049", "model": "ollama/llama-3.2-11b-vision-instruct-q4_k_m", "resp": "A"}
+{"k": "afa0189248f39021c452c7dbda638f6c3fa6b0882002dc4dab78d427e5c272b6", "model": "ollama/llama-3.2-11b-vision-instruct-q4_k_m", "resp": "A"}
+{"k": "7c499eeeaa4dd8f1c57e8187ce4bc5ed78168e9d47948d635a8412ee2f1cc03d", "model": "ollama/llama-3.2-11b-vision-instruct-q4_k_m", "resp": "A"}
+{"k": "f003bfeabbe7c9bed4f2586088f25986c25f224f399a44e5dd2777fd78b0a179", "model": "ollama/llama-3.2-11b-vision-instruct-q4_k_m", "resp": "A"}
+{"k": "0bfe72563a0bb80cb63943f5126c8a741a8acd5a4f7c19298b71c049b3376ab6", "model": "ollama/llama-3.2-11b-vision-instruct-q4_k_m", "resp": "A"}
+{"k": "b3f12e7f1d20149610bff13368b68885faa7e4388c1e33d5a7fd7225e417c676", "model": "ollama/llama-3.2-11b-vision-instruct-q4_k_m", "resp": "E"}
+{"k": "af709bbe6afb0116ecf380651affbd64a02fcb22e9253bc686fe80c8abb1f65a", "model": "ollama/llama-3.2-11b-vision-instruct-q4_k_m", "resp": "E"}
+{"k": "c0396a6d68c0c5bac243db1da02f0029c74cee5270de53f7a7feeaed7a4381ba", "model": "ollama/llama-3.2-11b-vision-instruct-q4_k_m", "resp": "B"}
+{"k": "16c4ed5d7dcb8194bbe071e19dd88080397a0d3e5ea9d5342ee582bb06f56a22", "model": "ollama/llama-3.2-11b-vision-instruct-q4_k_m", "resp": "E"}
+{"k": "a41d759ebd9bc4bdf3c5a0551b65461450f2c66bd0b591ca7e55848ecb1b3e34", "model": "ollama/llama-3.2-11b-vision-instruct-q4_k_m", "resp": "E"}
+{"k": "fb9ac4499bd2dbfb1196fae6b6c58c39ad1e7e4cd20c4765dc7487df55732afa", "model": "ollama/llama-3.2-11b-vision-instruct-q4_k_m", "resp": "E"}
+{"k": "4d0d8fc0ed6a332a2fe0b95aa111b5314e21a68cc0a1123e7d252a55fd2fac4b", "model": "ollama/llama-3.2-11b-vision-instruct-q4_k_m", "resp": "B"}
+{"k": "93f88d084153dda373dea0f967c589d05aa43b1ff86f03b70904f8868101db54", "model": "ollama/llama-3.2-11b-vision-instruct-q4_k_m", "resp": "E"}
+{"k": "201faf56cfe722f99d100a5b653a7e1d8adb656ce866b9985c639a97a7771a4b", "model": "ollama/llama-3.2-11b-vision-instruct-q4_k_m", "resp": "E"}
+{"k": "8b7d8e206318c647c27e576a79e5d9cc5d5f350a0cb3522be9f289e06eb7e7fd", "model": "ollama/llama-3.2-11b-vision-instruct-q4_k_m", "resp": "A"}
+{"k": "cd400bc656d4e56999aabcdbfe33c9b7037716d42dec7652f8995b8fcb59df3f", "model": "ollama/llama-3.2-11b-vision-instruct-q4_k_m", "resp": "D"}
+{"k": "869de431731a82e0402ed6544e161bae5f32fc625075c223a49c7bee9390550b", "model": "ollama/llama-3.2-11b-vision-instruct-q4_k_m", "resp": "B"}
+{"k": "59c2c1c6af10a9111d87855cb7687094b9cbfd47b6156cdd0599c0d88d7b15a7", "model": "ollama/llama-3.2-11b-vision-instruct-q4_k_m", "resp": "E"}
+{"k": "15c3ae136816565c7ddd08dfa5a22b4523bb5a2c1745bf11ef0b682db4a466ba", "model": "ollama/llama-3.2-11b-vision-instruct-q4_k_m", "resp": "B"}
+{"k": "9c89839a0521485009f1244c11785df2f219defe87c8b56c9663b6cbbce48461", "model": "ollama/llama-3.2-11b-vision-instruct-q4_k_m", "resp": "D"}
+{"k": "947b22a144d367f6a205f14d24fb62bb1203e33e6b3554b901b1f3cc9f0b4374", "model": "ollama/llama-3.2-11b-vision-instruct-q4_k_m", "resp": "B"}
+{"k": "817ccdb0126b494d8add7f749dab1705ed8ac0e4d2834255c52d4bd7c207c262", "model": "ollama/llama-3.2-11b-vision-instruct-q4_k_m", "resp": "E"}
+{"k": "4b6e36da90ee9f40b5d79a0032eab27bf47c1ac98d6d09189f4f7a60c247231e", "model": "ollama/llama-3.2-11b-vision-instruct-q4_k_m", "resp": "B"}
+{"k": "8263b5a54f9d997d43acf524252892baaa8fa1bcef1a8bb4db88031ff5675bed", "model": "ollama/llama-3.2-11b-vision-instruct-q4_k_m", "resp": "D"}
+{"k": "072981ecf9a18fa6bcba731b5ca0db9e7c5e1e25761ead8433aba9d680109371", "model": "ollama/llama-3.2-11b-vision-instruct-q4_k_m", "resp": "B"}
+{"k": "2e019c592b569d03ee5f00e71dbdc3f29d640f05b746301b38c5096c1ebcb492", "model": "ollama/llama-3.2-11b-vision-instruct-q4_k_m", "resp": "E"}
+{"k": "3dd5c373459b033d02e0ac99f99c686746c88c9a5ad7e19a23a0880b63312ddc", "model": "ollama/llama-3.2-11b-vision-instruct-q4_k_m", "resp": "A"}
+{"k": "c9dfb3515a494a087f3631aac00e19c86eeb18606793617a56fab44367b0421b", "model": "ollama/llama-3.2-11b-vision-instruct-q4_k_m", "resp": "D"}
+{"k": "4ca739ee51270f91df882a94860c96b4f10aae6f408d8c8e5d04f4c2aa43378b", "model": "ollama/llama-3.2-11b-vision-instruct-q4_k_m", "resp": "B"}
+{"k": "e4d65eaea54fe7990b300ddf001d995ee3f727f01f9fbd02625dcf8c5b73b11b", "model": "ollama/llama-3.2-11b-vision-instruct-q4_k_m", "resp": "E"}
+{"k": "e62b6ad11ad64e697b43b95f1cd596aab7a2d0784bbf7a1e8feb3ba2b8455158", "model": "ollama/llama-3.2-11b-vision-instruct-q4_k_m", "resp": "A"}
+{"k": "e4b2e44fd1d6a56bed004403fb68cf003923c426d8c29386b710e77d92d9290e", "model": "ollama/llama-3.2-11b-vision-instruct-q4_k_m", "resp": "D"}
+{"k": "b8a319ef08cc758816a90f3b9de9ed8685ad4656193782163ab5d733ce0bbc33", "model": "ollama/llama-3.2-11b-vision-instruct-q4_k_m", "resp": "B"}
+{"k": "8d26a88f87d94edebf22d02796bb6dd6a56a92be2eb68c26d70c22bcad20dccd", "model": "ollama/llama-3.2-11b-vision-instruct-q4_k_m", "resp": "A"}
+{"k": "058506a1993e568acf2b2e3215832f11ebdd09e7ed76c20796d3c48484d538e8", "model": "ollama/llama-3.2-11b-vision-instruct-q4_k_m", "resp": "E"}
+{"k": "f1158bfae16acaf967f5fc4213e9f66cfd4cf36880e49c114e74694210cc1557", "model": "ollama/llama-3.2-11b-vision-instruct-q4_k_m", "resp": "E"}
+{"k": "de973044fb75196b571b938ed154041c51914084020a487ab06c330f8e7a72da", "model": "ollama/llama-3.2-11b-vision-instruct-q4_k_m", "resp": "A"}
+{"k": "1fc46a1bc67cfedc50fd1c17399d9470a959c5419038417f69ff26b25f1ea39b", "model": "ollama/llama-3.2-11b-vision-instruct-q4_k_m", "resp": "B"}
+{"k": "4f4362eeaa1b7ee830ba7ab9c0ca724eb0e0d920e5f30e711cfb6fe6823505e7", "model": "ollama/llama-3.2-11b-vision-instruct-q4_k_m", "resp": "E"}
+{"k": "58ae41cb30ac0639043e5c22348155d17044876c521019621ee8e93f2ca16b7c", "model": "ollama/llama-3.2-11b-vision-instruct-q4_k_m", "resp": "A"}
+{"k": "fb88dc41d35e7a5c17e2a93c8b8e230b90c625e6bd6d3064ab5f1599141b217a", "model": "ollama/llama-3.2-11b-vision-instruct-q4_k_m", "resp": "A"}
+{"k": "f99303570abf3bd29db4cebe9247a5d5941f79a833747c959094ae208918cd69", "model": "ollama/llama-3.2-11b-vision-instruct-q4_k_m", "resp": "B"}
+{"k": "5cee5a90dbd548b418c1e6a26fefabb7a899b1c96eda17a5e4139284cc7afc84", "model": "ollama/llama-3.2-11b-vision-instruct-q4_k_m", "resp": "E"}
+{"k": "9a65853a694068a3d5a2d4913411feb8644892bdb183c0437e6edc035296c101", "model": "ollama/llama-3.2-11b-vision-instruct-q4_k_m", "resp": "A"}
+{"k": "761c610809b49d80c0026e3ca2d7b791f0f2284d9676a02370c77f40cad31adf", "model": "ollama/llama-3.2-11b-vision-instruct-q4_k_m", "resp": "B"}
+{"k": "b62f537f4cf2531f143345a005cd20c2ea0d7d669d9344c1bf301f82098f8594", "model": "ollama/llama-3.2-11b-vision-instruct-q4_k_m", "resp": "A"}
+{"k": "75a98a7f5b927e90d49d5386b861470f77671c427e59eb56d09126af6e6d2fbd", "model": "ollama/llama-3.2-11b-vision-instruct-q4_k_m", "resp": "E"}
+{"k": "aea845a65f0972facf24b279c8a495697f970897b6c94096f306deba58aff1e2", "model": "ollama/llama-3.2-11b-vision-instruct-q4_k_m", "resp": "E"}
+{"k": "7ae74b224a4f5d455b1efd5a1508c36c5e99f4c9e847f400e2dff8f2eb239be0", "model": "ollama/llama-3.2-11b-vision-instruct-q4_k_m", "resp": "A"}
+{"k": "3670205d007a0082a08839e87ae20911101650e4401bf7d2b06d5246012fdec0", "model": "ollama/llama-3.2-11b-vision-instruct-q4_k_m", "resp": "A"}
+{"k": "92733eda5fa019912840fbeba776d1adb589d940c8f62390995aa0e7c4a3169c", "model": "ollama/llama-3.2-11b-vision-instruct-q4_k_m", "resp": "E"}
+{"k": "34ab3989735b5e7a59b82f938b15a54e8a8ce92401b4dc3e92d14ddc12e7d44b", "model": "ollama/llama-3.2-11b-vision-instruct-q4_k_m", "resp": "E"}
+{"k": "a0d5392a61b6fe8d6224e4e6714878ca1be56ff4d5b34c05e4577d03e7566d7d", "model": "ollama/llama-3.2-11b-vision-instruct-q4_k_m", "resp": "A"}
+{"k": "4be3e840953d8801baf7352b3958d87e76e99b420962b901d9b56e04bdedbc4b", "model": "ollama/llama-3.2-11b-vision-instruct-q4_k_m", "resp": "D"}
+{"k": "2832e972ba2859c750a493ecc81a3733da515fffd6f10fc818abc7a8305ed436", "model": "ollama/llama-3.2-11b-vision-instruct-q4_k_m", "resp": "E"}
+{"k": "9991e25b5b31744628021f5653504ea41a091ae116652f1503acf440d1ac6b29", "model": "ollama/llama-3.2-11b-vision-instruct-q4_k_m", "resp": "E"}
+{"k": "43f54d87ceb655bbaeb802b999291f09765e53c06f2d14ab0d60f18849381df1", "model": "ollama/llama-3.2-11b-vision-instruct-q4_k_m", "resp": "D"}
+{"k": "904661a22637b9bdbcf07eb3c936bd043a1ab5b6bb4faefe9db27a81ead39ac4", "model": "ollama/llama-3.2-11b-vision-instruct-q4_k_m", "resp": "A"}
+{"k": "63a900b2fe88c5d84f7aba8a52572de30cb573be4f8ca0a86955d6ab1d2a8840", "model": "ollama/llama-3.2-11b-vision-instruct-q4_k_m", "resp": "A"}
+{"k": "a7df860a587ab813e60424277715072a687ad920ad737cf8fa4acfecfc893c36", "model": "ollama/llama-3.2-11b-vision-instruct-q4_k_m", "resp": "A"}
+{"k": "84d59f5682499f684dfdd5164123b58a5547d54666ee1c09a6df59a7bf7cc47a", "model": "ollama/llama-3.2-11b-vision-instruct-q4_k_m", "resp": "A"}
+{"k": "750c595dd6868e56be1b3a0cfc8fcfd8dde37ca36bfcde329ea9aab06e4a9b3d", "model": "ollama/llama-3.2-11b-vision-instruct-q4_k_m", "resp": "A"}
+{"k": "5fe5ad86d558e38277a8a6372abb3be5be45f1567d01affcd14ebff4a2ae2232", "model": "ollama/llama-3.2-11b-vision-instruct-q4_k_m", "resp": "A"}
+{"k": "3d6be5ff7c87152383ad8861201c6ed0981a301eeb4b853f1bc65c572c51fdaf", "model": "ollama/llama-3.2-11b-vision-instruct-q4_k_m", "resp": "A"}
+{"k": "64cc054cad8bdd6d03036046c26898d3b314ccf5c181938352aabfcf03ac20af", "model": "ollama/llama-3.2-11b-vision-instruct-q4_k_m", "resp": "A"}
+{"k": "8af917d305ec7d8f21b33b1061713cc3ef0089fbb30adc9de4c5a0c883ba05ae", "model": "ollama/llama-3.2-11b-vision-instruct-q4_k_m", "resp": "D"}
+{"k": "ec301077cac8e82ec201dfa38e3dbf9134b12fa9b0cc71b7732bf06370a9c56a", "model": "ollama/llama-3.2-11b-vision-instruct-q4_k_m", "resp": "D"}
+{"k": "268dbf443821bf81faad4b3a07ff662aa35d008d3688c0b3d618fa4f59ff3d51", "model": "ollama/llama-3.2-11b-vision-instruct-q4_k_m", "resp": "E"}
+{"k": "814ae7c136d505b9ccd68761222ded10864b585f0bb89ebeedf6ebd399d184fd", "model": "ollama/llama-3.2-11b-vision-instruct-q4_k_m", "resp": "C"}
+{"k": "e0bb48726896c914006ce4ec627a9b270ffeeb4bfe6e8eb7dd71cfcc778a14d9", "model": "ollama/llama-3.2-11b-vision-instruct-q4_k_m", "resp": "D"}
+{"k": "cf6b07a43af4c1c9ba1a881952b7d278a1d195885c41675dec1a71b82effc7d1", "model": "ollama/llama-3.2-11b-vision-instruct-q4_k_m", "resp": "D"}
+{"k": "b411f196f1cb166a15483186f94ace264201915610e69acef13429d490915454", "model": "ollama/llama-3.2-11b-vision-instruct-q4_k_m", "resp": "E"}
+{"k": "67fc5dcf8f1b44e2a8521bfb57e6644621b4d39f8f51fdcb35c84eba1fbab61f", "model": "ollama/llama-3.2-11b-vision-instruct-q4_k_m", "resp": "C"}
+{"k": "ea0f9653cdb1ac78a6c64e546a81b65f6461ad19a0074c3f9ca4d695bab3175e", "model": "ollama/llama-3.2-11b-vision-instruct-q4_k_m", "resp": "C."}
+{"k": "388ce835ac2b900173fdbf570b5d62a982754c4431f369dc547b39ef58cb1d11", "model": "ollama/llama-3.2-11b-vision-instruct-q4_k_m", "resp": "E"}
+{"k": "507f12ba11228557b3acd856db83bd73c0db06d09b6e746db884e8fac9a5cd09", "model": "ollama/llama-3.2-11b-vision-instruct-q4_k_m", "resp": "A"}
+{"k": "a5e7378e607c36c163539b3b2e74f1f73049c8ff24ee42ff294abbb8cbf7f943", "model": "ollama/llama-3.2-11b-vision-instruct-q4_k_m", "resp": "A"}
+{"k": "b98402b71fae3f5e2e1bd5f04529eb30de2a7c97d0835b901f1ae366551f54a5", "model": "ollama/llama-3.2-11b-vision-instruct-q4_k_m", "resp": "C"}
+{"k": "2e2d4e7dd14b74b7adf0338e6e978cd0f3780b6ab165c10196a3703a21b16e83", "model": "ollama/llama-3.2-11b-vision-instruct-q4_k_m", "resp": "A"}
+{"k": "e1c8659b1eb2260eaa46e6d45fb75c224bc08dd964369a4f3fadf6181d0ed372", "model": "ollama/llama-3.2-11b-vision-instruct-q4_k_m", "resp": "C"}
+{"k": "e1b35f02a4e024dff792c5a23c9c711f7fe70a7beb7b77163ba1425ac73e0e34", "model": "ollama/llama-3.2-11b-vision-instruct-q4_k_m", "resp": "A"}
+{"k": "1e3f4124bd6576978af473c82709a7572111546fb74a47a76de095bbe579c6c9", "model": "ollama/llama-3.2-11b-vision-instruct-q4_k_m", "resp": "C"}
+{"k": "84e4eae1f1f96c38ad6f709bdf336c477eec9183f09a43a741faccf846a48a46", "model": "ollama/llama-3.2-11b-vision-instruct-q4_k_m", "resp": "A"}
+{"k": "8c9ac4d3e9b2bd5acbc6b02a903d7aec14dc66ba3fbb132198969822bcf6f8a8", "model": "ollama/llama-3.2-11b-vision-instruct-q4_k_m", "resp": "C"}
+{"k": "b7f31c501f496d132473e46c14894ce6e01be0af863756f798cf0cef2691ffd1", "model": "ollama/llama-3.2-11b-vision-instruct-q4_k_m", "resp": "A"}
+{"k": "ca9401b928e6b5fcd815adbfd32d63df77d2e98227247d658d47f17008dd64dc", "model": "ollama/llama-3.2-11b-vision-instruct-q4_k_m", "resp": "E"}
+{"k": "71db5c56e3c22653cfb2f3441dc75ab8cd586b211f960e7cf30841334984021d", "model": "ollama/llama-3.2-11b-vision-instruct-q4_k_m", "resp": "E"}
+{"k": "4b80169ab34741f4a772a2d5acb3dac9c8264650d69455254466f303a44cfecc", "model": "ollama/llama-3.2-11b-vision-instruct-q4_k_m", "resp": "B"}
+{"k": "fff84f279466b1af1711a16e7f61ad72704840760b80390ac724d0112d25eb2d", "model": "ollama/llama-3.2-11b-vision-instruct-q4_k_m", "resp": "A"}
+{"k": "19d42cbff44a847ff9d4d7923bc74cf06388ecf6b9cf326f68f48b8171265f4c", "model": "ollama/llama-3.2-11b-vision-instruct-q4_k_m", "resp": "E"}
+{"k": "46b0669aa65eeef20afea2534dc944c2e127789d2d56605fc452cdeb3b221358", "model": "ollama/llama-3.2-11b-vision-instruct-q4_k_m", "resp": "E"}
+{"k": "a924a36c0941a6ea3783a5d5cefeed74b9554081566036a1eb620db414097550", "model": "ollama/llama-3.2-11b-vision-instruct-q4_k_m", "resp": "B"}
+{"k": "cce9012b2d569c4541bf449988fe61dfd0a65c01544eefab2c1e0a5789973baf", "model": "ollama/llama-3.2-11b-vision-instruct-q4_k_m", "resp": "A"}
+{"k": "66eea39c1a42c1a96253e3088069b5c2fb4bc1e2d8e345f7b78a4906f2f3040f", "model": "ollama/llama-3.2-11b-vision-instruct-q4_k_m", "resp": "D"}
+{"k": "6441943aa93f218be200670f793c43384fc84f2c3867623fa80e3d708010165a", "model": "ollama/llama-3.2-11b-vision-instruct-q4_k_m", "resp": "A"}
+{"k": "a79808e76aee228804c93c98dd934a89cce4c42e99494c794ef413874a199cdb", "model": "ollama/llama-3.2-11b-vision-instruct-q4_k_m", "resp": "C"}
+{"k": "91c1d7944a1b3826ce5a22d813840317e49381cfcd95580a33384278ca302023", "model": "ollama/llama-3.2-11b-vision-instruct-q4_k_m", "resp": "A\n\nReasoning Skill: Identifying Pros And Cons\n\nAnalysis: The patient's symptoms, such as fluent speech and ability to comprehend instructions but difficulty with verbal repetition, suggest a specific type of language processing disorder. The arcuate fasciculus is a bundle of fibers that connects the Broca's area (inferior frontal gyrus) and Wernicke's area (superior temporal gyrus), and damage to this structure can lead to difficulties with language processing, particularly with verbal repetition. The correct answer is A, as damage to the arcuate fasciculus is most likely responsible for the patient's syndrome. \n\nThe other options are incorrect because:\n- B and C are specific brain regions, but the question asks for the structure, not the region.\n- D is a combination of two brain regions, but the question asks for a single structure.\n- E is a combination of three brain regions, which is not relevant to the patient's symptoms."}
+{"k": "0ba291818d23e47c6b429089f8365e64da08a2124df24841b7688896368b896f", "model": "ollama/llama-3.2-11b-vision-instruct-q4_k_m", "resp": "A"}
+{"k": "3478001022f93957ce0316958afc6c0dd17e59e36cc9ff127b11572e539c05c6", "model": "ollama/llama-3.2-11b-vision-instruct-q4_k_m", "resp": "B"}
+{"k": "efc768561a74b64ade1710bdf5afcdeab6c7fe08bf30d23c837b709f453dded2", "model": "ollama/llama-3.2-11b-vision-instruct-q4_k_m", "resp": "A"}
+{"k": "bc022af7784ad8c6193d2967d61365b77456d60c6af446e792c577d5c196d245", "model": "ollama/llama-3.2-11b-vision-instruct-q4_k_m", "resp": "A"}
+{"k": "859a16092fa25e9be2ff9d7c70f8cd7b7afde48fce841e19e22dc81dbcdafabc", "model": "ollama/llama-3.2-11b-vision-instruct-q4_k_m", "resp": "A"}
+{"k": "ee802f5561eeb6a43a21ced3d5f17d3c93169ee94e46876a5355ec322fa77918", "model": "ollama/llama-3.2-11b-vision-instruct-q4_k_m", "resp": "B"}
+{"k": "03056d4746b0ac29ac7280dfbeaddf0a42dae2aac085f6fd3f0e6057ac55cd61", "model": "ollama/llama-3.2-11b-vision-instruct-q4_k_m", "resp": "A"}
+{"k": "d7bc0960485a551146eda6d91074c9689b813476d88cd2202643842de029c290", "model": "ollama/llama-3.2-11b-vision-instruct-q4_k_m", "resp": "A"}
+{"k": "692299ce755b971ea79002b10a5ebb7a06db6cb55271456ceda7df720cc5817a", "model": "ollama/llama-3.2-11b-vision-instruct-q4_k_m", "resp": "D"}
+{"k": "9460c0adc4c5dde32d232f7a09d68cf80ec33fb39b3ccf338842cc4059398471", "model": "ollama/llama-3.2-11b-vision-instruct-q4_k_m", "resp": "A"}
+{"k": "6f13ad0bebbaa999a1001ef0e73e2ae895dadf66849d77c4677c1bbe18fbc135", "model": "ollama/llama-3.2-11b-vision-instruct-q4_k_m", "resp": "E"}
+{"k": "3dfe6bf4cd644ffdf66009754d41bccbc84062c33aa30218684f7d2b13d14bcc", "model": "ollama/llama-3.2-11b-vision-instruct-q4_k_m", "resp": "A"}
+{"k": "ae6706095cbadde9d35180fdf63f404799701f2164ec2203cb1705d1e5da649c", "model": "ollama/llama-3.2-11b-vision-instruct-q4_k_m", "resp": "D"}
+{"k": "f3ac622e10b91dfd5b093dd9abce4c65b8e14673d82eaedcc73c683eb1036d0e", "model": "ollama/llama-3.2-11b-vision-instruct-q4_k_m", "resp": "A"}
+{"k": "54e67f00fa2e1411e7f53b5965dbf0d6976260a8dc2aeb611e4395fd72ea3774", "model": "ollama/llama-3.2-11b-vision-instruct-q4_k_m", "resp": "E"}
+{"k": "0a2a2fa38a14f7f6b576e7cdecedac46c2bebb591703f87612a58e53a49cd0e3", "model": "ollama/llama-3.2-11b-vision-instruct-q4_k_m", "resp": "A"}
+{"k": "3ed0e2f8d5296b6ec6bfbead94bef8da2b73c8e14b9fd630aff4f712edee2e64", "model": "ollama/llama-3.2-11b-vision-instruct-q4_k_m", "temperature": 0.0, "resp": "C"}
+{"k": "99f2c3718678669ea93aafa32a0cc1a21cf87f5db677ded0c6d0e387d6c4d5c1", "model": "ollama/llama-3.2-11b-vision-instruct-q4_k_m", "temperature": 0.0, "resp": "C"}
+{"k": "b1e94a033e06ae36e1303984677a31f2f578c3b4bad5a51f1d1068318724349e", "model": "ollama/llama-3.2-11b-vision-instruct-q4_k_m", "temperature": 0.0, "resp": "A"}
+{"k": "fd4cac99abc3f58a0d15a3635f0d5b957f9cb8c501ed40db6aec4b3162e2e50e", "model": "ollama/llama-3.2-11b-vision-instruct-q4_k_m", "temperature": 0.0, "resp": "B"}
+{"k": "50ddf5352d8e91e6d08d043fad0d54b80a6aece3ba97bab73ab8f7fc53a87401", "model": "ollama/llama-3.2-11b-vision-instruct-q4_k_m", "temperature": 0.0, "resp": "B"}
+{"k": "0a0cba402a917b4be4ee9866a19a4fab1f0a83d0022203f92063b14e838098d6", "model": "ollama/llama-3.2-11b-vision-instruct-q4_k_m", "temperature": 0.0, "resp": "B"}
+{"k": "1b054a3cf87be92e69631c548548f64f1292a4c6e4799062261d2cc0b71f4440", "model": "ollama/llama-3.2-11b-vision-instruct-q4_k_m", "temperature": 0.0, "resp": "C"}
+{"k": "f0867d12a7023002d728c8a24d348ade76bcc2aa4aaecd70ca64322a2153efb0", "model": "ollama/llama-3.2-11b-vision-instruct-q4_k_m", "temperature": 0.0, "resp": "B"}
+{"k": "ba5fa54ca096c2f0e3fb2d7955a5be26c87dcfd86fbfe454fafe3ad9466c8a2f", "model": "ollama/llama-3.2-11b-vision-instruct-q4_k_m", "temperature": 0.0, "resp": "C"}
+{"k": "e6e58a3ac11327530dff982188ce018cabfe3da2a8cbb2f6b8d12e4122fa19ed", "model": "ollama/llama-3.2-11b-vision-instruct-q4_k_m", "temperature": 0.0, "resp": "C"}
+{"k": "1e658136b7ccc8efa04ae3fa259b66c9947471ffd1bede674fa178b6e97a605f", "model": "ollama/llama-3.2-11b-vision-instruct-q4_k_m", "temperature": 0.0, "resp": "B"}
+{"k": "c361816fde891fd1a2765915e7921f68c468c65d07156badb75de1ef7160bca4", "model": "ollama/llama-3.2-11b-vision-instruct-q4_k_m", "temperature": 0.0, "resp": "A"}
+{"k": "8b62bb768cfecdf4b815374294e296a0c32d725f496469b01b8fa28f773623ad", "model": "ollama/llama-3.2-11b-vision-instruct-q4_k_m", "temperature": 0.0, "resp": "A"}
+{"k": "18f13d4b1f790e33fa7bbd3791338e85ddb8125f21ec206d6f62956b0476f6c6", "model": "ollama/llama-3.2-11b-vision-instruct-q4_k_m", "temperature": 0.0, "resp": "A"}
+{"k": "eb8322a3d1e3affca36b75ad70e5f9984d138a3321993debaedc8dc5757d00c0", "model": "ollama/llama-3.2-11b-vision-instruct-q4_k_m", "temperature": 0.0, "resp": "C"}
+{"k": "c4f68376682a665bb7d7b182132d76adb52e562fb227f7b3cda34ab9fb20f789", "model": "ollama/llama-3.2-11b-vision-instruct-q4_k_m", "temperature": 0.0, "resp": "A"}
+{"k": "e797469cfcdee27aa4aa43a483d80205b6fe73847f02b125ff502d3d5ea625f7", "model": "ollama/llama-3.2-11b-vision-instruct-q4_k_m", "temperature": 0.0, "resp": "C"}
+{"k": "4e3efb4d4409e449fa7464ba1377edc6624df6718b44dfcbaa2e14a45bbf42e7", "model": "ollama/llama-3.2-11b-vision-instruct-q4_k_m", "temperature": 0.0, "resp": "C"}
+{"k": "f3b8ad5715304b7c126c9cec631f29ef8065d1b0cba2bedb9bd08388ff7d3e69", "model": "ollama/llama-3.2-11b-vision-instruct-q4_k_m", "temperature": 0.0, "resp": "B"}
+{"k": "d7c2f4acf176e99599868290e557fbf5ed1428e02645c1fe25fadfd45c0100e8", "model": "ollama/llama-3.2-11b-vision-instruct-q4_k_m", "temperature": 0.0, "resp": "A"}
+{"k": "87e82da353bc97ff729f7d0f4da8133410941aa86d0b475a8f7cc00d2e82a16e", "model": "ollama/llama-3.2-11b-vision-instruct-q4_k_m", "temperature": 0.0, "resp": "A"}
+{"k": "f059de49ca4f3cc6e020dfd1e7fc9d31ba90a9c08023f592d587d088d4992010", "model": "ollama/llama-3.2-11b-vision-instruct-q4_k_m", "temperature": 0.0, "resp": "A"}
+{"k": "bf81112fd688e7f0959584721d30e6504d4c8a19ce36d03a3a43b8d10052e5a3", "model": "ollama/llama-3.2-11b-vision-instruct-q4_k_m", "temperature": 0.0, "resp": "C"}
+{"k": "4fe5e6b893abe765aa60448d5afed1217d27719e7b0e40ad170e33470eb19159", "model": "ollama/llama-3.2-11b-vision-instruct-q4_k_m", "temperature": 0.0, "resp": "A."}
+{"k": "536be69a1de47af5d4a9d47f80d28f8ba6e2bf7818775526e6634b47e200d588", "model": "ollama/llama-3.2-11b-vision-instruct-q4_k_m", "temperature": 0.0, "resp": "C"}
+{"k": "1026d7f07eac88daeeff4ee6d98d56422d458ca6ce62c575c18a76570165d0f1", "model": "ollama/llama-3.2-11b-vision-instruct-q4_k_m", "temperature": 0.0, "resp": "A"}
+{"k": "6a12852568a9a179d9d546e06fad5db297557ad784b769c9d0fb40fcccff35c7", "model": "ollama/llama-3.2-11b-vision-instruct-q4_k_m", "temperature": 0.0, "resp": "E"}
+{"k": "cc65e919cdda84ceb78b11cba042fce1658e000ce706318fab139f38140067ce", "model": "ollama/llama-3.2-11b-vision-instruct-q4_k_m", "temperature": 0.0, "resp": "D"}
+{"k": "daf0446a7c91782e703ad3f294be201ae1b6083783198de495fba9a3d663750c", "model": "ollama/llama-3.2-11b-vision-instruct-q4_k_m", "temperature": 0.0, "resp": "B"}
+{"k": "55777963fb5c6391fd1faddbfc57c413ec543e0fdbe5a090b54542d414a1e923", "model": "ollama/llama-3.2-11b-vision-instruct-q4_k_m", "temperature": 0.0, "resp": "E"}
+{"k": "9ce40bb8eb31ef8a4955e57ca5e6ed571bb76fce4c12ea88a8c4d25748fd6de9", "model": "ollama/llama-3.2-11b-vision-instruct-q4_k_m", "temperature": 0.0, "resp": "D"}
+{"k": "f1040411109d0502026bd285fa1ca1759ab979a59a4a0a5a562b6b3202d7daac", "model": "ollama/llama-3.2-11b-vision-instruct-q4_k_m", "temperature": 0.0, "resp": "B"}
+{"k": "1cb3bb5325e579dfd310d831d994d92656b7faa946272d474fb1e0cb2646b17f", "model": "ollama/llama-3.2-11b-vision-instruct-q4_k_m", "temperature": 0.0, "resp": "C"}
+{"k": "bea203b9d25da7fad69d52ff94c3cc9b05f74c6558b05a000d09f28c02f19d20", "model": "ollama/llama-3.2-11b-vision-instruct-q4_k_m", "temperature": 0.0, "resp": "B"}
+{"k": "0b9ea1492ead79d77ba49f95642add7793a886fdde048a4db27a430e8dcdfbea", "model": "ollama/llama-3.2-11b-vision-instruct-q4_k_m", "temperature": 0.0, "resp": "E"}
+{"k": "160f08990faab0752203b4d06642619cfc9a164bfa3035dd46a35429dcf62d1c", "model": "ollama/llama-3.2-11b-vision-instruct-q4_k_m", "temperature": 0.0, "resp": "D"}
+{"k": "8dc90a7dc93453f9114ee80abca63475ac335f372b8f9e64e83fd21069fb6832", "model": "ollama/llama-3.2-11b-vision-instruct-q4_k_m", "temperature": 0.0, "resp": "B"}
+{"k": "233be111d4ed3c5e98e80ec7e0e8086d26135ea6d9ca8c1d6f652c2a468bfc72", "model": "ollama/llama-3.2-11b-vision-instruct-q4_k_m", "temperature": 0.0, "resp": "A"}
+{"k": "07fa94a1c894fb40cb0bbd01b1748f6e20e9e85266fc215e1ac91670b764f8d8", "model": "ollama/llama-3.2-11b-vision-instruct-q4_k_m", "temperature": 0.0, "resp": "D"}
+{"k": "ecf9fe52ebf73bf43a3a0ccea83eb6ee3e601b1b369f40756b574df031d256e2", "model": "ollama/llama-3.2-11b-vision-instruct-q4_k_m", "temperature": 0.0, "resp": "A"}
+{"k": "410c8a5046b2e78634669d19b9120ed39e4cc0c0efff7cf9601ee161ac4ca5cd", "model": "ollama/llama-3.2-11b-vision-instruct-q4_k_m", "temperature": 0.0, "resp": "C"}
+{"k": "6673336a790f89c36229f924434e2ba30d2bd308c46216aecfd45bb4a9c48c8b", "model": "ollama/llama-3.2-11b-vision-instruct-q4_k_m", "temperature": 0.0, "resp": "B"}
+{"k": "546525e7ec536886de87bfb13259970e195bc77e763fe2425bbca757e1d0ac68", "model": "ollama/llama-3.2-11b-vision-instruct-q4_k_m", "temperature": 0.0, "resp": "E"}
+{"k": "9a21e04a16bdb8c264c79d043387d73241561f5d18e346219ab0d9bcee8881b0", "model": "ollama/llama-3.2-11b-vision-instruct-q4_k_m", "temperature": 0.0, "resp": "D"}
+{"k": "1a7ee37ee437385cc94c6985cb83797594910bf83c16c0089c53d5ff97bdb90a", "model": "ollama/llama-3.2-11b-vision-instruct-q4_k_m", "temperature": 0.0, "resp": "A"}
+{"k": "7ae4384ec84185f48d369be0f9d93cfd49029f297948916b40dad54461509fb8", "model": "ollama/llama-3.2-11b-vision-instruct-q4_k_m", "temperature": 0.0, "resp": "A"}
+{"k": "672df3e82b8755b2c1730fd9b159b83ae782e3bf6b2088fbdbda39455bfd14da", "model": "ollama/llama-3.2-11b-vision-instruct-q4_k_m", "temperature": 0.0, "resp": "D"}
+{"k": "0c38924affcb1097b21a1c7f2d52bf283456953619b34fe994e0b6ac629afb88", "model": "ollama/llama-3.2-11b-vision-instruct-q4_k_m", "temperature": 0.0, "resp": "A"}
+{"k": "33e3da989305dd30f5b416e4ae621703d5e4a0df4765384dcb7829aae345fdd2", "model": "ollama/llama-3.2-11b-vision-instruct-q4_k_m", "temperature": 0.0, "resp": "D"}
+{"k": "aa1331a8d469a0c366ac99769b01b89cce7a293e5834e59b97ab4f042fb8e388", "model": "ollama/llama-3.2-11b-vision-instruct-q4_k_m", "temperature": 0.0, "resp": "C"}
+{"k": "3a1e74908a909a30b5acd9ad5baa7f03de812a01b74f38ceaf6dd67414be2d0c", "model": "ollama/llama-3.2-11b-vision-instruct-q4_k_m", "temperature": 0.0, "resp": "A"}
+{"k": "6b2eb351cbcbd6ba6743c99a5d563c4eccdcfc560fc904d262efaea547688815", "model": "ollama/llama-3.2-11b-vision-instruct-q4_k_m", "temperature": 0.0, "resp": "C"}
+{"k": "a900b3fda328a8ea610bfbd1909c8121d24086b2ad54393f98777c94aababb2b", "model": "ollama/llama-3.2-11b-vision-instruct-q4_k_m", "temperature": 0.0, "resp": "E"}
+{"k": "bb5773787aa67472563605912f10bc088916c5ecc1240a425049b3008a2af5ba", "model": "ollama/llama-3.2-11b-vision-instruct-q4_k_m", "temperature": 0.0, "resp": "A"}
+{"k": "486ada245a663959490eb3a212937cf3284d6dbcddbc6baf9ed8aa58ea0b5ee5", "model": "ollama/llama-3.2-11b-vision-instruct-q4_k_m", "temperature": 0.0, "resp": "D"}
+{"k": "c2a35a57e9b3d71c20c0988906f69f05882dc84d949b213d6375caa08da9e490", "model": "ollama/llama-3.2-11b-vision-instruct-q4_k_m", "temperature": 0.0, "resp": "B"}
+{"k": "30a62682ab402b3e212ab7fec04956d012ef064ea1e490d7113c0065be55fe80", "model": "ollama/llama-3.2-11b-vision-instruct-q4_k_m", "temperature": 0.0, "resp": "A"}
+{"k": "2b9d67a1ebe8588f18e16d7cad8f9445963b3711d517bd7cc4be98b4850e7bac", "model": "ollama/llama-3.2-11b-vision-instruct-q4_k_m", "temperature": 0.0, "resp": "A"}
+{"k": "94d28dade5374deb52cb60a4f3fc794f35064aa8d073039bf4e80ba9b81f164d", "model": "ollama/llama-3.2-11b-vision-instruct-q4_k_m", "temperature": 0.0, "resp": "C"}
+{"k": "6f4052baf101a1e0ebf2db1b7008dd20d25091b364da8719a37b3e3e8200e2ab", "model": "ollama/llama-3.2-11b-vision-instruct-q4_k_m", "temperature": 0.0, "resp": "A"}
+{"k": "c1df87f7410050c70e377bbc9a166ee73b087e11459175075c2cfd0a78c667eb", "model": "ollama/llama-3.2-11b-vision-instruct-q4_k_m", "temperature": 0.0, "resp": "A"}
+{"k": "cca29ff3057d28da2ba6576cab313da1608dd753a8283b6e88ba622878d0b51f", "model": "ollama/llama-3.2-11b-vision-instruct-q4_k_m", "temperature": 0.0, "resp": "B"}
+{"k": "de0d105133f64134f8ef1476cc4fedb5eed437ae9388dfcbd52edf0a52a51267", "model": "ollama/llama-3.2-11b-vision-instruct-q4_k_m", "temperature": 0.0, "resp": "D"}
+{"k": "967323aeb4f19faab7691915fa7bc5f89ec6f3a76efb4de7ad33b11441465706", "model": "ollama/llama-3.2-11b-vision-instruct-q4_k_m", "temperature": 0.0, "resp": "B"}
+{"k": "bbd9633fb925c939ea6adbc4fed71b98f4e74a06fab410ced9ee1aed60bd6e91", "model": "ollama/llama-3.2-11b-vision-instruct-q4_k_m", "temperature": 0.0, "resp": "A"}
+{"k": "1488e5f469e95158d67eff0b7aa54f61c196cfb0a5c3526d3a9f3c2af8e531b8", "model": "ollama/llama-3.2-11b-vision-instruct-q4_k_m", "temperature": 0.0, "resp": "A"}
+{"k": "d96137b512f6beb777c25bd35e535d830329c0324b0c555af93aaf101be00bc5", "model": "ollama/llama-3.2-11b-vision-instruct-q4_k_m", "temperature": 0.0, "resp": "C"}
+{"k": "060ce0af0a67f781faad01a6ee9f0eeeb41dc3e5606d948d6e9250c8366e519e", "model": "ollama/llama-3.2-11b-vision-instruct-q4_k_m", "temperature": 0.0, "resp": "A"}
+{"k": "b64480772f181947aedb8538aefbe5ff6dd4ebca7b2c6667918050f009caba7a", "model": "ollama/llama-3.2-11b-vision-instruct-q4_k_m", "temperature": 0.0, "resp": "A"}
+{"k": "dfd83822aa9b8f2f45db28aa4bff92176f8515b712148a5051ad5300a9fbfc84", "model": "ollama/llama-3.2-11b-vision-instruct-q4_k_m", "temperature": 0.0, "resp": "B"}
+{"k": "008f6fff89ff193d311df12232f1be8fabbefe0ee67d6e9372833a8c6838952b", "model": "ollama/llama-3.2-11b-vision-instruct-q4_k_m", "temperature": 0.0, "resp": "D"}
+{"k": "658d4226c47e92d6d7001690ce3fa57b0af115568bb034159772954a06b2cbe5", "model": "ollama/llama-3.2-11b-vision-instruct-q4_k_m", "temperature": 0.0, "resp": "B"}
+{"k": "0cc2288fbf945973bfa3b52af5a490f20c9fc113b683fe17c5deb0502c9dedd2", "model": "ollama/llama-3.2-11b-vision-instruct-q4_k_m", "temperature": 0.0, "resp": "A"}
+{"k": "be12db08e9fc5f91824cb38ee2680dc559acdfaa22bcf71506d5577dabeeaf5e", "model": "ollama/llama-3.2-11b-vision-instruct-q4_k_m", "temperature": 0.0, "resp": "E"}
+{"k": "d4755933e5a364f36605b0cde9e7e25d2936cc322fda7bfc2c94dbd76aeaa6f9", "model": "ollama/llama-3.2-11b-vision-instruct-q4_k_m", "temperature": 0.0, "resp": "E"}
+{"k": "a88128aa42ce94c36102ceb3007104969cfac0b6ca3a9a66c29ef835e11ffda6", "model": "ollama/llama-3.2-11b-vision-instruct-q4_k_m", "temperature": 0.0, "resp": "A"}
+{"k": "60ec4dce130f6d02d70e71cf01bbb401a729c62817c74d7e0629c1054f293084", "model": "ollama/llama-3.2-11b-vision-instruct-q4_k_m", "temperature": 0.0, "resp": "D"}
+{"k": "3495500f7e3208a7a7b129f35360ae4c815c6eb6b78215a7784bcf8b0b0b2784", "model": "ollama/llama-3.2-11b-vision-instruct-q4_k_m", "temperature": 0.0, "resp": "D"}
+{"k": "d4a9e2e16ed6672ab1cf36ba124bdb03e2173be3854fbb2e6826db08b3de0570", "model": "ollama/llama-3.2-11b-vision-instruct-q4_k_m", "temperature": 0.0, "resp": "E"}
+{"k": "025404733bb356cd8dcfa14c03e07f13172618a1ea76ea664b605a554b8fc7f4", "model": "ollama/llama-3.2-11b-vision-instruct-q4_k_m", "temperature": 0.0, "resp": "D"}
+{"k": "4209d1440a0a15760f55e4e1b6b00359bc3fb47994744dba8f4d20aad0d3433b", "model": "ollama/llama-3.2-11b-vision-instruct-q4_k_m", "temperature": 0.0, "resp": "B"}
+{"k": "a34684508d8186b5a6d4faab3d49ac0c16628c930462da2069ac219b4a211ee9", "model": "ollama/llama-3.2-11b-vision-instruct-q4_k_m", "temperature": 0.0, "resp": "E"}
+{"k": "7b53048dd6755f2f93f5987ea82879e80dcd850e3b871d204d2c5d3a5f46e41c", "model": "ollama/llama-3.2-11b-vision-instruct-q4_k_m", "temperature": 0.0, "resp": "E"}
+{"k": "2d3b4bd774ead4c0f6bccab9d585e0e9833938615c6b0f1f9ab5d363dea3582a", "model": "ollama/llama-3.2-11b-vision-instruct-q4_k_m", "temperature": 0.0, "resp": "A"}
+{"k": "30c386c8465a89734d2bc776a03d7255d22243ef7d2558326c1c2716f68e495e", "model": "ollama/llama-3.2-11b-vision-instruct-q4_k_m", "temperature": 0.0, "resp": "D"}
+{"k": "81e425e8b79b30e0d2681a183a49f238163125ef8318b431bdd48735dbebdd0e", "model": "ollama/llama-3.2-11b-vision-instruct-q4_k_m", "temperature": 0.0, "resp": "A"}
+{"k": "5b40ef52950d4e167eea662339c905efe49cb8c8b4938dd62983661c7162d838", "model": "ollama/llama-3.2-11b-vision-instruct-q4_k_m", "temperature": 0.0, "resp": "A"}
+{"k": "9c7d18f1a0906cf7d5a03abda4c292c3882f5fcc058ad7f0cc1cdd04b5b0c79e", "model": "ollama/llama-3.2-11b-vision-instruct-q4_k_m", "temperature": 0.0, "resp": "A"}
+{"k": "22e94a2e3d5db935f2b218df766bb66ee26f1af0477e8d88ecb4c163a0e26d29", "model": "ollama/llama-3.2-11b-vision-instruct-q4_k_m", "temperature": 0.0, "resp": "B"}
+{"k": "f7dd52f4285f45cb246a91a3898ce72952329427449b3d330d2a35cdf67b54fc", "model": "ollama/llama-3.2-11b-vision-instruct-q4_k_m", "temperature": 0.0, "resp": "E"}
+{"k": "1a788cd5982182f964602e5f0bd89c43dfdf43956477bcf174468c125adf259c", "model": "ollama/llama-3.2-11b-vision-instruct-q4_k_m", "temperature": 0.0, "resp": "E"}
+{"k": "a027fd7e1a66cf20dbfcc404558de55cbca245e883016f76c652715742193fe7", "model": "ollama/llama-3.2-11b-vision-instruct-q4_k_m", "temperature": 0.0, "resp": "B"}
+{"k": "6e4fcf44d3a72e3a7483689cd5b6a3005b101f87462eeb698b151d723f646786", "model": "ollama/llama-3.2-11b-vision-instruct-q4_k_m", "temperature": 0.0, "resp": "D"}
+{"k": "1f43a52b1b691e18153c7057e82459ad27584a69ef8ae5d05d31fd51b68ab656", "model": "ollama/llama-3.2-11b-vision-instruct-q4_k_m", "temperature": 0.0, "resp": "A"}
+{"k": "b849525be0641573a61e93f15f5ccb25c7f868fffd43acacfbf1330b06082e1d", "model": "ollama/llama-3.2-11b-vision-instruct-q4_k_m", "temperature": 0.0, "resp": "A"}
+{"k": "de9069668b7ddec8d303edce0787d3080ebc2eadc8c3034750ff5602d4cfd20c", "model": "ollama/llama-3.2-11b-vision-instruct-q4_k_m", "temperature": 0.0, "resp": "A"}
+{"k": "17d802369887999824267b9c2d6348ddd5f995d3dff78a5a30b014bde136cfc6", "model": "ollama/llama-3.2-11b-vision-instruct-q4_k_m", "temperature": 0.0, "resp": "C"}
+{"k": "fa0ae24326875c78cc8b7217f95d8e1809320503737ce4816197014a1d4b4669", "model": "ollama/llama-3.2-11b-vision-instruct-q4_k_m", "temperature": 0.0, "resp": "D"}
+{"k": "972df3b3f45d2fbe0a3d2be4d6df94ac96b2ad454b533790eaa05382d6acb778", "model": "ollama/llama-3.2-11b-vision-instruct-q4_k_m", "temperature": 0.0, "resp": "A"}
+{"k": "239e026e58c5a8fc733056f2786077ab0e388698b3481c94e4d324f39a8ba963", "model": "ollama/llama-3.2-11b-vision-instruct-q4_k_m", "temperature": 0.0, "resp": "A"}
+{"k": "bafac354e9f28cb04f286f00befd3cfc3adaff2ebe7bc08d9af98f9548f2ba55", "model": "ollama/llama-3.2-11b-vision-instruct-q4_k_m", "temperature": 0.0, "resp": "D"}
+{"k": "6836a7c53e3470b998f87957771f17a3435ce583b798727fa61cf74dfceb050b", "model": "ollama/llama-3.2-11b-vision-instruct-q4_k_m", "temperature": 0.0, "resp": "A"}
+{"k": "689126d585e3cebab26284f2f3af233b823efade34cb46a0cf47d4e3a22d2b71", "model": "ollama/llama-3.2-11b-vision-instruct-q4_k_m", "temperature": 0.0, "resp": "C"}
+{"k": "4e5716fd31722f700beffb2cd9a5b6456928d570803948839368d84d2d69222f", "model": "ollama/llama-3.2-11b-vision-instruct-q4_k_m", "temperature": 0.0, "resp": "A"}
+{"k": "20c33ea5e9f875ff24aaeee99462e432f361195fdb8928c1946122b006dc0fb6", "model": "ollama/llama-3.2-11b-vision-instruct-q4_k_m", "temperature": 0.0, "resp": "C"}
+{"k": "dcdacf5a8b9fd874508a2228699138122e04b2cd400d513b2b7265e063f3ad9b", "model": "ollama/llama-3.2-11b-vision-instruct-q4_k_m", "temperature": 0.0, "resp": "D"}
+{"k": "fc8aa3b5629548ac1abb1b5f54869668b59586974d606a4ad158ba5c5ecc726a", "model": "ollama/llama-3.2-11b-vision-instruct-q4_k_m", "temperature": 0.0, "resp": "C"}
+{"k": "466c70d00cc034b909da82c33b4d5ddf9e90c9696bb248baa42d51d0fb80677f", "model": "ollama/llama-3.2-11b-vision-instruct-q4_k_m", "temperature": 0.0, "resp": "A"}
+{"k": "163d772ae9fcda1da6e7a32d0796dace9880b1423e4c60c5deb0c1ba12d44266", "model": "ollama/llama-3.2-11b-vision-instruct-q4_k_m", "temperature": 0.0, "resp": "A"}
+{"k": "f2d6064ff9470e4e33e5301a45d30a727c7e453c214724a958d4e463ad990f0d", "model": "ollama/llama-3.2-11b-vision-instruct-q4_k_m", "temperature": 0.0, "resp": "B"}
+{"k": "7bcc7857557a342eec2d9783a4e642a26aa949cb0494f3e086f1d9a4666ba7e0", "model": "ollama/llama-3.2-11b-vision-instruct-q4_k_m", "temperature": 0.0, "resp": "A"}
+{"k": "b7ad57b03d2a77620baa317cd89de8ffa89ffcfd080f24c3e100038d5d7878db", "model": "ollama/llama-3.2-11b-vision-instruct-q4_k_m", "temperature": 0.0, "resp": "A"}
+{"k": "c16587e378bd09a2647e981a8ad1857386bbc8f82ef3c5b13c40d74385c51c39", "model": "ollama/llama-3.2-11b-vision-instruct-q4_k_m", "temperature": 0.0, "resp": "C"}
+{"k": "620210dbd40fd0233276fa980fb57ec65fb422fa281f2701587630b7f68e9fda", "model": "ollama/llama-3.2-11b-vision-instruct-q4_k_m", "temperature": 0.0, "resp": "A"}
+{"k": "4e894084d5a908cec34e1f6f456af7053a080de6f11b92a5bbabff63dc618722", "model": "ollama/llama-3.2-11b-vision-instruct-q4_k_m", "temperature": 0.0, "resp": "C"}
+{"k": "006eedc66281c5dbffc45c625a10e89732c0d9f023f881238a0172f17f022631", "model": "ollama/llama-3.2-11b-vision-instruct-q4_k_m", "temperature": 0.0, "resp": "A"}
+{"k": "56b37c7925ad0261e3e0452064041122251be1eb90f730ec45cb18f3e1329a3a", "model": "ollama/llama-3.2-11b-vision-instruct-q4_k_m", "temperature": 0.0, "resp": "A"}
+{"k": "9e4133e7f0b29e558d7a7fb4f8e673cdd422c8011fbb4b03293ea29ce053e2d9", "model": "ollama/llama-3.2-11b-vision-instruct-q4_k_m", "temperature": 0.0, "resp": "B"}
+{"k": "a2f283d1660cb62d92644c7a878cd18d479151b2aad47b880a623e32a3ddb482", "model": "ollama/llama-3.2-11b-vision-instruct-q4_k_m", "temperature": 0.0, "resp": "A"}
+{"k": "17507cdabbe5c7f99383330d054eb8c6d482006b9e0dc76bbd568cf00377f05e", "model": "ollama/llama-3.2-11b-vision-instruct-q4_k_m", "temperature": 0.0, "resp": "A"}

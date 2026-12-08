@@ -16,7 +16,6 @@ from benchmaxxing.extract import parse_legacy_string
 
 
 import argparse
-import hashlib
 import json
 import sys
 import threading
@@ -49,7 +48,7 @@ class _DrawCache(_lane.Cache):
     """
 
     def complete(self, prompt, temperature, sample):
-        k = hashlib.sha256(f"{self.model}\x00{temperature}\x00{sample}\x00{prompt}".encode()).hexdigest()
+        k = _lane.text_cache_key(self.model, temperature, sample, prompt)
         with _lane._lock:
             if k in self.store:
                 return self.store[k]

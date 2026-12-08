@@ -13,7 +13,6 @@ Does not overwrite ``referee_deployable_summary.json`` / ``.jsonl``.
 from __future__ import annotations
 
 import argparse
-import hashlib
 import json
 import sys
 from collections import Counter
@@ -45,7 +44,7 @@ class _CacheReader:
                 self.store[row["k"]] = row["resp"]
 
     def complete(self, model: str, prompt: str) -> str:
-        k = hashlib.sha256(f"{model}\x00{prompt}".encode()).hexdigest()
+        k = _lane.text_cache_key(model, prompt)
         if k not in self.store:
             raise SystemExit(f"Cache miss for {model} (key {k[:12]}…) in {self.path}")
         return self.store[k]

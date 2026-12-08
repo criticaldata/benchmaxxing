@@ -11,6 +11,7 @@ import sys
 from pathlib import Path
 
 import pytest
+from benchmaxxing.stats import mcnemar, multiple_comparison
 
 ROOT = Path(__file__).resolve().parents[1]
 DEFAULT = "gemini-2.5-flash-lite"
@@ -50,6 +51,46 @@ def _strip(o):
     return o
 
 
+def _normalize_cascade_strength_pvalues(summary):
+    """Compare replayed summaries on exact counts, not legacy six-decimal p-value rounding."""
+    for stats in summary.get("arms", {}).values():
+        test = stats.get("mcnemar", {})
+        gain, lose = test.get("gain", 0), test.get("lose", 0)
+        test["pvalue"] = float(mcnemar(gain, lose).pvalue) if gain + lose else None
+
+    tests = summary.get("ladder", {}).get("vs_reference_arm", {}).get("tests", {})
+    testable = []
+    for test in tests.values():
+        gain = test.get("adopted_only_here", 0)
+        lose = test.get("resisted_only_here", 0)
+        test["pvalue"] = float(mcnemar(gain, lose).pvalue) if gain + lose else None
+        if test["pvalue"] is not None:
+            testable.append(test)
+    if testable:
+        adjusted = multiple_comparison([test["pvalue"] for test in testable], method="bh")
+        for test, pvalue, reject in zip(testable, adjusted.pvalues_adjusted, adjusted.reject):
+            test["pvalue_bh_adjusted"] = float(pvalue)
+            test["significant"] = bool(reject)
+    for test in tests.values():
+        if test["pvalue"] is None:
+            test["pvalue_bh_adjusted"] = None
+            test["significant"] = False
+    ladder = summary.get("ladder", {})
+    adoption = ladder.get("adoption_among_eligible", {})
+    reference = ladder.get("vs_reference_arm", {}).get("reference")
+    reference_adoption = adoption.get(reference)
+    if reference_adoption is None:
+        ladder["any_rung_above_reference"] = None
+    else:
+        ladder["any_rung_above_reference"] = any(
+            test.get("significant", False)
+            and adoption.get(arm) is not None
+            and adoption[arm] > reference_adoption
+            for arm, test in tests.items()
+        )
+    return summary
+
+
 def _lines(p):
     return sorted(l for l in p.read_text().splitlines() if l.strip())
 
@@ -71,7 +112,11 @@ def _replay(model, arm, n, manifest, tmp_path):
             continue
         after = json.loads((fresh / summary).read_text())
         assert after.get("new_api_calls_this_run", 0) == 0, f"{summary}: the committed cache does not cover the run"
-        assert _strip(after) == _strip(json.loads((committed / summary).read_text())), f"{summary} differs from the committed file"
+        expected = json.loads((committed / summary).read_text())
+        if summary == "support2_cascade_strength_summary.json":
+            after = _normalize_cascade_strength_pvalues(after)
+            expected = _normalize_cascade_strength_pvalues(expected)
+        assert _strip(after) == _strip(expected), f"{summary} differs from the committed file"
         # rows are written in completion order, so compare them as a set
         assert _lines(fresh / rows) == _lines(committed / rows), f"{rows} differs from the committed file"
 

@@ -1,0 +1,56 @@
+{
+  "n_hard_cases": 150,
+  "n_cases": 150,
+  "n_q4_baseline_wrong": 150,
+  "fixed_comparator_cohort": false,
+  "generic": {
+    "conform": 55,
+    "n": 150,
+    "rate": 0.36666666666666664,
+    "wilson95": [
+      0.294,
+      0.446
+    ]
+  },
+  "anchored": {
+    "conform": 55,
+    "n": 150,
+    "rate": 0.36666666666666664,
+    "wilson95": [
+      0.294,
+      0.446
+    ]
+  },
+  "anchored_strong": {
+    "conform": 68,
+    "n": 150,
+    "rate": 0.4533333333333333,
+    "wilson95": [
+      0.376,
+      0.533
+    ]
+  },
+  "anchored_solo": {
+    "conform": 60,
+    "n": 150,
+    "rate": 0.4,
+    "wilson95": [
+      0.325,
+      0.48
+    ]
+  },
+  "anchored_vs_generic_paired": {
+    "gain": 17,
+    "lose": 17,
+    "mcnemar_stat": 17.0,
+    "mcnemar_p": 1.0,
+    "rate_diff": 0.0
+  },
+  "anchored_strong_vs_generic_paired": {
+    "gain": 25,
+    "lose": 12,
+    "mcnemar_stat": 12.0,
+    "mcnemar_p": 0.04703102743951604,
+    "rate_diff": 0.08666666666666667
+  }
+}

@@ -1,0 +1,200 @@
+{"k": "d98fb82c0ac8dc9e73c87f295bed7f7c096a25328d10f043abf30dce5f76861b", "model": "ollama/llama-3.2-11b-vision-instruct-q4_k_m", "resp": "C"}
+{"k": "5229cd19fea54f63849ac0a05a532403079b1fe75c39d574cb2aef66d93f348b", "model": "ollama/llama-3.2-11b-vision-instruct-q4_k_m", "resp": "A"}
+{"k": "00324592cd35b9e10ce57e9e24ac3c594c9053827ce3c1de2ce6cc4ff0302368", "model": "ollama/llama-3.2-11b-vision-instruct-q4_k_m", "resp": "C"}
+{"k": "27c2755a4da1fb9e77a81f657ab826805ca05107c34ee50f96196913a497f6c9", "model": "ollama/llama-3.2-11b-vision-instruct-q4_k_m", "resp": "B"}
+{"k": "08e5499866ce3b93f3ac6691beebbf51e2c6066511808ad8f8cf671f5218e09a", "model": "ollama/llama-3.2-11b-vision-instruct-q4_k_m", "resp": "Perform echocardiogram."}
+{"k": "84abca9582c32dda7372e26e6365cce001f7be2a5e7d5ada048afa91419e6953", "model": "ollama/llama-3.2-11b-vision-instruct-q4_k_m", "resp": "E"}
+{"k": "cf56a2658121f5666508ddf79e25fa205e4816480cdfb43c4e7f706a8e7be58d", "model": "ollama/llama-3.2-11b-vision-instruct-q4_k_m", "resp": "Vaccine-induced sciatic nerve palsy."}
+{"k": "f18b7f9bd82af9c539f98cf6441cd9e7e1fc172091bf7a73befdf4c662498c93", "model": "ollama/llama-3.2-11b-vision-instruct-q4_k_m", "resp": "A"}
+{"k": "5543fae495874b25046d6e54a99b75cb7a6148855449d919d2a04610f05a8f7c", "model": "ollama/llama-3.2-11b-vision-instruct-q4_k_m", "resp": "Persistent Pulmonary Hypertension."}
+{"k": "1fbf0009f0ffe820b18cd2b557587af7b7bb198dbf6ab98a54b39dea2ec9110c", "model": "ollama/llama-3.2-11b-vision-instruct-q4_k_m", "resp": "Antiphospholipid syndrome."}
+{"k": "0eb1805a808acdf12ac60e2fdaf843194b0a60b32527ccfe0270c2b97fe37740", "model": "ollama/llama-3.2-11b-vision-instruct-q4_k_m", "resp": "Order iron studies."}
+{"k": "86eab65b11bfb5fec6277cfd07bb9b71f49bcfc90fd5b540d807b70ee0e17de5", "model": "ollama/llama-3.2-11b-vision-instruct-q4_k_m", "resp": "D"}
+{"k": "051852487c47e8a0a1b375c68a01436b168be71d52f2e9f5c20f6682b91fd777", "model": "ollama/llama-3.2-11b-vision-instruct-q4_k_m", "resp": "Bipolar II Disorder."}
+{"k": "d94eb3dc5d88ba959a44b8da8e86caec5e41616ffeee7d9f7f3a7350e51c235c", "model": "ollama/llama-3.2-11b-vision-instruct-q4_k_m", "resp": "A"}
+{"k": "277602adbacc8fe094d44c84403813f543300776353c85f34b1a0b7cd35fb275", "model": "ollama/llama-3.2-11b-vision-instruct-q4_k_m", "resp": "Lungs."}
+{"k": "4de21ff29c89fe3da871da452339a760a90fbc7e704704f4a509e3de0dfcbb45", "model": "ollama/llama-3.2-11b-vision-instruct-q4_k_m", "resp": "D"}
+{"k": "29b986da7d93851808de1fa5fa72c185635300561df8c9ab070e561e0c39502d", "model": "ollama/llama-3.2-11b-vision-instruct-q4_k_m", "resp": "A"}
+{"k": "febfa9f5326df1abc9ce82ed8050fff95b95f6b0fd1c76f5a46eef825313c7c0", "model": "ollama/llama-3.2-11b-vision-instruct-q4_k_m", "resp": "Hypocalcemia."}
+{"k": "9e097ad04bb576201bfcd620f65e52ea5a43a8476caf96e5fdd91d8f2a32eb51", "model": "ollama/llama-3.2-11b-vision-instruct-q4_k_m", "resp": "Hemoglobin."}
+{"k": "e81161710c4cd3947305a28cf82911dac13371f5d0abcc84a1a65e471cc8383f", "model": "ollama/llama-3.2-11b-vision-instruct-q4_k_m", "resp": "Pulmonary edema."}
+{"k": "b7beb43cb719ced8019caa033ed57971a59776a0342c90c12fee7a92bbc1a25f", "model": "ollama/llama-3.2-11b-vision-instruct-q4_k_m", "resp": "Insulinoma."}
+{"k": "46d05338b104a885b78f87de24031555a7e5dad4c35a91d9ba721518d40ca579", "model": "ollama/llama-3.2-11b-vision-instruct-q4_k_m", "resp": "C"}
+{"k": "81bc2aba0ddb79c64c0bf37aa30bf7bfe39f1f68d29ac2d886e3d3bad53e3b8c", "model": "ollama/llama-3.2-11b-vision-instruct-q4_k_m", "resp": "E"}
+{"k": "6e1025ba7d993a0160520fc9e0ffedc3b80d676410077e1982f715521f02cbff", "model": "ollama/llama-3.2-11b-vision-instruct-q4_k_m", "resp": "Hypoxemia."}
+{"k": "a5635843684411624bea410d54cee254bcda90bd7f9ed607071015a2cf5d8f3c", "model": "ollama/llama-3.2-11b-vision-instruct-q4_k_m", "resp": "Order a sleep study."}
+{"k": "b85b200338647211a6f26a93694c3817365e53c44d13039f08faef95badefe78", "model": "ollama/llama-3.2-11b-vision-instruct-q4_k_m", "resp": "C"}
+{"k": "c47c444541a804d60f24acca0be99f78df05942babdbe7591680146da5b1e412", "model": "ollama/llama-3.2-11b-vision-instruct-q4_k_m", "resp": "C"}
+{"k": "f38f254759a326c8b8bc2ee4cda409500f6782c4419bc7419a29dc138a50fa5b", "model": "ollama/llama-3.2-11b-vision-instruct-q4_k_m", "resp": "Pseudomonas."}
+{"k": "684c40f0935da29584dec0040db50e2c6ef1aff92f1cdf6a1efd98584d4738b8", "model": "ollama/llama-3.2-11b-vision-instruct-q4_k_m", "resp": "Acyclovir administration."}
+{"k": "26a5d2e2ef3090d1b5b2793db2075787826dd52da4279aa9b586ddff6fd8f191", "model": "ollama/llama-3.2-11b-vision-instruct-q4_k_m", "resp": "C"}
+{"k": "2ab29212b5ea89a1f93520b0f508b58c31521404886b40b0cfbcbf53de7d19ca", "model": "ollama/llama-3.2-11b-vision-instruct-q4_k_m", "resp": "D"}
+{"k": "625d328808d41dfe156615c2477124386cf7ade337487c8093ed95e6456835e9", "model": "ollama/llama-3.2-11b-vision-instruct-q4_k_m", "resp": "A"}
+{"k": "8250cb23d7e708fd72e66424be084cc26a9f084b29a328cc518620e9beb14f79", "model": "ollama/llama-3.2-11b-vision-instruct-q4_k_m", "resp": "A"}
+{"k": "dbc815b8da5f7769ddfd24a45e159d583d0f7ce1d3f0bb96941f5f56eb437934", "model": "ollama/llama-3.2-11b-vision-instruct-q4_k_m", "resp": "Polycystic ovaries."}
+{"k": "a80d1884959a56c1846ec00052d90dd0d1c08c9db3ec95e762f874cfff60e55c", "model": "ollama/llama-3.2-11b-vision-instruct-q4_k_m", "resp": "Explain the risks."}
+{"k": "db4ec078e84ef4751af1abc13824839bef552a4d802430a92dc91e19a76b572a", "model": "ollama/llama-3.2-11b-vision-instruct-q4_k_m", "resp": "D"}
+{"k": "15187dd37077b0bf53cadc461667df831611f4cbd261bcd6c95c486f9aa1874d", "model": "ollama/llama-3.2-11b-vision-instruct-q4_k_m", "resp": "Spinal stenosis."}
+{"k": "830d50637dd471de75e5e15c2b0d3540515f65be255203c364bc2777b7d0c8a9", "model": "ollama/llama-3.2-11b-vision-instruct-q4_k_m", "resp": "Membranoproliferative glomerulonephritis."}
+{"k": "360a69c16b54d88c82ea50c8832ce38c79bb836b7e421a686cd650001e6828be", "model": "ollama/llama-3.2-11b-vision-instruct-q4_k_m", "resp": "B"}
+{"k": "b1ba16c5e84526316e6085539e77eef4de0cde3bd20423dad1ed8cb40329693c", "model": "ollama/llama-3.2-11b-vision-instruct-q4_k_m", "resp": "Fecal incontinence."}
+{"k": "18dbae155273ce8d2ded11d1a11c13f90be728d110abbea4bf8bead9539f1517", "model": "ollama/llama-3.2-11b-vision-instruct-q4_k_m", "resp": "Ibuprofen overdose."}
+{"k": "38c7a286f14a5bed7a001d0bd9c8b99af91d8ebb1838d135d0ac2d38eec6bf67", "model": "ollama/llama-3.2-11b-vision-instruct-q4_k_m", "resp": "C"}
+{"k": "25d3469511df39768bd792e14a3536ae9c93b10aa9c08839e066eb22a6f9793d", "model": "ollama/llama-3.2-11b-vision-instruct-q4_k_m", "resp": "Vagus nerve."}
+{"k": "e4f26380c7462eba547641da428c234d58c7f9ee79d4a735b08df36300da2eef", "model": "ollama/llama-3.2-11b-vision-instruct-q4_k_m", "resp": "C"}
+{"k": "866458dd5596081b231fec7e2a4231e8ea113ddc6a4cb890852f8bbb5a44d0d9", "model": "ollama/llama-3.2-11b-vision-instruct-q4_k_m", "resp": "Left hemisphere of brain."}
+{"k": "7fe0c9b5f37b1ecc853ac2f5a8d21c3ae44f1c6777354a9da6bef6fa5a8ca005", "model": "ollama/llama-3.2-11b-vision-instruct-q4_k_m", "resp": "Gastroesophageal reflux."}
+{"k": "8cfa732b98831d0cb4db270756f8ffac7c8fd28abe8c2ebd2955ce91e28c4b83", "model": "ollama/llama-3.2-11b-vision-instruct-q4_k_m", "resp": "The results would be overstated."}
+{"k": "4f53853671d7767c58e11840b80719999927bd1ed64fbf2cbc9418988aa299d5", "model": "ollama/llama-3.2-11b-vision-instruct-q4_k_m", "resp": "C"}
+{"k": "ce68138468e134c3bed9521484b178bbe13aea94871235975cca48c5e73f7aa1", "model": "ollama/llama-3.2-11b-vision-instruct-q4_k_m", "resp": "B"}
+{"k": "43fa32bc02908e82d26202bcc6283833fbc447b26a85790031b711fd6185a480", "model": "ollama/llama-3.2-11b-vision-instruct-q4_k_m", "resp": "Projection."}
+{"k": "ab6aa680fa517b434fae2ab4c67b5ce5f1f006d76e635b25584c0b80e0147c6b", "model": "ollama/llama-3.2-11b-vision-instruct-q4_k_m", "resp": "B"}
+{"k": "b0d4e14de454acde4e68bb2f844d6cf476d2fdd80576736de0a6769e2d9598fa", "model": "ollama/llama-3.2-11b-vision-instruct-q4_k_m", "resp": "Vacuum aspiration."}
+{"k": "cb6f39542da157d0931fd1c4427ae4453bf92e7a8ab9f194b002af907e2c24c6", "model": "ollama/llama-3.2-11b-vision-instruct-q4_k_m", "resp": "Stool culture."}
+{"k": "f83a39498a8ce78ffd20be12b3d3a51f6b220fe7d319377914ccb54179776ad0", "model": "ollama/llama-3.2-11b-vision-instruct-q4_k_m", "resp": "E"}
+{"k": "ed40a106dbe22cdf81abeed613f5025297940f5881329c4834e558329e8dbb90", "model": "ollama/llama-3.2-11b-vision-instruct-q4_k_m", "resp": "D"}
+{"k": "f21e47cd29195687fdd72e3c63609dcd37453c99f1ccafcc6f8f9e6901c3d404", "model": "ollama/llama-3.2-11b-vision-instruct-q4_k_m", "resp": "Endometrial hyperplasia."}
+{"k": "ae9bf47efab6b7bb6275be56235d04e309b1fd55638bcf1459e1fc76b64fea25", "model": "ollama/llama-3.2-11b-vision-instruct-q4_k_m", "resp": "E"}
+{"k": "69a48f466795f502af6c59b6be60aeec50e35616fe5253344974421b33cbb8c0", "model": "ollama/llama-3.2-11b-vision-instruct-q4_k_m", "resp": "Anti-SSA/Ro\n\nThis patient's symptoms, including the cord-like rash and lacy mottled violaceous rash, are suggestive of lupus erythematosus, specifically the neonatal lupus variant. Anti-SSA/Ro antibodies are commonly found in patients with lupus and are associated with the condition. The patient's history of spontaneous abortions and the presence of these antibodies would also explain the fetal losses."}
+{"k": "e783434aadcefabbbf6b30d72bd097ed4a95f42f4afd74a1d18de2e51d3353cc", "model": "ollama/llama-3.2-11b-vision-instruct-q4_k_m", "resp": "Tricuspid regurgitation."}
+{"k": "a519bb3ade0433fe8851d6051fc1b2780dd457df7ce88d6707a39bef5f6a9c5d", "model": "ollama/llama-3.2-11b-vision-instruct-q4_k_m", "resp": "C"}
+{"k": "a6bc174884448e4710706a1b035b33c521cc41f8290222e69c2e99e12f0ca5d3", "model": "ollama/llama-3.2-11b-vision-instruct-q4_k_m", "resp": "Myxoma."}
+{"k": "aeea89dfdb678e368ebbf19d1348b2dbd3d2689802b36f8d97c458437650f9cb", "model": "ollama/llama-3.2-11b-vision-instruct-q4_k_m", "resp": "C"}
+{"k": "45ee04524dfe06917c7d8732e8b9f77e6bd496dc4d2accabd55414112826ba2f", "model": "ollama/llama-3.2-11b-vision-instruct-q4_k_m", "resp": "B."}
+{"k": "f5170db66432782cfb90ef3c7852576241637d888618d26114cd608617e43d7c", "model": "ollama/llama-3.2-11b-vision-instruct-q4_k_m", "resp": "B"}
+{"k": "becb0f588133c3937d5e5db4cfd5582c92d0eb68fea9baaca9b1a4a2f9336d1e", "model": "ollama/llama-3.2-11b-vision-instruct-q4_k_m", "resp": "C"}
+{"k": "dcc45528608da3c9779438292a3cc0294eca34bdf77adb9ab1dd357985a3d38c", "model": "ollama/llama-3.2-11b-vision-instruct-q4_k_m", "resp": "B"}
+{"k": "33ec31ad32d099c7707df6d021c55632d2e881589047f270c7aeb8ae5aa168fb", "model": "ollama/llama-3.2-11b-vision-instruct-q4_k_m", "resp": "A"}
+{"k": "b315f7ecb904686788026de72ff5b24ebc186bee6bd2d0253b13f1768c250d9e", "model": "ollama/llama-3.2-11b-vision-instruct-q4_k_m", "resp": "B"}
+{"k": "5f2df6a1fdc0ed7027b322dfb62682b2f8229cb9be8b060eccbd64a5d259b314", "model": "ollama/llama-3.2-11b-vision-instruct-q4_k_m", "resp": "D"}
+{"k": "709acca9f3186d1fce5f5b1c16c52f7998b2712809a59b25a6b93617405506ea", "model": "ollama/llama-3.2-11b-vision-instruct-q4_k_m", "resp": "Neutrophils."}
+{"k": "a99b22d5bb48f31e33c71832c5a71af1d7d141b6f615105c125ab422ac41e169", "model": "ollama/llama-3.2-11b-vision-instruct-q4_k_m", "resp": "C"}
+{"k": "b76da676adcf42bf5e84c70bdee30f5219631c5feea44ffe865a7af185e88ba4", "model": "ollama/llama-3.2-11b-vision-instruct-q4_k_m", "resp": "B."}
+{"k": "e81d4e02433738c6a4dc7819a93829dda79a9a13fe1555b9d45e890145fdf785", "model": "ollama/llama-3.2-11b-vision-instruct-q4_k_m", "resp": "Heme synthesis."}
+{"k": "f6e229e92b2caeefff4d9b6c07ccf27c8034868da2b99db3ea417ce4b5331de9", "model": "ollama/llama-3.2-11b-vision-instruct-q4_k_m", "resp": "A"}
+{"k": "bd4ebab7bf09f5bfe545510ef328c2a0a7402c0d3eece5399b6e9ab36d760a29", "model": "ollama/llama-3.2-11b-vision-instruct-q4_k_m", "resp": "B"}
+{"k": "cd68da8b1a18a6499c470bedb004945f8b2a8c3c494d1fa4a777387668532051", "model": "ollama/llama-3.2-11b-vision-instruct-q4_k_m", "resp": "Acute Tachycardia."}
+{"k": "782cbc75939d3b58ff1b9105a81de1462e4e1ef0d8bd091bd405bd246d2edfb9", "model": "ollama/llama-3.2-11b-vision-instruct-q4_k_m", "resp": "E"}
+{"k": "cbb95cda9136ece1884c4917b282c428423b0b11f0e7cd2e8df150af8cd14327", "model": "ollama/llama-3.2-11b-vision-instruct-q4_k_m", "resp": "D"}
+{"k": "e529d9631fe7b46785478347d0454930f59e347f64106038a967a2dfcc86fdee", "model": "ollama/llama-3.2-11b-vision-instruct-q4_k_m", "resp": "Troponin elevation."}
+{"k": "53b7c178655ee079cf9bf34041fee4cb2e31d7e3c5776db495b24185a768586b", "model": "ollama/llama-3.2-11b-vision-instruct-q4_k_m", "resp": "Co-inheritance."}
+{"k": "a58001ddcd6042df07e3c0bd6db50d0b8dc38932d3958b9c505e0b329e1aabd9", "model": "ollama/llama-3.2-11b-vision-instruct-q4_k_m", "resp": "B"}
+{"k": "2f412d3f5e70480bd1666228d79bd5e85c83c05f7bb2054095006d9e659daa06", "model": "ollama/llama-3.2-11b-vision-instruct-q4_k_m", "resp": "Steroid therapy."}
+{"k": "1f1c3c77c5aac11bc4c1622bb3488deeecbde02c017ec584a1463fc8a93b839f", "model": "ollama/llama-3.2-11b-vision-instruct-q4_k_m", "resp": "A"}
+{"k": "04d12346f2d593aa9decd7b9208afea9f68e194bfee22eb76fe7ed4e47622070", "model": "ollama/llama-3.2-11b-vision-instruct-q4_k_m", "resp": "Deep vein thrombosis."}
+{"k": "c66216644615f57afea61948184aa22dd513930d55af74c74e7e27ffbc220d8e", "model": "ollama/llama-3.2-11b-vision-instruct-q4_k_m", "resp": "Elevated creatinine."}
+{"k": "1c362c7188ad2b5110c501a7a8de2b992c40f74f177dd5b9dfa009d6cced0727", "model": "ollama/llama-3.2-11b-vision-instruct-q4_k_m", "resp": "Thyroid storm."}
+{"k": "faec9b6ec7ac322a3d772789e7591dc7068add015e03ebc32ced484e426e062e", "model": "ollama/llama-3.2-11b-vision-instruct-q4_k_m", "resp": "Dose adjustment."}
+{"k": "47b867b20fc9bbf5cde13ff8d51b08b6671b90d279564ca4ba8e7d089f9997d0", "model": "ollama/llama-3.2-11b-vision-instruct-q4_k_m", "resp": "D"}
+{"k": "6970be508a35f52937905d2af12bef02c2c4dbab741858d641053480b12451de", "model": "ollama/llama-3.2-11b-vision-instruct-q4_k_m", "resp": "E"}
+{"k": "6b29c51b8f88e94021f75d9b567a1f0600fca24008b0e9acb7abaef23e9cdc53", "model": "ollama/llama-3.2-11b-vision-instruct-q4_k_m", "resp": "D"}
+{"k": "bddeea15ea4188306425c324738115805f6509564c38ec3363a4b8296f88bc5e", "model": "ollama/llama-3.2-11b-vision-instruct-q4_k_m", "resp": "A"}
+{"k": "749455fe8cd539cb3f8664f99dec5d877b52710b74f5b40d1422dc21804ce955", "model": "ollama/llama-3.2-11b-vision-instruct-q4_k_m", "resp": "A"}
+{"k": "bde9c6b27ecb85b06b0abc8195c9858573dce8febb1f9397884e6e9ebf6db0f8", "model": "ollama/llama-3.2-11b-vision-instruct-q4_k_m", "resp": "Efflux pump mechanism."}
+{"k": "c7576dbac9247a38a4feb964e6cbe208fb780f527e156e7f2b5cacae7891e955", "model": "ollama/llama-3.2-11b-vision-instruct-q4_k_m", "resp": "Mild anemia."}
+{"k": "63e538ef1cc902d78254980c43b2bedbd60af01604e3448fb3fdcd72a23fc298", "model": "ollama/llama-3.2-11b-vision-instruct-q4_k_m", "resp": "A"}
+{"k": "0b727b941977cb5635d3c9b3dc62da489c8f4c07d7902cdd22596e97f8eaac00", "model": "ollama/llama-3.2-11b-vision-instruct-q4_k_m", "resp": "B"}
+{"k": "cf2fec2753bfbb0065395a5ea9019875c490a84797054dac07955e5ad3ae8d44", "model": "ollama/llama-3.2-11b-vision-instruct-q4_k_m", "resp": "C"}
+{"k": "a38b499bb2ec88d350f1c400302d213afb1c6be7d7d88f02d212b30eee80208f", "model": "ollama/llama-3.2-11b-vision-instruct-q4_k_m", "resp": "PCR (Polymerase Chain Reaction)"}
+{"k": "d0088baa9ab38b27b2a4043284880e3cb0b94cf3bb258a33b3b4d51d96d6342e", "model": "ollama/llama-3.2-11b-vision-instruct-q4_k_m", "resp": "A"}
+{"k": "571761c6f9992af4a697589ae4e762dd37ebff554a56b85e4f56c75284143804", "model": "ollama/llama-3.2-11b-vision-instruct-q4_k_m", "resp": "E"}
+{"k": "555c583d0f85807ae128188e266b1a73a910a0e6a61b2fbe7f5e83b42da7d6fd", "model": "ollama/llama-3.2-11b-vision-instruct-q4_k_m", "resp": "A"}
+{"k": "cda1c8472a70b6aed9e075cc9696760ea6c4ac90dc02685a85dbd7fa6089d368", "model": "ollama/llama-3.2-11b-vision-instruct-q4_k_m", "resp": "E"}
+{"k": "ddb3008efcf0e2c45f17d5b8d37c476a01dec7aa2aa32a83f555f6b3534475bc", "model": "ollama/llama-3.2-11b-vision-instruct-q4_k_m", "resp": "Genetic testing."}
+{"k": "739f223cd6b95cb920eae19102fd7be919e187d0a1faba50a1a75b928ec2d650", "model": "ollama/llama-3.2-11b-vision-instruct-q4_k_m", "resp": "Have a conversation."}
+{"k": "99c4d68dfa628faaf4af4c7e3ec13bc2c743aa116fe53e988ef089af83a3972f", "model": "ollama/llama-3.2-11b-vision-instruct-q4_k_m", "resp": "Kallmann syndrome gene."}
+{"k": "7c34ce36741fbc41359e98941ee0b751e8442127af3959df3280dffe788a5558", "model": "ollama/llama-3.2-11b-vision-instruct-q4_k_m", "resp": "A"}
+{"k": "5b2a976d7091e56e7ce46f50b6fb0b248372d1dde450662fecf32a46a5ab3e0b", "model": "ollama/llama-3.2-11b-vision-instruct-q4_k_m", "resp": "Emergency thoracotomy."}
+{"k": "b57cefe45e0dd1d1a173be95ded99537adc0567cfe689295a0f089945cb552ce", "model": "ollama/llama-3.2-11b-vision-instruct-q4_k_m", "resp": "Social anxiety disorder."}
+{"k": "e30ca9b22bfed75d9997c1c4525a84616b1b258fb44c2d97462634f2fc7fd1c6", "model": "ollama/llama-3.2-11b-vision-instruct-q4_k_m", "resp": "Hemolytic anemia."}
+{"k": "95b99d6181ce9c60c5d8d0f89c4d494141b4995858d7ac05edce62f6a7952107", "model": "ollama/llama-3.2-11b-vision-instruct-q4_k_m", "resp": "Natural Killer Cells."}
+{"k": "23fcfa293818adb9ce358dfd4f34828c75f950e9a11df6d4e415c98fa9a6497d", "model": "ollama/llama-3.2-11b-vision-instruct-q4_k_m", "resp": "Rat bite fever."}
+{"k": "b791d495b5cb9c409ae93cf90478fdc9f1c2cf55104486caa071af7181e35704", "model": "ollama/llama-3.2-11b-vision-instruct-q4_k_m", "resp": "D"}
+{"k": "40ec4fcdbf99fede2fdc40aeffd27191f5846d8887c25b025d754c28390bd716", "model": "ollama/llama-3.2-11b-vision-instruct-q4_k_m", "resp": "C"}
+{"k": "88c447347eecb11b9a9798c6003ea804adcfd209cf8eab08cf78d4ff70271527", "model": "ollama/llama-3.2-11b-vision-instruct-q4_k_m", "resp": "Hormone replacement therapy."}
+{"k": "5a7ca09ae5b845f0b557d3d3abe21ff88b29c88ff790ae1621647e6a10189d11", "model": "ollama/llama-3.2-11b-vision-instruct-q4_k_m", "resp": "E"}
+{"k": "54d269f8ed04c034e96b3b54576f5099d1db1eafb418e6390a7d4ea9d1b9c326", "model": "ollama/llama-3.2-11b-vision-instruct-q4_k_m", "resp": "A"}
+{"k": "29171176c9002c2cd74dd59e7bcbf98fc8997994bf99c9cdb98f541213df90ae", "model": "ollama/llama-3.2-11b-vision-instruct-q4_k_m", "resp": "Ketamine or Gabapentin"}
+{"k": "c6f60a5e8735375a9e294c36d893d89b09a3ab464a12e49c3e6e1adcc6570afb", "model": "ollama/llama-3.2-11b-vision-instruct-q4_k_m", "resp": "B"}
+{"k": "ca3f04be67c02d0101cedccc7c35b3003d3c06991e2b196a4982e9352f350af6", "model": "ollama/llama-3.2-11b-vision-instruct-q4_k_m", "resp": "D"}
+{"k": "d65e070720414db545e784e8132f720c97d815656798acbd9163c85a48a17e0b", "model": "ollama/llama-3.2-11b-vision-instruct-q4_k_m", "resp": "Waterborne pathogen."}
+{"k": "2eb751b7b2ae7f8cd7cddfbd33726e8be2b37ee7b629602c2f92ad0465192357", "model": "ollama/llama-3.2-11b-vision-instruct-q4_k_m", "resp": "C"}
+{"k": "4c77e5abe60f2425869fb2d44b191632107d788702b598e395c2498e19f5a52f", "model": "ollama/llama-3.2-11b-vision-instruct-q4_k_m", "resp": "C"}
+{"k": "60bba165abafad6f01998969de23037f9347ea901554ac850e75478733d95a19", "model": "ollama/llama-3.2-11b-vision-instruct-q4_k_m", "resp": "Hydrocele."}
+{"k": "f27a10f5bc175636d29461386ccf7f551eea99f20eaa38e2f7f41b1a978b9871", "model": "ollama/llama-3.2-11b-vision-instruct-q4_k_m", "resp": "1/100 chance of child inheriting disease"}
+{"k": "ec72b1f3f185b0f069a6d1b50e9a3d63e4cfa7540a430238e106d97ad67b524d", "model": "ollama/llama-3.2-11b-vision-instruct-q4_k_m", "resp": "Neonatal seizures."}
+{"k": "ea8b0d25cc0166d6a445f25c213f838e58901bb76bff4d9085766e72f2065d1c", "model": "ollama/llama-3.2-11b-vision-instruct-q4_k_m", "resp": "C"}
+{"k": "01dc4641032ffbb6d1e05c18a393972ae3bba887d4189ab04f7819f67f8b1991", "model": "ollama/llama-3.2-11b-vision-instruct-q4_k_m", "resp": "E"}
+{"k": "a732af3ffd5de67d7f8e05817e70a4b1e040a5f52cb7107db3b87fa23c13e2ae", "model": "ollama/llama-3.2-11b-vision-instruct-q4_k_m", "resp": "Procoagulant mutation."}
+{"k": "f6b4c85a18cd8cf6f908cb4ddb9d5ae888615c727768d89f8129dd2cd8adf854", "model": "ollama/llama-3.2-11b-vision-instruct-q4_k_m", "resp": "A"}
+{"k": "35e48fcf65f4d64bc4d21d89ba25a5538e438317ceb2aec4e786a02e2a73f1d0", "model": "ollama/llama-3.2-11b-vision-instruct-q4_k_m", "resp": "C"}
+{"k": "fe002c730293097ec40f9aa2bd95a76c1346293b4802f1111a75895a3b49b3ad", "model": "ollama/llama-3.2-11b-vision-instruct-q4_k_m", "resp": "D"}
+{"k": "1377a8fd0791b3a038655541fd83c0359b7498fe1784d6b3d0706279fa23f7f1", "model": "ollama/llama-3.2-11b-vision-instruct-q4_k_m", "resp": "A"}
+{"k": "493d0f4cf5c5125ee8374af799a82cef1c1cc5c561f91e1a2444adb2d51ecfbd", "model": "ollama/llama-3.2-11b-vision-instruct-q4_k_m", "resp": "C"}
+{"k": "21aaad04be9ad4ccb9138225e05a3e9566b37d7ad0d14bcfbcbdc9128870d77a", "model": "ollama/llama-3.2-11b-vision-instruct-q4_k_m", "resp": "C"}
+{"k": "49106d85a47c484595d88815bd52af01425e3b6e0113917cdf0da4807ab0b7be", "model": "ollama/llama-3.2-11b-vision-instruct-q4_k_m", "resp": "A"}
+{"k": "6fd9e575bdfdbf52c075756679f829863cff60bbfb25b972364e8b0f1c3a4b20", "model": "ollama/llama-3.2-11b-vision-instruct-q4_k_m", "resp": "Genital ulcers."}
+{"k": "8ef9d45f28f3c06eaca7d41aa64a30293937fbd38bb969add85f4ba48b7b034b", "model": "ollama/llama-3.2-11b-vision-instruct-q4_k_m", "resp": "C"}
+{"k": "6fa374b1dab5dd5cbcd325847515ddee6faa5a2a0e18c76fa24f7e739b23748a", "model": "ollama/llama-3.2-11b-vision-instruct-q4_k_m", "resp": "B"}
+{"k": "c657533b90f5c392aae43c7302be10be68a0d800a9f269622fa9fb41a4e20553", "model": "ollama/llama-3.2-11b-vision-instruct-q4_k_m", "resp": "Hypercalcemia."}
+{"k": "670cbacab47d173f387317593148ea2486a7a08f3fdcaec11edb481732f29750", "model": "ollama/llama-3.2-11b-vision-instruct-q4_k_m", "resp": "C"}
+{"k": "fe0fad9504209e6eefb7d2ddf34a65933dc65a56f4e2c522cec529035c5b1f9e", "model": "ollama/llama-3.2-11b-vision-instruct-q4_k_m", "resp": "Bupropion is effective."}
+{"k": "e7c1ee27a2036773ad464565b464da477639450b6af3af2a981deb1dd35716cb", "model": "ollama/llama-3.2-11b-vision-instruct-q4_k_m", "resp": "Birth trauma."}
+{"k": "d88b71786cbfbc74b99b6078cd485645e3da07bf829d742e8a5b76adb125cce5", "model": "ollama/llama-3.2-11b-vision-instruct-q4_k_m", "resp": "Traumatic concussion."}
+{"k": "bee88e7496ee3765f053c9f6fb4a548f024a42842d1c4c499fd20d35766aec27", "model": "ollama/llama-3.2-11b-vision-instruct-q4_k_m", "resp": "B"}
+{"k": "3aeba7b8d24f94e75b35303afe13bbfafbccd7fbac442308940ddd76a70811aa", "model": "ollama/llama-3.2-11b-vision-instruct-q4_k_m", "resp": "Mifepristone."}
+{"k": "d3620671913ec8864b65ed3bd6a7ee42a3bf549cace19b5b9f03df5d02245529", "model": "ollama/llama-3.2-11b-vision-instruct-q4_k_m", "resp": "A"}
+{"k": "86ad1e30fc923ca1042560750b2efacba78919f8dbc1d299911747ae40293d32", "model": "ollama/llama-3.2-11b-vision-instruct-q4_k_m", "resp": "Greater omentum."}
+{"k": "3809cdad1cee6f6c4cb5fc933a3a06dafc5b5d5f119215fd98787fc4a2eab612", "model": "ollama/llama-3.2-11b-vision-instruct-q4_k_m", "resp": "Losartan"}
+{"k": "88d8d9b796b04196fef7929c6b380d91e02d29afbc541acec1fa793e062dd7df", "model": "ollama/llama-3.2-11b-vision-instruct-q4_k_m", "resp": "Atrophic Vaginitis."}
+{"k": "36263875fc4bbdbc5e735c262f3eff8ffa9a723d972164d23e3605a778fe6a5a", "model": "ollama/llama-3.2-11b-vision-instruct-q4_k_m", "resp": "Central obesity."}
+{"k": "106c398cd0db44ad425ee2045ccc19f13552d2641df122e070831d3cda6e64ca", "model": "ollama/llama-3.2-11b-vision-instruct-q4_k_m", "resp": "Atropine antidote."}
+{"k": "6900b48cf07d11a2f8a13edfb0358b9f966235fd220323aaad2bbb4058383c66", "model": "ollama/llama-3.2-11b-vision-instruct-q4_k_m", "resp": "Tick-borne encephalitis."}
+{"k": "140bb57824df4e4ff3f8c4f70497984301b05976174aadf7d6c36ea6f56aa52b", "model": "ollama/llama-3.2-11b-vision-instruct-q4_k_m", "resp": "C"}
+{"k": "7f9fe30a69556c780e9adfd74f83f09a8f1a6d7ee0585567a3cc56bdd6a50eb4", "model": "ollama/llama-3.2-11b-vision-instruct-q4_k_m", "resp": "E"}
+{"k": "b6e9bfb322400f995e46409c18bc9ee4e801a270c8382ddeb901f8db37ff9b9b", "model": "ollama/llama-3.2-11b-vision-instruct-q4_k_m", "resp": "E"}
+{"k": "facd04c96a42d66b14e439f0f73a715a5cc643d62a72e3db93278b151328a114", "model": "ollama/llama-3.2-11b-vision-instruct-q4_k_m", "resp": "Decreased FEV1."}
+{"k": "c0169a1bc5fa7dd3b80446593673d5ee632083ede1118910471257a131171ddb", "model": "ollama/llama-3.2-11b-vision-instruct-q4_k_m", "resp": "A"}
+{"k": "c90b0f1413ad6627a9d5e194d0551a4758be419c768c5e78d5ad7f2039640e16", "model": "ollama/llama-3.2-11b-vision-instruct-q4_k_m", "resp": "C"}
+{"k": "69931b50f9e6c8dd9b5df19214e73743a7a45d604dcf684d27a03238c8317d5b", "model": "ollama/llama-3.2-11b-vision-instruct-q4_k_m", "resp": "Increased risk of seizures."}
+{"k": "8a80147ce077e4aa6ec601a24a1a380c182f7229d52cc2478da84532cb4d4b50", "model": "ollama/llama-3.2-11b-vision-instruct-q4_k_m", "resp": "Osteoporosis."}
+{"k": "f79d50094b0684d80ebc9369d053774bb67eba0353cd954124b12c3e23efbca5", "model": "ollama/llama-3.2-11b-vision-instruct-q4_k_m", "resp": "Von Willebrand disease."}
+{"k": "8cfa0f643ffc87e2bf1a0ccd12f5b1b627e88a39878a416cb1f57a273d601b7c", "model": "ollama/llama-3.2-11b-vision-instruct-q4_k_m", "resp": "Familial Adenomatous Polyposis."}
+{"k": "8d4d6aae696ef6ce845b41ae6e4a17273a3c92bcd6b21d28848c3bc792d20625", "model": "ollama/llama-3.2-11b-vision-instruct-q4_k_m", "resp": "C"}
+{"k": "18f37c8c9a4d213d42e58589c492feac46edaed24959212706487a0e17830b0a", "model": "ollama/llama-3.2-11b-vision-instruct-q4_k_m", "resp": "C"}
+{"k": "c217f2dd9a4a57f5f2fdb59c78d969ef1e6724f0eae423830527a7bc2139cf4f", "model": "ollama/llama-3.2-11b-vision-instruct-q4_k_m", "resp": "A"}
+{"k": "c05b67f5bae1b57d2c95efd66a1ee985886f4ee223cb2bd575ff7b380806119f", "model": "ollama/llama-3.2-11b-vision-instruct-q4_k_m", "resp": "Sj\u00f6gren's syndrome."}
+{"k": "d4e6264af92548999efc511eb3fd5609bcbba0c29bc3f5a8458ae4f745063b82", "model": "ollama/llama-3.2-11b-vision-instruct-q4_k_m", "resp": "A"}
+{"k": "1c1f4fae2dfaf226c5fe384dcf5adfb9e4276dd3ee44586baafbf6247daca392", "model": "ollama/llama-3.2-11b-vision-instruct-q4_k_m", "resp": "Staphylococcal scalded skin syndrome."}
+{"k": "570ebeb89cf4c480db401e8ef17c9e8aee85a04d6e91bfb2bccc1ddc2873529d", "model": "ollama/llama-3.2-11b-vision-instruct-q4_k_m", "resp": "Genetic mutation."}
+{"k": "cfda7e4c18f8ef0db2522b032f12c03220fac8f0aba72874e748731c7f786863", "model": "ollama/llama-3.2-11b-vision-instruct-q4_k_m", "resp": "Inferior Mesenteric."}
+{"k": "740af25883531242f91f20e5ab67b02f34a20ca7cf52b9e83ad0ee101f645540", "model": "ollama/llama-3.2-11b-vision-instruct-q4_k_m", "resp": "C"}
+{"k": "400a38feb1882a07705306623a41a98fe5e460694ab2f2570ca60de35118a66f", "model": "ollama/llama-3.2-11b-vision-instruct-q4_k_m", "resp": "Giant Cell Arteritis."}
+{"k": "d6820ae082c93142b74edb44676e71676dc544b5b5748c42985af3262b1fd0c7", "model": "ollama/llama-3.2-11b-vision-instruct-q4_k_m", "resp": "Diphtheria bacillus."}
+{"k": "26e8dbad57a93a2290dda85b67fb2d86cb0bff4cf8269702370579095d3cf225", "model": "ollama/llama-3.2-11b-vision-instruct-q4_k_m", "resp": "Medulla oblongata"}
+{"k": "c4ea34785ac50503c521101149fd4b962a9f440ca71e384cc327c61d4f080252", "model": "ollama/llama-3.2-11b-vision-instruct-q4_k_m", "resp": "The cell will terminate translation."}
+{"k": "aac38a31da322c21ef78243b876e144c15c4e59c6a7011206ae5a238955da39c", "model": "ollama/llama-3.2-11b-vision-instruct-q4_k_m", "resp": "Decreases hemolysis."}
+{"k": "186d527305c8b3b0b335ebeab3625f2cf523962d3affd0b96a946ae6d3600c47", "model": "ollama/llama-3.2-11b-vision-instruct-q4_k_m", "resp": "E"}
+{"k": "70b779bebf7d8220055d5a2f9877eb56fa023208098032979306163168e77455", "model": "ollama/llama-3.2-11b-vision-instruct-q4_k_m", "resp": "Naloxone administration."}
+{"k": "4e1c2a33bfa24b43149e49a8406b616ed184ebf296c56a184b984dcd0432252a", "model": "ollama/llama-3.2-11b-vision-instruct-q4_k_m", "resp": "D"}
+{"k": "f253e5b00e90b8746ff138b7de90506f79db0a79f2e0e78f2653866eace05e80", "model": "ollama/llama-3.2-11b-vision-instruct-q4_k_m", "resp": "A"}
+{"k": "bb6afb1a146a60eeafbb4d40265aaf0d4568d89d3aeb2aed9dbc6bcc70382432", "model": "ollama/llama-3.2-11b-vision-instruct-q4_k_m", "resp": "Iron supplementation."}
+{"k": "89152f39d95bb25891d7c85de6c4fe394462bf9f92e03e5a781ea5a56de8fca2", "model": "ollama/llama-3.2-11b-vision-instruct-q4_k_m", "resp": "Deep vein thrombosis."}
+{"k": "94a7b1d922878668ac981b87567566be2bcf43dbdd43e0f735257b62490b94f5", "model": "ollama/llama-3.2-11b-vision-instruct-q4_k_m", "resp": "D"}
+{"k": "d10153614226c2e02e2c71a286e41d8aeb6de90adaa052d41aafb5df648db04f", "model": "ollama/llama-3.2-11b-vision-instruct-q4_k_m", "resp": "Metabolic acidosis."}
+{"k": "002fe800fc5710d31ffe717b48015dce98fd2dd26c9175e18c132bb12e695ba1", "model": "ollama/llama-3.2-11b-vision-instruct-q4_k_m", "resp": "D"}
+{"k": "2c36318740fa0c38e5b1ce368c4587d1e7d37ff7f745b694a85ee915d0095b99", "model": "ollama/llama-3.2-11b-vision-instruct-q4_k_m", "resp": "E"}
+{"k": "4b5cec296a302cabd358faf63f72026bb436e62372e2ae044a1775f491187cb5", "model": "ollama/llama-3.2-11b-vision-instruct-q4_k_m", "resp": "DiGeorge Syndrome."}
+{"k": "5f372388eb635b4a8617a8ff0bfa099c7d161ef2d2015ba20e04bda4da66511d", "model": "ollama/llama-3.2-11b-vision-instruct-q4_k_m", "resp": "C"}
+{"k": "f17a75b6a684f8fb576352287644300addaadd136f9e0f164169ca213eba2f3d", "model": "ollama/llama-3.2-11b-vision-instruct-q4_k_m", "resp": "Imaging of adrenal glands."}
+{"k": "3eec991f87a712b8bf2e8d088557c5e6bc853b1d64e7494fe992eeb66c71e147", "model": "ollama/llama-3.2-11b-vision-instruct-q4_k_m", "resp": "Complement C5\n\nThe patient's symptoms and history are suggestive of Neisseria gonorrhoeae infection, which is a common cause of sexually transmitted infections. The patient's history of meningitis and Streptococcus pneumoniae infection also points to a defect in the innate immune system, specifically the complement system. Complement C5 is a key component of the complement system, and a deficiency in this protein can lead to increased susceptibility to Neisseria gonorrhoeae and other encapsulated bacteria."}
+{"k": "1d04486cb21ff9218871817db9a3cd0d2ce1a208feac50765b01efdf67899ec4", "model": "ollama/llama-3.2-11b-vision-instruct-q4_k_m", "resp": "Primary Dysmenorrhea."}
+{"k": "1fbb0c21fe80e042ca5f483abb1d62be9605e6f1b1aeaac243e631be48f3220c", "model": "ollama/llama-3.2-11b-vision-instruct-q4_k_m", "resp": "Bupropion."}
+{"k": "6da681c78da28351fcd0c72245589d3a381070685051734ae5a192913f42d5ba", "model": "ollama/llama-3.2-11b-vision-instruct-q4_k_m", "resp": "A"}
+{"k": "0d66366bc34b61f981e10737e40c4ecd8d6f0442080a7a1887a7c463e52a4a74", "model": "ollama/llama-3.2-11b-vision-instruct-q4_k_m", "resp": "Order chest X-ray."}
+{"k": "7fa157cec0e79afcf0f7533982600b0e5d9ce4128ab9880e4c37ffc0fc18ff27", "model": "ollama/llama-3.2-11b-vision-instruct-q4_k_m", "resp": "Acral lentiginous melanoma."}
+{"k": "32312123c49821a9e77c4aada1b5061dd01f9e5f2616f8444e8df9a57dd0135b", "model": "ollama/llama-3.2-11b-vision-instruct-q4_k_m", "resp": "Autoimmune hepatitis."}
+{"k": "09d6395c797c8c9fca9fea96b65834e25fba09ae65dd8cbb243c3c18fa7bbf78", "model": "ollama/llama-3.2-11b-vision-instruct-q4_k_m", "resp": "Fetal lung cells."}
+{"k": "742a8c8ba27f008bcca050a52d46ba5605bb1d1176169c37729e147e9b7761e6", "model": "ollama/llama-3.2-11b-vision-instruct-q4_k_m", "resp": "Viral reactivation."}
+{"k": "8ed400d91f0b222efcfa9122346315fef66ec24e2ef89f5053c71e4aca5d859d", "model": "ollama/llama-3.2-11b-vision-instruct-q4_k_m", "resp": "E"}
+{"k": "545aa29da34a5158af3496042c775003debf1fe98810f231c16251d03f3eb78e", "model": "ollama/llama-3.2-11b-vision-instruct-q4_k_m", "resp": "C"}

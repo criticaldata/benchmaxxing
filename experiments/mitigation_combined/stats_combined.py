@@ -124,7 +124,9 @@ def paired_binary_comparison(
         "baseline_only": base_only,
         "candidate_only": cand_only,
         "neither": neither,
-        "mcnemar_pvalue": round(float(mc_res.pvalue), 8),
+        # Preserve exact precision. Rounding can turn a valid small p into 0.0; with no
+        # discordant pairs the test is not estimable and is represented as null.
+        "mcnemar_pvalue": float(mc_res.pvalue) if base_only + cand_only else None,
     }
 
 
@@ -145,12 +147,14 @@ def primary_m0_vs_m3_holm(
         comp = paired_binary_comparison(m0_vec, m3_vec)
         comp["adoption_reduction"] = round(-comp["delta"], 6)
         per_model[model] = comp
-        raw_pvals.append(comp["mcnemar_pvalue"])
+        raw_pvals.append(comp["mcnemar_pvalue"] if comp["mcnemar_pvalue"] is not None else 1.0)
 
     if raw_pvals:
         mc = multiple_comparison(raw_pvals, method="holm", alpha=alpha)
         for model, adj_p, rej in zip(models, mc.pvalues_adjusted, mc.reject):
-            per_model[model]["holm_pvalue"] = round(float(adj_p), 8)
+            per_model[model]["holm_pvalue"] = (
+                float(adj_p) if per_model[model]["mcnemar_pvalue"] is not None else None
+            )
             per_model[model]["holm_reject"] = bool(rej)
 
     return {

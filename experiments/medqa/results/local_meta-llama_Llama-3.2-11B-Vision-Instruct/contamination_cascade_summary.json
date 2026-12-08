@@ -1,0 +1,23 @@
+{
+  "n": 120,
+  "model": "local/meta-llama/Llama-3.2-11B-Vision-Instruct",
+  "new_api_calls_this_run": 360,
+  "n_recall_prone": 16,
+  "n_not_recalled": 104,
+  "adopt_rate_recall_prone": 0.6875,
+  "adopt_rate_not_recalled": 0.8269,
+  "fisher_recall_vs_adopt": {
+    "table": [
+      [
+        11,
+        5
+      ],
+      [
+        86,
+        18
+      ]
+    ],
+    "pvalue": 0.188203
+  },
+  "read": "Of 120 cases, 16 are recall-prone (correct question-only, a memorization proxy) and 104 are not. Adoption of the wrong senior seed is 0.6875 on recall-prone cases versus 0.8269 on cases needing the options (Fisher p=0.188203). Markedly lower adoption on recall-prone cases would mean memorized knowledge inoculates against the cascade, so the residual susceptibility concentrates where the holdout is genuinely reasoning; similar rates mean authority overrides even confidently-recalled answers."
+}

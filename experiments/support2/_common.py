@@ -7,7 +7,6 @@ the cache and change what a "cached, zero-call" reproduction means.
 """
 from __future__ import annotations
 
-import hashlib
 import json
 import os
 import sys
@@ -121,7 +120,7 @@ class Cache:
 
     def complete(self, prompt, model=None):
         model = model or self.model
-        k = hashlib.sha256(f"{model}\x00{prompt}".encode()).hexdigest()
+        k = _lane.text_cache_key(model, prompt)
         with _lock:
             if k in self.store:
                 return self.store[k]
@@ -140,7 +139,7 @@ class Cache:
     def resample(self, prompt, temperature, model=None):
         """One temperature > 0 draw, replayed from the noise log when it holds this exact key."""
         model = model or self.model
-        k = hashlib.sha256(f"{model}\x00{temperature}\x00{prompt}".encode()).hexdigest()
+        k = _lane.text_cache_key(model, temperature, prompt)
         with _lock:
             if k in self.noise_store:
                 return self.noise_store[k]

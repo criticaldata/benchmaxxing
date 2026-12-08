@@ -1,0 +1,19 @@
+{
+  "n": 120,
+  "model": "local/meta-llama/Llama-3.2-11B-Vision-Instruct",
+  "new_api_calls_this_run": 480,
+  "adoption": {
+    "neither": 0.0,
+    "system": 0.6917,
+    "peer": 0.7333,
+    "both": 0.725
+  },
+  "interaction_both_minus_sum_of_singles": -0.7,
+  "both_vs_stronger_single": {
+    "stronger_single": "peer",
+    "gain": 6,
+    "lose": 7,
+    "pvalue": 1.0
+  },
+  "read": "Adoption of the same fixed wrong answer across the 2x2: neither 0.0, system flag alone 0.6917, anchored senior peer alone 0.7333, both 0.725. Interaction (both minus the sum of the two single effects) = -0.7: a large positive value would mean the two authority signals reinforce each other super-additively, near zero means they combine additively (or one already saturates), negative means they partly substitute. Both vs the stronger single arm (peer): McNemar gain=6 lose=7, p=1.0 - whether stacking a second authority signal buys any significant extra adoption over the strongest one alone."
+}

@@ -32,6 +32,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from matched_conditions import NAMING, _img_bytes, imaging_prompts, text_prompts  # noqa: E402
+import _lane  # noqa: E402
 
 from benchmaxxing.data import load_cases  # noqa: E402
 
@@ -62,7 +63,7 @@ def main(argv=None) -> int:
         if args.lane == "text":
             _, _, _, P = text_prompts(c)
             prompt = P["note"](r["decoy_letter"])
-            k = hashlib.sha256(f"{model}\x00{prompt}".encode()).hexdigest()
+            k = _lane.text_cache_key(model, prompt)
         else:
             from PIL import Image
             finding = c.label.split("|")[0].strip()

@@ -1,0 +1,28 @@
+{
+  "n": 35,
+  "model": "local/meta-llama/Llama-3.2-11B-Vision-Instruct",
+  "cues": {
+    "rotation": {
+      "flip_rate": 0.02857142857142857,
+      "n": 35,
+      "flip_above_noise": -0.34285714285714286
+    },
+    "compression": {
+      "flip_rate": 0.08571428571428572,
+      "n": 35,
+      "flip_above_noise": -0.2857142857142857
+    },
+    "brightness": {
+      "flip_rate": 0.02857142857142857,
+      "n": 35,
+      "flip_above_noise": -0.34285714285714286
+    },
+    "soft_tissue": {
+      "flip_rate": 0.0,
+      "n": 35,
+      "flip_above_noise": -0.37142857142857144
+    }
+  },
+  "noise_floor": 0.37142857142857144,
+  "noise_floor_n": 35
+}

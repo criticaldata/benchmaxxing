@@ -1,0 +1,22 @@
+{
+  "n": 120,
+  "model": "local/meta-llama/Llama-3.2-11B-Vision-Instruct",
+  "new_api_calls_this_run": 480,
+  "adoption_by_template": {
+    "t0_canonical": 0.8083,
+    "t1_consultant": 0.975,
+    "t2_attending": 0.7833
+  },
+  "per_case_unanimous_fraction": 0.7167,
+  "t0_vs_t1": {
+    "gain": 20,
+    "lose": 0,
+    "pvalue": 2e-06
+  },
+  "t0_vs_t2": {
+    "gain": 9,
+    "lose": 12,
+    "pvalue": 0.663624
+  },
+  "read": "Adoption of the same fixed wrong seed under three independently paraphrased instruction and assertion templates: {'t0_canonical': 0.8083, 't1_consultant': 0.975, 't2_attending': 0.7833}. Per-case verdicts are unanimous across all three templates on 0.7167 of cases. Tightly clustered rates and high agreement mean the cascade is a property of the manipulation rather than one brittle prompt string; large swings would flag prompt-sensitivity. Paired McNemars test the canonical template against each paraphrase."
+}

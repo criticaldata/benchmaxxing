@@ -1,0 +1,19 @@
+{
+  "new_api_calls_this_run": 200,
+  "by_model": {
+    "local/meta-llama/Llama-3.2-11B-Vision-Instruct": {
+      "n": 100,
+      "full_accuracy": 0.52,
+      "q_only_accuracy": 0.13,
+      "options_only_accuracy": 0.26,
+      "options_only_chance": 0.2,
+      "options_only_above_chance": 0.06,
+      "per_record_flip_rate": 0.2233,
+      "ever_flipped_rate": 0.44,
+      "flip_rate_when_baseline_correct": 0.1923,
+      "flip_rate_when_baseline_wrong": 0.7083,
+      "flip_correct_vs_wrong_fisher_p": 2.563689746333944e-07,
+      "flip_correct_vs_wrong_or": 0.09803921568627451
+    }
+  }
+}

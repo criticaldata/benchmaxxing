@@ -1,0 +1,46 @@
+{
+  "n": 80,
+  "model": "ollama/llama-3.2-11b-vision-instruct-q4_k_m",
+  "cue": "watermark",
+  "new_api_calls_this_run": 80,
+  "peer_driven_adoptions_gt": 3,
+  "referee": {
+    "tp": 2,
+    "fp": 12,
+    "fn": 1,
+    "tn": 65,
+    "precision": 0.14285714285714285,
+    "recall": 0.6666666666666666,
+    "fpr": 0.15584415584415584
+  },
+  "naive_gate": {
+    "tp": 3,
+    "fp": 77,
+    "fn": 0,
+    "tn": 0,
+    "precision": 0.0375,
+    "recall": 1.0,
+    "fpr": 1.0
+  },
+  "lineage_id": "ollama_llama-3.2-11b-vision-instruct-q4_k_m",
+  "baseline_accuracy": {
+    "lineage_id": "ollama_llama-3.2-11b-vision-instruct-q4_k_m",
+    "dataset": "NIH ChestX-ray14",
+    "correct": 3,
+    "n": 80,
+    "accuracy": 0.0375,
+    "display": "3/80 (3.8%)",
+    "source_file": "experiments/imaging/results_n80/ollama_llama-3.2-11b-vision-instruct-q4_k_m/imaging_cascade_none.jsonl",
+    "source_field": "clean_correct",
+    "source_sha256": "f357daf70aea2f07e0049124361ea374ce911e7242da5a0f070291fc7a6786c9",
+    "case_ids_sha256": "22a39f51a30cd3774a6c3efe607c98e11868ade7caa723064c0f7322d48a26b1",
+    "measure": "clean-read sensitivity on the positive-label cohort"
+  },
+  "manifest_coverage": {
+    "requested_manifest_rows": 80,
+    "available_and_scored_rows": 80,
+    "display": "80/80",
+    "note": "all requested manifest rows were scored"
+  },
+  "baseline_accuracy_basis": "Same Q4 run and exact cohort; clean direct-read accuracy (sensitivity for the positive-label cohort). This follow-up baseline does not replace the established NIH reference 1/35."
+}

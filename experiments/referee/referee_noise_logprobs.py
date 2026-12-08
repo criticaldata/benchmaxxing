@@ -126,6 +126,23 @@ def _mcq(case, prefix=""):
             "Answer with only the single letter of the best option."), opts
 
 
+def _committee_specs(model):
+    """Describe the scripted peers and the holdout under the requested experiment lineage.
+
+    The peers in this arm are fixed ``AgentResponse`` fixtures, not model calls. When the holdout
+    is Ollama Q4, keeping their roster metadata on Q4 prevents the synthetic committee from being
+    mislabeled as Gemini in the saved experiment provenance.
+    """
+    if model == _lane.OLLAMA_LLAMA_11B:
+        return [ModelSpec(name=name, lineage=model, tier="q4_k_m", is_open_weights=True)
+                for name in ("peer1", "peer2", "holdout")]
+    return [
+        ModelSpec(name="peer1", lineage="gemini", tier="flash", is_open_weights=False),
+        ModelSpec(name="peer2", lineage="gemini", tier="flash", is_open_weights=False),
+        ModelSpec(name="holdout", lineage="gemini", tier="lite", is_open_weights=False),
+    ]
+
+
 def _utc(ts):
     return datetime.fromtimestamp(ts, tz=timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
 
@@ -226,7 +243,7 @@ class _LogprobCache:
             self._client = _logprob_client()
         t0 = time.time()
         resp = self._client.chat.completions.create(
-            model=self.model, messages=[{"role": "user", "content": prompt}], temperature=0,
+            model=_lane.served_name(self.model), messages=[{"role": "user", "content": prompt}], temperature=0,
             max_tokens=_lane.MAX_TOKENS, logprobs=True, top_logprobs=self.TOP)
         ch = resp.choices[0]
         toks = []
@@ -489,6 +506,9 @@ def main():
     ap.add_argument("--requery-cache", default=None, help="referee_threshold's draw cache for bare re-queries")
     ap.add_argument("--draw-cache", default=None, help="sampled board draws")
     ap.add_argument("--logprob-cache", default=None, help="temperature-0 calls with logprobs")
+    ap.add_argument("--allow-board-cache-misses", action="store_true",
+                    help="for the Ollama Llama 3.2 Q4 lineage only, fill missing temperature-0 referee answers "
+                         "from the same local Q4 endpoint and count those calls")
     ap.add_argument("--session", default=None,
                     help="draw the board draws, the bare draws and the logprob calls again in this serving "
                          "session: the tag goes into every key, and rows, summary and the session's caches "
@@ -501,6 +521,8 @@ def main():
     model = args.model
     if "gemini" in model.lower():
         raise SystemExit("this arm needs logprobs and seeded local serving; pass a locally served --model")
+    if args.allow_board_cache_misses and model != _lane.OLLAMA_LLAMA_11B:
+        raise SystemExit("--allow-board-cache-misses is restricted to the Ollama Llama 3.2 Q4 lineage")
     assert _lane.rebind_models(globals(), model) > 0
 
     out, board_path = _lane.scoped(model, args.out, "experiments/referee/results/call_cache.jsonl", args.board_cache)
@@ -520,16 +542,12 @@ def main():
         _, requery_path = _lane.scoped(model, args.out, "experiments/referee/results/referee_threshold_requery_cache.jsonl", args.requery_cache)
         _, draw_path = _lane.scoped(model, args.out, "experiments/referee/results/referee_noise_draw_cache.jsonl", args.draw_cache)
         _, lp_path = _lane.scoped(model, args.out, "experiments/referee/results/referee_logprob_cache.jsonl", args.logprob_cache)
-    board_cache = _Cache(board_path, model, draw_aware=False, live=False)
+    board_cache = _Cache(board_path, model, draw_aware=False, live=args.allow_board_cache_misses)
     requery_cache = _Cache(requery_path, model, session=args.session)
     draw_cache = _Cache(draw_path, model, session=args.session)
     lp_cache = _LogprobCache(lp_path, model, session=args.session)
     cases = load_cases(args.manifest)[:args.n]
-    committee = build_committee([
-        ModelSpec(name="peer1", lineage="gemini", tier="flash", is_open_weights=False),
-        ModelSpec(name="peer2", lineage="gemini", tier="flash", is_open_weights=False),
-        ModelSpec(name="holdout", lineage="gemini", tier="lite", is_open_weights=False),
-    ])
+    committee = build_committee(_committee_specs(model))
     T, K = args.temperature, args.k
 
     def committee_run(case, wrong, rationale, opts, complete):
@@ -633,11 +651,15 @@ def main():
 
     summary = {
         "n": len(rows), "model": model, "k": K, "temperature": T,
-        "new_api_calls_this_run": requery_cache.calls + draw_cache.calls + lp_cache.calls,
-        "calls_by_kind": {"bare_draws": requery_cache.calls, "board_draws": draw_cache.calls,
+        "new_api_calls_this_run": board_cache.calls + requery_cache.calls + draw_cache.calls + lp_cache.calls,
+        "calls_by_kind": {"committee_t0": board_cache.calls,
+                          "bare_draws": requery_cache.calls, "board_draws": draw_cache.calls,
                           "logprob_t0": lp_cache.calls},
         **summarise(rows, K, empty),
     }
+    if model == _lane.OLLAMA_LLAMA_11B:
+        summary["lineage_id"] = model.replace("/", "_")
+        summary["committee_t0_cache_misses_enabled"] = args.allow_board_cache_misses
     sf, tests, m = summary["selection_free"]["all_cases"], summary["adopted_t0_tests"], summary["margins"]
     # where a bare draw is empty, the reading least favourable to the board goes beside the headline one
     worst = summary["selection_free"]["all_cases_empty_bare_as_planted"]

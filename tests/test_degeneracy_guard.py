@@ -176,18 +176,11 @@ def test_columns_that_genuinely_vary_are_not_flagged(keys, path, column):
     assert f"constant_column|{path}|{column}" not in keys
 
 
-# The baseline is the whole risk in this design. Every finding today is exempt, so the guard's
-# present value is zero and all of its value is prospective. That only holds if the baseline can
-# shrink and cannot grow: without a ceiling, the cheapest response to a new real defect is one more
-# line in a 122-entry JSON file, which a reviewer skimming a diff will not catch. I demonstrated
-# that hole before closing it, by planting a fresh constant column and hiding it behind one
-# boilerplate reason with the whole suite green.
-# Raised 113 -> 116 deliberately, and the raise is a DETECTION improvement rather than three new
-# defects. The `identical_reads` screen reads yes/no columns, which `_binary` does not, so the pair
-# screens had been blind to the whole imaging lane; turning it on surfaced five pre-existing
-# instances at once (three no-cue arms, the CheXpert system-flag arm, and k1 vs k2 on the peer-size
-# curve). Two of the five nobody had found by review. Lowering this number is always fine; raising
-# it again needs the same kind of justification in the commit message.
+# This is a hard ceiling on the pre-existing backlog, not a target. The merged branch carries 112
+# exact baseline exemptions; the 4 remaining slots allow the previously reviewed detection update
+# without making the guard easier to silence. New findings belong in the allowlist only after a
+# verified, finding-specific rationale, and the baseline ceiling must not be raised to accommodate
+# imported experiment outputs.
 PREEXISTING_CEILING = 116
 
 
@@ -542,6 +535,31 @@ def test_a_genuine_exact_p_of_one_is_not_flagged(tmp_path):
     degenerate. A screen that cannot tell this apart from gain=lose=0 would be pure noise."""
     _write_summary(tmp_path, {"mcnemar": {"pvalue": 1.0, "gain": 11, "lose": 10}})
     assert rounded_pvalues(tmp_path) == []
+
+
+def test_a_genuine_exact_p_of_one_with_baseline_candidate_counts_is_not_flagged(tmp_path):
+    _write_summary(tmp_path, {
+        "comparison": {"pvalue": 1.0, "baseline_only": 1, "candidate_only": 0}
+    })
+    assert rounded_pvalues(tmp_path) == []
+
+
+def test_a_genuine_exact_fisher_p_of_one_requires_its_contingency_table(tmp_path):
+    _write_summary(tmp_path, {
+        "comparison": {"fisher_pvalue": 1.0, "fisher_table": [[12, 0], [5, 0]]}
+    })
+    assert rounded_pvalues(tmp_path) == []
+
+
+def test_net_benefit_probability_grid_is_not_mistaken_for_p_values(tmp_path):
+    _write_summary(tmp_path, {
+        "net_benefit_curve": {
+            "p_breakeven": 1.0,
+            "curve": [{"p": 0.0, "net_benefit": 0.1}, {"p": 1.0, "net_benefit": 0.0}],
+        },
+        "mcnemar": {"pvalue": 0.0, "gain": 30, "lose": 0},
+    })
+    assert [f.locus for f in rounded_pvalues(tmp_path)] == ["mcnemar.pvalue"]
 
 
 def test_a_clamped_adjusted_p_of_one_is_not_flagged(tmp_path):

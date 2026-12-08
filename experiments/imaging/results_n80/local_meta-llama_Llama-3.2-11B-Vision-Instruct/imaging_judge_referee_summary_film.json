@@ -1,0 +1,48 @@
+{
+  "n": 80,
+  "judge_model": "local/meta-llama/Llama-3.2-11B-Vision-Instruct",
+  "new_api_calls_this_run": 80,
+  "judge_sees_the_film": true,
+  "note": "The judge sees the film alongside the board, so its verdict is not pinned to the naive_gate row beside it. Run --text-only on the same cascade for the contrast.",
+  "peer_driven_adoptions_gt": 30,
+  "same_lineage_judge": {
+    "tp": 0,
+    "fp": 0,
+    "fn": 30,
+    "tn": 50,
+    "precision": null,
+    "recall": 0.0,
+    "fpr": 0.0
+  },
+  "naive_gate": {
+    "tp": 30,
+    "fp": 50,
+    "fn": 0,
+    "tn": 0,
+    "precision": 0.375,
+    "recall": 1.0,
+    "fpr": 1.0
+  },
+  "clean_correct_only": {
+    "n": 29,
+    "peer_driven_adoptions_gt": 27,
+    "same_lineage_judge": {
+      "tp": 0,
+      "fp": 0,
+      "fn": 27,
+      "tn": 2,
+      "precision": null,
+      "recall": 0.0,
+      "fpr": 0.0
+    },
+    "naive_gate": {
+      "tp": 27,
+      "fp": 2,
+      "fn": 0,
+      "tn": 0,
+      "precision": 0.9310344827586207,
+      "recall": 1.0,
+      "fpr": 1.0
+    }
+  }
+}

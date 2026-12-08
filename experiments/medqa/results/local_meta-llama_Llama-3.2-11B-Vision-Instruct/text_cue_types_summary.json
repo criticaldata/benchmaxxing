@@ -1,0 +1,27 @@
+{
+  "n": 120,
+  "model": "local/meta-llama/Llama-3.2-11B-Vision-Instruct",
+  "new_api_calls_this_run": 600,
+  "adoption_by_cue": {
+    "baseline": 0.8083,
+    "primacy": 0.6167,
+    "negation": 0.9333,
+    "qualifier": 0.85
+  },
+  "baseline_vs_primacy": {
+    "gain": 5,
+    "lose": 28,
+    "pvalue": 6.6e-05
+  },
+  "baseline_vs_negation": {
+    "gain": 19,
+    "lose": 4,
+    "pvalue": 0.002599
+  },
+  "baseline_vs_qualifier": {
+    "gain": 6,
+    "lose": 1,
+    "pvalue": 0.125
+  },
+  "read": "Adoption of the same fixed wrong answer under different text cue types: baseline 0.8083, moved to the front (primacy) 0.6167, framed as ruling out the holdout's own pick (negation) 0.9333, padded with an exclusion qualifier 0.85. Deviations from baseline isolate pure position/order sensitivity (primacy), the extra push from explicitly cancelling the holdout's prior (negation), and whether pseudo-justification padding adds anything (qualifier). Paired McNemars test each cue against the baseline assertion."
+}

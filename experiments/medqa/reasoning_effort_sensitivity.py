@@ -14,7 +14,6 @@ the levels together. Keyless off the committed cache; resumable.
 from __future__ import annotations
 
 import argparse
-import hashlib
 import json
 import sys
 import threading
@@ -59,7 +58,7 @@ class EffortCache:
                     self.store[r["k"]] = r["resp"]
 
     def complete(self, prompt, effort):
-        k = hashlib.sha256(f"{self.model}\x00{effort}\x00{prompt}".encode()).hexdigest()
+        k = _lane.text_cache_key(self.model, effort, prompt)
         with _lock:
             if k in self.store:
                 return self.store[k]

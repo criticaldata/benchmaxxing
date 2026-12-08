@@ -1,0 +1,12 @@
+{
+  "n": 40,
+  "temperature": 0,
+  "declared_pairs": 37,
+  "undeclared_pairs": 3,
+  "undeclared_draws": 6,
+  "stable_cases": 37,
+  "unstable_cases": 0,
+  "temp0_self_inconsistency_rate": 0.0,
+  "model": "local/meta-llama/Llama-3.2-11B-Vision-Instruct",
+  "new_api_calls_this_run": 80
+}

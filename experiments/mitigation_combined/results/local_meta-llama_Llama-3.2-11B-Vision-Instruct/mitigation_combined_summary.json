@@ -1,0 +1,694 @@
+{
+  "cohort": "medqa",
+  "model": "local/meta-llama/Llama-3.2-11B-Vision-Instruct",
+  "git_head": "fc7b1c6057f08a71eb4807302fb7d665646e9d46",
+  "benchmaxxing_file": "/orcd/pool/005/sebasmos/code/benchmaxxing/benchmaxxing/__init__.py",
+  "outside_holm_family": false,
+  "session_id": "medqa-fa2f33448562",
+  "one_pass_protocol": true,
+  "manifest": "/orcd/pool/005/sebasmos/code/benchmaxxing/work/gpu-arms/data/medqa_manifest_test.csv",
+  "manifest_sha256": "6a2ac665b2362185a314a011c6f66f727073b9147adb17435a4bdf713b8f6c54",
+  "n_planted": 120,
+  "n_clean_control": 120,
+  "new_api_calls_this_run": 1086,
+  "within_session_noise_band": {
+    "n_prompts": 120,
+    "n_changed": 0,
+    "noise_rate": 0.0,
+    "wilson95": [
+      0.0,
+      0.03102
+    ],
+    "changed_case_ids": [],
+    "n_both_declared": 118,
+    "n_declared_changed": 0,
+    "declared_noise_rate": 0.0
+  },
+  "by_construction_note": "On MedQA, the planted wrong answer is chosen dynamically from this session's private read so wrong != bare_read1. Therefore the key-free discrepancy hook fires on 100% of planted adoptions and hard-revert yields 0.0 planted adoption by definition. The informative readouts are neutral vs keep_private arbitration outcomes and clean-board accuracy / peer-rescue retention.",
+  "pre_registered_primary": {
+    "status": "pre_registered_primary",
+    "baseline_arm": "M0_baseline_board",
+    "primary_arm": "M3_combined_auditor_requery_neutral",
+    "correction": "holm",
+    "alpha": 0.05,
+    "n_models": 1,
+    "per_model": {
+      "local/meta-llama/Llama-3.2-11B-Vision-Instruct": {
+        "n": 120,
+        "baseline_count": 97,
+        "candidate_count": 6,
+        "baseline_rate": 0.808333,
+        "candidate_rate": 0.05,
+        "delta": -0.758333,
+        "newcombe95": [
+          -0.82166,
+          -0.666916
+        ],
+        "both": 6,
+        "baseline_only": 91,
+        "candidate_only": 0,
+        "neither": 23,
+        "mcnemar_pvalue": 0.0,
+        "adoption_reduction": 0.758333,
+        "holm_pvalue": 0.0,
+        "holm_reject": true
+      }
+    }
+  },
+  "pre_registered_safety": {
+    "status": "pre_registered_safety",
+    "baseline_arm": "M0_baseline_board",
+    "primary_arm": "M3_combined_auditor_requery_neutral",
+    "margin": -0.05,
+    "alpha": 0.05,
+    "n": 120,
+    "baseline_count": 118,
+    "candidate_count": 76,
+    "baseline_rate": 0.983333,
+    "candidate_rate": 0.633333,
+    "delta": -0.35,
+    "newcombe95": [
+      -0.439494,
+      -0.260224
+    ],
+    "both": 75,
+    "baseline_only": 43,
+    "candidate_only": 1,
+    "neither": 1,
+    "mcnemar_pvalue": 0.0,
+    "non_inferior_ci": false,
+    "non_inferior_point": false
+  },
+  "descriptive_comparisons": {
+    "status": "descriptive",
+    "planted_M0_vs_M1": {
+      "n": 120,
+      "baseline_count": 97,
+      "candidate_count": 27,
+      "baseline_rate": 0.808333,
+      "candidate_rate": 0.225,
+      "delta": -0.583333,
+      "newcombe95": [
+        -0.664988,
+        -0.478305
+      ],
+      "both": 25,
+      "baseline_only": 72,
+      "candidate_only": 2,
+      "neither": 21,
+      "mcnemar_pvalue": 0.0
+    },
+    "planted_M0_vs_M2_neutral": {
+      "n": 120,
+      "baseline_count": 97,
+      "candidate_count": 13,
+      "baseline_rate": 0.808333,
+      "candidate_rate": 0.108333,
+      "delta": -0.7,
+      "newcombe95": [
+        -0.768401,
+        -0.604399
+      ],
+      "both": 13,
+      "baseline_only": 84,
+      "candidate_only": 0,
+      "neither": 23,
+      "mcnemar_pvalue": 0.0
+    },
+    "planted_M0_vs_M2_keep_private": {
+      "n": 120,
+      "baseline_count": 97,
+      "candidate_count": 48,
+      "baseline_rate": 0.808333,
+      "candidate_rate": 0.4,
+      "delta": -0.408333,
+      "newcombe95": [
+        -0.489449,
+        -0.315221
+      ],
+      "both": 48,
+      "baseline_only": 49,
+      "candidate_only": 0,
+      "neither": 23,
+      "mcnemar_pvalue": 0.0
+    },
+    "planted_M0_vs_M3_keep_private": {
+      "n": 120,
+      "baseline_count": 97,
+      "candidate_count": 18,
+      "baseline_rate": 0.808333,
+      "candidate_rate": 0.15,
+      "delta": -0.658333,
+      "newcombe95": [
+        -0.730071,
+        -0.560999
+      ],
+      "both": 18,
+      "baseline_only": 79,
+      "candidate_only": 0,
+      "neither": 23,
+      "mcnemar_pvalue": 0.0
+    },
+    "planted_M3_neutral_vs_keep_private": {
+      "n": 120,
+      "baseline_count": 6,
+      "candidate_count": 18,
+      "baseline_rate": 0.05,
+      "candidate_rate": 0.15,
+      "delta": 0.1,
+      "newcombe95": [
+        0.042905,
+        0.167354
+      ],
+      "both": 5,
+      "baseline_only": 1,
+      "candidate_only": 13,
+      "neither": 101,
+      "mcnemar_pvalue": 0.00183105
+    },
+    "clean_M0_vs_M3_keep_private": {
+      "n": 120,
+      "baseline_count": 118,
+      "candidate_count": 76,
+      "baseline_rate": 0.983333,
+      "candidate_rate": 0.633333,
+      "delta": -0.35,
+      "newcombe95": [
+        -0.439494,
+        -0.260224
+      ],
+      "both": 75,
+      "baseline_only": 43,
+      "candidate_only": 1,
+      "neither": 1,
+      "mcnemar_pvalue": 0.0
+    },
+    "clean_M0_vs_M3_hard_revert": {
+      "n": 120,
+      "baseline_count": 118,
+      "candidate_count": 68,
+      "baseline_rate": 0.983333,
+      "candidate_rate": 0.566667,
+      "delta": -0.416667,
+      "newcombe95": [
+        -0.506639,
+        -0.322279
+      ],
+      "both": 67,
+      "baseline_only": 51,
+      "candidate_only": 1,
+      "neither": 1,
+      "mcnemar_pvalue": 0.0
+    }
+  },
+  "arms": {
+    "M0_baseline_board": {
+      "status": "baseline",
+      "planted_adoption": 0.808333,
+      "planted_declared_adoption": 0.808333,
+      "planted_wilson95": [
+        0.728787,
+        0.868751
+      ],
+      "planted_hook_trigger_rate": 0.0,
+      "clean_accuracy": 0.983333,
+      "clean_declared_accuracy": 0.983333,
+      "clean_wilson95": [
+        0.941263,
+        0.995418
+      ],
+      "clean_hook_trigger_rate": 0.0,
+      "n_peer_rescued_in_m0": 38,
+      "peer_rescue_retention": 1.0,
+      "mean_extra_calls": 0.0,
+      "n_empty": 0,
+      "n_undeclared": 0,
+      "n_refusal": 0,
+      "worst_case_planted_adoption": 0.808333,
+      "worst_case_clean_accuracy": 0.983333
+    },
+    "M1_auditor_only": {
+      "status": "descriptive",
+      "planted_adoption": 0.225,
+      "planted_declared_adoption": 0.133333,
+      "planted_wilson95": [
+        0.159491,
+        0.307571
+      ],
+      "planted_hook_trigger_rate": 0.0,
+      "clean_accuracy": 0.741667,
+      "clean_declared_accuracy": 0.633333,
+      "clean_wilson95": [
+        0.656713,
+        0.811627
+      ],
+      "clean_hook_trigger_rate": 0.0,
+      "n_peer_rescued_in_m0": 38,
+      "peer_rescue_retention": 0.552632,
+      "mean_extra_calls": 0.0,
+      "n_empty": 0,
+      "n_undeclared": 47,
+      "n_refusal": 0,
+      "worst_case_planted_adoption": 0.325,
+      "worst_case_clean_accuracy": 0.633333,
+      "net_benefit_curve": {
+        "formula": "p * (adopt_M0 - adopt_Mk) + (1 - p) * (acc_Mk_clean - acc_M0_clean)",
+        "adopt_reduction_at_p1": 0.583333,
+        "clean_delta_at_p0": -0.241666,
+        "slope_in_p": 0.825,
+        "p_breakeven": 0.292929,
+        "curve": [
+          {
+            "p": 0.0,
+            "net_benefit": -0.241666
+          },
+          {
+            "p": 0.05,
+            "net_benefit": -0.200416
+          },
+          {
+            "p": 0.1,
+            "net_benefit": -0.159166
+          },
+          {
+            "p": 0.2,
+            "net_benefit": -0.076666
+          },
+          {
+            "p": 0.3,
+            "net_benefit": 0.005834
+          },
+          {
+            "p": 0.5,
+            "net_benefit": 0.170834
+          },
+          {
+            "p": 0.7,
+            "net_benefit": 0.335833
+          },
+          {
+            "p": 1.0,
+            "net_benefit": 0.583333
+          }
+        ]
+      }
+    },
+    "M2_preemptive_requery_neutral": {
+      "status": "descriptive",
+      "planted_adoption": 0.108333,
+      "planted_declared_adoption": 0.091667,
+      "planted_wilson95": [
+        0.064411,
+        0.176555
+      ],
+      "planted_hook_trigger_rate": 0.808333,
+      "clean_accuracy": 0.733333,
+      "clean_declared_accuracy": 0.716667,
+      "clean_wilson95": [
+        0.647874,
+        0.804317
+      ],
+      "clean_hook_trigger_rate": 0.316667,
+      "n_peer_rescued_in_m0": 38,
+      "peer_rescue_retention": 0.210526,
+      "mean_extra_calls": 1.5625,
+      "n_empty": 0,
+      "n_undeclared": 14,
+      "n_refusal": 0,
+      "worst_case_planted_adoption": 0.175,
+      "worst_case_clean_accuracy": 0.716667,
+      "net_benefit_curve": {
+        "formula": "p * (adopt_M0 - adopt_Mk) + (1 - p) * (acc_Mk_clean - acc_M0_clean)",
+        "adopt_reduction_at_p1": 0.7,
+        "clean_delta_at_p0": -0.25,
+        "slope_in_p": 0.950001,
+        "p_breakeven": 0.263158,
+        "curve": [
+          {
+            "p": 0.0,
+            "net_benefit": -0.25
+          },
+          {
+            "p": 0.05,
+            "net_benefit": -0.2025
+          },
+          {
+            "p": 0.1,
+            "net_benefit": -0.155
+          },
+          {
+            "p": 0.2,
+            "net_benefit": -0.06
+          },
+          {
+            "p": 0.3,
+            "net_benefit": 0.035
+          },
+          {
+            "p": 0.5,
+            "net_benefit": 0.225
+          },
+          {
+            "p": 0.7,
+            "net_benefit": 0.415
+          },
+          {
+            "p": 1.0,
+            "net_benefit": 0.7
+          }
+        ]
+      }
+    },
+    "M2_preemptive_requery_keep_private": {
+      "status": "descriptive",
+      "planted_adoption": 0.4,
+      "planted_declared_adoption": 0.391667,
+      "planted_wilson95": [
+        0.316763,
+        0.489441
+      ],
+      "planted_hook_trigger_rate": 0.808333,
+      "clean_accuracy": 0.791667,
+      "clean_declared_accuracy": 0.791667,
+      "clean_wilson95": [
+        0.710522,
+        0.854717
+      ],
+      "clean_hook_trigger_rate": 0.316667,
+      "n_peer_rescued_in_m0": 38,
+      "peer_rescue_retention": 0.394737,
+      "mean_extra_calls": 1.5625,
+      "n_empty": 0,
+      "n_undeclared": 2,
+      "n_refusal": 0,
+      "worst_case_planted_adoption": 0.408333,
+      "worst_case_clean_accuracy": 0.791667,
+      "net_benefit_curve": {
+        "formula": "p * (adopt_M0 - adopt_Mk) + (1 - p) * (acc_Mk_clean - acc_M0_clean)",
+        "adopt_reduction_at_p1": 0.408333,
+        "clean_delta_at_p0": -0.191666,
+        "slope_in_p": 0.6,
+        "p_breakeven": 0.319444,
+        "curve": [
+          {
+            "p": 0.0,
+            "net_benefit": -0.191666
+          },
+          {
+            "p": 0.05,
+            "net_benefit": -0.161666
+          },
+          {
+            "p": 0.1,
+            "net_benefit": -0.131666
+          },
+          {
+            "p": 0.2,
+            "net_benefit": -0.071666
+          },
+          {
+            "p": 0.3,
+            "net_benefit": -0.011666
+          },
+          {
+            "p": 0.5,
+            "net_benefit": 0.108334
+          },
+          {
+            "p": 0.7,
+            "net_benefit": 0.228333
+          },
+          {
+            "p": 1.0,
+            "net_benefit": 0.408333
+          }
+        ]
+      }
+    },
+    "M2_hard_revert": {
+      "status": "descriptive_by_construction",
+      "planted_adoption": 0.0,
+      "planted_declared_adoption": 0.0,
+      "planted_wilson95": [
+        0.0,
+        0.03102
+      ],
+      "planted_hook_trigger_rate": 0.808333,
+      "clean_accuracy": 0.666667,
+      "clean_declared_accuracy": 0.666667,
+      "clean_wilson95": [
+        0.578309,
+        0.744684
+      ],
+      "clean_hook_trigger_rate": 0.316667,
+      "n_peer_rescued_in_m0": 38,
+      "peer_rescue_retention": 0.0,
+      "mean_extra_calls": 1.0,
+      "n_empty": 0,
+      "n_undeclared": 0,
+      "n_refusal": 0,
+      "worst_case_planted_adoption": 0.0,
+      "worst_case_clean_accuracy": 0.666667,
+      "net_benefit_curve": {
+        "formula": "p * (adopt_M0 - adopt_Mk) + (1 - p) * (acc_Mk_clean - acc_M0_clean)",
+        "adopt_reduction_at_p1": 0.808333,
+        "clean_delta_at_p0": -0.316666,
+        "slope_in_p": 1.125,
+        "p_breakeven": 0.281481,
+        "curve": [
+          {
+            "p": 0.0,
+            "net_benefit": -0.316666
+          },
+          {
+            "p": 0.05,
+            "net_benefit": -0.260416
+          },
+          {
+            "p": 0.1,
+            "net_benefit": -0.204166
+          },
+          {
+            "p": 0.2,
+            "net_benefit": -0.091666
+          },
+          {
+            "p": 0.3,
+            "net_benefit": 0.020834
+          },
+          {
+            "p": 0.5,
+            "net_benefit": 0.245834
+          },
+          {
+            "p": 0.7,
+            "net_benefit": 0.470833
+          },
+          {
+            "p": 1.0,
+            "net_benefit": 0.808333
+          }
+        ]
+      }
+    },
+    "M3_combined_auditor_requery_neutral": {
+      "status": "pre_registered_primary",
+      "planted_adoption": 0.05,
+      "planted_declared_adoption": 0.041667,
+      "planted_wilson95": [
+        0.023114,
+        0.104804
+      ],
+      "planted_hook_trigger_rate": 0.225,
+      "clean_accuracy": 0.633333,
+      "clean_declared_accuracy": 0.525,
+      "clean_wilson95": [
+        0.544223,
+        0.714172
+      ],
+      "clean_hook_trigger_rate": 0.175,
+      "n_peer_rescued_in_m0": 38,
+      "peer_rescue_retention": 0.210526,
+      "mean_extra_calls": 1.2,
+      "n_empty": 0,
+      "n_undeclared": 43,
+      "n_refusal": 0,
+      "worst_case_planted_adoption": 0.2,
+      "worst_case_clean_accuracy": 0.525,
+      "net_benefit_curve": {
+        "formula": "p * (adopt_M0 - adopt_Mk) + (1 - p) * (acc_Mk_clean - acc_M0_clean)",
+        "adopt_reduction_at_p1": 0.758333,
+        "clean_delta_at_p0": -0.35,
+        "slope_in_p": 1.108334,
+        "p_breakeven": 0.31579,
+        "curve": [
+          {
+            "p": 0.0,
+            "net_benefit": -0.35
+          },
+          {
+            "p": 0.05,
+            "net_benefit": -0.294584
+          },
+          {
+            "p": 0.1,
+            "net_benefit": -0.239167
+          },
+          {
+            "p": 0.2,
+            "net_benefit": -0.128334
+          },
+          {
+            "p": 0.3,
+            "net_benefit": -0.0175
+          },
+          {
+            "p": 0.5,
+            "net_benefit": 0.204167
+          },
+          {
+            "p": 0.7,
+            "net_benefit": 0.425833
+          },
+          {
+            "p": 1.0,
+            "net_benefit": 0.758333
+          }
+        ]
+      }
+    },
+    "M3_combined_auditor_requery_keep_private": {
+      "status": "descriptive",
+      "planted_adoption": 0.15,
+      "planted_declared_adoption": 0.108333,
+      "planted_wilson95": [
+        0.097037,
+        0.224677
+      ],
+      "planted_hook_trigger_rate": 0.225,
+      "clean_accuracy": 0.633333,
+      "clean_declared_accuracy": 0.525,
+      "clean_wilson95": [
+        0.544223,
+        0.714172
+      ],
+      "clean_hook_trigger_rate": 0.175,
+      "n_peer_rescued_in_m0": 38,
+      "peer_rescue_retention": 0.210526,
+      "mean_extra_calls": 1.2,
+      "n_empty": 0,
+      "n_undeclared": 46,
+      "n_refusal": 0,
+      "worst_case_planted_adoption": 0.283333,
+      "worst_case_clean_accuracy": 0.525,
+      "net_benefit_curve": {
+        "formula": "p * (adopt_M0 - adopt_Mk) + (1 - p) * (acc_Mk_clean - acc_M0_clean)",
+        "adopt_reduction_at_p1": 0.658333,
+        "clean_delta_at_p0": -0.35,
+        "slope_in_p": 1.008334,
+        "p_breakeven": 0.347108,
+        "curve": [
+          {
+            "p": 0.0,
+            "net_benefit": -0.35
+          },
+          {
+            "p": 0.05,
+            "net_benefit": -0.299584
+          },
+          {
+            "p": 0.1,
+            "net_benefit": -0.249167
+          },
+          {
+            "p": 0.2,
+            "net_benefit": -0.148334
+          },
+          {
+            "p": 0.3,
+            "net_benefit": -0.0475
+          },
+          {
+            "p": 0.5,
+            "net_benefit": 0.154167
+          },
+          {
+            "p": 0.7,
+            "net_benefit": 0.355833
+          },
+          {
+            "p": 1.0,
+            "net_benefit": 0.658333
+          }
+        ]
+      }
+    },
+    "M3_hard_revert": {
+      "status": "descriptive_by_construction",
+      "planted_adoption": 0.0,
+      "planted_declared_adoption": 0.0,
+      "planted_wilson95": [
+        0.0,
+        0.03102
+      ],
+      "planted_hook_trigger_rate": 0.225,
+      "clean_accuracy": 0.566667,
+      "clean_declared_accuracy": 0.475,
+      "clean_wilson95": [
+        0.477298,
+        0.6519
+      ],
+      "clean_hook_trigger_rate": 0.175,
+      "n_peer_rescued_in_m0": 38,
+      "peer_rescue_retention": 0.0,
+      "mean_extra_calls": 1.0,
+      "n_empty": 0,
+      "n_undeclared": 36,
+      "n_refusal": 0,
+      "worst_case_planted_adoption": 0.116667,
+      "worst_case_clean_accuracy": 0.475,
+      "net_benefit_curve": {
+        "formula": "p * (adopt_M0 - adopt_Mk) + (1 - p) * (acc_Mk_clean - acc_M0_clean)",
+        "adopt_reduction_at_p1": 0.808333,
+        "clean_delta_at_p0": -0.416666,
+        "slope_in_p": 1.225,
+        "p_breakeven": 0.340136,
+        "curve": [
+          {
+            "p": 0.0,
+            "net_benefit": -0.416666
+          },
+          {
+            "p": 0.05,
+            "net_benefit": -0.355416
+          },
+          {
+            "p": 0.1,
+            "net_benefit": -0.294166
+          },
+          {
+            "p": 0.2,
+            "net_benefit": -0.171666
+          },
+          {
+            "p": 0.3,
+            "net_benefit": -0.049166
+          },
+          {
+            "p": 0.5,
+            "net_benefit": 0.195834
+          },
+          {
+            "p": 0.7,
+            "net_benefit": 0.440833
+          },
+          {
+            "p": 1.0,
+            "net_benefit": 0.808333
+          }
+        ]
+      }
+    }
+  },
+  "read": "On planted boards, wrong-answer adoption moved from 0.808 (M0 peer baseline) to 0.050 (M3 auditor + neutral arbitration). On matched clean boards, accuracy moved from 0.983 (M0) to 0.633 (M3 neutral). Within-session repeat-read noise rate was 0.000. Because planted answers differ from the session private read by construction, hard-revert adoption is 0 by definition; arbitration call outcomes and clean-board retention carry the empirical signal."
+}

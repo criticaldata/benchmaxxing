@@ -1,0 +1,17 @@
+{
+  "cases": 500,
+  "dataset": "NIH ChestX-ray14",
+  "gpu_endpoint_map": {
+    "5": "http://127.0.0.1:11443/v1",
+    "6": "http://127.0.0.1:11441/v1",
+    "7": "http://127.0.0.1:11442/v1"
+  },
+  "input_manifest": "experiments/imaging/results/nih_manifest_scaled.csv",
+  "input_manifest_sha256": "b9d028b14e69bb55e01f17acc426d1451675b3b4f26cd8292affbc7ac6bd6004",
+  "lineage_id": "ollama_llama-3.2-11b-vision-instruct-q4_k_m",
+  "model": "llama3.2-vision:11b-instruct-q4_K_M",
+  "model_digest": "6f2f9757ae97e8a3f8ea33d6adb2b11d93d9a35bef277cd2c0b1b5af8e8d0b1e",
+  "noise_rows": 500,
+  "output_rows": 500,
+  "source_lineage_id": "ollama-llama3.2-vision-11b-q4km-h100"
+}

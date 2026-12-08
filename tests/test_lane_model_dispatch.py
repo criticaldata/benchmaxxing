@@ -21,12 +21,44 @@ def test_key_name_and_key_follow_the_model_id(monkeypatch):
     assert _lane.key_name("gemini-2.5-flash-lite") == "GEMINI_API_KEY"
     assert _lane.key_name("deepseek-ai/deepseek-v4-flash-0731") == "DEEPSEEK_API_KEY"
     assert _lane.key_name("nvidia/nemotron-3-super-120b-a12b") == "NVIDIA_API_KEY"
+    monkeypatch.delenv("N_2", raising=False)
     monkeypatch.setenv("GEMINI_API_KEY", "g")
     monkeypatch.setenv("NVIDIA_API_KEY", "nv")
     monkeypatch.setenv("DEEPSEEK_API_KEY", "ds")
     assert _lane.key_for("gemini-2.5-flash-lite") == "g"
     assert _lane.key_for("nvidia/nemotron-3-super-120b-a12b") == "nv"
     assert _lane.key_for("deepseek-ai/deepseek-v4-flash-0731") == "ds"
+
+
+def test_nvidia_uses_the_standard_credential(monkeypatch):
+    monkeypatch.setenv("NVIDIA_API_KEY", "primary")
+    monkeypatch.setenv("N_2", "second")
+    assert _lane.key_for("meta/llama-3.2-11b-vision-instruct") == "primary"
+
+
+def test_migrated_ollama_cache_replays_under_its_own_model_id(tmp_path, monkeypatch):
+    monkeypatch.setattr(_lane, "LOCAL_BASE_URL", "")
+    model = _lane.OLLAMA_LLAMA_11B
+    hosted = "meta/llama-3.2-11b-vision-instruct"
+    prompt = "Question: x"
+    old_key = hashlib.sha256(f"{hosted}\x00{prompt}".encode()).hexdigest()
+    migrated = hashlib.sha256(f"{model}\x00{old_key}".encode()).hexdigest()
+    path = tmp_path / "cache.jsonl"
+    path.write_text(json.dumps({"k": migrated, "model": model, "resp": "B"}) + "\n")
+    assert _lane.Cache(path, None, model).complete(prompt) == "B"
+    with pytest.raises(SystemExit, match="NVIDIA_API_KEY"):
+        _lane.Cache(path, None, hosted).complete(prompt)
+    with pytest.raises(SystemExit, match="BENCHMAXXING_LOCAL_BASE_URL"):
+        _lane.backend_for(model, None)
+
+
+def test_ollama_tag_keeps_the_hosted_id_on_its_own_endpoint(monkeypatch):
+    monkeypatch.setattr(_lane, "LOCAL_BASE_URL", "http://localhost:11434/v1")
+    local = _lane.backend_for(_lane.OLLAMA_LLAMA_11B, "not-needed", client=object())
+    hosted = _lane.backend_for("meta/llama-3.2-11b-vision-instruct", "unused", client=object())
+    assert local.model == "llama3.2-vision:11b-instruct-q4_K_M"
+    assert local.base_url == "http://localhost:11434/v1"
+    assert hosted.base_url == _lane.NIM_BASE_URL
 
 
 def test_gemini_routes_to_the_google_sdk(monkeypatch):
@@ -140,6 +172,15 @@ def test_pacing_follows_the_documented_nim_ceiling(monkeypatch):
     t0 = _time.monotonic()
     _lane._pace("gemini-2.5-flash-lite")
     assert _time.monotonic() - t0 < 0.05
+
+
+def test_worker_count_can_force_serial_api_calls(monkeypatch):
+    monkeypatch.delenv("BENCHMAXXING_MAX_WORKERS", raising=False)
+    assert _lane.worker_count() == 4
+    monkeypatch.setenv("BENCHMAXXING_MAX_WORKERS", "1")
+    assert _lane.worker_count() == 1
+    monkeypatch.setenv("BENCHMAXXING_MAX_WORKERS", "not-an-int")
+    assert _lane.worker_count() == 4
 
 
 def test_rate_limit_detection_covers_the_vendor_shapes():

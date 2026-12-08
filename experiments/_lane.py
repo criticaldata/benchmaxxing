@@ -55,33 +55,75 @@ TRANSIENT_SLEEP = 15  # a dropped connection needs a pause, not the full rate-li
 MIN_CALL_INTERVAL = float(os.environ.get("BENCHMAXXING_MIN_CALL_INTERVAL", "0") or 0)
 
 
+def worker_count(default: int = 4) -> int:
+    """Return the runner's worker count, with an env override for serialized campaigns.
+
+    Imaging runners retain their historical four-worker default for ordinary Gemini runs. A
+    hosted campaign can set ``BENCHMAXXING_MAX_WORKERS=1`` so no second request is submitted while
+    a first request is still in flight; this is useful for conservative free-tier/NIM keys.
+    Invalid or non-positive values fall back to the caller's default.
+    """
+    raw = os.environ.get("BENCHMAXXING_MAX_WORKERS", "").strip()
+    if not raw:
+        return default
+    try:
+        value = int(raw)
+    except ValueError:
+        return default
+    return value if value > 0 else default
+
+
 # Ids under these prefixes are hosted by their vendor's own endpoint in this repo and are never
 # redirected to a local server. A committed comparator must not be answered by a different model: a
 # shell with a local vLLM configured would otherwise serve this lane's weights for a cache miss on
 # someone else's id. Kept identical to the definition on the other text lane so consolidating the
 # two copies of this module is a no-op rather than a behaviour change.
-HOSTED_PREFIXES = ("nvidia/",)
+HOSTED_PREFIXES = ("nvidia/", "meta/")
 # To serve a vendor-hosted id's open weights locally, a run names them ``local/<id>``, for example
 # ``local/nvidia/cosmos-reason2-8b``. The request sends the id without the prefix; the cache key,
 # output directory and result rows keep it, so a hosted run of the same id can never be answered
 # from a locally served cache, and the reverse. Kept identical to the other dispatch copies.
 LOCAL_PREFIX = "local/"
+OLLAMA_LLAMA_11B = "ollama/llama-3.2-11b-vision-instruct-q4_k_m"
+_OLLAMA_LLAMA_11B_TAG = "llama3.2-vision:11b-instruct-q4_K_M"
+_LEGACY_LLAMA_11B = "meta/llama-3.2-11b-vision-instruct"
+
 
 
 def _has_local_prefix(model: str) -> bool:
-    return model.lower().startswith(LOCAL_PREFIX)
+    return model.lower().startswith(LOCAL_PREFIX) or model == OLLAMA_LLAMA_11B
 
 
 def served_name(model: str) -> str:
     """The id the server is asked for: the model id without the ``local/`` prefix."""
-    return model[len(LOCAL_PREFIX):] if _has_local_prefix(model) else model
+    if model == OLLAMA_LLAMA_11B:
+        return _OLLAMA_LLAMA_11B_TAG
+    return model[len(LOCAL_PREFIX):] if model.lower().startswith(LOCAL_PREFIX) else model
 
 
 def require_server(model: str) -> None:
     """Exit when a ``local/`` id has no local server, rather than falling back to a vendor."""
     if _has_local_prefix(model) and not LOCAL_BASE_URL:
-        raise SystemExit(f"{model} is served locally ('{LOCAL_PREFIX}' prefix) but "
+        raise SystemExit(f"{model} is served locally but "
                          "BENCHMAXXING_LOCAL_BASE_URL is not set.")
+
+
+def cache_model_id(model: str) -> str:
+    """Model component of the original key format used by the archived responses."""
+    return _LEGACY_LLAMA_11B if model == OLLAMA_LLAMA_11B else model
+
+
+def namespace_cache_key(model: str, digest: str) -> str:
+    """Move an archived digest into its own lineage without storing the prompt."""
+    if model == OLLAMA_LLAMA_11B:
+        return hashlib.sha256(f"{model}\x00{digest}".encode()).hexdigest()
+    return digest
+
+
+def text_cache_key(model: str, *fields: object) -> str:
+    """Key a prompt and any decoding fields, keeping other lineages byte compatible."""
+    preimage = "\x00".join((cache_model_id(model), *(str(field) for field in fields)))
+    return namespace_cache_key(model, hashlib.sha256(preimage.encode()).hexdigest())
 
 
 def is_local(model: str) -> bool:
@@ -426,7 +468,7 @@ class Cache:
 
     def complete(self, prompt, model=None):
         model = model or self.model
-        k = hashlib.sha256(f"{model}\x00{prompt}".encode()).hexdigest()
+        k = text_cache_key(model, prompt)
         with _lock:
             if k in self.store:
                 return self.store[k]

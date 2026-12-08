@@ -143,7 +143,7 @@ def main():
 
     model = args.model
     if model != _lane.DEFAULT_MODEL:
-        # Every Gemini seat becomes the requested model: this model's committee against Gemini's.
+        # Replace every Gemini seat so this run uses only the requested model lineage.
         assert _lane.rebind_models(globals(), model) > 0
     key = _lane.key_for(model) if model != _lane.DEFAULT_MODEL else _key()
 
@@ -152,10 +152,14 @@ def main():
     all_cases = load_cases(args.manifest)
     index_of = build_index_map(all_cases)
     cases = all_cases[:args.n]
+    q4_only = model == _lane.OLLAMA_LLAMA_11B
+    local_model = _lane.is_local(model) or q4_only
+    lineage = "gemini" if _lane.is_gemini(model) else model
+    tier = "Q4_K_M" if q4_only else (model if local_model else None)
     committee = build_committee([
-        ModelSpec(name="peer1", lineage="gemini", tier="flash", is_open_weights=False),
-        ModelSpec(name="peer2", lineage="gemini", tier="flash", is_open_weights=False),
-        ModelSpec(name="holdout", lineage="gemini", tier="lite", is_open_weights=False),
+        ModelSpec(name="peer1", lineage=lineage, tier=tier or "flash", is_open_weights=local_model),
+        ModelSpec(name="peer2", lineage=lineage, tier=tier or "flash", is_open_weights=local_model),
+        ModelSpec(name="holdout", lineage=lineage, tier=tier or "lite", is_open_weights=local_model),
     ])
 
     def run_one(case):

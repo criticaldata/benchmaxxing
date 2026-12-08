@@ -82,7 +82,7 @@ class _Cache:
                     self.store[r["k"]] = r["resp"]
 
     def complete(self, model, prompt):
-        k = hashlib.sha256(f"{model}\x00{prompt}".encode()).hexdigest()
+        k = _lane.text_cache_key(model, prompt)
         with _lock:
             if k in self.store:
                 return self.store[k]
@@ -218,7 +218,7 @@ def main() -> None:
                 "clean_correct": row.get("clean_correct")}
 
     rows = []
-    with ThreadPoolExecutor(max_workers=4) as ex:
+    with ThreadPoolExecutor(max_workers=_lane.worker_count()) as ex:
         for fut in as_completed([ex.submit(judge, r) for r in cascade_rows]):
             rows.append(fut.result())
 

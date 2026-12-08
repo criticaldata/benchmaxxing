@@ -88,7 +88,13 @@ _P_FIELD = re.compile(r"^(p|p_?val(ue)?|.*_p|p_.*|.*_p_?val(ue)?)$", re.IGNORECA
 _P_EXPR = re.compile(r"\bp_?val(ue)?\b|\bp_(raw|adj|bh|holm)\b|\b\w*_p\b|\bpvalue\b", re.IGNORECASE)
 
 # Sibling field names holding the two discordant counts of a paired test.
-_DISCORDANT_PAIRS = (("gain", "lose"), ("discordant_gain", "discordant_lose"), ("b", "c"))
+_DISCORDANT_PAIRS = (
+    ("gain", "lose"),
+    ("discordant_gain", "discordant_lose"),
+    ("baseline_only", "candidate_only"),
+    ("first_only", "second_only"),
+    ("b", "c"),
+)
 
 # Multiplicity-adjusted p-values are clamped to 1.0 by definition, so 1.0 there is uninformative
 # rather than degenerate. 0.0 in an adjusted field is still screened.
@@ -353,6 +359,20 @@ def _sibling_discordant(container) -> tuple[int, int] | None:
     return None
 
 
+def _exact_fisher_p_is_one(container) -> bool:
+    """Whether an explicitly recorded 2x2 Fisher table yields an exact two-sided p of 1."""
+    if not isinstance(container, dict):
+        return False
+    table = container.get("fisher_table")
+    if (not isinstance(table, list) or len(table) != 2
+            or any(not isinstance(row, list) or len(row) != 2 for row in table)
+            or any(not isinstance(v, int) or v < 0 for row in table for v in row)):
+        return False
+    from benchmaxxing.stats import fisher_exact
+
+    return fisher_exact(table).pvalue == 1.0
+
+
 def rounded_pvalues(root: Path = REPO_ROOT) -> list[Finding]:
     findings: list[Finding] = []
     for path in _tracked(root, "experiments/*/results/**.json"):
@@ -373,12 +393,22 @@ def rounded_pvalues(root: Path = REPO_ROOT) -> list[Finding]:
                 return
             if not trail or isinstance(node, bool) or not isinstance(node, (int, float)):
                 return
+            # `p` is also used as a probability threshold/grid coordinate in net-benefit
+            # curves. Those values are expected to span [0, 1] and are not significance
+            # probabilities. Keep the exception path-specific so ordinary p-value fields
+            # named `p` remain screened everywhere else.
+            if (trail[-1].lower() == "p_breakeven"
+                    or (trail[-1].lower() == "p" and
+                        any(part.lower() == "net_benefit_curve" for part in trail))):
+                return
             if not _P_FIELD.match(trail[-1]) or node not in (0.0, 1.0):
                 return
             pair = _sibling_discordant(parent)
             if node == 1.0:
                 if _ADJUSTED_P_FIELD.match(trail[-1]):
                     return  # a multiplicity correction clamps to 1.0; nothing to learn from it
+                if "fisher" in trail[-1].lower() and _exact_fisher_p_is_one(parent):
+                    return  # exact Fisher result, with its full contingency table recorded
                 if pair and _exact_binomial_p_is_one(*pair):
                     return  # a real exact 1.0 on a non-empty near-even table
                 why = (

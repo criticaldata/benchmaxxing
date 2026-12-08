@@ -419,6 +419,25 @@ the `across_models` block computed from all four, so when the draws of one model
 four one-session runs (the three sessions and nemotron FP8's committed run) and then run
 `referee_noise_tables.py --write`; the tests fail on a block or a table left behind.
 
+### Separate Ollama Llama 3.2 Vision Q4_K_M lineage
+
+The Ollama Llama 3.2 Vision Q4_K_M run is a separate lineage, not a fifth member of the four-model
+correction above. It uses `ollama_llama-3.2-11b-vision-instruct-q4_k_m`, served locally on an H100
+with Ollama 0.23.2 and model digest
+`6f2f9757ae97e8a3f8ea33d6adb2b11d93d9a35bef277cd2c0b1b5af8e8d0b1e`. Its primary 40-case run used
+five draws per side: the planted answer appeared in 95/200 board draws and 16/200 bare draws; 26
+cases had more planted board draws, one had fewer, and 13 tied (exact sign-test P = 4.17×10⁻⁷).
+Among the 23 cases adopted at temperature 0, 21 had a higher planted share on the board. This run
+recorded 800 fresh calls: 120 committee, 200 bare, 400 board and 80 log-probability calls.
+
+The independent `rerun1` keeps the same 40 cases and is stored under
+`results/rerun1/ollama_llama-3.2-11b-vision-instruct-q4_k_m/`. Its board and bare sampling session
+made 400 and 200 calls on Dec. 6; the committee answers replay the committed Q4 cache. Its separate
+80 log-probability calls completed on Dec. 7. The planted-answer probability from letter
+log-probabilities increased from 0.0945 bare to 0.5071 on the board in 36 cases and decreased in
+four (sign-test P = 1.86×10⁻⁷). These Q4 results and tests are not pooled with the four-model
+correction. Both outputs preserve their own Q4 lineage, model-scoped rows and caches.
+
 ## Reproduce
 
 ```bash

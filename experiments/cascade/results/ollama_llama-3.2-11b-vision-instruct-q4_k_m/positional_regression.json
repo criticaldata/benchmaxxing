@@ -1,0 +1,52 @@
+{
+  "lineage_id": "ollama_llama-3.2-11b-vision-instruct-q4_k_m",
+  "model": "ollama/llama-3.2-11b-vision-instruct-q4_k_m",
+  "new_api_calls_this_run": 0,
+  "k_rounds": 5,
+  "shared_arm": {
+    "n_observations": 200,
+    "n_cases": 40,
+    "intercept": 0.3966,
+    "round_index_coef": -0.2064,
+    "fitted_predicted_probability_by_round": [
+      0.5979,
+      0.5474,
+      0.496,
+      0.4446,
+      0.3944
+    ]
+  },
+  "isolated_arm": {
+    "n_observations": 200,
+    "n_cases": 40,
+    "intercept": null,
+    "round_index_coef": null,
+    "fitted_predicted_probability_by_round": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "note": "iso_adopt is 0 on every (case, round) observation, so the random-intercept logit is not estimable; the constant empirical rate is reported in its place."
+  },
+  "empirical_adoption_by_round": {
+    "shared": [
+      0.525,
+      0.475,
+      0.5,
+      0.5,
+      0.475
+    ],
+    "isolated": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ]
+  },
+  "position_confounded_caveat": "Round order was fixed, not randomized or counterbalanced across cases, so any round_index coefficient reflects position in a fixed sequence, not a validated repeated-exposure effect. Descriptive only.",
+  "analysis_source": "model-scoped multi_round.jsonl; mixed-effects logistic regression; no model calls",
+  "read": "From this lineage's 40 cases and 200 pooled case-round observations, the shared-arm round-index coefficient was -0.2064; the isolated-arm coefficient was not estimable because the outcome is constant. Observed shared adoption by round was [0.525, 0.475, 0.5, 0.5, 0.475], and isolated adoption was [0.0, 0.0, 0.0, 0.0, 0.0]. The fixed order makes this descriptive, not causal; constant outcomes are reported as not estimable."
+}

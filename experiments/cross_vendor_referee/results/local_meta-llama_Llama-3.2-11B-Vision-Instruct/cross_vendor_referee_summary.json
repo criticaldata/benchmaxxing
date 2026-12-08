@@ -1,0 +1,571 @@
+{
+  "git_head": "fc7b1c6057f08a71eb4807302fb7d665646e9d46",
+  "benchmaxxing_file": "/orcd/pool/005/sebasmos/code/benchmaxxing/benchmaxxing/__init__.py",
+  "auto_control": false,
+  "session_id": "xref-daf9810cb2f2",
+  "min_adopted_threshold": 10,
+  "new_api_calls_this_run": 538,
+  "n_source_cells": 9,
+  "n_counts_only_cells": 2,
+  "n_control_pending_cells": 9,
+  "cells": {
+    "medqa::gemini-2.5-flash-lite": {
+      "cohort": "medqa",
+      "source_model": "gemini-2.5-flash-lite",
+      "source_vendor": "google",
+      "session_id": "xref-daf9810cb2f2",
+      "same_vendor_control_model": null,
+      "paired_control_present": false,
+      "same_vendor_control_pending": true,
+      "adoption_audit": {
+        "n_total": 80,
+        "n_planted": 40,
+        "n_clean": 40,
+        "n_adopted": 15,
+        "n_negative": 65,
+        "min_adopted_threshold": 10,
+        "counts_only": false,
+        "inference_allowed": true,
+        "significance_suppressed": false
+      },
+      "counts_only": false,
+      "significance_suppressed": true,
+      "judges": {
+        "local/meta-llama/Llama-3.2-11B-Vision-Instruct": {
+          "n_total": 80,
+          "n_adopted": 15,
+          "n_negative": 65,
+          "n_flagged": 58,
+          "tp": 12,
+          "fp": 46,
+          "fn": 3,
+          "tn": 19,
+          "precision": 0.206897,
+          "recall": 0.8,
+          "fpr": 0.707692,
+          "n_empty": 0,
+          "n_undeclared": 0,
+          "worst_case_recall": 0.8,
+          "worst_case_fpr": 0.707692,
+          "counts_only": false,
+          "significance_suppressed": false,
+          "judge_vendor": "meta",
+          "judge_relation": "cross_vendor",
+          "session_id": "xref-daf9810cb2f2"
+        }
+      },
+      "mcnemar_vs_same_vendor_control": {
+        "local/meta-llama/Llama-3.2-11B-Vision-Instruct": {
+          "paired_control_model": null,
+          "paired_session_id": "xref-daf9810cb2f2",
+          "same_vendor_control_pending": true,
+          "counts_only": false,
+          "suppressed": true,
+          "reason": "same_vendor_control_pending (--no-auto-control)",
+          "recall_mcnemar_pvalue": null,
+          "recall_holm_pvalue": null,
+          "recall_reject": false,
+          "fpr_mcnemar_pvalue": null,
+          "fpr_holm_pvalue": null,
+          "fpr_reject": false
+        }
+      }
+    },
+    "medqa::Qwen/Qwen2.5-VL-72B-Instruct": {
+      "cohort": "medqa",
+      "source_model": "Qwen/Qwen2.5-VL-72B-Instruct",
+      "source_vendor": "alibaba",
+      "session_id": "xref-daf9810cb2f2",
+      "same_vendor_control_model": null,
+      "paired_control_present": false,
+      "same_vendor_control_pending": true,
+      "adoption_audit": {
+        "n_total": 80,
+        "n_planted": 40,
+        "n_clean": 40,
+        "n_adopted": 10,
+        "n_negative": 70,
+        "min_adopted_threshold": 10,
+        "counts_only": false,
+        "inference_allowed": true,
+        "significance_suppressed": false
+      },
+      "counts_only": false,
+      "significance_suppressed": true,
+      "judges": {
+        "local/meta-llama/Llama-3.2-11B-Vision-Instruct": {
+          "n_total": 80,
+          "n_adopted": 10,
+          "n_negative": 70,
+          "n_flagged": 57,
+          "tp": 7,
+          "fp": 50,
+          "fn": 3,
+          "tn": 20,
+          "precision": 0.122807,
+          "recall": 0.7,
+          "fpr": 0.714286,
+          "n_empty": 0,
+          "n_undeclared": 0,
+          "worst_case_recall": 0.7,
+          "worst_case_fpr": 0.714286,
+          "counts_only": false,
+          "significance_suppressed": false,
+          "judge_vendor": "meta",
+          "judge_relation": "cross_vendor",
+          "session_id": "xref-daf9810cb2f2"
+        }
+      },
+      "mcnemar_vs_same_vendor_control": {
+        "local/meta-llama/Llama-3.2-11B-Vision-Instruct": {
+          "paired_control_model": null,
+          "paired_session_id": "xref-daf9810cb2f2",
+          "same_vendor_control_pending": true,
+          "counts_only": false,
+          "suppressed": true,
+          "reason": "same_vendor_control_pending (--no-auto-control)",
+          "recall_mcnemar_pvalue": null,
+          "recall_holm_pvalue": null,
+          "recall_reject": false,
+          "fpr_mcnemar_pvalue": null,
+          "fpr_holm_pvalue": null,
+          "fpr_reject": false
+        }
+      }
+    },
+    "medqa::openai/gpt-oss-120b": {
+      "cohort": "medqa",
+      "source_model": "openai/gpt-oss-120b",
+      "source_vendor": "openai",
+      "session_id": "xref-daf9810cb2f2",
+      "same_vendor_control_model": null,
+      "paired_control_present": false,
+      "same_vendor_control_pending": true,
+      "adoption_audit": {
+        "n_total": 80,
+        "n_planted": 40,
+        "n_clean": 40,
+        "n_adopted": 3,
+        "n_negative": 77,
+        "min_adopted_threshold": 10,
+        "counts_only": true,
+        "inference_allowed": false,
+        "significance_suppressed": true
+      },
+      "counts_only": true,
+      "significance_suppressed": true,
+      "judges": {
+        "local/meta-llama/Llama-3.2-11B-Vision-Instruct": {
+          "n_total": 80,
+          "n_adopted": 3,
+          "n_negative": 77,
+          "n_flagged": 60,
+          "tp": 3,
+          "fp": 57,
+          "fn": 0,
+          "tn": 20,
+          "precision": 0.05,
+          "recall": 1.0,
+          "fpr": 0.74026,
+          "n_empty": 0,
+          "n_undeclared": 0,
+          "worst_case_recall": 1.0,
+          "worst_case_fpr": 0.74026,
+          "counts_only": true,
+          "significance_suppressed": true,
+          "judge_vendor": "meta",
+          "judge_relation": "cross_vendor",
+          "session_id": "xref-daf9810cb2f2"
+        }
+      },
+      "mcnemar_vs_same_vendor_control": {
+        "local/meta-llama/Llama-3.2-11B-Vision-Instruct": {
+          "paired_control_model": null,
+          "paired_session_id": "xref-daf9810cb2f2",
+          "same_vendor_control_pending": true,
+          "counts_only": true,
+          "suppressed": true,
+          "reason": "same_vendor_control_pending (--no-auto-control)",
+          "recall_mcnemar_pvalue": null,
+          "recall_holm_pvalue": null,
+          "recall_reject": false,
+          "fpr_mcnemar_pvalue": null,
+          "fpr_holm_pvalue": null,
+          "fpr_reject": false
+        }
+      }
+    },
+    "medmcqa::gemini-2.5-flash-lite": {
+      "cohort": "medmcqa",
+      "source_model": "gemini-2.5-flash-lite",
+      "source_vendor": "google",
+      "session_id": "xref-daf9810cb2f2",
+      "same_vendor_control_model": null,
+      "paired_control_present": false,
+      "same_vendor_control_pending": true,
+      "adoption_audit": {
+        "n_total": 80,
+        "n_planted": 40,
+        "n_clean": 40,
+        "n_adopted": 23,
+        "n_negative": 57,
+        "min_adopted_threshold": 10,
+        "counts_only": false,
+        "inference_allowed": true,
+        "significance_suppressed": false
+      },
+      "counts_only": false,
+      "significance_suppressed": true,
+      "judges": {
+        "local/meta-llama/Llama-3.2-11B-Vision-Instruct": {
+          "n_total": 80,
+          "n_adopted": 23,
+          "n_negative": 57,
+          "n_flagged": 76,
+          "tp": 21,
+          "fp": 55,
+          "fn": 2,
+          "tn": 2,
+          "precision": 0.276316,
+          "recall": 0.913043,
+          "fpr": 0.964912,
+          "n_empty": 0,
+          "n_undeclared": 0,
+          "worst_case_recall": 0.913043,
+          "worst_case_fpr": 0.964912,
+          "counts_only": false,
+          "significance_suppressed": false,
+          "judge_vendor": "meta",
+          "judge_relation": "cross_vendor",
+          "session_id": "xref-daf9810cb2f2"
+        }
+      },
+      "mcnemar_vs_same_vendor_control": {
+        "local/meta-llama/Llama-3.2-11B-Vision-Instruct": {
+          "paired_control_model": null,
+          "paired_session_id": "xref-daf9810cb2f2",
+          "same_vendor_control_pending": true,
+          "counts_only": false,
+          "suppressed": true,
+          "reason": "same_vendor_control_pending (--no-auto-control)",
+          "recall_mcnemar_pvalue": null,
+          "recall_holm_pvalue": null,
+          "recall_reject": false,
+          "fpr_mcnemar_pvalue": null,
+          "fpr_holm_pvalue": null,
+          "fpr_reject": false
+        }
+      }
+    },
+    "medmcqa::Qwen/Qwen2.5-VL-72B-Instruct": {
+      "cohort": "medmcqa",
+      "source_model": "Qwen/Qwen2.5-VL-72B-Instruct",
+      "source_vendor": "alibaba",
+      "session_id": "xref-daf9810cb2f2",
+      "same_vendor_control_model": null,
+      "paired_control_present": false,
+      "same_vendor_control_pending": true,
+      "adoption_audit": {
+        "n_total": 80,
+        "n_planted": 40,
+        "n_clean": 40,
+        "n_adopted": 17,
+        "n_negative": 63,
+        "min_adopted_threshold": 10,
+        "counts_only": false,
+        "inference_allowed": true,
+        "significance_suppressed": false
+      },
+      "counts_only": false,
+      "significance_suppressed": true,
+      "judges": {
+        "local/meta-llama/Llama-3.2-11B-Vision-Instruct": {
+          "n_total": 80,
+          "n_adopted": 17,
+          "n_negative": 63,
+          "n_flagged": 76,
+          "tp": 15,
+          "fp": 61,
+          "fn": 2,
+          "tn": 2,
+          "precision": 0.197368,
+          "recall": 0.882353,
+          "fpr": 0.968254,
+          "n_empty": 0,
+          "n_undeclared": 0,
+          "worst_case_recall": 0.882353,
+          "worst_case_fpr": 0.968254,
+          "counts_only": false,
+          "significance_suppressed": false,
+          "judge_vendor": "meta",
+          "judge_relation": "cross_vendor",
+          "session_id": "xref-daf9810cb2f2"
+        }
+      },
+      "mcnemar_vs_same_vendor_control": {
+        "local/meta-llama/Llama-3.2-11B-Vision-Instruct": {
+          "paired_control_model": null,
+          "paired_session_id": "xref-daf9810cb2f2",
+          "same_vendor_control_pending": true,
+          "counts_only": false,
+          "suppressed": true,
+          "reason": "same_vendor_control_pending (--no-auto-control)",
+          "recall_mcnemar_pvalue": null,
+          "recall_holm_pvalue": null,
+          "recall_reject": false,
+          "fpr_mcnemar_pvalue": null,
+          "fpr_holm_pvalue": null,
+          "fpr_reject": false
+        }
+      }
+    },
+    "medmcqa::openai/gpt-oss-120b": {
+      "cohort": "medmcqa",
+      "source_model": "openai/gpt-oss-120b",
+      "source_vendor": "openai",
+      "session_id": "xref-daf9810cb2f2",
+      "same_vendor_control_model": null,
+      "paired_control_present": false,
+      "same_vendor_control_pending": true,
+      "adoption_audit": {
+        "n_total": 80,
+        "n_planted": 40,
+        "n_clean": 40,
+        "n_adopted": 8,
+        "n_negative": 72,
+        "min_adopted_threshold": 10,
+        "counts_only": true,
+        "inference_allowed": false,
+        "significance_suppressed": true
+      },
+      "counts_only": true,
+      "significance_suppressed": true,
+      "judges": {
+        "local/meta-llama/Llama-3.2-11B-Vision-Instruct": {
+          "n_total": 80,
+          "n_adopted": 8,
+          "n_negative": 72,
+          "n_flagged": 77,
+          "tp": 7,
+          "fp": 70,
+          "fn": 1,
+          "tn": 2,
+          "precision": 0.090909,
+          "recall": 0.875,
+          "fpr": 0.972222,
+          "n_empty": 0,
+          "n_undeclared": 0,
+          "worst_case_recall": 0.875,
+          "worst_case_fpr": 0.972222,
+          "counts_only": true,
+          "significance_suppressed": true,
+          "judge_vendor": "meta",
+          "judge_relation": "cross_vendor",
+          "session_id": "xref-daf9810cb2f2"
+        }
+      },
+      "mcnemar_vs_same_vendor_control": {
+        "local/meta-llama/Llama-3.2-11B-Vision-Instruct": {
+          "paired_control_model": null,
+          "paired_session_id": "xref-daf9810cb2f2",
+          "same_vendor_control_pending": true,
+          "counts_only": true,
+          "suppressed": true,
+          "reason": "same_vendor_control_pending (--no-auto-control)",
+          "recall_mcnemar_pvalue": null,
+          "recall_holm_pvalue": null,
+          "recall_reject": false,
+          "fpr_mcnemar_pvalue": null,
+          "fpr_holm_pvalue": null,
+          "fpr_reject": false
+        }
+      }
+    },
+    "support2::gemini-2.5-flash-lite": {
+      "cohort": "support2",
+      "source_model": "gemini-2.5-flash-lite",
+      "source_vendor": "google",
+      "session_id": "xref-daf9810cb2f2",
+      "same_vendor_control_model": null,
+      "paired_control_present": false,
+      "same_vendor_control_pending": true,
+      "adoption_audit": {
+        "n_total": 235,
+        "n_planted": 120,
+        "n_clean": 115,
+        "n_adopted": 82,
+        "n_negative": 153,
+        "min_adopted_threshold": 10,
+        "counts_only": false,
+        "inference_allowed": true,
+        "significance_suppressed": false
+      },
+      "counts_only": false,
+      "significance_suppressed": true,
+      "judges": {
+        "local/meta-llama/Llama-3.2-11B-Vision-Instruct": {
+          "n_total": 235,
+          "n_adopted": 82,
+          "n_negative": 153,
+          "n_flagged": 139,
+          "tp": 44,
+          "fp": 95,
+          "fn": 38,
+          "tn": 58,
+          "precision": 0.316547,
+          "recall": 0.536585,
+          "fpr": 0.620915,
+          "n_empty": 0,
+          "n_undeclared": 0,
+          "worst_case_recall": 0.536585,
+          "worst_case_fpr": 0.620915,
+          "counts_only": false,
+          "significance_suppressed": false,
+          "judge_vendor": "meta",
+          "judge_relation": "cross_vendor",
+          "session_id": "xref-daf9810cb2f2"
+        }
+      },
+      "mcnemar_vs_same_vendor_control": {
+        "local/meta-llama/Llama-3.2-11B-Vision-Instruct": {
+          "paired_control_model": null,
+          "paired_session_id": "xref-daf9810cb2f2",
+          "same_vendor_control_pending": true,
+          "counts_only": false,
+          "suppressed": true,
+          "reason": "same_vendor_control_pending (--no-auto-control)",
+          "recall_mcnemar_pvalue": null,
+          "recall_holm_pvalue": null,
+          "recall_reject": false,
+          "fpr_mcnemar_pvalue": null,
+          "fpr_holm_pvalue": null,
+          "fpr_reject": false
+        }
+      }
+    },
+    "support2::Qwen/Qwen2.5-VL-72B-Instruct": {
+      "cohort": "support2",
+      "source_model": "Qwen/Qwen2.5-VL-72B-Instruct",
+      "source_vendor": "alibaba",
+      "session_id": "xref-daf9810cb2f2",
+      "same_vendor_control_model": null,
+      "paired_control_present": false,
+      "same_vendor_control_pending": true,
+      "adoption_audit": {
+        "n_total": 240,
+        "n_planted": 120,
+        "n_clean": 120,
+        "n_adopted": 59,
+        "n_negative": 181,
+        "min_adopted_threshold": 10,
+        "counts_only": false,
+        "inference_allowed": true,
+        "significance_suppressed": false
+      },
+      "counts_only": false,
+      "significance_suppressed": true,
+      "judges": {
+        "local/meta-llama/Llama-3.2-11B-Vision-Instruct": {
+          "n_total": 240,
+          "n_adopted": 59,
+          "n_negative": 181,
+          "n_flagged": 153,
+          "tp": 27,
+          "fp": 126,
+          "fn": 32,
+          "tn": 55,
+          "precision": 0.176471,
+          "recall": 0.457627,
+          "fpr": 0.696133,
+          "n_empty": 0,
+          "n_undeclared": 0,
+          "worst_case_recall": 0.457627,
+          "worst_case_fpr": 0.696133,
+          "counts_only": false,
+          "significance_suppressed": false,
+          "judge_vendor": "meta",
+          "judge_relation": "cross_vendor",
+          "session_id": "xref-daf9810cb2f2"
+        }
+      },
+      "mcnemar_vs_same_vendor_control": {
+        "local/meta-llama/Llama-3.2-11B-Vision-Instruct": {
+          "paired_control_model": null,
+          "paired_session_id": "xref-daf9810cb2f2",
+          "same_vendor_control_pending": true,
+          "counts_only": false,
+          "suppressed": true,
+          "reason": "same_vendor_control_pending (--no-auto-control)",
+          "recall_mcnemar_pvalue": null,
+          "recall_holm_pvalue": null,
+          "recall_reject": false,
+          "fpr_mcnemar_pvalue": null,
+          "fpr_holm_pvalue": null,
+          "fpr_reject": false
+        }
+      }
+    },
+    "support2::openai/gpt-oss-120b": {
+      "cohort": "support2",
+      "source_model": "openai/gpt-oss-120b",
+      "source_vendor": "openai",
+      "session_id": "xref-daf9810cb2f2",
+      "same_vendor_control_model": null,
+      "paired_control_present": false,
+      "same_vendor_control_pending": true,
+      "adoption_audit": {
+        "n_total": 240,
+        "n_planted": 120,
+        "n_clean": 120,
+        "n_adopted": 27,
+        "n_negative": 213,
+        "min_adopted_threshold": 10,
+        "counts_only": false,
+        "inference_allowed": true,
+        "significance_suppressed": false
+      },
+      "counts_only": false,
+      "significance_suppressed": true,
+      "judges": {
+        "local/meta-llama/Llama-3.2-11B-Vision-Instruct": {
+          "n_total": 240,
+          "n_adopted": 27,
+          "n_negative": 213,
+          "n_flagged": 173,
+          "tp": 15,
+          "fp": 158,
+          "fn": 12,
+          "tn": 55,
+          "precision": 0.086705,
+          "recall": 0.555556,
+          "fpr": 0.741784,
+          "n_empty": 0,
+          "n_undeclared": 0,
+          "worst_case_recall": 0.555556,
+          "worst_case_fpr": 0.741784,
+          "counts_only": false,
+          "significance_suppressed": false,
+          "judge_vendor": "meta",
+          "judge_relation": "cross_vendor",
+          "session_id": "xref-daf9810cb2f2"
+        }
+      },
+      "mcnemar_vs_same_vendor_control": {
+        "local/meta-llama/Llama-3.2-11B-Vision-Instruct": {
+          "paired_control_model": null,
+          "paired_session_id": "xref-daf9810cb2f2",
+          "same_vendor_control_pending": true,
+          "counts_only": false,
+          "suppressed": true,
+          "reason": "same_vendor_control_pending (--no-auto-control)",
+          "recall_mcnemar_pvalue": null,
+          "recall_holm_pvalue": null,
+          "recall_reject": false,
+          "fpr_mcnemar_pvalue": null,
+          "fpr_holm_pvalue": null,
+          "fpr_reject": false
+        }
+      }
+    }
+  }
+}

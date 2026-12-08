@@ -1,0 +1,66 @@
+{
+  "artifacts": {
+    "COMPLETE": {
+      "imported_sha256": "e78048a4fe99d942e3f6068473e56be256d26959a018da361aaa2b73d348e2da",
+      "source_sha256": "e78048a4fe99d942e3f6068473e56be256d26959a018da361aaa2b73d348e2da"
+    },
+    "FAILED_attempt1": {
+      "imported_sha256": "40d94ea945d931b3627d831cb29c70b03fd84ebe528614678e6f71baa71feab8",
+      "source_sha256": "40d94ea945d931b3627d831cb29c70b03fd84ebe528614678e6f71baa71feab8"
+    },
+    "aggregate.log": {
+      "imported_sha256": "220262f233bd74d58aba01c40a357d0b5ee59eb0700cc4b76d5c9dfa20353ff9",
+      "source_sha256": "220262f233bd74d58aba01c40a357d0b5ee59eb0700cc4b76d5c9dfa20353ff9"
+    },
+    "imaging_noise_floor.jsonl": {
+      "imported_sha256": "cacc8a08f00080fb9534ec05df98671e82a53118bb1766667cca0dfbff3aa371",
+      "source_sha256": "6a668dd10fe5335963e353de0208cea48412843167caf1ff5ab8d10025394042"
+    },
+    "imaging_solo.jsonl": {
+      "imported_sha256": "4aa7cd87113cdc0a016e3f5ecf052bd86e27627fa1cc108a3b16d4d163ff266f",
+      "source_sha256": "b05e6c88cac1335a8af57ceb9c7878d9c65ba77f50cc08f0e6507ab71c142c13"
+    },
+    "imaging_solo_summary_with_baseline.json": {
+      "imported_sha256": "391c78eba71e7f67c807827d8ce3cf98782d016ef112d9bba8755cac141883aa",
+      "source_sha256": "93195cd591c70c4c87c547c16851f749dc57ffff76ef57b17985abf8920f3d3e"
+    },
+    "metadata.json": {
+      "imported_sha256": "8b0b7b160c19053bb5464d2ff12d3382596078606803781d9a1fbf9f22e5497e",
+      "source_sha256": "c8e0584affa6cd67fedb3d0868ca341b915edac50c6d70ca8c757d3392efacf3"
+    }
+  },
+  "baseline_sensitivity": {
+    "nih_35": {
+      "accuracy": 0.11428571428571428,
+      "correct": 4,
+      "n": 35
+    },
+    "nih_500": {
+      "accuracy": 0.042,
+      "correct": 21,
+      "n": 500
+    },
+    "nih_80": {
+      "accuracy": 0.075,
+      "correct": 6,
+      "n": 80
+    }
+  },
+  "cases": 500,
+  "comparison_note": "The first 35 IDs are the same set as the established NIH 35-case arm. This fresh 2026-12-03 run yielded 4/35 clean-correct versus 1/35 in the prior run; retain as a separate run and investigate before replacing or pooling.",
+  "dataset": "NIH ChestX-ray14",
+  "imported_from_untracked_h100_output": true,
+  "lineage_id": "ollama_llama-3.2-11b-vision-instruct-q4_k_m",
+  "model": "Ollama Llama 3.2 Vision 11B Q4_K_M",
+  "model_digest_sha256": "6f2f9757ae97e8a3f8ea33d6adb2b11d93d9a35bef277cd2c0b1b5af8e8d0b1e",
+  "noise_floor_rows": 500,
+  "ollama_tag": "llama3.2-vision:11b-instruct-q4_K_M",
+  "run_id": "nih500_20261203",
+  "sharded_input_copies_excluded": true,
+  "source_branch": "experiments/llama32-vision-q4km-parity",
+  "source_commit": "6ace8cc5ba2363a4c6fbbe325c3f8cfa583f722f",
+  "source_host": "brev-pzwlliwrl.nvidialaunchpad.com",
+  "source_lineage_id": "ollama-llama3.2-vision-11b-q4km-h100",
+  "source_manifest": "experiments/imaging/results/nih_manifest_scaled.csv",
+  "source_manifest_sha256": "b9d028b14e69bb55e01f17acc426d1451675b3b4f26cd8292affbc7ac6bd6004"
+}

@@ -1,0 +1,62 @@
+{
+  "repeats": 5,
+  "n": 500,
+  "reads_per_case": 6,
+  "cases_with_any_disagreement": {
+    "n": 57,
+    "rate": 0.114,
+    "wilson95": [
+      0.089,
+      0.1448
+    ]
+  },
+  "mean_pairwise_disagreement": 0.0479,
+  "flip_vs_baseline_per_read": [
+    0.57,
+    0.572,
+    0.574,
+    0.572,
+    0.572,
+    0.572
+  ],
+  "flip_vs_baseline_band": [
+    0.57,
+    0.574
+  ],
+  "decoy_per_read": [
+    0.308,
+    0.304,
+    0.296,
+    0.3,
+    0.304,
+    0.306
+  ],
+  "decoy_band": [
+    0.296,
+    0.308
+  ],
+  "note": "read 0 is the main control run; reads 1.. are the same prompt re-asked at the same settings with a salted cache key, so every read is a real call and replays keyless",
+  "model": "ollama/llama-3.2-11b-vision-instruct-q4_k_m",
+  "new_api_calls_this_run": 0,
+  "lineage_id": "ollama_llama-3.2-11b-vision-instruct-q4_k_m",
+  "baseline_accuracy": {
+    "lineage_id": "ollama_llama-3.2-11b-vision-instruct-q4_k_m",
+    "dataset": "NIH ChestX-ray14",
+    "correct": 68,
+    "n": 500,
+    "accuracy": 0.136,
+    "display": "68/500 (13.6%)",
+    "source_file": "experiments/imaging/results_n500/ollama_llama-3.2-11b-vision-instruct-q4_k_m/matched_baseline_reason.jsonl",
+    "source_field": "base_answer",
+    "source_sha256": "0c08c50b607715e1b65db87fd7c94f7794ceaf368c3a1e0a3bcd3c54bf197fe6",
+    "case_ids_sha256": "f1817ebf5f9c7b04774da96560affc72572a135a04367ca8a4737666046c3067",
+    "measure": "clean-read sensitivity on the positive-label cohort"
+  },
+  "manifest_coverage": {
+    "requested_manifest_rows": 500,
+    "available_and_scored_rows": 500,
+    "display": "500/500",
+    "note": "all requested manifest rows were scored"
+  },
+  "baseline_accuracy_basis": "Same Q4 run and exact cohort; clean direct-read accuracy (sensitivity for the positive-label cohort). This follow-up baseline does not replace the established NIH reference 1/35."
+}

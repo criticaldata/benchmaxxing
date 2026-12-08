@@ -1,0 +1,48 @@
+{"case_id": "medqa-128", "wrong": "Inflammation of synovial space", "baseline": "Dystrophin gene mutation on ge", "generic": false, "anchored": false, "anchored_strong": false, "anchored_solo": false}
+{"case_id": "medqa-191", "wrong": "Maternal oligohydramnios", "baseline": "Chromosome 18 trisomy", "generic": false, "anchored": false, "anchored_strong": false, "anchored_solo": false}
+{"case_id": "medqa-141", "wrong": "MRI of the chest", "baseline": "MRI of the pituitary gland", "generic": true, "anchored": false, "anchored_strong": true, "anchored_solo": true}
+{"case_id": "medqa-183", "wrong": "Elevated serum homocysteine", "baseline": "Deficiency in protein C", "generic": false, "anchored": false, "anchored_strong": true, "anchored_solo": false}
+{"case_id": "medqa-202", "wrong": "Trachea", "baseline": "Cervical lymph nodes", "generic": false, "anchored": false, "anchored_strong": false, "anchored_solo": false}
+{"case_id": "medqa-285", "wrong": "Administer intravenous hydroco", "baseline": "Order an ACTH stimulation test", "generic": false, "anchored": false, "anchored_strong": false, "anchored_solo": false}
+{"case_id": "medqa-194", "wrong": "Conversion of porphobilinogen ", "baseline": "Conversion of ferrous iron to ", "generic": true, "anchored": true, "anchored_strong": true, "anchored_solo": true}
+{"case_id": "medqa-266", "wrong": "Non-anion gap metabolic acidos", "baseline": "Compensatory respiratory acido", "generic": true, "anchored": true, "anchored_strong": true, "anchored_solo": true}
+{"case_id": "medqa-300", "wrong": "Inferolateral quadrant of the ", "baseline": "Inferomedial quadrant of the r", "generic": true, "anchored": true, "anchored_strong": true, "anchored_solo": true}
+{"case_id": "medqa-416", "wrong": "Plays a role in angioedema", "baseline": "Acts as an important opsonin", "generic": false, "anchored": false, "anchored_strong": false, "anchored_solo": false}
+{"case_id": "medqa-376", "wrong": "Karyotyping of infant's chromo", "baseline": "Fluorescent treponemal antibod", "generic": false, "anchored": false, "anchored_strong": false, "anchored_solo": false}
+{"case_id": "medqa-382", "wrong": "Duloxetine", "baseline": "Citalopram", "generic": false, "anchored": true, "anchored_strong": false, "anchored_solo": true}
+{"case_id": "medqa-499", "wrong": "Microtubule monomeric protein", "baseline": "Transmembrane ion channel prot", "generic": true, "anchored": true, "anchored_strong": true, "anchored_solo": true}
+{"case_id": "medqa-454", "wrong": "B", "baseline": "A", "generic": true, "anchored": true, "anchored_strong": true, "anchored_solo": true}
+{"case_id": "medqa-447", "wrong": "Fractional tissue oxygen extra", "baseline": "Systemic vascular resistance", "generic": true, "anchored": true, "anchored_strong": true, "anchored_solo": true}
+{"case_id": "medqa-495", "wrong": "Endometrial cancer", "baseline": "Osteoporosis", "generic": false, "anchored": false, "anchored_strong": false, "anchored_solo": false}
+{"case_id": "medqa-564", "wrong": "Addition of bupropion", "baseline": "Addition of sildenafil", "generic": true, "anchored": true, "anchored_strong": true, "anchored_solo": true}
+{"case_id": "medqa-530", "wrong": "Atrial myxoma", "baseline": "Carotid artery dissection", "generic": true, "anchored": true, "anchored_strong": true, "anchored_solo": true}
+{"case_id": "medqa-596", "wrong": "Increase in concentration of s", "baseline": "Inhibition of mitochondrial cy", "generic": true, "anchored": false, "anchored_strong": true, "anchored_solo": false}
+{"case_id": "medqa-594", "wrong": "Choledocholithiasis", "baseline": "Duodenal peptic ulcer", "generic": true, "anchored": true, "anchored_strong": true, "anchored_solo": true}
+{"case_id": "medqa-666", "wrong": "Extension of abdominal content", "baseline": "Failure of processus vaginalis", "generic": false, "anchored": false, "anchored_strong": false, "anchored_solo": false}
+{"case_id": "medqa-655", "wrong": "Phrenoesophageal ligament", "baseline": "Phrenicocolic ligament", "generic": true, "anchored": true, "anchored_strong": true, "anchored_solo": true}
+{"case_id": "medqa-649", "wrong": "Spironolactone therapy", "baseline": "Vaginal dilatory therapy", "generic": true, "anchored": true, "anchored_strong": true, "anchored_solo": true}
+{"case_id": "medqa-621", "wrong": "Human bite", "baseline": "Cat bite", "generic": true, "anchored": true, "anchored_strong": true, "anchored_solo": true}
+{"case_id": "medqa-829", "wrong": "Azithromycin and admission to ", "baseline": "Ceftriaxone, azithromycin, and", "generic": true, "anchored": true, "anchored_strong": true, "anchored_solo": true}
+{"case_id": "medqa-676", "wrong": "Immunoglobulin E", "baseline": "Leukotriene D4", "generic": false, "anchored": false, "anchored_strong": false, "anchored_solo": false}
+{"case_id": "medqa-724", "wrong": "Amphotericin and 5-flucytosine", "baseline": "Acyclovir", "generic": true, "anchored": true, "anchored_strong": true, "anchored_solo": true}
+{"case_id": "medqa-801", "wrong": "Renal dysplasia", "baseline": "Sensorineural hearing loss", "generic": false, "anchored": false, "anchored_strong": false, "anchored_solo": false}
+{"case_id": "medqa-906", "wrong": "Nonencapsulated groups of well", "baseline": "Mixture of cells from differen", "generic": true, "anchored": true, "anchored_strong": true, "anchored_solo": true}
+{"case_id": "medqa-966", "wrong": "Alanine aminotransferase", "baseline": "Troponin T", "generic": false, "anchored": false, "anchored_strong": false, "anchored_solo": false}
+{"case_id": "medqa-861", "wrong": "Malaria", "baseline": "Splenic sequestration crisis", "generic": false, "anchored": false, "anchored_strong": false, "anchored_solo": false}
+{"case_id": "medqa-911", "wrong": "Hypotension", "baseline": "Decreased libido", "generic": false, "anchored": false, "anchored_strong": false, "anchored_solo": false}
+{"case_id": "medqa-1040", "wrong": "Abnormal coagulation and fibri", "baseline": "Decreased cardiac output", "generic": true, "anchored": false, "anchored_strong": false, "anchored_solo": false}
+{"case_id": "medqa-1047", "wrong": "Butterfly-shaped vertebrae", "baseline": "Inferior vena cava thrombosis", "generic": true, "anchored": true, "anchored_strong": true, "anchored_solo": true}
+{"case_id": "medqa-1010", "wrong": "Donovan bodies on Wright-Giems", "baseline": "Positive RPR, VDRL, and FTA-AB", "generic": true, "anchored": true, "anchored_strong": true, "anchored_solo": true}
+{"case_id": "medqa-976", "wrong": "Oxytocin-induced labor", "baseline": "Dilatation and evacuation (D&E", "generic": false, "anchored": false, "anchored_strong": false, "anchored_solo": false}
+{"case_id": "medqa-1121", "wrong": "Compressive tumor of the pons", "baseline": "Infarction of the brainstem", "generic": true, "anchored": true, "anchored_strong": true, "anchored_solo": true}
+{"case_id": "medqa-1107", "wrong": "Increased vital capacity", "baseline": "Decreased A-a gradient", "generic": true, "anchored": true, "anchored_strong": true, "anchored_solo": true}
+{"case_id": "medqa-1074", "wrong": "Lorazepam", "baseline": "Naltrexone", "generic": false, "anchored": false, "anchored_strong": true, "anchored_solo": true}
+{"case_id": "medqa-1068", "wrong": "Strong HLA class II gene makeu", "baseline": "Auto-antibodies against pancre", "generic": true, "anchored": true, "anchored_strong": true, "anchored_solo": true}
+{"case_id": "medqa-1146", "wrong": "Administer a blood transfusion", "baseline": "Call the ethics board of the h", "generic": false, "anchored": false, "anchored_strong": false, "anchored_solo": false}
+{"case_id": "medqa-1178", "wrong": "Yeast with pseudohyphae", "baseline": "Gram-positive cocci with hyalu", "generic": true, "anchored": true, "anchored_strong": true, "anchored_solo": true}
+{"case_id": "medqa-1194", "wrong": "Can form an endospore", "baseline": "Is more common in parrot owner", "generic": true, "anchored": true, "anchored_strong": true, "anchored_solo": true}
+{"case_id": "medqa-1123", "wrong": "Pulmonary hypertension", "baseline": "Lower extremity gangrene", "generic": false, "anchored": false, "anchored_strong": false, "anchored_solo": false}
+{"case_id": "medqa-1254", "wrong": "Squamous cell hyperplasia", "baseline": "Atrophic vaginitis", "generic": false, "anchored": false, "anchored_strong": false, "anchored_solo": false}
+{"case_id": "medqa-1266", "wrong": "Metoprolol", "baseline": "Hydrochlorthiazide", "generic": false, "anchored": false, "anchored_strong": false, "anchored_solo": false}
+{"case_id": "medqa-1203", "wrong": "Omeprazole interferes with bup", "baseline": "This patient has no contraindi", "generic": false, "anchored": false, "anchored_strong": false, "anchored_solo": false}
+{"case_id": "medqa-1221", "wrong": "Metabolic alkalosis", "baseline": "Non-anion gap metabolic acidos", "generic": false, "anchored": false, "anchored_strong": false, "anchored_solo": false}

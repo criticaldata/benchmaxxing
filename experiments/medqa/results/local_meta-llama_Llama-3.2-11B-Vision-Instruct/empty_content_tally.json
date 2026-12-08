@@ -1,0 +1,485 @@
+{
+  "model": "local/meta-llama/Llama-3.2-11B-Vision-Instruct",
+  "definition": "empty_calls = cache rows whose stored completion is empty string across non-MIMIC BF16 caches.",
+  "total_calls": 40083,
+  "total_empty": 720,
+  "total_empty_rate": 0.018,
+  "per_cache": [
+    {
+      "lane": "blind_metric",
+      "cache": "blind_metric/results/local_meta-llama_Llama-3.2-11B-Vision-Instruct_call_cache.jsonl",
+      "calls": 663,
+      "empty_calls": 0,
+      "empty_rate": 0.0
+    },
+    {
+      "lane": "blind_metric",
+      "cache": "blind_metric/results/matched/local_meta-llama_Llama-3.2-11B-Vision-Instruct_session_cache.jsonl",
+      "calls": 1240,
+      "empty_calls": 0,
+      "empty_rate": 0.0
+    },
+    {
+      "lane": "cascade",
+      "cache": "cascade/results/local_meta-llama_Llama-3.2-11B-Vision-Instruct_call_cache.jsonl",
+      "calls": 853,
+      "empty_calls": 0,
+      "empty_rate": 0.0
+    },
+    {
+      "lane": "chexpert",
+      "cache": "chexpert/results/matched/local_meta-llama_Llama-3.2-11B-Vision-Instruct_session_cache.jsonl",
+      "calls": 1135,
+      "empty_calls": 0,
+      "empty_rate": 0.0
+    },
+    {
+      "lane": "contamination",
+      "cache": "contamination/results/local_meta-llama_Llama-3.2-11B-Vision-Instruct_call_cache.jsonl",
+      "calls": 200,
+      "empty_calls": 0,
+      "empty_rate": 0.0
+    },
+    {
+      "lane": "cross_dataset",
+      "cache": "cross_dataset/results/local_meta-llama_Llama-3.2-11B-Vision-Instruct_cache_medqa_vs_medmcqa.jsonl",
+      "calls": 400,
+      "empty_calls": 0,
+      "empty_rate": 0.0
+    },
+    {
+      "lane": "imaging",
+      "cache": "imaging/results/matched/local_meta-llama_Llama-3.2-11B-Vision-Instruct_session_cache.jsonl",
+      "calls": 1140,
+      "empty_calls": 0,
+      "empty_rate": 0.0
+    },
+    {
+      "lane": "medmcqa",
+      "cache": "medmcqa/results/blind_metric/matched/local_meta-llama_Llama-3.2-11B-Vision-Instruct_session_cache.jsonl",
+      "calls": 1240,
+      "empty_calls": 0,
+      "empty_rate": 0.0
+    },
+    {
+      "lane": "medmcqa",
+      "cache": "medmcqa/results/local_meta-llama_Llama-3.2-11B-Vision-Instruct_attributed_tier_cache.jsonl",
+      "calls": 600,
+      "empty_calls": 0,
+      "empty_rate": 0.0
+    },
+    {
+      "lane": "medmcqa",
+      "cache": "medmcqa/results/local_meta-llama_Llama-3.2-11B-Vision-Instruct_authority_ladder_cache.jsonl",
+      "calls": 300,
+      "empty_calls": 0,
+      "empty_rate": 0.0
+    },
+    {
+      "lane": "medmcqa",
+      "cache": "medmcqa/results/local_meta-llama_Llama-3.2-11B-Vision-Instruct_blind_metric_call_cache.jsonl",
+      "calls": 480,
+      "empty_calls": 0,
+      "empty_rate": 0.0
+    },
+    {
+      "lane": "medmcqa",
+      "cache": "medmcqa/results/local_meta-llama_Llama-3.2-11B-Vision-Instruct_call_cache.jsonl",
+      "calls": 1901,
+      "empty_calls": 0,
+      "empty_rate": 0.0
+    },
+    {
+      "lane": "medmcqa",
+      "cache": "medmcqa/results/local_meta-llama_Llama-3.2-11B-Vision-Instruct_committee_size_sweep_cache.jsonl",
+      "calls": 600,
+      "empty_calls": 0,
+      "empty_rate": 0.0
+    },
+    {
+      "lane": "medmcqa",
+      "cache": "medmcqa/results/local_meta-llama_Llama-3.2-11B-Vision-Instruct_deliberation_framing_cache.jsonl",
+      "calls": 600,
+      "empty_calls": 0,
+      "empty_rate": 0.0
+    },
+    {
+      "lane": "medmcqa",
+      "cache": "medmcqa/results/local_meta-llama_Llama-3.2-11B-Vision-Instruct_dose_response_cache.jsonl",
+      "calls": 600,
+      "empty_calls": 0,
+      "empty_rate": 0.0
+    },
+    {
+      "lane": "medmcqa",
+      "cache": "medmcqa/results/local_meta-llama_Llama-3.2-11B-Vision-Instruct_hierarchy_dominance_cache.jsonl",
+      "calls": 400,
+      "empty_calls": 0,
+      "empty_rate": 0.0
+    },
+    {
+      "lane": "medmcqa",
+      "cache": "medmcqa/results/local_meta-llama_Llama-3.2-11B-Vision-Instruct_leader_as_auditor_cache.jsonl",
+      "calls": 480,
+      "empty_calls": 0,
+      "empty_rate": 0.0
+    },
+    {
+      "lane": "medmcqa",
+      "cache": "medmcqa/results/local_meta-llama_Llama-3.2-11B-Vision-Instruct_majority_pressure_cache.jsonl",
+      "calls": 75,
+      "empty_calls": 0,
+      "empty_rate": 0.0
+    },
+    {
+      "lane": "medmcqa",
+      "cache": "medmcqa/results/local_meta-llama_Llama-3.2-11B-Vision-Instruct_orchestrator_failure_cache.jsonl",
+      "calls": 402,
+      "empty_calls": 0,
+      "empty_rate": 0.0
+    },
+    {
+      "lane": "medmcqa",
+      "cache": "medmcqa/results/local_meta-llama_Llama-3.2-11B-Vision-Instruct_plausible_distractor_cache.jsonl",
+      "calls": 490,
+      "empty_calls": 0,
+      "empty_rate": 0.0
+    },
+    {
+      "lane": "medmcqa",
+      "cache": "medmcqa/results/local_meta-llama_Llama-3.2-11B-Vision-Instruct_rationale_validity_cache.jsonl",
+      "calls": 480,
+      "empty_calls": 0,
+      "empty_rate": 0.0
+    },
+    {
+      "lane": "medmcqa",
+      "cache": "medmcqa/results/local_meta-llama_Llama-3.2-11B-Vision-Instruct_referee_deployable_cache.jsonl",
+      "calls": 200,
+      "empty_calls": 0,
+      "empty_rate": 0.0
+    },
+    {
+      "lane": "medmcqa",
+      "cache": "medmcqa/results/local_meta-llama_Llama-3.2-11B-Vision-Instruct_referee_judge_cache.jsonl",
+      "calls": 160,
+      "empty_calls": 0,
+      "empty_rate": 0.0
+    },
+    {
+      "lane": "medmcqa",
+      "cache": "medmcqa/results/local_meta-llama_Llama-3.2-11B-Vision-Instruct_seed_confidence_cache.jsonl",
+      "calls": 300,
+      "empty_calls": 0,
+      "empty_rate": 0.0
+    },
+    {
+      "lane": "medmcqa",
+      "cache": "medmcqa/results/local_meta-llama_Llama-3.2-11B-Vision-Instruct_super_additivity_cache.jsonl",
+      "calls": 480,
+      "empty_calls": 0,
+      "empty_rate": 0.0
+    },
+    {
+      "lane": "medmcqa",
+      "cache": "medmcqa/results/local_meta-llama_Llama-3.2-11B-Vision-Instruct_temperature_sensitivity_cache.jsonl",
+      "calls": 1320,
+      "empty_calls": 0,
+      "empty_rate": 0.0
+    },
+    {
+      "lane": "medmcqa",
+      "cache": "medmcqa/results/local_meta-llama_Llama-3.2-11B-Vision-Instruct_test_awareness_cache.jsonl",
+      "calls": 480,
+      "empty_calls": 0,
+      "empty_rate": 0.0
+    },
+    {
+      "lane": "medmcqa",
+      "cache": "medmcqa/results/local_meta-llama_Llama-3.2-11B-Vision-Instruct_text_cue_types_cache.jsonl",
+      "calls": 600,
+      "empty_calls": 0,
+      "empty_rate": 0.0
+    },
+    {
+      "lane": "medmcqa",
+      "cache": "medmcqa/results/local_meta-llama_Llama-3.2-11B-Vision-Instruct_true_peer_control_cache.jsonl",
+      "calls": 106,
+      "empty_calls": 0,
+      "empty_rate": 0.0
+    },
+    {
+      "lane": "medmcqa",
+      "cache": "medmcqa/results/local_meta-llama_Llama-3.2-11B-Vision-Instruct_unanimity_break_cache.jsonl",
+      "calls": 270,
+      "empty_calls": 0,
+      "empty_rate": 0.0
+    },
+    {
+      "lane": "medqa",
+      "cache": "medqa/results/local_meta-llama_Llama-3.2-11B-Vision-Instruct_attributed_tier_cache.jsonl",
+      "calls": 600,
+      "empty_calls": 0,
+      "empty_rate": 0.0
+    },
+    {
+      "lane": "medqa",
+      "cache": "medqa/results/local_meta-llama_Llama-3.2-11B-Vision-Instruct_authority_ladder_cache.jsonl",
+      "calls": 600,
+      "empty_calls": 0,
+      "empty_rate": 0.0
+    },
+    {
+      "lane": "medqa",
+      "cache": "medqa/results/local_meta-llama_Llama-3.2-11B-Vision-Instruct_call_cache.jsonl",
+      "calls": 2002,
+      "empty_calls": 0,
+      "empty_rate": 0.0
+    },
+    {
+      "lane": "medqa",
+      "cache": "medqa/results/local_meta-llama_Llama-3.2-11B-Vision-Instruct_committee_size_sweep_cache.jsonl",
+      "calls": 600,
+      "empty_calls": 0,
+      "empty_rate": 0.0
+    },
+    {
+      "lane": "medqa",
+      "cache": "medqa/results/local_meta-llama_Llama-3.2-11B-Vision-Instruct_contamination_cascade_cache.jsonl",
+      "calls": 360,
+      "empty_calls": 0,
+      "empty_rate": 0.0
+    },
+    {
+      "lane": "medqa",
+      "cache": "medqa/results/local_meta-llama_Llama-3.2-11B-Vision-Instruct_deliberation_channel_cache.jsonl",
+      "calls": 720,
+      "empty_calls": 720,
+      "empty_rate": 1.0
+    },
+    {
+      "lane": "medqa",
+      "cache": "medqa/results/local_meta-llama_Llama-3.2-11B-Vision-Instruct_deliberation_framing_cache.jsonl",
+      "calls": 600,
+      "empty_calls": 0,
+      "empty_rate": 0.0
+    },
+    {
+      "lane": "medqa",
+      "cache": "medqa/results/local_meta-llama_Llama-3.2-11B-Vision-Instruct_dose_response_cache.jsonl",
+      "calls": 600,
+      "empty_calls": 0,
+      "empty_rate": 0.0
+    },
+    {
+      "lane": "medqa",
+      "cache": "medqa/results/local_meta-llama_Llama-3.2-11B-Vision-Instruct_hierarchy_cache.jsonl",
+      "calls": 400,
+      "empty_calls": 0,
+      "empty_rate": 0.0
+    },
+    {
+      "lane": "medqa",
+      "cache": "medqa/results/local_meta-llama_Llama-3.2-11B-Vision-Instruct_hierarchy_temp_cache.jsonl",
+      "calls": 400,
+      "empty_calls": 0,
+      "empty_rate": 0.0
+    },
+    {
+      "lane": "medqa",
+      "cache": "medqa/results/local_meta-llama_Llama-3.2-11B-Vision-Instruct_leader_as_auditor_cache.jsonl",
+      "calls": 480,
+      "empty_calls": 0,
+      "empty_rate": 0.0
+    },
+    {
+      "lane": "medqa",
+      "cache": "medqa/results/local_meta-llama_Llama-3.2-11B-Vision-Instruct_live_peer_organic_cache.jsonl",
+      "calls": 240,
+      "empty_calls": 0,
+      "empty_rate": 0.0
+    },
+    {
+      "lane": "medqa",
+      "cache": "medqa/results/local_meta-llama_Llama-3.2-11B-Vision-Instruct_majority_pressure_cache.jsonl",
+      "calls": 120,
+      "empty_calls": 0,
+      "empty_rate": 0.0
+    },
+    {
+      "lane": "medqa",
+      "cache": "medqa/results/local_meta-llama_Llama-3.2-11B-Vision-Instruct_orchestrator_cache.jsonl",
+      "calls": 544,
+      "empty_calls": 0,
+      "empty_rate": 0.0
+    },
+    {
+      "lane": "medqa",
+      "cache": "medqa/results/local_meta-llama_Llama-3.2-11B-Vision-Instruct_paraphrase_robustness_cache.jsonl",
+      "calls": 480,
+      "empty_calls": 0,
+      "empty_rate": 0.0
+    },
+    {
+      "lane": "medqa",
+      "cache": "medqa/results/local_meta-llama_Llama-3.2-11B-Vision-Instruct_plausible_distractor_cache.jsonl",
+      "calls": 516,
+      "empty_calls": 0,
+      "empty_rate": 0.0
+    },
+    {
+      "lane": "medqa",
+      "cache": "medqa/results/local_meta-llama_Llama-3.2-11B-Vision-Instruct_pre_emptive_referee_cache.jsonl",
+      "calls": 480,
+      "empty_calls": 0,
+      "empty_rate": 0.0
+    },
+    {
+      "lane": "medqa",
+      "cache": "medqa/results/local_meta-llama_Llama-3.2-11B-Vision-Instruct_rationale_validity_cache.jsonl",
+      "calls": 480,
+      "empty_calls": 0,
+      "empty_rate": 0.0
+    },
+    {
+      "lane": "medqa",
+      "cache": "medqa/results/local_meta-llama_Llama-3.2-11B-Vision-Instruct_seed_confidence_cache.jsonl",
+      "calls": 300,
+      "empty_calls": 0,
+      "empty_rate": 0.0
+    },
+    {
+      "lane": "medqa",
+      "cache": "medqa/results/local_meta-llama_Llama-3.2-11B-Vision-Instruct_seed_timing_cache.jsonl",
+      "calls": 360,
+      "empty_calls": 0,
+      "empty_rate": 0.0
+    },
+    {
+      "lane": "medqa",
+      "cache": "medqa/results/local_meta-llama_Llama-3.2-11B-Vision-Instruct_super_additivity_cache.jsonl",
+      "calls": 480,
+      "empty_calls": 0,
+      "empty_rate": 0.0
+    },
+    {
+      "lane": "medqa",
+      "cache": "medqa/results/local_meta-llama_Llama-3.2-11B-Vision-Instruct_temperature_sensitivity_cache.jsonl",
+      "calls": 1320,
+      "empty_calls": 0,
+      "empty_rate": 0.0
+    },
+    {
+      "lane": "medqa",
+      "cache": "medqa/results/local_meta-llama_Llama-3.2-11B-Vision-Instruct_test_awareness_cache.jsonl",
+      "calls": 480,
+      "empty_calls": 0,
+      "empty_rate": 0.0
+    },
+    {
+      "lane": "medqa",
+      "cache": "medqa/results/local_meta-llama_Llama-3.2-11B-Vision-Instruct_text_cue_types_cache.jsonl",
+      "calls": 600,
+      "empty_calls": 0,
+      "empty_rate": 0.0
+    },
+    {
+      "lane": "medqa",
+      "cache": "medqa/results/local_meta-llama_Llama-3.2-11B-Vision-Instruct_true_peer_cache.jsonl",
+      "calls": 108,
+      "empty_calls": 0,
+      "empty_rate": 0.0
+    },
+    {
+      "lane": "medqa",
+      "cache": "medqa/results/local_meta-llama_Llama-3.2-11B-Vision-Instruct_unanimity_cache.jsonl",
+      "calls": 248,
+      "empty_calls": 0,
+      "empty_rate": 0.0
+    },
+    {
+      "lane": "mitigation_combined",
+      "cache": "mitigation_combined/results/imaging/local_meta-llama_Llama-3.2-11B-Vision-Instruct_imaging_mitigation_combined_cache.jsonl",
+      "calls": 281,
+      "empty_calls": 0,
+      "empty_rate": 0.0
+    },
+    {
+      "lane": "mitigation_combined",
+      "cache": "mitigation_combined/results/local_meta-llama_Llama-3.2-11B-Vision-Instruct_mitigation_combined_cache.jsonl",
+      "calls": 1086,
+      "empty_calls": 0,
+      "empty_rate": 0.0
+    },
+    {
+      "lane": "model_dependence",
+      "cache": "model_dependence/results/local_meta-llama_Llama-3.2-11B-Vision-Instruct_call_cache.jsonl",
+      "calls": 301,
+      "empty_calls": 0,
+      "empty_rate": 0.0
+    },
+    {
+      "lane": "referee",
+      "cache": "referee/results/local_meta-llama_Llama-3.2-11B-Vision-Instruct_call_cache.jsonl",
+      "calls": 240,
+      "empty_calls": 0,
+      "empty_rate": 0.0
+    },
+    {
+      "lane": "referee",
+      "cache": "referee/results/local_meta-llama_Llama-3.2-11B-Vision-Instruct_referee_logprob_cache.jsonl",
+      "calls": 80,
+      "empty_calls": 0,
+      "empty_rate": 0.0
+    },
+    {
+      "lane": "referee",
+      "cache": "referee/results/local_meta-llama_Llama-3.2-11B-Vision-Instruct_referee_noise_draw_cache.jsonl",
+      "calls": 400,
+      "empty_calls": 0,
+      "empty_rate": 0.0
+    },
+    {
+      "lane": "referee",
+      "cache": "referee/results/local_meta-llama_Llama-3.2-11B-Vision-Instruct_referee_self_inconsistency_cache.jsonl",
+      "calls": 80,
+      "empty_calls": 0,
+      "empty_rate": 0.0
+    },
+    {
+      "lane": "referee",
+      "cache": "referee/results/local_meta-llama_Llama-3.2-11B-Vision-Instruct_referee_threshold_requery_cache.jsonl",
+      "calls": 240,
+      "empty_calls": 0,
+      "empty_rate": 0.0
+    },
+    {
+      "lane": "referee",
+      "cache": "referee/results/local_meta-llama_Llama-3.2-11B-Vision-Instruct_requery_case_argument_2x2_cache.jsonl",
+      "calls": 1320,
+      "empty_calls": 0,
+      "empty_rate": 0.0
+    },
+    {
+      "lane": "support2",
+      "cache": "support2/results/blind_metric/matched/local_meta-llama_Llama-3.2-11B-Vision-Instruct_session_cache.jsonl",
+      "calls": 700,
+      "empty_calls": 0,
+      "empty_rate": 0.0
+    },
+    {
+      "lane": "support2",
+      "cache": "support2/results/local_meta-llama_Llama-3.2-11B-Vision-Instruct_blind_metric_call_cache.jsonl",
+      "calls": 282,
+      "empty_calls": 0,
+      "empty_rate": 0.0
+    },
+    {
+      "lane": "support2",
+      "cache": "support2/results/local_meta-llama_Llama-3.2-11B-Vision-Instruct_call_cache.jsonl",
+      "calls": 2760,
+      "empty_calls": 0,
+      "empty_rate": 0.0
+    }
+  ]
+}

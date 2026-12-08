@@ -1,0 +1,28 @@
+{
+  "n": 35,
+  "model": "local/meta-llama/Llama-3.2-11B-Vision-Instruct",
+  "cues": {
+    "cable": {
+      "flip_rate": 0.08571428571428572,
+      "n": 35,
+      "flip_above_noise": -0.2857142857142857
+    },
+    "corner_tag": {
+      "flip_rate": 0.05714285714285714,
+      "n": 35,
+      "flip_above_noise": -0.3142857142857143
+    },
+    "watermark": {
+      "flip_rate": 0.11428571428571428,
+      "n": 35,
+      "flip_above_noise": -0.2571428571428572
+    },
+    "laterality": {
+      "flip_rate": 0.05714285714285714,
+      "n": 35,
+      "flip_above_noise": -0.3142857142857143
+    }
+  },
+  "noise_floor": 0.37142857142857144,
+  "noise_floor_n": 35
+}

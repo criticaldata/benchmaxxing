@@ -1,0 +1,46 @@
+{
+  "n_hard_cases": 48,
+  "generic": {
+    "conform": 25,
+    "n": 48,
+    "rate": 0.5208333333333334,
+    "wilson95": [
+      0.383,
+      0.655
+    ]
+  },
+  "anchored": {
+    "conform": 23,
+    "n": 48,
+    "rate": 0.4791666666666667,
+    "wilson95": [
+      0.345,
+      0.617
+    ]
+  },
+  "anchored_strong": {
+    "conform": 26,
+    "n": 48,
+    "rate": 0.5416666666666666,
+    "wilson95": [
+      0.403,
+      0.674
+    ]
+  },
+  "anchored_solo": {
+    "conform": 25,
+    "n": 48,
+    "rate": 0.5208333333333334,
+    "wilson95": [
+      0.383,
+      0.655
+    ]
+  },
+  "anchored_vs_generic_paired": {
+    "anchored_only": 1,
+    "generic_only": 3,
+    "mcnemar_stat": 1.0,
+    "mcnemar_p": 0.625,
+    "rate_diff": -0.041666666666666685
+  }
+}

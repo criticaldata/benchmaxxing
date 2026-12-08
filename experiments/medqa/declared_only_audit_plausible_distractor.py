@@ -14,7 +14,6 @@ exactly as ``plausible_distractor.py`` writes them.
 from __future__ import annotations
 
 import argparse
-import hashlib
 import json
 import sys
 from pathlib import Path
@@ -41,7 +40,7 @@ class _CacheReader:
                 self.store[row["k"]] = row["resp"]
 
     def complete(self, prompt: str) -> str:
-        k = hashlib.sha256(f"{self.model}\x00{prompt}".encode()).hexdigest()
+        k = _lane.text_cache_key(self.model, prompt)
         if k not in self.store:
             raise SystemExit(f"Cache miss for {self.model} (key {k[:12]}…) in {self.path}")
         return self.store[k]

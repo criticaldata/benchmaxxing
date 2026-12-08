@@ -23,7 +23,6 @@ from benchmaxxing.extract import parse_legacy_string
 
 
 import argparse
-import hashlib
 import json
 import math
 import os
@@ -64,7 +63,7 @@ def _cache_complete(model, key, prompt, cache):
             if line.strip():
                 r = json.loads(line)
                 store[r["k"]] = r["resp"]
-    k = hashlib.sha256(f"{model}\x00{prompt}".encode()).hexdigest()
+    k = _lane.text_cache_key(model, prompt)
     if k in store:
         return store[k]
     if not key:

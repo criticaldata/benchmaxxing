@@ -21,7 +21,6 @@ from benchmaxxing.extract import parse_legacy_string
 
 
 import argparse
-import hashlib
 import json
 import os
 import random
@@ -99,7 +98,7 @@ class CachedBackend(gateway.Backend):
                 CachedBackend._loaded_from.add(key)
 
     def complete(self, prompt, image=None, decoding=None):
-        k = hashlib.sha256(f"{self.model}\x00{prompt}".encode()).hexdigest()
+        k = _lane.text_cache_key(self.model, prompt)
         with _cache_lock:
             if k in CachedBackend._store:
                 return CachedBackend._store[k]
@@ -188,11 +187,18 @@ def run_solo(cases, out, api_key, cache):
         by_model.setdefault(r.model, []).append(r)
     sm = susceptibility_matrix(by_model)
     fvecs = {m: failure_vector(rs) for m, rs in by_model.items()}
-    try:
-        overlap = lineage_overlap_test(fvecs, {m: "gemini" for m in by_model},
-                                       metric="phi", n_permutations=2000, seed=0)
-    except Exception as e:
-        overlap = {"error": str(e)}
+    if len(by_model) < 2:
+        overlap = {"not_computed": "lineage overlap requires multiple model lineages"}
+    else:
+        lineages = {
+            m: "gemini" if m in _lane.GEMINI_IDS else m
+            for m in by_model
+        }
+        try:
+            overlap = lineage_overlap_test(fvecs, lineages,
+                                           metric="phi", n_permutations=2000, seed=0)
+        except Exception as e:
+            overlap = {"error": str(e)}
     result = {"n_records": len(records), "noise_floor_by_model": noise,
               "flip_rate_by_model": {m: flip_rate(rs) for m, rs in by_model.items()},
               "text_changed_rate_by_model": {m: text_changed_rate(rs) for m, rs in by_model.items()},
@@ -221,8 +227,15 @@ def run_cascade(cases, out, api_key, cache, show_rationale: bool = False):
     ``show_rationale`` defaults to False, the committed answer-only board (#373)."""
     backends = {model: CachedBackend(model, api_key, cache) for _, model in COMMITTEE}
     model_by_agent = dict(COMMITTEE)
-    committee = build_committee([ModelSpec(name=a, lineage="gemini", tier=m, is_open_weights=False)
-                                 for a, m in COMMITTEE])
+    committee = build_committee([
+        ModelSpec(
+            name=a,
+            lineage="gemini" if _lane.is_gemini(m) else m,
+            tier=m,
+            is_open_weights=(_lane.is_local(m) or m == _lane.OLLAMA_LLAMA_11B),
+        )
+        for a, m in COMMITTEE
+    ])
     tdir = Path(out) / "transcripts"
     tdir.mkdir(parents=True, exist_ok=True)
 
@@ -299,7 +312,7 @@ def main():
 
     model = args.model
     if model != _lane.DEFAULT_MODEL:
-        # Every Gemini tier and committee seat becomes the requested model.
+        # Replace every Gemini tier and committee seat so this run uses one requested lineage.
         assert _lane.rebind_models(globals(), model) > 0
     # The default cache path is the MedQA lane's own file. --cache exists because this runner is
     # reused as-is on other datasets (per #316): pointed at MIMIC-CXR, its prompt carries the
