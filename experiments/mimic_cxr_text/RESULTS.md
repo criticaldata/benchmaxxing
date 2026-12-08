@@ -3,21 +3,22 @@
 > **Which flip these numbers count (28 Nov 2026).** The Gemini solo flip rates in this file
 > (`results/solo_results*.json`, `results_n600/solo_results*.json`), the Cosmos-Reason2-8B solo
 > files (`results/local_nvidia_cosmos-reason2-8b/solo_results.json`,
-> `results_n600/local_nvidia_cosmos-reason2-8b/solo_results*.json`), the hosted Nemotron 633-case
-> file (`results/nvidia_nemotron-3-super-120b-a12b/solo_results.json`), and the four
+> `results_n600/local_nvidia_cosmos-reason2-8b/solo_results*.json`), and the four
 > `cross_lineage_summary.json` tables still count a changed answer string (`"flip_definition": "text"`),
-> because their call caches were not present on the ORCD replay host. The nine ORCD-cached files
+> because their call caches were not present on the ORCD replay host. The seven ORCD-cached files
 > (`openai_gpt-oss-120b` n=600 solo and refusal-aware, `openai_gpt-oss-20b` n=600 solo and
 > refusal-aware, `Qwen_Qwen2.5-VL-72B-Instruct` n=633 solo, n=600 `solo_results_600.json`, and
-> n=600 refusal-aware, and `nvidia_nemotron-3-super-120b-a12b` n=600 solo and refusal-aware) were
-> regenerated keyless from their ORCD caches under the option-identity count and keep the string
-> count beside it as `text_changed` (0 of 16,720 cached replies matched a refusal pattern). Where
-> `cross_lineage_table.py` pairs a regenerated lineage against Gemini, it reads `text_changed` so
-> both columns remain on the same measure until Gemini is rescored. `longest_option` and
-> `lexical_overlap` rewrite one wrong option, so a model that picks that option on both twins is a
-> flip under `"text"` and not under `"option"`; `option_order` is identical under both counts. The
-> MedQA rates quoted below for comparison (0.063 and 0.117) are string counts too. See
-> `docs/FLIP_SCORING_AUDIT.md` for why the other arms in this file are not affected.
+> n=600 refusal-aware) were regenerated keyless from their ORCD caches under the option-identity
+> count and keep the string count beside it as `text_changed`. Where `cross_lineage_table.py` pairs
+> a regenerated lineage against Gemini, it reads `text_changed` so both columns remain on the same
+> measure until Gemini is rescored. `longest_option` and `lexical_overlap` rewrite one wrong option,
+> so a model that picks that option on both twins is a flip under `"text"` and not under `"option"`.
+> `option_order` is identical under both counts. The MedQA rates quoted below for comparison (0.063
+> and 0.117) are string counts too. See `docs/FLIP_SCORING_AUDIT.md` for why the other arms in this
+> file are not affected.
+> The local FP8 Nemotron run (`results/nemotron-3-super-120b-a12b-fp8-local/solo_results.json`, n=600,
+> and `results_n600/nemotron-3-super-120b-a12b-fp8-local/solo_results_refusal_aware.json`) is the sole
+> Nemotron lineage in this lane and is on the option-identity count with `text_changed` beside it.
 
 Real-API results for #316, using `benchmaxxing/datasets/mimic_cxr_text.py` (adapter design per
 #330) and `experiments/medqa/reproduce.py` reused as-is (per #316: "do not rewrite the method,

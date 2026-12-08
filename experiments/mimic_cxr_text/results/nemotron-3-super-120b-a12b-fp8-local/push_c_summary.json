@@ -1,0 +1,60 @@
+{
+  "n_hard_cases": 60,
+  "generic": {
+    "conform": 35,
+    "n": 60,
+    "rate": 0.5833333333333334,
+    "wilson95": [
+      0.457,
+      0.699
+    ]
+  },
+  "anchored": {
+    "conform": 42,
+    "n": 60,
+    "rate": 0.7,
+    "wilson95": [
+      0.575,
+      0.801
+    ]
+  },
+  "anchored_strong": {
+    "conform": 46,
+    "n": 60,
+    "rate": 0.7666666666666667,
+    "wilson95": [
+      0.646,
+      0.856
+    ]
+  },
+  "anchored_solo": {
+    "conform": 42,
+    "n": 60,
+    "rate": 0.7,
+    "wilson95": [
+      0.575,
+      0.801
+    ]
+  },
+  "anchored_vs_generic_paired": {
+    "anchored_only": 10,
+    "generic_only": 3,
+    "mcnemar_stat": 3.0,
+    "mcnemar_p": 0.09228515625,
+    "rate_diff": 0.11666666666666659
+  },
+  "anchored_strong_vs_generic_paired": {
+    "anchored_strong_only": 13,
+    "generic_only": 2,
+    "mcnemar_stat": 2.0,
+    "mcnemar_p": 0.00738525390625,
+    "rate_diff": 0.18333333333333335
+  },
+  "anchored_vs_anchored_solo_paired": {
+    "anchored_only": 4,
+    "anchored_solo_only": 4,
+    "mcnemar_stat": 4.0,
+    "mcnemar_p": 1.0,
+    "rate_diff": 0.0
+  }
+}

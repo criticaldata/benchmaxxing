@@ -494,7 +494,6 @@ MIMIC_TEXT_ON_TEXT_COUNT = {
     MIMIC_TEXT / "results/local_nvidia_cosmos-reason2-8b/solo_results.json",
     MIMIC_TEXT / "results_n600/local_nvidia_cosmos-reason2-8b/solo_results.json",
     MIMIC_TEXT / "results_n600/local_nvidia_cosmos-reason2-8b/solo_results_refusal_aware.json",
-    MIMIC_TEXT / "results/nvidia_nemotron-3-super-120b-a12b/solo_results.json",
     *CROSS_LINEAGE_TABLES,
 }
 MIMIC_TEXT_RESCORED = {
@@ -505,11 +504,11 @@ MIMIC_TEXT_RESCORED = {
     MIMIC_TEXT / "results/Qwen_Qwen2.5-VL-72B-Instruct/solo_results.json",
     MIMIC_TEXT / "results/Qwen_Qwen2.5-VL-72B-Instruct/solo_results_600.json",
     MIMIC_TEXT / "results_n600/Qwen_Qwen2.5-VL-72B-Instruct/solo_results_refusal_aware.json",
-    MIMIC_TEXT / "results_n600/nvidia_nemotron-3-super-120b-a12b/solo_results.json",
-    MIMIC_TEXT / "results_n600/nvidia_nemotron-3-super-120b-a12b/solo_results_refusal_aware.json",
     MIMIC_TEXT / "results/zai-org_GLM-5.3-Flash/solo_results.json",
     MIMIC_TEXT / "results_n600/zai-org_GLM-5.3-Flash/solo_results.json",
     MIMIC_TEXT / "results_n600/zai-org_GLM-5.3-Flash/solo_results_refusal_aware.json",
+    MIMIC_TEXT / "results/nemotron-3-super-120b-a12b-fp8-local/solo_results.json",
+    MIMIC_TEXT / "results_n600/nemotron-3-super-120b-a12b-fp8-local/solo_results_refusal_aware.json",
 }
 Q4_TEXT_ONLY_RESULTS = {results / "solo_results.json" for results in TEXT_ONLY_FROM_ROWS}
 

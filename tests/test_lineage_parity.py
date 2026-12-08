@@ -228,6 +228,30 @@ DECLARED_GAPS = {
         'The unquantized BF16 Llama 3.2 11B Vision evaluation was explicitly scoped to public non-MIMIC cohorts only, so credentialed MIMIC-CXR text and image arms were not run on this lineage, closing this entry requires running the MIMIC-CXR arms on the BF16 model inside the credentialed ORCD environment.',
     ('local_meta-llama_Llama-3.2-11B-Vision-Instruct', 'mimic_cxr_text', 'results_n600', 'solo_results_refusal_aware.json'):
         'The unquantized BF16 Llama 3.2 11B Vision evaluation was explicitly scoped to public non-MIMIC cohorts only, so credentialed MIMIC-CXR text and image arms were not run on this lineage, closing this entry requires running the MIMIC-CXR arms on the BF16 model inside the credentialed ORCD environment.',
+    # MIMIC-CXR report text: hosted Nemotron files replaced by local FP8 vLLM lineage
+    **{
+        ("nvidia_nemotron-3-super-120b-a12b", "mimic_cxr_text", res, name): (
+            "The hosted endpoint for this model id has been withdrawn and its MIMIC-CXR report text "
+            "results were removed in favor of the local FP8 vLLM run committed under the separate "
+            "lineage nemotron-3-super-120b-a12b-fp8-local. This entry closes if a hosted endpoint "
+            "is served and run on this lane again."
+        )
+        for res, name in (
+            ("results", "blind_metric_summary.json"),
+            ("results", "break_it_a_summary.json"),
+            ("results", "break_it_d_summary.json"),
+            ("results", "cascade_results.json"),
+            ("results", "cross_lineage_summary.json"),
+            ("results", "deliberation_framing_summary.json"),
+            ("results", "push_c_summary.json"),
+            ("results", "referee_deployable_summary.json"),
+            ("results", "referee_judge_summary.json"),
+            ("results", "solo_results.json"),
+            ("results", "solo_results_600.json"),
+            ("results_n600", "solo_results.json"),
+            ("results_n600", "solo_results_refusal_aware.json"),
+        )
+    },
 }
 PAT = re.compile(r"experiments/([a-z_0-9]+)/(results[^/]*)/([^/]+)/([^/]+\.json)$")
 # A runner's --max-tokens reading at a non-default limit (deliberation_channel_max_tokens_<N>_summary.json)
