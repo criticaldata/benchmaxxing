@@ -10,6 +10,7 @@
 </p>
 
 <p align="center">
+  <a href="https://papers.ssrn.com/sol3/papers.cfm?abstract_id=7805464"><img src="https://img.shields.io/badge/SSRN-7805464-1f6feb.svg" alt="SSRN preprint"></a>
   <a href="https://criticaldata.github.io/benchmaxxing/"><img src="https://img.shields.io/badge/Perspective-Honest%20or%20careful%3F-4f46e5.svg" alt="Perspective"></a>
   <a href="https://criticaldata.github.io/benchmaxxing/talk/"><img src="https://img.shields.io/badge/Presentation-Claude%20Science%20slides-d97706.svg" alt="Presentation"></a>
   <a href="https://criticaldata.github.io/dojo/"><img src="https://img.shields.io/badge/DOJO-programme-A31F34.svg" alt="DOJO"></a>
