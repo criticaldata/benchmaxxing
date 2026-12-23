@@ -31,7 +31,7 @@
 
 Every model call is cached, so committed runs replay offline with no API key. Setup, tests, and dataset access live in [`CONTRIBUTING.md`](CONTRIBUTING.md), cohort manifests and checksums live in [`RESULTS_INDEX.md`](RESULTS_INDEX.md), and the anonymized human justification audit lives in [`experiments/human_audit/`](experiments/human_audit/). Tag [`v1.0-miccai2026`](https://github.com/criticaldata/benchmaxxing/releases/tag/v1.0-miccai2026) is the frozen state of record for the paper, and no dataset is redistributed here.
 
-Part of [DOJO](https://criticaldata.github.io/dojo/), MIT Critical Data's community programme for adversarial evaluation of health AI. Supported by the Anthropic AI for Science program, with compute credits from Google Cloud and Amazon Web Services.
+Part of [DOJO](https://criticaldata.github.io/dojo/), MIT Critical Data's community programme for adversarial evaluation of health AI.
 
 <p align="center">
   <img src="assets/cascade.gif" alt="Four frames: an agent alone keeps its own answer, two confident peers assert the wrong one, the agent follows them, and a referee re-asks it alone so the answers differ and a flag rises." width="720">
@@ -62,3 +62,7 @@ If you like this research, please cite:
                \url{https://papers.miccai.org/miccai-2026-sat/paper/MedAgent_040.pdf}}
 }
 ```
+
+## Acknowledgements
+
+This work was supported in part by Anthropic's AI for Science program, with compute credits from Google Cloud and Amazon Web Services.
