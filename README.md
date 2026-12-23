@@ -65,4 +65,4 @@ If you like this research, please cite:
 
 ## Acknowledgements
 
-This work was supported in part by Anthropic's AI for Science program, with compute credits from Google Cloud and Amazon Web Services.
+This research was supported by Google.org and the Google Cloud Research Credits program through the Gemini Academic Program, by Anthropic's AI for Science program, and by the NVIDIA Academic Grant Program using NVIDIA H100 GPUs on NVIDIA Brev. Amazon Web Services also provided compute credits.
